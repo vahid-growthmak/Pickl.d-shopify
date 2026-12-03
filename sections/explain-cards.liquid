@@ -1,0 +1,242 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}{% if s.after_trust %} pk-section--after-trust{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {%- assign lines = section.blocks -%}
+    <div class="pk-stack">
+      {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+      <ul class="pk-kcards pk-kcards--2">
+        <li class="pk-kcard">
+          <h3 class="pk-kcard__title pk-kcard__title--lg">{{ s.card_1_title | escape }}</h3>
+          <p class="pk-kcard__text">{{ s.card_1_text | escape }}</p>
+          {%- if lines.size > 0 -%}
+            <ul class="pk-ilines pk-ilines--small">
+              {%- for block in lines -%}
+                <li {{ block.shopify_attributes }}>
+                  <span class="pk-ilines__icon">{% render 'pk-icon', name: block.settings.icon, size: 22 %}</span>
+                  <span class="pk-ilines__text">{{ block.settings.text | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+        <li class="pk-kcard">
+          <h3 class="pk-kcard__title pk-kcard__title--lg">{{ s.card_2_title | escape }}</h3>
+          <p class="pk-kcard__text">{{ s.card_2_text | escape }}</p>
+        </li>
+      </ul>
+      {%- if s.note != blank -%}{% render 'pk-note', icon: 'heart', text: s.note %}{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Two explainers",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Card 1"
+    },
+    {
+      "type": "text",
+      "id": "card_1_title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "card_1_text",
+      "label": "Text",
+      "info": "Line blocks are listed under it."
+    },
+    {
+      "type": "header",
+      "content": "Card 2"
+    },
+    {
+      "type": "text",
+      "id": "card_2_title",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "card_2_text",
+      "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "checkbox",
+      "id": "after_trust",
+      "label": "Follows a trust strip",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Line",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "run",
+              "label": "run"
+            },
+            {
+              "value": "heart",
+              "label": "heart"
+            },
+            {
+              "value": "bag",
+              "label": "bag"
+            },
+            {
+              "value": "sunrise",
+              "label": "sunrise"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "bottle",
+              "label": "bottle"
+            },
+            {
+              "value": "shield",
+              "label": "shield"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "nosugar",
+              "label": "nosugar"
+            },
+            {
+              "value": "nocaffeine",
+              "label": "nocaffeine"
+            },
+            {
+              "value": "card",
+              "label": "card"
+            },
+            {
+              "value": "lock",
+              "label": "lock"
+            },
+            {
+              "value": "refresh",
+              "label": "refresh"
+            },
+            {
+              "value": "user",
+              "label": "user"
+            },
+            {
+              "value": "mail",
+              "label": "mail"
+            },
+            {
+              "value": "phone",
+              "label": "phone"
+            },
+            {
+              "value": "pin",
+              "label": "pin"
+            },
+            {
+              "value": "whatsapp",
+              "label": "whatsapp"
+            },
+            {
+              "value": "drop",
+              "label": "drop"
+            },
+            {
+              "value": "head",
+              "label": "head"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "calf",
+              "label": "calf"
+            },
+            {
+              "value": "whistle",
+              "label": "whistle"
+            },
+            {
+              "value": "bolt",
+              "label": "bolt"
+            }
+          ],
+          "default": "calf"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Line"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Two explainers"
+    }
+  ]
+}
+{% endschema %}

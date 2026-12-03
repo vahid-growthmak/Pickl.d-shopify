@@ -1,0 +1,216 @@
+#!/usr/bin/env node
+/*
+ * Sets up the Shopify store content the theme expects: pages with their
+ * templates and SEO, the kits collection, the blog and the menus.
+ *
+ *   node --env-file=.env scripts/setup-store.mjs            dry run, changes nothing
+ *   node --env-file=.env scripts/setup-store.mjs --apply    create what is missing
+ *   ... --apply --update                                    also set template and SEO on pages and
+ *                                                           the collection that already exist
+ *   ... --apply --product-seo                               also set the product's SEO title and description
+ *
+ * It never deletes anything, never changes page text, prices, stock or titles,
+ * and never touches a menu that already exists.
+ *
+ * .env needs SHOPIFY_STORE (xxx.myshopify.com) and SHOPIFY_ADMIN_ACCESS_TOKEN.
+ * Scopes: read_products, write_products, read_content, write_content,
+ * read_online_store_pages, write_online_store_pages,
+ * read_online_store_navigation, write_online_store_navigation,
+ * read_publications, write_publications.
+ */
+import { readFileSync } from 'node:fs';
+
+const { SHOPIFY_STORE, SHOPIFY_ADMIN_ACCESS_TOKEN, SHOPIFY_API_VERSION = '2026-10' } = process.env;
+const flags = new Set(process.argv.slice(2));
+const APPLY = flags.has('--apply');
+const UPDATE = flags.has('--update');
+const PRODUCT_SEO = flags.has('--product-seo');
+const data = JSON.parse(readFileSync(new URL('./store-data.json', import.meta.url), 'utf8'));
+
+if (!SHOPIFY_STORE || !SHOPIFY_ADMIN_ACCESS_TOKEN) {
+  console.error('Set SHOPIFY_STORE and SHOPIFY_ADMIN_ACCESS_TOKEN in .env first.');
+  process.exit(1);
+}
+
+async function gql(query, variables = {}) {
+  const res = await fetch(`https://${SHOPIFY_STORE}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': SHOPIFY_ADMIN_ACCESS_TOKEN },
+    body: JSON.stringify({ query, variables }),
+  });
+  if (!res.ok) throw new Error(`Shopify answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const json = await res.json();
+  if (json.errors) throw new Error(JSON.stringify(json.errors));
+  return json.data;
+}
+
+async function mutate(query, variables, key) {
+  const result = (await gql(query, variables))[key];
+  if (result.userErrors?.length) throw new Error(`${key}: ${JSON.stringify(result.userErrors)}`);
+  return result;
+}
+
+const log = (what, detail) => console.log(`${APPLY ? '' : '[dry run] '}${what.padEnd(8)} ${detail}`);
+const seoMetafields = (x) => [
+  { namespace: 'global', key: 'title_tag', type: 'single_line_text_field', value: x.seoTitle },
+  { namespace: 'global', key: 'description_tag', type: 'single_line_text_field', value: x.seoDescription },
+];
+const ids = {};
+
+async function shopInfo() {
+  const { shop } = await gql('{ shop { name myshopifyDomain primaryDomain { url } } }');
+  console.log(`Store: ${shop.name} (${shop.myshopifyDomain}), ${shop.primaryDomain.url}\n`);
+  return shop;
+}
+
+async function pages() {
+  for (const p of data.pages) {
+    const { pages: found } = await gql(
+      'query ($q: String!) { pages(first: 5, query: $q) { nodes { id handle title templateSuffix } } }',
+      { q: `handle:'${p.handle}'` },
+    );
+    const page = found.nodes.find((n) => n.handle === p.handle);
+    if (page) {
+      ids[`/pages/${p.handle}`] = ['PAGE', page.id];
+      if (!UPDATE) {
+        log('keep', `/pages/${p.handle} exists (template: ${page.templateSuffix || 'default'})`);
+        continue;
+      }
+      log('update', `/pages/${p.handle} template "${p.templateSuffix}" and SEO`);
+      if (APPLY) {
+        await mutate(
+          'mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }',
+          { id: page.id, page: { templateSuffix: p.templateSuffix, metafields: seoMetafields(p) } },
+          'pageUpdate',
+        );
+      }
+      continue;
+    }
+    log('create', `/pages/${p.handle} with template "${p.templateSuffix}"`);
+    if (APPLY) {
+      const { page: made } = await mutate(
+        'mutation ($page: PageCreateInput!) { pageCreate(page: $page) { page { id handle } userErrors { field message } } }',
+        { page: { title: p.title, handle: p.handle, body: '', isPublished: true, templateSuffix: p.templateSuffix, metafields: seoMetafields(p) } },
+        'pageCreate',
+      );
+      ids[`/pages/${made.handle}`] = ['PAGE', made.id];
+    }
+  }
+}
+
+async function onlineStoreId() {
+  const { publications } = await gql('{ publications(first: 25) { nodes { id channels(first: 5) { nodes { name } } } } }');
+  return publications.nodes.find((p) => p.channels?.nodes.some((c) => c.name === 'Online Store'))?.id;
+}
+
+async function collection() {
+  const c = data.collection;
+  const { collectionByIdentifier: found } = await gql(
+    'query ($handle: String!) { collectionByIdentifier(identifier: { handle: $handle }) { id templateSuffix } }',
+    { handle: c.handle },
+  );
+  if (found) {
+    ids[`/collections/${c.handle}`] = ['COLLECTION', found.id];
+    if (!UPDATE) return log('keep', `/collections/${c.handle} exists (template: ${found.templateSuffix || 'default'})`);
+    log('update', `/collections/${c.handle} template "${c.templateSuffix}" and SEO`);
+    if (!APPLY) return;
+    return mutate(
+      'mutation ($collection: CollectionUpdateInput!) { collectionUpdate(collection: $collection) { collection { id } userErrors { field message } } }',
+      { collection: { id: found.id, templateSuffix: c.templateSuffix, seo: { title: c.seoTitle, description: c.seoDescription } } },
+      'collectionUpdate',
+    );
+  }
+  log('create', `/collections/${c.handle} with template "${c.templateSuffix}", published to Online Store`);
+  if (!APPLY) return;
+  const { collection: made } = await mutate(
+    'mutation ($collection: CollectionCreateInput!) { collectionCreate(collection: $collection) { collection { id } userErrors { field message } } }',
+    { collection: { title: c.title, handle: c.handle, templateSuffix: c.templateSuffix, seo: { title: c.seoTitle, description: c.seoDescription } } },
+    'collectionCreate',
+  );
+  ids[`/collections/${c.handle}`] = ['COLLECTION', made.id];
+  try {
+    const publicationId = await onlineStoreId();
+    if (!publicationId) throw new Error('Online Store channel not found');
+    await mutate(
+      'mutation ($id: ID!, $input: [PublicationInput!]!) { publishablePublish(id: $id, input: $input) { userErrors { field message } } }',
+      { id: made.id, input: [{ publicationId }] },
+      'publishablePublish',
+    );
+  } catch (error) {
+    console.log(`         publish /collections/${c.handle} to Online Store by hand (${error.message})`);
+  }
+}
+
+async function product() {
+  const p = data.product;
+  const { productByIdentifier: found } = await gql(
+    'query ($handle: String!) { productByIdentifier(identifier: { handle: $handle }) { id title variants(first: 10) { nodes { title price } } } }',
+    { handle: p.handle },
+  );
+  if (!found) return log('MISSING', `product "${p.handle}". The theme's main product must be picked in Theme settings.`);
+  ids[`/products/${p.handle}`] = ['PRODUCT', found.id];
+  log('keep', `product "${found.title}": ${found.variants.nodes.map((v) => `${v.title} ${v.price}`).join(', ')}`);
+  if (!PRODUCT_SEO) return;
+  log('update', 'product SEO title and description');
+  if (APPLY) {
+    await mutate(
+      'mutation ($product: ProductUpdateInput!) { productUpdate(product: $product) { product { id } userErrors { field message } } }',
+      { product: { id: found.id, seo: { title: p.seoTitle, description: p.seoDescription } } },
+      'productUpdate',
+    );
+  }
+}
+
+async function blog() {
+  const { blogs } = await gql('query ($q: String!) { blogs(first: 5, query: $q) { nodes { id handle } } }', { q: `handle:'${data.blog.handle}'` });
+  const found = blogs.nodes.find((b) => b.handle === data.blog.handle);
+  if (found) {
+    ids[`/blogs/${data.blog.handle}`] = ['BLOG', found.id];
+    return log('keep', `/blogs/${data.blog.handle} exists`);
+  }
+  log('create', `/blogs/${data.blog.handle}`);
+  if (!APPLY) return;
+  const { blog: made } = await mutate(
+    'mutation ($blog: BlogCreateInput!) { blogCreate(blog: $blog) { blog { id } userErrors { field message } } }',
+    { blog: { title: data.blog.title, handle: data.blog.handle, commentPolicy: 'CLOSED' } },
+    'blogCreate',
+  );
+  ids[`/blogs/${data.blog.handle}`] = ['BLOG', made.id];
+}
+
+async function menus() {
+  const { menus: found } = await gql('{ menus(first: 100) { nodes { handle } } }');
+  for (const m of data.menus) {
+    if (found.nodes.some((n) => n.handle === m.handle)) {
+      log('keep', `menu ${m.handle} exists`);
+      continue;
+    }
+    const items = [];
+    for (const item of m.items) {
+      const known = ids[item.path];
+      if (known) items.push({ title: item.title, type: known[0], resourceId: known[1] });
+      else if (APPLY) console.log(`         menu ${m.handle}: left out "${item.title}", ${item.path} does not exist yet`);
+    }
+    log('create', `menu ${m.handle} (${m.items.map((i) => i.title).join(', ')})`);
+    if (APPLY && items.length) {
+      await mutate(
+        'mutation ($title: String!, $handle: String!, $items: [MenuItemCreateInput!]!) { menuCreate(title: $title, handle: $handle, items: $items) { menu { id } userErrors { field message } } }',
+        { title: m.title, handle: m.handle, items },
+        'menuCreate',
+      );
+    }
+  }
+}
+
+await shopInfo();
+await product();
+await pages();
+await collection();
+await blog();
+await menus();
+
+console.log(`
+Set by hand in Online Store > Preferences:
+  Home page title        ${data.home.seoTitle}
+  Meta description       ${data.home.seoDescription}`);
+if (!APPLY) console.log('\nNothing was changed. Run again with --apply to create what is missing.');

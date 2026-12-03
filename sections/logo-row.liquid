@@ -1,0 +1,100 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+    <ul class="pk-logos pk-lrn-logos">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 144, height: 144, sizes: '144px' %}
+          <h3>{{ block.settings.name | escape }}</h3>
+          {%- if block.settings.text != blank -%}<small>{{ block.settings.text | escape }}</small>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Certification marks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "Mark",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "FSSAI"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Caption"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certification marks"
+    }
+  ]
+}
+{% endschema %}

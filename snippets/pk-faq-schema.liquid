@@ -1,0 +1,35 @@
+{%- doc -%}
+  FAQPage JSON-LD from question blocks, each question once. Questions in a
+  group that is hidden (subscriptions off) are left out.
+  @param blocks - The section's blocks; only type "question" is read
+{%- enddoc -%}
+{%- liquid
+  assign seen = '|'
+  assign count = 0
+  assign skip = false
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for block in blocks -%}
+        {%- if block.type == 'group' -%}
+          {%- assign skip = false -%}
+          {%- if block.settings.only_subscription and settings.subscription_live == false -%}{%- assign skip = true -%}{%- endif -%}
+        {%- endif -%}
+        {%- if skip or block.type != 'question' or block.settings.in_schema == false -%}{%- continue -%}{%- endif -%}
+        {%- assign key = block.settings.question | handleize | prepend: '|' | append: '|' -%}
+        {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+        {%- assign seen = seen | append: key -%}
+        {%- if count > 0 -%},{%- endif -%}
+        {
+          "@type": "Question",
+          "name": {{ block.settings.question | json }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} }
+        }
+        {%- assign count = count | plus: 1 -%}
+      {%- endfor -%}
+    ]
+  }
+</script>

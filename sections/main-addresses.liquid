@@ -1,0 +1,50 @@
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ 'customer.addresses.title' | t }}</h1>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface">
+  <div class="pk-container">
+    <div class="pk-acct">
+      {%- assign back = 'customer.back' | t -%}
+      <p>{% render 'pk-textlink', href: routes.account_url, label: back %}</p>
+      {%- paginate customer.addresses by 10 -%}
+        <details class="pk-acct-card" {% if customer.addresses.size == 0 %}open{% endif %}>
+          <summary class="pk-acct-card__title">{{ 'customer.addresses.add' | t }}</summary>
+          {%- form 'customer_address', customer.new_address, class: 'pk-form' -%}
+            {% render 'pk-address-fields', address_form: form, uid: 'new' %}
+          {%- endform -%}
+        </details>
+        {%- for address in customer.addresses -%}
+          <section class="pk-acct-card">
+            {%- if address == customer.default_address -%}<span class="pk-tag">{{ 'customer.addresses.default' | t }}</span>{%- endif -%}
+            <div class="pk-acct-card__text">{{ address | format_address }}</div>
+            <details>
+              <summary class="pk-help-link">{{ 'customer.addresses.edit' | t }}</summary>
+              {%- form 'customer_address', address, class: 'pk-form' -%}
+                {% render 'pk-address-fields', address_form: form, uid: address.id %}
+              {%- endform -%}
+            </details>
+            <form method="post" action="{{ address.url }}">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="pk-btn pk-btn--ghost" onclick="return confirm({{ 'customer.addresses.delete_confirm' | t | json | escape }})">
+                {{- 'customer.addresses.delete' | t -}}
+              </button>
+            </form>
+          </section>
+        {%- endfor -%}
+        {% render 'pk-pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Addresses",
+  "settings": []
+}
+{% endschema %}

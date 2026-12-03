@@ -1,0 +1,23 @@
+{%- doc -%}
+  Links typed as "Label | /link", one per line. Used until the menu is set up
+  in Shopify admin. Kits and subscription links follow their theme settings.
+  @param {string} links - The lines
+  @param {string} [class] - Class on each link
+  @param {boolean} [list] - Wrap each link in an li
+{%- enddoc -%}
+{%- assign lines = links | newline_to_br | split: '<br />' -%}
+{%- for line in lines -%}
+  {%- liquid
+    assign parts = line | split: '|'
+    assign label = parts[0] | strip
+    assign href = parts[1] | strip
+  -%}
+  {%- if label == blank or href == blank -%}{%- continue -%}{%- endif -%}
+  {%- if settings.kits_live == false and href contains '/collections/kits' -%}{%- continue -%}{%- endif -%}
+  {%- if settings.subscription_live == false and href contains '/pages/subscri' -%}{%- continue -%}{%- endif -%}
+  {%- if list -%}
+    <li><a href="{{ href | escape }}">{{ label | escape }}</a></li>
+  {%- else -%}
+    <a href="{{ href | escape }}" class="{{ class }}"{% if href == request.path %} aria-current="page"{% endif %}>{{ label | escape }}</a>
+  {%- endif -%}
+{%- endfor -%}

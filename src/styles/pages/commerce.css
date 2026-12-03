@@ -1,0 +1,292 @@
+/*
+ * Commerce group: product page, Cramp and Muscle Recovery, Hangover Recovery.
+ * Page-specific pieces only; everything else comes from pickld-kit.css.
+ */
+
+/* ---------- Product first screen ---------- */
+.pk-pdp__title { margin: 0; text-wrap: balance; }
+.pk-pdp-review {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--pk-green-soft);
+  color: var(--pk-green);
+  font-family: var(--pk-font-body);
+}
+.pk-pdp-review blockquote { margin: 0 0 6px; font-size: 17px; line-height: 1.45; }
+.pk-pdp-review figcaption { font-size: 15px; color: var(--pk-muted); }
+.pk-pdp-review strong { color: var(--pk-green); font-weight: 700; }
+
+/* ---------- What is inside ---------- */
+.pk-inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--sp-8);
+  align-items: center;
+}
+.pk-inside__copy { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+.pk-inside__copy .pk-kit-head { margin: 0; }
+.pk-inside__ingredients {
+  margin: 0;
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--pk-green);
+}
+.pk-inside__serving { margin: 0; font-family: var(--pk-font-body); font-size: 16px; color: var(--pk-muted); }
+.pk-inside__media {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--pk-green-soft);
+}
+.pk-inside__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.pk-nutri {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-family: var(--pk-font-body);
+  color: var(--pk-green);
+}
+.pk-nutri caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 10px;
+  font-family: var(--pk-font-label);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pk-green);
+}
+.pk-nutri th, .pk-nutri td { padding: 12px 18px; font-size: 16px; text-align: left; }
+.pk-nutri th { font-weight: 600; }
+.pk-nutri td { text-align: right; font-weight: 700; font-family: var(--pk-font-display); }
+.pk-nutri tr + tr th, .pk-nutri tr + tr td { border-top: 1px solid var(--pk-rule); }
+
+/* ---------- Tested and certified ---------- */
+.pk-tested {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: center;
+}
+.pk-tested__badge img { width: 100%; height: auto; display: block; }
+.pk-tested__copy { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+.pk-tested__copy .pk-kit-head { margin: 0; }
+.pk-tested__copy > p { margin: 0; }
+.pk-certs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pk-certs img { width: 56px; height: 56px; }
+
+/* ---------- Taste note ---------- */
+.pk-taste { display: flex; flex-direction: column; gap: var(--sp-5); align-items: center; text-align: center; }
+.pk-taste .pk-kit-title { margin: 0; }
+.pk-taste .pk-note { text-align: left; max-width: 640px; }
+
+/* ---------- Story strip ---------- */
+.pk-storystrip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: end;
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: var(--radius-lg);
+  background: var(--pk-green);
+  color: var(--pk-cream);
+}
+.pk-storystrip .pk-eyebrow { color: var(--pk-lime); }
+.pk-storystrip__title {
+  margin: 6px 0 0;
+  font-family: var(--pk-font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--pk-cream);
+  text-wrap: balance;
+}
+.pk-storystrip__body { display: flex; flex-direction: column; gap: var(--sp-4); align-items: flex-start; }
+.pk-storystrip__body p { margin: 0; font-family: var(--pk-font-body); font-size: 18px; line-height: 1.6; opacity: 0.92; }
+
+/* ---------- Related links ---------- */
+.pk-related__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-5) var(--sp-8);
+}
+.pk-related__title { margin: 0; }
+.pk-related__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+}
+
+/* ---------- FAQ tabs ---------- */
+.pk-ftabs { display: flex; flex-direction: column; gap: var(--sp-5); }
+.pk-ftabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pk-ftabs__tab {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--pk-rule);
+  background: var(--pk-surface);
+  color: var(--pk-green);
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.pk-ftabs__tab:hover { border-color: var(--pk-green); }
+.pk-ftabs__tab[aria-selected="true"] { background: var(--pk-green); border-color: var(--pk-green); color: var(--pk-cream); }
+.pk-ftabs__tab:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 2px; }
+.pk-ftabs__panel[hidden] { display: none; }
+.pk-ftabs__panel { max-width: 860px; }
+
+/* ---------- Icon lines (hangover section 3) and icon cards (section 6) ---------- */
+.pk-ilines { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pk-ilines li { display: flex; align-items: center; gap: 16px; }
+.pk-ilines__icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--pk-green-soft);
+  color: var(--pk-green);
+}
+.pk-ilines__text { font-family: var(--pk-font-body); color: var(--pk-green); }
+.pk-ilines--lines .pk-ilines__text {
+  font-family: var(--pk-font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.pk-ilines--small { gap: 10px; }
+.pk-ilines--small li { gap: 12px; }
+.pk-ilines--small .pk-ilines__icon { width: 36px; height: 36px; border-radius: 10px; }
+.pk-ilines--small .pk-ilines__text { font-size: 17px; line-height: 1.45; }
+.pk-ilines--cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pk-ilines--cards li {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-rule);
+}
+.pk-ilines--cards .pk-ilines__text { font-family: var(--pk-font-display); font-weight: 700; font-size: 20px; line-height: 1.3; }
+
+/* ---------- Moment pages (cramp, hangover) ---------- */
+.pk-explain { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-7); align-items: start; }
+.pk-explain__lines { display: flex; flex-direction: column; gap: var(--sp-5); }
+.pk-explain__lines .pk-kit-head { margin: 0; }
+
+.pk-fitlist { margin-top: var(--sp-2); }
+
+/* Line under the H1 that changes with ?for= (cramp page). Every line is in the HTML. */
+.pk-forline [data-line] { display: none; }
+.pk-forline:not([data-for]) [data-line="default"],
+.pk-forline[data-for="hangover"] [data-line="default"],
+.pk-forline[data-for="cramp"] [data-line="cramp"],
+.pk-forline[data-for="gym"] [data-line="gym"],
+.pk-forline[data-for="match"] [data-line="match"] { display: inline; }
+
+/* The card that matches ?for= shows first on phones (cramp section 5). */
+@media (max-width: 767.98px) {
+  .pk-forcards[data-for="cramp"] .pk-kcard:nth-child(1),
+  .pk-forcards[data-for="gym"] .pk-kcard:nth-child(2),
+  .pk-forcards[data-for="match"] .pk-kcard:nth-child(3) { order: -1; }
+}
+
+/* Tested band (cramp section 6) */
+.pk-nfsu {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--sp-7);
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-lg);
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-rule);
+}
+.pk-nfsu__badge img { width: 100%; height: auto; display: block; }
+.pk-nfsu__copy { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
+.pk-nfsu__copy .pk-kit-head { margin: 0; }
+.pk-nfsu__copy > p { margin: 0; }
+
+/* Wedding story (hangover section 8) */
+.pk-story8 { max-width: 880px; display: flex; flex-direction: column; gap: var(--sp-4); }
+.pk-story8 .pk-kit-head { margin: 0; }
+.pk-story8__text {
+  margin: 0;
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 2.6vw, 32px);
+  line-height: 1.35;
+  color: var(--pk-cream);
+  text-wrap: pretty;
+}
+
+/* One line with a link (hangover section 9) */
+.pk-nowline {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 12px;
+  text-align: center;
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--pk-green);
+}
+.pk-section.pk-nowband { padding-block: var(--sp-7); }
+
+/* Single kit card next to its heading (hangover section 10) */
+.pk-kitone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
+.pk-kitone .pk-kit-head { margin: 0; }
+.pk-kitone .pk-kcards { grid-template-columns: 1fr; }
+.pk-kitone .pk-kcard { padding: 28px; }
+
+@media (max-width: 1023.98px) {
+  .pk-inside, .pk-explain, .pk-kitone { grid-template-columns: 1fr; gap: var(--sp-6); }
+  .pk-inside__media { aspect-ratio: 4 / 3; }
+  .pk-tested { grid-template-columns: 160px minmax(0, 1fr); gap: var(--sp-6); }
+  .pk-storystrip { grid-template-columns: 1fr; gap: var(--sp-5); align-items: start; }
+  .pk-ilines--cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 767.98px) {
+  .pk-tested, .pk-nfsu { grid-template-columns: 1fr; }
+  .pk-tested__badge, .pk-nfsu__badge { width: 132px; }
+  .pk-certs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk-related__row { flex-direction: column; align-items: flex-start; }
+  .pk-related__list { flex-direction: column; gap: 12px; }
+  .pk-ftabs__list { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--section-x) * -1); padding-inline: var(--section-x); }
+  .pk-ftabs__list::-webkit-scrollbar { display: none; }
+  .pk-ftabs__tab { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-ftabs__tab { transition: none; }
+}
+
+/* Cramp section 7 shows two customer reviews: give them the row instead of leaving a gap. */
+@media (min-width: 1024px) {
+  #athletes .pk-reviews2:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

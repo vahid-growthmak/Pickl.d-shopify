@@ -1,0 +1,53 @@
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ 'search.title' | t }}</h1>
+      <form class="pk-searchform" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="pk-sr-only" for="pk-search">{{ 'search.placeholder' | t }}</label>
+        <input id="pk-search" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+        <button type="submit" class="pk-btn pk-btn--primary">{{ 'search.submit' | t }}</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{%- if search.performed -%}
+  <section class="pk-section pk-section--surface">
+    <div class="pk-container">
+      {%- paginate search.results by 12 -%}
+        <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted pk-center" role="status">
+          {%- if search.results_count == 0 -%}
+            {{ 'search.none' | t: terms: search.terms }}
+          {%- else -%}
+            {{ 'search.results' | t: count: search.results_count, terms: search.terms }}
+          {%- endif -%}
+        </p>
+        {%- if search.results_count > 0 -%}
+          <ul class="pk-kcards pk-kcards--3 pk-results">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                <li>{% render 'pk-product-card', card_product: item %}</li>
+              {%- else -%}
+                <li class="pk-kcard pk-kcard--link">
+                  <h2 class="pk-kcard__title pk-kcard__title--lg">{{ item.title | escape }}</h2>
+                  {%- assign line = item.content | strip_html | truncate: 120 -%}
+                  {%- if line != blank -%}<p class="pk-kcard__text">{{ line }}</p>{%- endif -%}
+                  {%- assign open = 'blog.read' | t -%}
+                  <span class="pk-kcard__link">{% render 'pk-textlink', href: item.url, label: open %}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {% render 'pk-pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

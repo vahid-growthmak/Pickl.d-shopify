@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_green }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'favicon.png' | asset_url }}">
+    {%- endif -%}
+
+    <title>
+      {{- page_title -}}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page > 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+    </title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'social-meta' %}
+
+    {{ 'manrope-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'pickld-fonts.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'pickld-type.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-kit.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-pages.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-shopify.css' | asset_url | stylesheet_tag }}
+    {% render 'design-tokens' %}
+
+    <script>
+      (function (root) {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var off = reduce || {{ request.design_mode | json }};
+        root.setAttribute('data-motion', off ? 'off' : 'on');
+        try {
+          if (off || sessionStorage.getItem('pk-seen')) root.setAttribute('data-seen', '');
+        } catch (e) {
+          root.setAttribute('data-seen', '');
+        }
+      })(document.documentElement);
+    </script>
+    <noscript>
+      <style>.pk-loader{display:none!important}</style>
+    </noscript>
+
+    {{ content_for_header }}
+
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+
+  <body class="template-{{ request.page_type | handle }}">
+    <a href="#content" class="pk-skip">{{ 'general.accessibility.skip' | t }}</a>
+
+    {%- comment -%} The nine framer-* classes scope the type presets; they must wrap the whole page. {%- endcomment -%}
+    <div class="framer-wqc7b framer-L7e8I framer-Dw5A0 framer-9FW2V framer-pquQr framer-kNePm framer-DgdCZ framer-G5IST framer-03g8h">
+      {%- if settings.show_loader -%}
+        <div class="pk-loader" aria-hidden="true">
+          <div class="pk-loader__mark">pickl.d</div>
+          <div class="pk-loader__rule"><i></i></div>
+        </div>
+      {%- endif -%}
+      <div class="pk-progress" aria-hidden="true"><i></i></div>
+
+      {% sections 'header-group' %}
+
+      <main id="content" data-faq-scope>
+        {{ content_for_layout }}
+      </main>
+
+      {% sections 'footer-group' %}
+
+      {% render 'floating-actions' %}
+      {% section 'cart-drawer' %}
+    </div>
+
+    {% render 'packs-json' %}
+    {% render 'structured-data' %}
+  </body>
+</html>

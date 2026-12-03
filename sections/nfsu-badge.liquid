@@ -1,0 +1,163 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {%- if s.style == 'tested' -%}
+      <div class="pk-tested">
+        <div class="pk-tested__badge">
+          {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 494, height: 700, sizes: '220px' %}
+        </div>
+        <div class="pk-tested__copy">
+          {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
+          {%- if s.link_label != blank -%}<p>{% render 'pk-textlink', href: s.link, label: s.link_label %}</p>{%- endif -%}
+          {%- if section.blocks.size > 0 -%}
+            <ul class="pk-logos pk-certs">
+              {%- for block in section.blocks -%}
+                <li {{ block.shopify_attributes }}>
+                  {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 144, height: 144, sizes: '72px' %}
+                  <span>{{ block.settings.name | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <div class="pk-nfsu">
+        <div class="pk-nfsu__badge">
+          {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 494, height: 700, sizes: '180px' %}
+        </div>
+        <div class="pk-nfsu__copy">
+          {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
+          {%- if s.link_label != blank -%}<p>{% render 'pk-textlink', href: s.link, label: s.link_label %}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Certificate badge",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "badge",
+          "label": "Badge"
+        },
+        {
+          "value": "tested",
+          "label": "Badge and marks"
+        }
+      ],
+      "default": "badge"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "Mark",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "FSSAI"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certificate badge"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- doc -%}
+  Theme settings that override the design tokens declared in pickld-tokens.css.
+  The tokens live on body, so the overrides do too.
+{%- enddoc -%}
+{% style %}
+  body {
+    --pk-paper: {{ settings.color_paper }};
+    --pk-surface: {{ settings.color_surface }};
+    --pk-green: {{ settings.color_green }};
+    --pk-green-deep: {{ settings.color_green_deep }};
+    --pk-green-soft: {{ settings.color_green_soft }};
+    --pk-cream: {{ settings.color_cream }};
+    --pk-rule: {{ settings.color_rule }};
+    --pk-muted: {{ settings.color_muted }};
+    --pk-lime: {{ settings.color_lime }};
+    --pk-lime-ink: {{ settings.color_lime_ink }};
+    --pk-lime-hover: {{ settings.color_lime_hover }};
+  }
+{% endstyle %}

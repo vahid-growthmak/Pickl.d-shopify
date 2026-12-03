@@ -1,0 +1,22 @@
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ page.title | escape }}</h1>
+    </div>
+  </div>
+</section>
+
+{%- if page.content != blank -%}
+  <section class="pk-section pk-section--surface">
+    <div class="pk-container pk-container--narrow">
+      <div class="pk-copy pk-rte">{{ page.content }}</div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

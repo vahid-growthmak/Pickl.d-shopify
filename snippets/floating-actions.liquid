@@ -1,0 +1,25 @@
+{%- doc -%}
+  Mobile sticky add to cart bar and the WhatsApp button. The bar appears after
+  the page's main Add to cart button has scrolled out of view.
+{%- enddoc -%}
+<div class="pk-sticky" data-show="false" aria-hidden="true" inert data-pk-sticky>
+  <span class="pk-sticky__meta">
+    <span class="pk-sticky__l1" data-pk-sticky-l1></span>
+    <span class="pk-sticky__l2" data-pk-sticky-l2></span>
+  </span>
+  <button type="button" class="pk-btn pk-btn--primary pk-sticky__btn" data-pk-sticky-add>{{ 'products.add_to_cart' | t }}</button>
+</div>
+
+{%- if settings.whatsapp_number != blank -%}
+  <a
+    class="pk-wa"
+    data-lift="false"
+    data-pk-wa
+    href="{% render 'pk-whatsapp-url' %}"
+    target="_blank"
+    rel="noreferrer noopener"
+    aria-label="{{ settings.whatsapp_label | escape }}"
+  >
+    {%- render 'pk-icon', name: 'whatsapp', size: 28 -%}
+  </a>
+{%- endif -%}

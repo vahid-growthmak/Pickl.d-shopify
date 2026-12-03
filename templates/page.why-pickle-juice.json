@@ -1,0 +1,442 @@
+{
+  "sections": {
+    "hero": {
+      "type": "moment-hero",
+      "settings": {
+        "eyebrow": "Pickle juice, explained",
+        "heading": "What is pickle juice, and why do athletes drink it?",
+        "intro": "Pickle juice is the salty, sour brine that pickles sit in. Pickl.d puts it in one 80 ml shot with zero sugar and no caffeine. Most people who buy it are athletes who carry it for the cramp moment.",
+        "button_label": "Read the 2 minute guide",
+        "button_link": "#basics",
+        "image_asset": "photo-bottles-table.webp",
+        "image_alt": "Pickl.d pickle juice shot next to a jar of gherkins",
+        "style": "default",
+        "overlap": false,
+        "secondary_label": "Or shop now",
+        "secondary_link": "#shop"
+      }
+    },
+    "basics": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "title": "What is pickle juice?",
+            "text": "Pickle juice is the liquid that pickles are kept in. It is usually water, salt and vinegar, sometimes with spices. That is why it tastes salty and sour."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "title": "What is dill pickle juice?",
+            "text": "Dill pickle juice is the brine from cucumbers pickled with dill, a leafy herb."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "title": "Is it the same as Indian achar?",
+            "text": "No. Indian achar is usually made with oil and spices. Pickle juice is a thin, salty brine that you can drink."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "eyebrow": "The basics",
+        "heading": "Pickle juice in plain words",
+        "align": "split",
+        "columns": "3",
+        "tone": "panel",
+        "show_if": "always",
+        "anchor": "basics"
+      }
+    },
+    "made": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "01",
+            "title": "Fermented vinegar",
+            "text": "We start with fermented vinegar, the sour base of a pickle brine."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "02",
+            "title": "Salt and water",
+            "text": "Salt and water make it a brine. We add natural flavouring and starch."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "03",
+            "title": "One 80 ml shot",
+            "text": "We bottle it in batches as a ready to drink shot. No mixing needed."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "eyebrow": "Where it comes from",
+        "heading": "How Pickl.d pickle juice is made",
+        "intro": "Pickl.d comes from a family that has grown and exported gherkins for decades. Brothers Skanda and Pranav started it to make a pickle brine you can drink.",
+        "banner_asset": "photo-pour-gherkins.webp",
+        "banner_alt": "Pickl.d brine being made in batches",
+        "align": "split",
+        "columns": "3",
+        "tone": "surface",
+        "show_if": "always"
+      }
+    },
+    "athletes": {
+      "type": "tiles",
+      "blocks": {
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Training and races",
+            "line": "Before or after long runs, rides and race day.",
+            "link_label": "See how it is used",
+            "link": "/pages/cramp-recovery?for=cramp",
+            "image_asset": "moment-running.webp",
+            "image_alt": "Runner carrying a Pickl.d shot on a long road run"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Gym",
+            "line": "Before or after a heavy session.",
+            "link_label": "See how it is used",
+            "link": "/pages/cramp-recovery?for=gym",
+            "image_asset": "moment-gym.webp",
+            "image_alt": "Gym goer holding a Pickl.d shot after a strength session"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
+          "settings": {
+            "title": "Match day",
+            "line": "Football, cricket and badminton. In the kit bag.",
+            "link_label": "See how it is used",
+            "link": "/pages/cramp-recovery?for=match",
+            "image_asset": "moment-match-day.webp",
+            "image_alt": "Two players with Pickl.d shots and kit bags at a match"
+          }
+        },
+        "tile_4": {
+          "type": "tile",
+          "settings": {
+            "title": "After the party",
+            "line": "Before bed or the next morning. For adults of legal drinking age.",
+            "link_label": "See how it is used",
+            "link": "/pages/hangover-recovery",
+            "image_asset": "moment-morning-after.webp",
+            "image_alt": "Person starting the next morning with a Pickl.d shot"
+          }
+        }
+      },
+      "block_order": [
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4"
+      ],
+      "settings": {
+        "eyebrow": "Who uses it",
+        "heading": "Why do athletes drink pickle juice?",
+        "intro": "Pickle juice is salty. Pickl.d puts it in a small 80 ml shot with no sugar, so it is easy to carry for the cramp moment. Most people who buy Pickl.d are athletes, and they use it at these moments.",
+        "tone": "panel"
+      }
+    },
+    "label": {
+      "type": "label-in-out",
+      "settings": {
+        "eyebrow": "The label",
+        "heading": "What is in Pickl.d pickle juice",
+        "in_title": "In it",
+        "in_list": "Natural vinegar\nSalt\nWater\nNatural flavouring\nStarch",
+        "out_title": "Not in it",
+        "out_list": "Sugar\nCalories\nCaffeine",
+        "line": "Per 100 g. 0 kcal. 0 g sugar. 0.47 g sodium.",
+        "caution": "If you have high blood pressure, speak to your doctor before drinking Pickl.d.",
+        "tone": "surface"
+      }
+    },
+    "compare": {
+      "type": "compare-table",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Sugar",
+            "cell_1": "Zero",
+            "cell_2": "Often added",
+            "cell_3": "Often added",
+            "cell_4": "Varies by brand"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Caffeine",
+            "cell_1": "None",
+            "cell_2": "Usually yes",
+            "cell_3": "Usually none",
+            "cell_4": "Usually none"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Prep",
+            "cell_1": "None",
+            "cell_2": "None",
+            "cell_3": "None",
+            "cell_4": "Mix with water"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Size",
+            "cell_1": "One 80 ml shot",
+            "cell_2": "A can",
+            "cell_3": "A full bottle",
+            "cell_4": "A sachet plus water"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Made for",
+            "cell_1": "The cramp and recovery moment",
+            "cell_2": "An energy lift",
+            "cell_3": "Drinking through a session",
+            "cell_4": "Everyday hydration"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
+      ],
+      "settings": {
+        "eyebrow": "Side by side",
+        "heading": "Pickle juice vs energy drinks, sports drinks and powders",
+        "caption": "Pickl.d shot compared with many energy drinks, sports drinks and electrolyte powders",
+        "col_1": "Pickl.d shot",
+        "col_2": "Many energy drinks",
+        "col_3": "Many sports drinks",
+        "col_4": "Many electrolyte powders",
+        "note": "This compares typical product types, not brands. Check each label. Carry Pickl.d along with your usual drink.",
+        "narrow": false,
+        "tone": "panel"
+      }
+    },
+    "taste": {
+      "type": "taste-note",
+      "settings": {
+        "heading": "What does pickle juice taste like?",
+        "text": "Tangy and salty, like pani puri water or jaljeera. Most people drink it as one quick shot.",
+        "link_label": "Not sure yet? Start with the pack of 7.",
+        "link": "#shop",
+        "style": "large",
+        "tone": "surface"
+      }
+    },
+    "proof": {
+      "type": "proof-band",
+      "blocks": {
+        "athlete_1": {
+          "type": "athlete",
+          "settings": {
+            "name": "Nisha Millet",
+            "role": "Olympic swimmer and Arjuna Awardee",
+            "quote": "I love sipping on Pickl.d during my long swim workouts or after running sessions.",
+            "image_asset": "athlete-nisha-millet.webp",
+            "image_alt": "Nisha Millet, Olympic swimmer and Arjuna Awardee, with Pickl.d"
+          }
+        },
+        "athlete_2": {
+          "type": "athlete",
+          "settings": {
+            "name": "Wanitha Ashok",
+            "role": "Fit India Movement Ambassador",
+            "quote": "I appreciated how transparent they are about the ingredients.",
+            "image_asset": "athlete-wanitha-ashok.webp",
+            "image_alt": "Wanitha Ashok, Fit India Movement Ambassador, who drinks Pickl.d"
+          }
+        }
+      },
+      "block_order": [
+        "athlete_1",
+        "athlete_2"
+      ],
+      "settings": {
+        "eyebrow": "Proof",
+        "heading": "Tested at NFSU. Trusted by athletes.",
+        "nfsu_title": "NFSU tested",
+        "nfsu_text": "NFSU checked Pickl.d for substances on the WADA prohibited list and for heavy metals.",
+        "nfsu_link_label": "See the certificate",
+        "nfsu_link": "/pages/tested-and-certified",
+        "review_label": "Customer review",
+        "separator": "dot",
+        "layout": "split",
+        "anchor": "why-proof"
+      }
+    },
+    "shop": {
+      "type": "pack-section",
+      "settings": {
+        "eyebrow": "Try it",
+        "heading": "Start with 7 shots for ₹350",
+        "intro": "Try one at your next run, workout or match. Move to 14 or 28 when you know you like it.",
+        "image_asset": "photo-bottle-in-hand.webp",
+        "image_alt": "Pickl.d 80 ml recovery shot held in one hand",
+        "preset_pack": "7",
+        "preset_mode": "once",
+        "tone": "panel",
+        "anchor": "shop"
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is pickle juice good for you?",
+            "answer": "<p>Pickl.d has zero sugar, zero calories and no caffeine. It does have salt, 0.47 g of sodium in every 100 g. If you have high blood pressure, speak to your doctor first.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe to drink pickle juice?",
+            "answer": "<p>Pickl.d is made under food safety standards and tested at NFSU. One serving is one 80 ml shot. If you have high blood pressure, speak to your doctor first.</p>",
+            "in_schema": true
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Does pickle juice have electrolytes?",
+            "answer": "<p>Yes. Pickle juice is salty, so it has sodium, which is an electrolyte. Pickl.d has 0.47 g of sodium in every 100 g. Calcium and iron are also present.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Why does Pickl.d use fermented vinegar?",
+            "answer": "<p>Fermented vinegar gives pickle brine its sour taste. It is the base of every Pickl.d shot.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Is Pickl.d the same as the brine in a jar of pickles?",
+            "answer": "<p>It is pickle juice made to drink. Pickl.d tastes the same in every bottle, and there is nothing to scoop out of a jar.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How much should I drink?",
+            "answer": "<p>One serving is one 80 ml bottle.</p>",
+            "in_schema": true
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "eyebrow": "Questions",
+        "heading": "Pickle juice questions",
+        "tone": "surface",
+        "anchor": "faq"
+      }
+    },
+    "related": {
+      "type": "related-links",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Pickle juice for cramps",
+            "link": "/pages/cramp-recovery"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Hangover drink for after the party",
+            "link": "/pages/hangover-recovery"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "See the Pickl.d shot",
+            "link": "/products/pickld-hydration-shot"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "heading": "Where to next",
+        "style": "learn",
+        "tone": "panel"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "basics",
+    "made",
+    "athletes",
+    "label",
+    "compare",
+    "taste",
+    "proof",
+    "shop",
+    "faq",
+    "related"
+  ]
+}

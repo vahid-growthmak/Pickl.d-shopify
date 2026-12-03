@@ -1,0 +1,113 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-story-row">
+      {% render 'pk-head', title: s.heading, uid: section.id %}
+      <dl class="pk-kv" aria-label="{{ s.heading | escape }}">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            <dt>{{ block.settings.term | escape }}</dt>
+            <dd>{% render 'pk-detail', kind: block.settings.kind, value: block.settings.value, link: block.settings.link %}</dd>
+          </div>
+        {%- endfor -%}
+      </dl>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Company details",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Who we are"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "term",
+          "label": "Term",
+          "default": "Term"
+        },
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Value",
+          "options": [
+            {
+              "value": "text",
+              "label": "Typed below"
+            },
+            {
+              "value": "email",
+              "label": "Email from theme settings"
+            },
+            {
+              "value": "phone",
+              "label": "Phone from theme settings"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp from theme settings"
+            },
+            {
+              "value": "company",
+              "label": "Company name from theme settings"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Company details"
+    }
+  ]
+}
+{% endschema %}

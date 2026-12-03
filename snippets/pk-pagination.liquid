@@ -1,0 +1,23 @@
+{%- doc -%}
+  Page links.
+  @param {paginate} paginate - The paginate object
+{%- enddoc -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pk-pages" aria-label="{{ 'general.pagination.label' | t }}">
+    {%- if paginate.previous -%}
+      <a class="pk-pages__link" href="{{ paginate.previous.url }}" rel="prev">{{ 'general.pagination.previous' | t }}</a>
+    {%- endif -%}
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a class="pk-pages__link" href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+      {%- elsif part.title == paginate.current_page -%}
+        <span class="pk-pages__link" aria-current="page">{{ part.title }}</span>
+      {%- else -%}
+        <span class="pk-pages__gap">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if paginate.next -%}
+      <a class="pk-pages__link" href="{{ paginate.next.url }}" rel="next">{{ 'general.pagination.next' | t }}</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

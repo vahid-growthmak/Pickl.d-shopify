@@ -1,0 +1,14 @@
+{%- doc -%}
+  Soft callout with an icon.
+  @param {string} text - Body text
+  @param {string} [title] - Bold lead in
+  @param {string} [icon] - Icon name, "bottle" by default
+{%- enddoc -%}
+{%- assign icon_name = icon | default: 'bottle' -%}
+<div class="pk-note">
+  <span class="pk-note__icon">{% render 'pk-icon', name: icon_name, size: 20 %}</span>
+  <p>
+    {%- if title != blank %}<strong>{{ title | escape }}. </strong>{% endif -%}
+    {{- text | escape -}}
+  </p>
+</div>

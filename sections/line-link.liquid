@@ -1,0 +1,80 @@
+{%- assign s = section.settings -%}
+{%- if s.style == 'policy' -%}
+  <section class="pk-section pk-section--{{ s.tone }} pk-lrn-oneline" aria-label="{{ s.section_label | escape }}">
+    <div class="pk-container">
+      <p>{% render 'pk-textlink', href: s.link, label: s.label %}</p>
+    </div>
+  </section>
+{%- else -%}
+  <section class="pk-section pk-section--{{ s.tone }} pk-nowband">
+    <div class="pk-container">
+      <p class="pk-nowline">{% render 'pk-textlink', href: s.link, label: s.label %}</p>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "One line link",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "Link"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "section_label",
+      "label": "Accessible label",
+      "info": "Policy style only."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "now",
+          "label": "Centered line"
+        },
+        {
+          "value": "policy",
+          "label": "Policy link"
+        }
+      ],
+      "default": "now"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    }
+  ],
+  "presets": [
+    {
+      "name": "One line link"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,206 @@
+{
+  "general": {
+    "home": "Home",
+    "continue_shopping": "Continue shopping",
+    "accessibility": {
+      "skip": "Skip to content"
+    },
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    },
+    "search": "Search",
+    "form_error": "Please check the fields below.",
+    "copy_link": "Copy",
+    "password": {
+      "title": "Opening soon",
+      "label": "Store password",
+      "submit": "Enter",
+      "login": "Enter with password"
+    }
+  },
+  "header": {
+    "announcements": "Announcements",
+    "pause_announcements": "Pause announcements",
+    "resume_announcements": "Resume announcements",
+    "home": "{{ brand }} home",
+    "main": "Main",
+    "main_mobile": "Main, mobile",
+    "account": "Account",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "site_menu": "Site menu"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "add_to_cart_for": "Add to cart for {{ price }}",
+    "sold_out": "Sold out",
+    "was": "was",
+    "choose_pack": "Choose your pack",
+    "purchase_type": "Purchase type",
+    "not_set": "Pick the main product in Theme settings, under Product and packs.",
+    "breadcrumb": "Breadcrumb",
+    "gallery": {
+      "label": "Product images",
+      "choose": "Choose product image",
+      "show": "Show image {{ number }}: {{ alt }}",
+      "previous": "Previous image",
+      "next": "Next image",
+      "position": "Image {{ number }} of {{ total }}"
+    },
+    "pack": {
+      "title": {
+        "one": "{{ count }} shot",
+        "other": "{{ count }} shots"
+      },
+      "per_shot": "{{ price }} a shot",
+      "about_per_shot": "About {{ price }} a shot",
+      "away_from_free_delivery": "{{ price }} away from free delivery",
+      "save": "Save {{ price }}",
+      "free_delivery": "Free delivery",
+      "add": {
+        "one": "Add {{ count }} shot to cart for {{ price }}",
+        "other": "Add {{ count }} shots to cart for {{ price }}"
+      },
+      "subscribe": {
+        "one": "Subscribe to {{ count }} shot every 4 weeks",
+        "other": "Subscribe to {{ count }} shots every 4 weeks"
+      },
+      "sticky": {
+        "one": "{{ count }} shot for {{ price }}",
+        "other": "{{ count }} shots for {{ price }}"
+      }
+    },
+    "from": "From"
+  },
+  "cart": {
+    "title": "Your cart",
+    "label": "Cart, {{ count }} items",
+    "drawer": "Cart",
+    "empty": "Your cart is empty.",
+    "close": "Close cart",
+    "quantity": "Quantity of {{ title }}",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "subtotal": "Subtotal",
+    "away": "{{ price }} away from free delivery",
+    "free": "Free delivery",
+    "checkout": "Checkout",
+    "update": "Update",
+    "remove": "Remove",
+    "note": "Order note",
+    "error": "That could not be added to your cart. Please try again.",
+    "tax_note": "All prices include GST."
+  },
+  "collections": {
+    "title": "Collections",
+    "empty": "No products here yet.",
+    "view": "View product",
+    "view_collection": "View collection"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search",
+    "submit": "Search",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "none": "No results for “{{ terms }}”."
+  },
+  "blog": {
+    "read": "Read article",
+    "empty": "No articles yet.",
+    "back": "Back to {{ title }}",
+    "by": "By {{ author }}"
+  },
+  "contact": {
+    "name": "Your name",
+    "email": "Email",
+    "phone": "Phone number",
+    "order": "Order number, if you have one",
+    "message": "Your message",
+    "send": "Send message"
+  },
+  "newsletter": {
+    "placeholder": "you@email.com",
+    "success": "Thanks. You are on the list."
+  },
+  "customer": {
+    "account": "Your account",
+    "login": "Log in",
+    "register": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "confirm_password": "Confirm password",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "phone": "Phone number",
+    "forgot": "Forgot your password?",
+    "recover": "Reset your password",
+    "recover_text": "We will email you a link to reset your password.",
+    "recover_success": "We have sent you an email with a link to reset your password.",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "no_account": "New here?",
+    "have_account": "Already have an account?",
+    "activate": "Activate your account",
+    "activate_text": "Create a password to activate your account.",
+    "decline": "Decline invitation",
+    "reset": "Reset account password",
+    "reset_text": "Enter a new password for your account.",
+    "logout": "Log out",
+    "back": "Back to your account",
+    "orders": {
+      "buy_again": "Buy again",
+      "track": "Track order",
+      "order": "Order {{ name }}",
+      "placed": "Placed on {{ date }}",
+      "product": "Product",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "discount": "Discount",
+      "billing": "Billing address",
+      "delivery": "Delivery address",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfilment status"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "add": "Add a new address",
+      "edit": "Edit address",
+      "delete": "Delete",
+      "delete_confirm": "Delete this address?",
+      "default": "Default address",
+      "set_default": "Set as default address",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite",
+      "city": "City",
+      "country": "Country",
+      "province": "State",
+      "zip": "Pin code",
+      "save": "Save address"
+    },
+    "greeting": "Hi {{ name }}. "
+  },
+  "gift_card": {
+    "title": "Here is your {{ value }} gift card",
+    "remaining": "Remaining {{ balance }}",
+    "expired": "Expired",
+    "disabled": "Disabled",
+    "expires": "Expires on {{ date }}",
+    "shop": "Shop now",
+    "code": "Gift card code"
+  }
+}

@@ -1,0 +1,84 @@
+{%- assign threshold = settings.free_delivery_threshold | times: 100 -%}
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ 'cart.title' | t }}</h1>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface">
+  <div class="pk-container pk-container--narrow">
+    {%- if cart.item_count == 0 -%}
+      <div class="pk-cartpage pk-cartpage--empty">
+        <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ 'cart.empty' | t }}</p>
+        {%- assign more = 'general.continue_shopping' | t -%}
+        {%- assign shop_url = settings.main_product.url | default: routes.all_products_collection_url -%}
+        {% render 'pk-btn', href: shop_url, label: more %}
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="pk-cartpage">
+        <ul class="pk-cart__lines">
+          {%- for item in cart.items -%}
+            {%- capture name -%}{% render 'pk-line-title', item: item %}{%- endcapture -%}
+            <li class="pk-cart__line">
+              <span class="pk-cart__name">
+                <a href="{{ item.url }}">{{ name }}</a>
+                <small>{% render 'pk-line-meta', item: item %}</small>
+                <a class="pk-cartpage__remove" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+              </span>
+              <span class="pk-field pk-cartpage__qty">
+                <label class="pk-sr-only" for="qty-{{ forloop.index }}">{{ 'cart.quantity' | t: title: name }}</label>
+                <input id="qty-{{ forloop.index }}" type="number" name="updates[]" min="0" value="{{ item.quantity }}" inputmode="numeric">
+              </span>
+              <span class="pk-cart__price">{% render 'pk-money', cents: item.final_line_price %}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="pk-field">
+          <label for="cart-note">{{ 'cart.note' | t }}</label>
+          <textarea id="cart-note" name="note" rows="3">{{ cart.note | escape }}</textarea>
+        </div>
+        <div class="pk-cartpage__foot">
+          {%- for allocation in cart.cart_level_discount_applications -%}
+            <p class="pk-cart__total">
+              <span>{{ allocation.title | escape }}</span>
+              <span>-{% render 'pk-money', cents: allocation.total_allocated_amount %}</span>
+            </p>
+          {%- endfor -%}
+          <p class="pk-cart__total">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <strong>{% render 'pk-money', cents: cart.total_price %}</strong>
+          </p>
+          <p class="pk-cart__note">
+            {%- if cart.total_price < threshold -%}
+              {%- assign short = threshold | minus: cart.total_price -%}
+              {%- capture short_money -%}{% render 'pk-money', cents: short %}{%- endcapture -%}
+              {{ 'cart.away' | t: price: short_money }}.
+            {%- else -%}
+              {{ 'cart.free' | t }}.
+            {%- endif %}
+            {{ 'cart.tax_note' | t }}
+          </p>
+          <div class="pk-cartpage__actions">
+            <button type="submit" name="update" class="pk-btn pk-btn--ghost">{{ 'cart.update' | t }}</button>
+            <button type="submit" name="checkout" class="pk-btn pk-btn--primary">
+              {{- 'cart.checkout' | t -}}
+              {%- render 'pk-icon', name: 'arrow-right', size: 18 -%}
+            </button>
+          </div>
+          {%- if additional_checkout_buttons -%}
+            <div class="pk-cartpage__extra">{{ content_for_additional_checkout_buttons }}</div>
+          {%- endif -%}
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

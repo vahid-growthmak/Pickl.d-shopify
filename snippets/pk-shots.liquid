@@ -1,0 +1,25 @@
+{%- doc -%}
+  Outputs the number of shots in a variant, or 0 when it is not a shot pack.
+  Reads custom.shots on the variant first, then the first number in the variant
+  title ("Pack of 28" is 28).
+  @param {variant} variant - The variant to read
+  @example
+  {%- capture shots %}{% render 'pk-shots', variant: variant %}{% endcapture -%}
+  {%- assign shots = shots | strip | plus: 0 -%}
+{%- enddoc -%}
+{%- liquid
+  assign shots = 0
+  if variant.metafields.custom.shots.value
+    assign shots = variant.metafields.custom.shots.value
+  else
+    assign words = variant.title | replace: '/', ' ' | split: ' '
+    for word in words
+      assign number = word | plus: 0
+      if number > 0
+        assign shots = number
+        break
+      endif
+    endfor
+  endif
+  echo shots
+-%}

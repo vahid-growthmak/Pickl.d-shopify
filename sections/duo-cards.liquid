@@ -1,0 +1,118 @@
+<section class="pk-section pk-section--{{ section.settings.tone }}">
+  <div class="pk-container">
+    <div class="pk-duo">
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings -%}
+        <article class="pk-duo__card{% if c.dark %} is-dark{% endif %}" {{ block.shopify_attributes }}>
+          {%- if c.eyebrow != blank -%}<p class="pk-eyebrow">{{ c.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="pk-duo__title">{{ c.heading | escape }}</h2>
+          <div class="pk-duo__text"><p>{{ c.text | escape }}</p></div>
+          {%- if c.chips != blank -%}
+            {%- assign chips = c.chips | newline_to_br | split: '<br />' -%}
+            <ul class="pk-chips{% if c.dark %} pk-chips--dark{% endif %}">
+              {%- for chip in chips -%}
+                {%- assign label = chip | strip -%}
+                {%- if label != blank -%}<li>{{ label | escape }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if c.button_label != blank -%}
+            <div class="pk-duo__btn">{% render 'pk-btn', href: c.button_link, label: c.button_label %}</div>
+          {%- endif -%}
+          {%- if c.link_label != blank -%}
+            <p class="pk-duo__link">{% render 'pk-textlink', href: c.link, label: c.link_label, dark: c.dark %}</p>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Two cards",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "chips",
+          "label": "Chips, one per line"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "dark",
+          "label": "Dark green",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "Two cards"
+    }
+  ]
+}
+{% endschema %}

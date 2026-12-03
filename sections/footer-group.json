@@ -1,0 +1,58 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "column_1": {
+          "type": "column",
+          "settings": {
+            "heading": "Shop",
+            "menu": "pickld-footer-shop",
+            "menu_fallback": "Shop | /products/pickld-hydration-shot\nSubscribe and Save | /pages/subscribe\nKits | /collections/kits\nWhere to Buy | /pages/where-to-buy"
+          }
+        },
+        "column_2": {
+          "type": "column",
+          "settings": {
+            "heading": "Learn",
+            "menu": "pickld-footer-learn",
+            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nLearn | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/tested-and-certified"
+          }
+        },
+        "column_3": {
+          "type": "column",
+          "settings": {
+            "heading": "Help",
+            "menu": "pickld-footer-help",
+            "menu_fallback": "FAQs | /pages/faqs\nPartner with Us | /pages/partner-with-us\nContact | /pages/contact"
+          }
+        },
+        "column_4": {
+          "type": "column",
+          "settings": {
+            "heading": "Policies",
+            "menu": "pickld-footer-policies",
+            "menu_fallback": "Shipping Policy | /pages/shipping-policy\nReturns and Exchanges | /pages/returns-exchanges\nSubscription Policy | /pages/subscription-policy\nPrivacy Policy | /pages/privacy-policy\nTerms of Service | /pages/terms-of-service"
+          }
+        }
+      },
+      "block_order": [
+        "column_1",
+        "column_2",
+        "column_3",
+        "column_4"
+      ],
+      "settings": {
+        "newsletter_label": "Get training tips and restock reminders",
+        "newsletter_button": "Sign up",
+        "whatsapp_opt_in": "Or get them on WhatsApp",
+        "legal_line": "Vishaal Natural Food Products LLP. 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

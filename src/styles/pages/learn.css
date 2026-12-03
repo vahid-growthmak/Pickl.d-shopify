@@ -1,0 +1,255 @@
+/*
+ * "learn" page group: Why Pickle Juice, Kits, Subscribe and Save, Tested and
+ * Certified. Built only from the kit tokens in pickld-kit.css / pickld-theme.css.
+ * Every class is prefixed pk-lrn- so nothing here touches other pages.
+ */
+
+/* Anchor targets clear the fixed header. */
+#basics,
+#shop,
+#choose,
+#nfsu-test { scroll-margin-top: calc(var(--pk-header-h) - 24px); }
+
+/* ---------- Wide photo banner (how it is made) ---------- */
+.pk-lrn-banner {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 1400 / 508;
+  background: var(--pk-green-soft);
+}
+.pk-lrn-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 767.98px) {
+  .pk-lrn-banner { aspect-ratio: 16 / 9; }
+}
+
+/* ---------- In it / Not in it ---------- */
+.pk-lrn-inout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pk-lrn-inout__card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--pk-green);
+  color: var(--pk-cream);
+}
+.pk-lrn-inout__card.is-out { background: var(--pk-paper); color: var(--pk-green); border: 1px solid var(--pk-rule); }
+.pk-lrn-inout__card h3 {
+  margin: 0;
+  font-family: var(--pk-font-label);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pk-lime);
+}
+.pk-lrn-inout__card.is-out h3 { color: var(--pk-muted); }
+.pk-lrn-inout__card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pk-lrn-inout__card li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.pk-lrn-inout__card li::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pk-lime);
+}
+.pk-lrn-inout__card.is-out li { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: rgb(0 0 0 / 28%); }
+.pk-lrn-inout__card.is-out li::before { background: transparent; border: 2px solid var(--pk-muted); width: 8px; height: 8px; }
+.pk-lrn-labelline {
+  margin: 0;
+  text-align: center;
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--pk-green);
+}
+@media (max-width: 767.98px) {
+  .pk-lrn-inout { grid-template-columns: 1fr; }
+  .pk-lrn-inout__card { padding: 22px; }
+}
+
+/* ---------- Taste note ---------- */
+.pk-lrn-taste {
+  --framer-text-alignment: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  text-align: center;
+}
+.pk-lrn-taste__text { margin: 0; max-width: 56ch; font-size: calc(var(--fs-body) + 2px); line-height: 1.6; }
+.pk-lrn-inline {
+  color: var(--pk-green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--pk-lime);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Proof band with two athletes ---------- */
+#why-proof .pk-athletes2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 767.98px) {
+  #why-proof .pk-athletes2 { grid-template-columns: 1fr; }
+}
+
+/* ---------- Related links ---------- */
+.pk-lrn-related { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-5) var(--sp-8); }
+.pk-lrn-related .pk-kit-title { margin: 0; }
+.pk-lrn-related__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 32px; }
+@media (max-width: 767.98px) {
+  .pk-lrn-related__links { flex-direction: column; gap: 12px; }
+}
+
+/* ---------- Page header extras ---------- */
+.pk-lrn-badgehead .pk-pagehead .pk-eyebrow {
+  padding: 6px 14px 5px;
+  border-radius: 100px;
+  background: var(--pk-green);
+  color: var(--pk-lime);
+}
+.pk-lrn-headbtn { display: flex; justify-content: center; margin-top: 8px; }
+
+/* ---------- Kit cards ---------- */
+.pk-lrn-kits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pk-lrn-kit {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-rule);
+}
+.pk-lrn-kit__media { aspect-ratio: 4 / 4.2; background: var(--pk-green-soft); overflow: hidden; }
+.pk-lrn-kit__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-lrn-kit__body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+.pk-lrn-kit__title {
+  margin: 0;
+  font-family: var(--pk-font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--pk-green);
+}
+.pk-lrn-kit__for { margin: 0; font-family: var(--pk-font-body); font-size: 16px; line-height: 1.5; color: var(--pk-muted); }
+.pk-lrn-kit__btn { margin-top: auto; padding-top: 8px; }
+.pk-lrn-kit__btn .pk-btn { width: 100%; justify-content: center; }
+@media (max-width: 1199.98px) {
+  .pk-lrn-kits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk-lrn-kit__media { aspect-ratio: 16 / 11; }
+}
+@media (max-width: 767.98px) {
+  .pk-lrn-kits { grid-template-columns: 1fr; }
+}
+
+/* ---------- Simple data tables (savings, nutrition) ---------- */
+.pk-lrn-table .pk-ctable table { min-width: 0; }
+.pk-lrn-table thead th:first-child { background: var(--pk-paper); }
+.pk-lrn-table td.is-empty { color: var(--pk-muted); }
+@media (max-width: 767.98px) {
+  .pk-lrn-table .pk-ctable th, .pk-lrn-table .pk-ctable td { padding: 14px 14px; font-size: 16px; }
+}
+
+/* ---------- One line after a section (policy link) ---------- */
+.pk-section.pk-lrn-oneline { padding-top: 0; }
+.pk-lrn-oneline .pk-container { align-items: center; }
+
+/* ---------- Dark split band (tested athletes) ---------- */
+.pk-lrn-darkband { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--sp-6) var(--sp-8); align-items: center; }
+.pk-lrn-darkband__copy { display: flex; flex-direction: column; gap: var(--sp-4); }
+.pk-lrn-darkband__copy .pk-kit-title { margin: 0; }
+.pk-lrn-darkband__copy p:not(.pk-eyebrow) { margin: 0; font-family: var(--pk-font-body); font-size: calc(var(--fs-body) + 1px); line-height: 1.6; color: var(--pk-cream); opacity: 0.88; max-width: 52ch; }
+.pk-lrn-darkband__action { display: flex; justify-content: flex-end; }
+@media (max-width: 1023.98px) {
+  .pk-lrn-darkband { grid-template-columns: 1fr; }
+  .pk-lrn-darkband__action { justify-content: flex-start; }
+}
+
+/* ---------- Certification logos ---------- */
+.pk-lrn-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pk-lrn-logos h3 { margin: 0; font-family: var(--pk-font-display); font-weight: 700; font-size: 17px; color: var(--pk-green); }
+.pk-lrn-logos img { border-radius: 12px; }
+@media (max-width: 767.98px) {
+  .pk-lrn-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Label section ---------- */
+.pk-lrn-label { align-items: start; }
+.pk-lrn-label__ingr { margin: 0; font-family: var(--pk-font-body); font-size: calc(var(--fs-body) + 1px); line-height: 1.6; color: var(--pk-green); }
+.pk-lrn-label__ingr strong { font-family: var(--pk-font-display); }
+.pk-lrn-small { margin: 0; font-family: var(--pk-font-body); font-size: 15px; color: var(--pk-muted); }
+
+/* ---------- Small buy strip ---------- */
+.pk-lrn-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-5) var(--sp-7);
+  padding: var(--sp-7) var(--sp-8);
+  border-radius: var(--radius-lg);
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-rule);
+}
+.pk-lrn-strip__copy { display: flex; flex-direction: column; gap: 6px; }
+.pk-lrn-strip__copy h2 {
+  margin: 0;
+  font-family: var(--pk-font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--pk-green);
+}
+.pk-lrn-strip__copy p { margin: 0; font-family: var(--pk-font-body); font-size: calc(var(--fs-body) + 1px); color: var(--pk-muted); }
+.pk-lrn-strip__action { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+@media (max-width: 767.98px) {
+  .pk-lrn-strip { padding: var(--sp-6) var(--sp-5); }
+  .pk-lrn-strip__action, .pk-lrn-strip__action .pk-btn { width: 100%; }
+  .pk-lrn-strip__action .pk-btn { justify-content: center; }
+}
+
+/* ---------- Tested hero: food safety marks under the button ---------- */
+.pk-herocerts {
+  list-style: none;
+  margin: var(--sp-6) auto 0;
+  padding: var(--sp-6) 0 0;
+  width: 100%;
+  max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 1px solid var(--pk-rule);
+}
+.pk-herocerts__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 10px 12px;
+  border-radius: var(--radius);
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-rule);
+}
+.pk-herocerts__item img { width: 48px; height: 48px; object-fit: contain; }
+.pk-herocerts__item span {
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.2;
+  color: var(--pk-green);
+}
+@media (max-width: 559.98px) {
+  .pk-herocerts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}

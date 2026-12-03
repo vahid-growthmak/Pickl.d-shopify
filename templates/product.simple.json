@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "gallery": "product",
+        "preset_pack": "default"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

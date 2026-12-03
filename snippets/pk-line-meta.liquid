@@ -1,0 +1,27 @@
+{%- doc -%}
+  Small line under a cart line's name: kit name, subscription line or the pack
+  line, then any line item discounts.
+  @param {line_item} item - Cart line
+{%- enddoc -%}
+{%- liquid
+  capture shots
+    render 'pk-shots', variant: item.variant
+  endcapture
+  assign shots = shots | strip | plus: 0
+  assign kit = item.properties['Kit']
+-%}
+{%- if kit != blank -%}{{ kit | escape }}. {% endif -%}
+{%- if item.selling_plan_allocation -%}
+  {%- if item.product_id == settings.main_product.id -%}
+    {{ settings.subscribe_line | escape }}
+  {%- else -%}
+    {{ item.selling_plan_allocation.selling_plan.name | escape }}
+  {%- endif -%}
+{%- elsif item.product_id == settings.main_product.id and shots > 0 -%}
+  {% render 'pk-pack-line', variant: item.variant, shots: shots %}
+{%- else -%}
+  {%- unless item.product.has_only_default_variant -%}{{ item.variant.title | escape }}{%- endunless -%}
+{%- endif -%}
+{%- for allocation in item.line_level_discount_allocations -%}
+  <br>{{ allocation.discount_application.title | escape }}
+{%- endfor -%}

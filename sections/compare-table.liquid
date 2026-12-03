@@ -1,0 +1,158 @@
+{%- liquid
+  assign s = section.settings
+  assign columns = 0
+  if s.col_4 != blank
+    assign columns = 4
+  elsif s.col_3 != blank
+    assign columns = 3
+  elsif s.col_2 != blank
+    assign columns = 2
+  endif
+-%}
+<section class="pk-section pk-section--{{ s.tone }}" aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container{% if s.narrow %} pk-container--narrow{% endif %}">
+    {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+    <div class="pk-ctable">
+      <div class="pk-ctable__scroll" tabindex="0" role="region" aria-label="{{ s.caption | escape }}">
+        <table>
+          <caption class="pk-sr-only">{{ s.caption | escape }}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              {%- for i in (1..columns) -%}
+                {%- assign key = i | prepend: 'col_' -%}
+                <th scope="col"{% if i == 1 %} class="is-us"{% endif %}>{{ s[key] | escape }}</th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row">{{ block.settings.label | escape }}</th>
+                {%- for i in (1..columns) -%}
+                  {%- assign key = i | prepend: 'cell_' -%}
+                  <td{% if i == 1 %} class="is-us"{% endif %}>{{ block.settings[key] | escape }}</td>
+                {%- endfor -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if s.note != blank -%}<p class="pk-ctable__note">{{ s.note | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Table caption (read by screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "col_1",
+      "label": "Column 1"
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Column 2"
+    },
+    {
+      "type": "text",
+      "id": "col_3",
+      "label": "Column 3"
+    },
+    {
+      "type": "text",
+      "id": "col_4",
+      "label": "Column 4"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note under the table"
+    },
+    {
+      "type": "checkbox",
+      "id": "narrow",
+      "label": "Narrow",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Row"
+        },
+        {
+          "type": "text",
+          "id": "cell_1",
+          "label": "Cell 1"
+        },
+        {
+          "type": "text",
+          "id": "cell_2",
+          "label": "Cell 2"
+        },
+        {
+          "type": "text",
+          "id": "cell_3",
+          "label": "Cell 3"
+        },
+        {
+          "type": "text",
+          "id": "cell_4",
+          "label": "Cell 4"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison table"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-account",
+      "blocks": {
+        "detail_1": {
+          "type": "detail",
+          "settings": {
+            "label": "Addresses",
+            "kind": "addresses"
+          }
+        },
+        "detail_2": {
+          "type": "detail",
+          "settings": {
+            "label": "Contact details",
+            "kind": "addresses"
+          }
+        },
+        "detail_3": {
+          "type": "detail",
+          "settings": {
+            "label": "Log out",
+            "kind": "logout"
+          }
+        },
+        "help_1": {
+          "type": "help",
+          "settings": {
+            "label": "Read the FAQs",
+            "link": "/pages/faqs",
+            "whatsapp": false
+          }
+        },
+        "help_2": {
+          "type": "help",
+          "settings": {
+            "label": "Returns and refunds",
+            "link": "/pages/returns-exchanges",
+            "whatsapp": false
+          }
+        },
+        "help_3": {
+          "type": "help",
+          "settings": {
+            "label": "WhatsApp us",
+            "whatsapp": true
+          }
+        }
+      },
+      "block_order": [
+        "detail_1",
+        "detail_2",
+        "detail_3",
+        "help_1",
+        "help_2",
+        "help_3"
+      ],
+      "settings": {
+        "intro": "Track orders, buy again and manage your details here.",
+        "orders_heading": "Your orders",
+        "col_number": "Order number",
+        "col_date": "Date",
+        "col_pack": "Pack",
+        "col_total": "Total",
+        "col_status": "Status",
+        "empty": "No orders yet.",
+        "empty_label": "Start with 7 shots for ₹350",
+        "empty_link": "/products/pickld-hydration-shot",
+        "sub_heading": "Your subscription",
+        "sub_button": "Manage subscription",
+        "details_heading": "Your details",
+        "help_heading": "Need help?"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

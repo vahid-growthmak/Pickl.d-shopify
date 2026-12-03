@@ -1,0 +1,374 @@
+{
+  "sections": {
+    "hero": {
+      "type": "moment-hero",
+      "settings": {
+        "eyebrow": "Only on our website",
+        "heading": "Race day kits and hangover kits, only on our website",
+        "intro": "Pickl.d kits are packs of 28 Pickl.d 80 ml shots, each made for one moment. A race day kit for runners, a gym month kit, a squad box for teams and a hangover kit for weddings and parties.",
+        "button_label": "Pick your kit",
+        "button_link": "#kits",
+        "button_line": "Zero sugar. No caffeine. Tested at NFSU. Ships across India.",
+        "image_asset": "photo-pour-gherkins.webp",
+        "image_alt": "Pickl.d 80 ml shots with gherkins on a green background",
+        "style": "kits",
+        "overlap": false
+      }
+    },
+    "what": {
+      "type": "answer",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "icon": "package",
+            "value": "Every kit holds 28 shots. Blinkit sells only the pack of 7."
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "icon": "nosugar",
+            "value": "Every shot has zero sugar, zero calories and no caffeine."
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield",
+            "value": "Tested at NFSU for substances banned in sport."
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "icon": "bag",
+            "value": "Kits are sold only on pickld.co.in. Not on Blinkit or Amazon."
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "icon": "truck",
+            "value": "Orders ship in 24 to 48 hours and reach you in 4 to 7 business days."
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5"
+      ],
+      "settings": {
+        "heading": "What is a Pickl.d kit?",
+        "answer": "A Pickl.d kit is a pack of 28 Pickl.d 80 ml recovery shots, made for one moment such as race season, a month at the gym, match day or the morning after a wedding.",
+        "style": "kits",
+        "tone": "surface"
+      }
+    },
+    "kits": {
+      "type": "kits-grid",
+      "blocks": {
+        "kit_1": {
+          "type": "kit",
+          "settings": {
+            "name": "Race Day Kit",
+            "for_line": "For runners and cyclists in race season. A marathon survival kit for your bag.",
+            "moment": "28 shots for your race season.",
+            "image_asset": "moment-running.webp",
+            "image_alt": "Runner carrying a Pickl.d shot on a long road run"
+          }
+        },
+        "kit_2": {
+          "type": "kit",
+          "settings": {
+            "name": "Gym Month",
+            "for_line": "For people who train 4 or more times a week.",
+            "moment": "One shot a session. 28 shots last about 7 weeks at 4 sessions a week.",
+            "image_asset": "moment-gym.webp",
+            "image_alt": "Gym goer holding a Pickl.d shot after a strength session"
+          }
+        },
+        "kit_3": {
+          "type": "kit",
+          "settings": {
+            "name": "Squad Box",
+            "for_line": "For a team or a group that trains together.",
+            "moment": "Keep one in your kit bag for the last 20 minutes.",
+            "image_asset": "moment-match-day.webp",
+            "image_alt": "Two players with Pickl.d shots and kit bags at a match"
+          }
+        },
+        "kit_4": {
+          "type": "kit",
+          "settings": {
+            "name": "Wedding and Party Pack",
+            "for_line": "A wedding hangover kit for you and your guests. For adults of legal drinking age.",
+            "moment": "28 shots for the morning after the big night.",
+            "image_asset": "moment-morning-after.webp",
+            "image_alt": "Person starting the next morning with a Pickl.d shot"
+          }
+        }
+      },
+      "block_order": [
+        "kit_1",
+        "kit_2",
+        "kit_3",
+        "kit_4"
+      ],
+      "settings": {
+        "heading": "Pick your kit",
+        "inside": "28 Pickl.d 80 ml shots.",
+        "badge": "Free delivery",
+        "button": "Add kit to cart",
+        "pack": "28",
+        "tone": "panel",
+        "anchor": "kits"
+      }
+    },
+    "wedding": {
+      "type": "kits-wedding",
+      "settings": {
+        "heading": "A hangover kit for weddings and parties",
+        "text": "<p>Indian weddings often run for days, with sangeet, mehendi and the reception back to back. After one wedding night, the guests ordered about 50 bottles the next morning, before the next day's ceremonies.</p><p>Our Wedding and Party Pack is a party recovery kit you can plan ahead. Keep it in your room, or add a shot to each guest's welcome bag or your wedding party emergency kit.</p><p>Order a week before the wedding, as delivery takes 4 to 7 business days. Need shots for every guest? Send us a bulk enquiry.</p>",
+        "age_line": "For adults of legal drinking age.",
+        "add_label": "Add the Wedding and Party Pack",
+        "kit_name": "Wedding and Party Pack",
+        "add_pack": "28",
+        "button_label": "Bulk orders for weddings",
+        "button_link": "/pages/partner-with-us",
+        "image_asset": "moment-morning-after.webp",
+        "image_alt": "Person starting the next morning with a Pickl.d shot",
+        "tone": "surface"
+      }
+    },
+    "which": {
+      "type": "data-table",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Race Day Kit",
+            "cell_1": "Runners and cyclists",
+            "cell_2": "Before or after a race",
+            "cell_3": "28"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Gym Month",
+            "cell_1": "People who train 4 or more times a week",
+            "cell_2": "Before or after a session",
+            "cell_3": "28"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Squad Box",
+            "cell_1": "Teams that train together",
+            "cell_2": "Match day",
+            "cell_3": "28"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Wedding and Party Pack",
+            "cell_1": "Wedding and party guests",
+            "cell_2": "Before bed or the next morning",
+            "cell_3": "28"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "heading": "Which kit is right for you?",
+        "col_1": "Kit",
+        "col_2": "Made for",
+        "col_3": "When to drink",
+        "col_4": "Shots",
+        "tone": "panel"
+      }
+    },
+    "why": {
+      "type": "icon-points",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "text": "Kits of 28 are only here. Blinkit has the pack of 7 only, and Amazon does not sell kits."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "card",
+            "text": "About ₹39 a shot, the lowest price per shot."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "truck",
+            "text": "Every kit ships free."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "heading": "Why buy kits on our website",
+        "link_label": "Need one shot today in Bengaluru? Pickl.d is also on Blinkit.",
+        "link": "/pages/where-to-buy",
+        "tone": "surface"
+      }
+    },
+    "proof": {
+      "type": "kits-proof",
+      "settings": {
+        "heading": "Carried by athletes. Tested at NFSU.",
+        "text": "NFSU checked Pickl.d for substances on the WADA prohibited list and for heavy metals.",
+        "link_label": "See our test results",
+        "link": "/pages/tested-and-certified",
+        "quote": "I love sipping on Pickl.d during my long swim workouts or after running sessions.",
+        "name": "Nisha Millet, Olympian swimmer",
+        "image_asset": "athlete-nisha-millet.webp",
+        "image_alt": "Nisha Millet, Olympic swimmer and Arjuna Awardee, with Pickl.d",
+        "tone": "dark"
+      }
+    },
+    "subscribe": {
+      "type": "cta-panel",
+      "settings": {
+        "heading": "Need shots every month?",
+        "text": "Get 28 shots every 4 weeks and save up to 10%. Skip, pause or cancel any time.",
+        "tone": "surface",
+        "show_if": "subscription",
+        "button_label": "See Subscribe and Save",
+        "button_link": "/pages/subscribe"
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "What is a hangover kit?",
+            "answer": "<p>A hangover kit is a small pack people keep ready for the morning after a big night. The Pickl.d Wedding and Party Pack holds 28 Pickl.d 80 ml shots with zero sugar and no caffeine.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "What is in the Pickl.d wedding hangover kit?",
+            "answer": "<p>28 Pickl.d 80 ml shots. It is for adults of legal drinking age.</p>",
+            "in_schema": false
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I order kits for all my wedding guests?",
+            "answer": "<p>Yes. Send us a bulk enquiry on our <a href=\"/pages/partner-with-us\">Partner with Us page</a>. Order at least a week before the wedding.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Are Pickl.d kits sold anywhere else?",
+            "answer": "<p>No. Kits are only on our website.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders ship in 24 to 48 hours and reach you in 4 to 7 business days anywhere in India. Every kit ships free.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I send a kit to someone else?",
+            "answer": "<p>Yes. Enter their address at checkout and we will ship it to them.</p>",
+            "in_schema": true
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Who should not drink Pickl.d?",
+            "answer": "<p>Pickl.d is salty. If you have high blood pressure, speak to your doctor first.</p>",
+            "in_schema": true
+          }
+        },
+        "question_8": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a kit?",
+            "answer": "<p>If it arrives damaged or wrong, tell us within 24 hours of delivery with photos.</p>",
+            "in_schema": false
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "question_8"
+      ],
+      "settings": {
+        "heading": "Kit questions",
+        "tone": "panel",
+        "anchor": "faq"
+      }
+    },
+    "final": {
+      "type": "cta-panel",
+      "settings": {
+        "heading": "Keep one in your kit bag",
+        "text": "Not sure which kit? Start with 7 shots for ₹350.",
+        "tone": "surface",
+        "show_if": "always",
+        "button_label": "Pick your kit",
+        "button_link": "#kits",
+        "add_label": "Shop the pack of 7",
+        "add_pack": "7"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "what",
+    "kits",
+    "wedding",
+    "which",
+    "why",
+    "proof",
+    "subscribe",
+    "faq",
+    "final"
+  ]
+}

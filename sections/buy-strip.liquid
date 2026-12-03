@@ -1,0 +1,100 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-lrn-strip">
+      <div class="pk-lrn-strip__copy">
+        <h2 id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <p>{{ s.text | escape }}</p>
+      </div>
+      <div class="pk-lrn-strip__action">
+        {%- if s.add_label != blank -%}{% render 'pk-add', pack: s.add_pack, label: s.add_label %}{%- endif -%}
+        {%- if s.link_label != blank -%}{% render 'pk-textlink', href: s.link, label: s.link_label %}{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Buy strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to try it?"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Add to cart label"
+    },
+    {
+      "type": "select",
+      "id": "add_pack",
+      "label": "Pack",
+      "options": [
+        {
+          "value": "7",
+          "label": "7 shots"
+        },
+        {
+          "value": "14",
+          "label": "14 shots"
+        },
+        {
+          "value": "28",
+          "label": "28 shots"
+        }
+      ],
+      "default": "7"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Buy strip"
+    }
+  ]
+}
+{% endschema %}

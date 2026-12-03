@@ -1,0 +1,46 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "blocks": {
+        "message_1": {
+          "type": "message",
+          "settings": {
+            "text": "Free delivery on orders above ₹500",
+            "only_subscription": false
+          }
+        },
+        "message_2": {
+          "type": "message",
+          "settings": {
+            "text": "Ships in 24 to 48 hours across India",
+            "only_subscription": false
+          }
+        },
+        "message_3": {
+          "type": "message",
+          "settings": {
+            "text": "Subscribe and save up to 10%",
+            "only_subscription": true
+          }
+        }
+      },
+      "block_order": [
+        "message_1",
+        "message_2",
+        "message_3"
+      ],
+      "settings": {
+        "menu": "pickld-main",
+        "menu_fallback": "Shop | /products/pickld-hydration-shot\nCramp and Muscle Recovery | /pages/cramp-recovery\nHangover Recovery | /pages/hangover-recovery\nWhy Pickle Juice | /pages/why-pickle-juice\nKits | /collections/kits\nOur Story | /pages/our-story",
+        "button_label": "Shop now",
+        "button_link": "/products/pickld-hydration-shot"
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

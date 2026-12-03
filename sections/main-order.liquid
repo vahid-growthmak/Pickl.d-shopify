@@ -1,0 +1,94 @@
+{%- capture order_title -%}{{ 'customer.orders.order' | t: name: order.name }}{%- endcapture -%}
+{%- capture order_date -%}{{ order.created_at | time_tag: format: 'date' }}{%- endcapture -%}
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ order_title }}</h1>
+      <p class="pk-pagehead__meta">{{ 'customer.orders.placed' | t: date: order_date }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface">
+  <div class="pk-container">
+    <div class="pk-acct">
+      {%- assign back = 'customer.back' | t -%}
+      {%- assign track = 'customer.orders.track' | t -%}
+      <p>{% render 'pk-textlink', href: routes.account_url, label: back %}</p>
+      <div class="pk-acct-orders">
+        <div class="pk-acct-orders__scroll" role="region" aria-label="{{ order_title }}" tabindex="0">
+          <table>
+            <caption class="pk-sr-only">{{ order_title }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ 'customer.orders.product' | t }}</th>
+                <th scope="col">{{ 'customer.orders.price' | t }}</th>
+                <th scope="col">{{ 'customer.orders.quantity' | t }}</th>
+                <th scope="col">{{ 'customer.orders.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for item in order.line_items -%}
+                <tr>
+                  <th scope="row">
+                    {% render 'pk-line-title', item: item %}
+                    {%- if item.properties['Kit'] != blank %} ({{ item.properties['Kit'] | escape }}){% endif -%}
+                    {%- if item.fulfillment.tracking_url != blank %} {% render 'pk-textlink', href: item.fulfillment.tracking_url, label: track %}{% endif -%}
+                  </th>
+                  <td>{% render 'pk-money', cents: item.final_price %}</td>
+                  <td>{{ item.quantity }}</td>
+                  <td>{% render 'pk-money', cents: item.final_line_price %}</td>
+                </tr>
+              {%- endfor -%}
+              <tr>
+                <th scope="row" colspan="3">{{ 'customer.orders.subtotal' | t }}</th>
+                <td>{% render 'pk-money', cents: order.line_items_subtotal_price %}</td>
+              </tr>
+              {%- for discount in order.cart_level_discount_applications -%}
+                <tr>
+                  <th scope="row" colspan="3">{{ discount.title | escape }}</th>
+                  <td>-{% render 'pk-money', cents: discount.total_allocated_amount %}</td>
+                </tr>
+              {%- endfor -%}
+              {%- for method in order.shipping_methods -%}
+                <tr>
+                  <th scope="row" colspan="3">{{ 'customer.orders.shipping' | t }} ({{ method.title | escape }})</th>
+                  <td>{% render 'pk-money', cents: method.price %}</td>
+                </tr>
+              {%- endfor -%}
+              {%- for tax in order.tax_lines -%}
+                <tr>
+                  <th scope="row" colspan="3">{{ 'customer.orders.tax' | t }} ({{ tax.title | escape }})</th>
+                  <td>{% render 'pk-money', cents: tax.price %}</td>
+                </tr>
+              {%- endfor -%}
+              <tr>
+                <th scope="row" colspan="3">{{ 'customer.orders.total' | t }}</th>
+                <td>{% render 'pk-money', cents: order.total_price %}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="pk-acct-grid">
+        <section class="pk-acct-card">
+          <h2 class="pk-acct-card__title">{{ 'customer.orders.billing' | t }}</h2>
+          <p class="pk-acct-card__text">{{ 'customer.orders.payment_status' | t }}: {{ order.financial_status_label }}</p>
+          <div class="pk-acct-card__text">{{ order.billing_address | format_address }}</div>
+        </section>
+        <section class="pk-acct-card">
+          <h2 class="pk-acct-card__title">{{ 'customer.orders.delivery' | t }}</h2>
+          <p class="pk-acct-card__text">{{ 'customer.orders.fulfillment_status' | t }}: {{ order.fulfillment_status_label }}</p>
+          <div class="pk-acct-card__text">{{ order.shipping_address | format_address }}</div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order",
+  "settings": []
+}
+{% endschema %}

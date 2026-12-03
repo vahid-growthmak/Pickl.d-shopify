@@ -1,0 +1,147 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-split pk-split--reverse pk-kits-wedding">
+      <div class="pk-split__copy">
+        {% render 'pk-head', title: s.heading, uid: section.id %}
+        <div class="pk-copy">{{ s.text }}</div>
+        {%- if s.age_line != blank -%}<p class="pk-kits-age">{{ s.age_line | escape }}</p>{%- endif -%}
+        <div class="pk-kits-actions">
+          {%- if s.add_label != blank -%}{% render 'pk-add', label: s.add_label, pack: s.add_pack, add_product: s.product, kit: s.kit_name %}{%- endif -%}
+          {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label, variant: 'ghost' %}{%- endif -%}
+        </div>
+      </div>
+      <div class="pk-split__media">
+        {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Photo, text and kit",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "age_line",
+      "label": "Small line"
+    },
+    {
+      "type": "header",
+      "content": "Add to cart button"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Label"
+    },
+    {
+      "type": "text",
+      "id": "kit_name",
+      "label": "Kit name saved on the order line"
+    },
+    {
+      "type": "select",
+      "id": "add_pack",
+      "label": "Pack added when there is no kit product",
+      "options": [
+        {
+          "value": "28",
+          "label": "28 shots"
+        },
+        {
+          "value": "14",
+          "label": "14 shots"
+        },
+        {
+          "value": "7",
+          "label": "7 shots"
+        }
+      ],
+      "default": "28"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Kit product"
+    },
+    {
+      "type": "header",
+      "content": "Second button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Photo, text and kit"
+    }
+  ]
+}
+{% endschema %}

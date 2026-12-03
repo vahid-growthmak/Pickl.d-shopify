@@ -1,0 +1,10 @@
+{%- doc -%}
+  WhatsApp pill button.
+  @param {string} label - Button text
+{%- enddoc -%}
+{%- if settings.whatsapp_number != blank -%}
+  <a class="pk-wapill" href="{% render 'pk-whatsapp-url' %}" target="_blank" rel="noreferrer noopener">
+    {%- render 'pk-icon', name: 'whatsapp', size: 18 -%}
+    {{- label | escape -}}
+  </a>
+{%- endif -%}

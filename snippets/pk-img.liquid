@@ -1,0 +1,45 @@
+{%- doc -%}
+  One image. A picked image (Files) goes through the image pipeline; otherwise
+  the bundled theme image is used, so the theme looks right before any upload.
+  @param {image} [image] - Image picked in the theme editor
+  @param {string} [asset] - File name in /assets, used when no image is picked
+  @param {string} [alt] - Alt text
+  @param {number} width - Intrinsic width
+  @param {number} height - Intrinsic height
+  @param {string} [sizes] - sizes attribute
+  @param {boolean} [priority] - True for the LCP image
+{%- enddoc -%}
+{%- liquid
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if priority
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+  assign sizes = sizes | default: '100vw'
+  assign alt_text = alt | default: image.alt
+-%}
+{%- if image != blank -%}
+  {{
+    image
+    | image_url: width: 1800
+    | image_tag:
+      width: width,
+      height: height,
+      loading: loading,
+      fetchpriority: fetchpriority,
+      sizes: sizes,
+      widths: '160,320,480,640,900,1200,1500,1800',
+      alt: alt_text
+  }}
+{%- elsif asset != blank -%}
+  <img
+    src="{{ asset | asset_url }}"
+    alt="{{ alt_text | escape }}"
+    width="{{ width }}"
+    height="{{ height }}"
+    loading="{{ loading }}"
+    fetchpriority="{{ fetchpriority }}"
+    decoding="async"
+  >
+{%- endif -%}

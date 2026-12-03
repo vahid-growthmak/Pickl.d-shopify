@@ -1,0 +1,305 @@
+{%- assign s = section.settings -%}
+{%- assign details = section.blocks | where: 'type', 'detail' -%}
+{%- assign helps = section.blocks | where: 'type', 'help' -%}
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ 'customer.account' | t }}</h1>
+      <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted pk-pagehead__intro">
+        {%- if customer.first_name != blank %}{{ 'customer.greeting' | t: name: customer.first_name }}{% endif -%}
+        {{- s.intro | escape -}}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface" aria-labelledby="orders-title">
+  <div class="pk-container">
+    <div class="pk-acct">
+      <h2 class="pk-acct__title" id="orders-title">{{ s.orders_heading | escape }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        <div class="pk-acct-orders">
+          <div class="pk-acct-orders__scroll" role="region" aria-label="{{ s.orders_heading | escape }}" tabindex="0">
+            <table>
+              <caption class="pk-sr-only">{{ s.orders_heading | escape }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ s.col_number | escape }}</th>
+                  <th scope="col">{{ s.col_date | escape }}</th>
+                  <th scope="col">{{ s.col_pack | escape }}</th>
+                  <th scope="col">{{ s.col_total | escape }}</th>
+                  <th scope="col">{{ s.col_status | escape }}</th>
+                  {%- if customer.orders.size > 0 -%}
+                    <th scope="col"><span class="pk-sr-only">{{ 'customer.orders.buy_again' | t }}</span></th>
+                  {%- endif -%}
+                </tr>
+              </thead>
+              <tbody>
+                {%- for order in customer.orders -%}
+                  {%- liquid
+                    assign line = order.line_items.first
+                    assign again = 'customer.orders.buy_again' | t
+                    assign track = 'customer.orders.track' | t
+                    assign track_url = ''
+                    for fulfilled in order.line_items
+                      if fulfilled.fulfillment.tracking_url != blank
+                        assign track_url = fulfilled.fulfillment.tracking_url
+                        break
+                      endif
+                    endfor
+                  -%}
+                  <tr>
+                    <th scope="row"><a class="pk-help-link" href="{{ order.customer_url }}">{{ order.name }}</a></th>
+                    <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                    <td>
+                      {%- for item in order.line_items -%}
+                        {% render 'pk-line-title', item: item %}{% if item.quantity > 1 %} × {{ item.quantity }}{% endif %}{% unless forloop.last %}, {% endunless %}
+                      {%- endfor -%}
+                    </td>
+                    <td>{% render 'pk-money', cents: order.total_price %}</td>
+                    <td>{{ order.fulfillment_status_label }}</td>
+                    <td class="pk-acct-orders__actions">
+                      {%- if line.variant.available -%}
+                        <button type="button" class="pk-btn pk-btn--primary" data-pk-add="{{ line.variant.id }}">
+                          {{- again -}}
+                          {%- render 'pk-icon', name: 'arrow-right', size: 18 -%}
+                        </button>
+                      {%- endif -%}
+                      {%- if track_url != blank -%}{% render 'pk-textlink', href: track_url, label: track %}{%- endif -%}
+                    </td>
+                  </tr>
+                {%- else -%}
+                  <tr>
+                    <td colspan="5" class="pk-acct-orders__empty">
+                      <p>{{ s.empty | escape }}</p>
+                      {% render 'pk-textlink', href: s.empty_link, label: s.empty_label %}
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        {% render 'pk-pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</section>
+
+{%- if settings.subscription_live and settings.subscription_manage_url != blank -%}
+  <section class="pk-section pk-section--panel">
+    <div class="pk-container">
+      <div class="pk-acct">
+        <section class="pk-acct-card" aria-labelledby="acct-sub-title">
+          <h2 class="pk-acct-card__title" id="acct-sub-title">{{ s.sub_heading | escape }}</h2>
+          <p class="pk-acct-card__text">{{ settings.subscribe_line | escape }}</p>
+          <div class="pk-acct-card__buttons">
+            <a class="pk-btn pk-btn--ghost" href="{{ settings.subscription_manage_url }}">{{ s.sub_button | escape }}</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+<section class="pk-section pk-section--panel">
+  <div class="pk-container">
+    <div class="pk-acct pk-acct-grid">
+      <section class="pk-acct-card" aria-labelledby="acct-details-title">
+        <h2 class="pk-acct-card__title" id="acct-details-title">{{ s.details_heading | escape }}</h2>
+        <ul class="pk-acct-links">
+          {%- for block in details -%}
+            {%- liquid
+              assign link = block.settings.link
+              case block.settings.kind
+                when 'addresses'
+                  assign link = routes.account_addresses_url
+                when 'logout'
+                  assign link = routes.account_logout_url
+              endcase
+            -%}
+            <li {{ block.shopify_attributes }}><a href="{{ link }}">{{ block.settings.label | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </section>
+      <section class="pk-acct-card" aria-labelledby="acct-help-title">
+        <h2 class="pk-acct-card__title" id="acct-help-title">{{ s.help_heading | escape }}</h2>
+        <ul class="pk-acct-links">
+          {%- for block in helps -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.whatsapp -%}
+                <a href="{% render 'pk-whatsapp-url' %}" target="_blank" rel="noreferrer noopener">{{ block.settings.label | escape }}</a>
+              {%- else -%}
+                <a href="{{ block.settings.link }}">{{ block.settings.label | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Account",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "header",
+      "content": "Orders"
+    },
+    {
+      "type": "text",
+      "id": "orders_heading",
+      "label": "Heading",
+      "default": "Your orders"
+    },
+    {
+      "type": "text",
+      "id": "col_number",
+      "label": "Column 1",
+      "default": "Order number"
+    },
+    {
+      "type": "text",
+      "id": "col_date",
+      "label": "Column 2",
+      "default": "Date"
+    },
+    {
+      "type": "text",
+      "id": "col_pack",
+      "label": "Column 3",
+      "default": "Pack"
+    },
+    {
+      "type": "text",
+      "id": "col_total",
+      "label": "Column 4",
+      "default": "Total"
+    },
+    {
+      "type": "text",
+      "id": "col_status",
+      "label": "Column 5",
+      "default": "Status"
+    },
+    {
+      "type": "text",
+      "id": "empty",
+      "label": "No orders text",
+      "default": "No orders yet."
+    },
+    {
+      "type": "text",
+      "id": "empty_label",
+      "label": "No orders link label"
+    },
+    {
+      "type": "url",
+      "id": "empty_link",
+      "label": "No orders link"
+    },
+    {
+      "type": "header",
+      "content": "Subscription"
+    },
+    {
+      "type": "text",
+      "id": "sub_heading",
+      "label": "Heading",
+      "default": "Your subscription"
+    },
+    {
+      "type": "text",
+      "id": "sub_button",
+      "label": "Button",
+      "default": "Manage subscription",
+      "info": "Shown once the manage link is set in theme settings."
+    },
+    {
+      "type": "header",
+      "content": "Cards"
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "Details heading",
+      "default": "Your details"
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Help heading",
+      "default": "Need help?"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Details link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Goes to",
+          "options": [
+            {
+              "value": "link",
+              "label": "The link below"
+            },
+            {
+              "value": "addresses",
+              "label": "Addresses"
+            },
+            {
+              "value": "logout",
+              "label": "Log out"
+            }
+          ],
+          "default": "link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "help",
+      "name": "Help link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "whatsapp",
+          "label": "Open WhatsApp",
+          "default": false
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

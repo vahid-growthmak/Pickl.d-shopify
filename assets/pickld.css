@@ -1,0 +1,1708 @@
+/*
+ * Layout for the Pickl.d sections.
+ *
+ * These rules follow the same rhythm as the rest of the system rather than
+ * inventing a second one: 100/80/60px section padding down the breakpoints,
+ * a 1200px outer container, 48px between stacked blocks, and colour taken
+ * from the design tokens so the theme stays in one place.
+ *
+ * Breakpoints match the system: >=1440 desktop, 810-1439 tablet, <=809 phone.
+ */
+
+/* ---------- global guards ---------- */
+/*
+ * Nothing on this site is allowed to make the page wider than the screen.
+ * These four rules are the structural part of that; the per-component rules
+ * further down are the rest, because clipping alone hides a broken box rather
+ * than fixing it.
+ *
+ * `overflow-x: clip` rather than `hidden`: `hidden` on <html> promotes the
+ * element to a scroll container, which silently kills `position: sticky` on
+ * every descendant — and the product gallery and buy column both rely on it.
+ * `clip` does the same visual job without the scroll container. `hidden` is
+ * declared first as the fallback for anything that does not know `clip`.
+ */
+* ,
+*::before,
+*::after { box-sizing: border-box; }
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+/* The header is fixed, so anchor jumps need to clear it. */
+html { scroll-padding-top: calc(var(--pk-header-h) + var(--sp-2)); }
+
+/*
+ * Replaced elements default to their intrinsic width, which is how a 900px
+ * photograph ends up 900px wide inside a 280px card.
+ */
+img,
+svg,
+object { max-width: 100%; }
+
+/*
+ * Grid and flex items get `min-width: auto`, i.e. "never shrink below your
+ * content". One long word, one tabular-nums price or one scroll track is then
+ * enough to push the whole column past the viewport. Every layout child in the
+ * system opts out of that.
+ */
+
+.pk-pdp > *,
+.pk-detail > * { min-width: 0; }
+
+/* Long product names, URLs and prices wrap rather than push. */
+
+.pk-athlete,
+.pk-pack,
+.pk-faqitem { min-width: 0; overflow-wrap: anywhere; }
+
+/*
+ * Buttons carry the labels most likely to run long ("Add pack of 14 — ₹600",
+ * an email address). They must wrap inside their pill, never widen it.
+ */
+.pk-btn { max-width: 100%; overflow-wrap: anywhere; }
+
+.pk-section {
+  width: 100%;
+  max-width: 100%;
+  /*
+   * max() with the safe-area inset so a landscape notch cannot sit on top of
+   * the first character of a line.
+   */
+  padding: var(--section-y) max(var(--section-x), env(safe-area-inset-right))
+    var(--section-y) max(var(--section-x), env(safe-area-inset-left));
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+.pk-section--tight { padding: calc(var(--section-y) * 0.6) var(--section-x); }
+/*
+ * Surfaces, in 60/30/10 proportion. Sections alternate ground tones and only
+ * two bands on the page are green, so the brand mass stays near 30% and the
+ * page reads light.
+ */
+.pk-section--dark {
+  --framer-text-alignment: inherit;
+  background: var(--pk-green);
+  color: var(--pk-cream);
+}
+.pk-section--panel { background: var(--pk-paper); }
+.pk-section--surface { background: var(--pk-surface); }
+
+.pk-container {
+  width: 100%;
+  max-width: var(--container);
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+.pk-container--narrow { max-width: var(--container-narrow); }
+
+/*
+ * Headings carry `h2.framer-text`, which sets text-align from
+ * --framer-text-alignment. That element-level rule beats inheritance, so setting
+ * text-align on the wrapper alone never reached them. Drive the variable instead.
+ */
+.pk-head {
+  --framer-text-alignment: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+}
+.pk-head--start {
+  --framer-text-alignment: left;
+  align-items: flex-start;
+  text-align: left;
+}
+.pk-head p { max-width: 62ch; }
+
+/*
+ * Split head: heading on the left, supporting line and link on the right,
+ * sharing a baseline rule. Used on the browsing sections so the page is not
+ * eleven centred headings in a row.
+ */
+/* A short accent segment leads the rule so the split heads read as a set. */
+
+.pk-eyebrow {
+  font-family: var(--pk-font-label);
+  font-size: var(--fs-eyebrow);
+  line-height: 1.2em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pickld-muted);
+}
+.pk-section--dark .pk-eyebrow { color: var(--pk-lime); }
+
+/* ---------- buttons ---------- */
+
+.pk-btn {
+  font-family: var(--pk-font-label);
+  font-size: var(--fs-btn);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px; /* 44px touch minimum, with headroom */
+  padding: 15px 28px;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.pk-btn--primary {
+  background: var(--pickld-lime);
+  color: var(--pickld-lime-ink);
+}
+.pk-btn--primary:hover { background: #7cc63a; }
+.pk-btn--ghost {
+  background: transparent;
+  color: var(--pickld-green);
+  border-color: var(--pickld-rule);
+}
+.pk-btn--ghost:hover { background: var(--pickld-panel); }
+.pk-section--dark .pk-btn--ghost,
+.pk-ctapanel .pk-btn--ghost {
+  color: var(--pickld-cream);
+  border-color: rgb(228 242 201 / 35%);
+}
+.pk-section--dark .pk-btn--ghost:hover,
+.pk-ctapanel .pk-btn--ghost:hover { background: rgb(228 242 201 / 10%); }
+.pk-btn--block { width: 100%; }
+
+/*
+ * Action rows.
+ *
+ * These were five copies of an inline `display:flex` with a different gap
+ * each time. As one component they can also do the thing a phone needs: a row
+ * of pills sized to their labels, centred in a 288px column, is three ragged
+ * widths stacked on top of each other. Below the phone breakpoint they become
+ * one full-width column, which is also the only way "teams@pickld.co.in" and
+ * "Add pack of 14 — ₹600" fit without wrapping mid-pill.
+ */
+.pk-btn:focus-visible {
+  outline: 3px solid var(--pickld-lime);
+  outline-offset: 3px;
+}
+
+/* ---------- hero ---------- */
+/*
+ * Editorial split with a proof rail along its base.
+ *
+ * The rail used to be a separate band below the hero; folding it in removes a
+ * section, lifts the credibility line above the fold, and gives the hero a floor
+ * so the green mass ends on a line rather than trailing off. The upper block
+ * stays deliberately sparse — chip, headline, one line, one action.
+ */
+
+/* Soft lime bloom behind the product so the panel is not floating on flat green. */
+
+/*
+ * Hero eyebrow.
+ *
+ * This was a bordered pill with a lime dot, which read as a button sitting
+ * above the headline — the one interactive-looking thing in the hero that
+ * could not be clicked. It is now the same loose caps every other section
+ * uses (.pk-eyebrow), so the hero's only affordances are the two real
+ * actions on the rail below. Lime matches .pk-section--dark .pk-eyebrow,
+ * since the hero is the site's other dark ground.
+ */
+
+/*
+ * Space under the headline.
+ *
+ * Two things had to be fixed together here. framer.css carries
+ * `h1.framer-text { margin: 0 }` at (0,1,1), which outranks a bare
+ * `.pk-hero__title` at (0,1,0) whatever the load order — so this margin had
+ * never actually applied, and the rail's padding-top was silently doing all
+ * the separating. Qualifying the selector past (0,1,1) makes it real.
+ *
+ * The 0.14em is the descender overhang. Each headline line pads 0.14em for its
+ * descenders so the GSAP mask can clip without shaving the 'p' in "Keep", then
+ * pulls that padding back out of flow with a negative margin. The glyphs
+ * therefore sit 0.14em BELOW the element's layout box, and spacing underneath
+ * has to clear that before it buys any visible gap. Adding it here leaves a
+ * true --sp-6 between the descenders and the sub copy at every clamped size.
+ */
+/*
+ * Each headline line is its own block so GSAP can stagger them out of a mask.
+ * The mask is padded for descenders and the padding pulled back out of layout.
+ */
+
+/* Sub copy and the action sit on one rail instead of stacking. */
+
+/* The secondary action is a text link, not a second pill competing with the CTA. */
+.pk-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  font-family: var(--pk-font-label);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--pk-cream);
+  text-decoration: none;
+  position: relative;
+  white-space: nowrap;
+}
+.pk-textlink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 10px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  opacity: 0.4;
+  transform-origin: left;
+  transition: opacity 200ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pk-textlink:hover::after { opacity: 1; transform: scaleX(1.05); }
+.pk-textlink:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 4px; }
+
+/*
+ * Product panel — height-driven, not stretched.
+ *
+ * align-self: stretch tied the panel's height to the grid row, so on a tall
+ * screen it grew in BOTH directions until its top edge met the header and the
+ * photograph looked tucked behind the navbar. Capping the height instead keeps
+ * it a portrait panel at any viewport: it can never reach the clearance the
+ * hero's top padding reserves, and it stops dwarfing the copy beside it.
+ *
+ * Height leads and the ratio derives the width, so the panel keeps its shape;
+ * max-width hands the constraint back to the column when the column is the
+ * narrower of the two, and the ratio then re-solves the height from that.
+ */
+/* The clip lives here so the stat can break the frame at the corner. */
+
+/* The stat breaks the frame at the corner rather than sitting inside it. */
+
+/* ---------- hero proof rail ---------- */
+/* Was a separate band; folded into the hero so proof sits above the fold. */
+
+/* Scroll cue on the copy column's left edge. */
+
+/* ---------- pack selector / buy box ---------- */
+
+.pk-packs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pk-pack {
+  /*
+   * Two-row grid, three columns: dot | copy | price. The pack name and the
+   * price share row 1 and the meta line and the struck-through price share
+   * row 2, aligned on their baselines, so the row reads as two clean lines
+   * rather than a tall stack with the badge stranded at the bottom left.
+   */
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 16px;
+  row-gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 15px 18px;
+  border: 1.5px solid var(--pickld-rule);
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.pk-pack:hover { border-color: var(--pickld-lime); }
+.pk-pack[aria-checked="true"] {
+  border-color: var(--pickld-green);
+  background: var(--pickld-panel);
+}
+.pk-pack:focus-visible { outline: 3px solid var(--pickld-lime); outline-offset: 2px; }
+.pk-pack__dot {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 100px;
+  border: 2px solid var(--pickld-rule);
+  display: grid;
+  place-items: center;
+}
+.pk-pack[aria-checked="true"] .pk-pack__dot { border-color: var(--pickld-green); }
+.pk-pack[aria-checked="true"] .pk-pack__dot::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 100px;
+  background: var(--pickld-green);
+}
+/* Title row: name, then the badge beside it as a qualifier of the name. */
+.pk-pack__head {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.pk-pack__name {
+  font-family: var(--pk-font-label);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--pickld-green);
+}
+.pk-pack__meta {
+  font-family: var(--pk-font-body);
+  font-size: 15px;
+  color: var(--pickld-muted);
+}
+.pk-pack > .pk-pack__meta { grid-column: 2; grid-row: 2; }
+.pk-pack__amount {
+  font-family: var(--pk-font-label);
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--pickld-green);
+  font-variant-numeric: tabular-nums;
+}
+.pk-pack > .pk-pack__amount { grid-column: 3; grid-row: 1; justify-self: end; }
+.pk-pack__was {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+  font-family: var(--pk-font-body);
+  font-size: 14px;
+  color: var(--pickld-muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+/*
+ * Only the commercial badge that matters — "Most popular" on the free-delivery
+ * pack — gets the accent. Everything else uses the soft green tint.
+ */
+.pk-badge {
+  display: inline-block;
+  font-family: var(--pk-font-label);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: var(--pk-lime);
+  color: var(--pk-lime-ink);
+  padding: 5px 11px 4px;
+  border-radius: 100px;
+}
+/*
+ * Inline next to a heading, the badge should read as a tag, not a button.
+ * 13px is the floor for these: they are set in Bayon caps, whose cap height at
+ * 13px matches a 14px lowercase face, so they clear the 14px readability
+ * minimum optically. Nothing that carries information — captions, dates,
+ * notes, prices — is allowed below a true 14px.
+ */
+.pk-badge--sm {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 4px 10px 3px;
+}
+.pk-badge--quiet {
+  background: var(--pk-green-soft);
+  color: var(--pk-green);
+  box-shadow: inset 0 0 0 1px var(--pk-rule);
+}
+
+/* ---------- card grids ---------- */
+
+/*
+ * Column counts step 4 -> 2 -> 2 -> 1 (and 3 -> 2 -> 1) down the ladder, and
+ * the step from two columns to one is taken on the CONTENT, not the
+ * breakpoint: `.pk-grid--media` holds photographed cards, which stay two-up on
+ * a phone because a 4:5 crop at half width is a product grid, while a
+ * full-width one is a 420px-tall slab and four of them are a 2,200px section.
+ * Text-only cards do the opposite — they go single column, because 140px of
+ * measure is not a paragraph.
+ */
+
+/* ---------- comparison table ---------- */
+
+/* ---------- athletes ---------- */
+
+.pk-athlete {
+  --framer-text-alignment: left;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- reviews ---------- */
+
+/*
+ * Attribution under a quote: name over context, read as one person.
+ *
+ * The body preset carries --framer-paragraph-spacing: 20px, which framer.css
+ * applies as margin-top to any p.framer-text that is not its parent's first
+ * child. That fired on the context line and split the two halves of one name a
+ * full line apart, leaving the face centred against a block it matched nowhere.
+ * Zeroing it here closes the pair to a normal two-line stack; the row's
+ * align-items: center then lands the face against the middle of that stack.
+ */
+
+/* ---------- teams band ---------- */
+
+/* ---------- final CTA ---------- */
+
+/*
+ * The closing panel is the accent's home: a full lime band where the page asks
+ * for the action. The smaller accents elsewhere — step numerals, the comparison
+ * header, the rule under each split head — tie back to it.
+ */
+/*
+ * The band was a flat lime fill. It is now the product pattern shot behind a
+ * deep-green scrim, which does two things the flat fill could not: it puts the
+ * actual bottle in front of someone at the moment they are asked to buy, and it
+ * hands the 10% accent back to the button. A full-width lime rectangle was the
+ * single largest use of the accent on the page, which left the real CTA sitting
+ * on its own colour with nothing to push against.
+ *
+ * --pk-final-bg is set per instance from content (finalCta.image); the fallback
+ * keeps the product page's band identical if none is passed.
+ */
+/*
+ * Scrim. Densest at the centre where the headline and body sit, thinning to the
+ * corners so the bottles and pickles stay legible as pattern rather than mush.
+ * Absolutely positioned so it stays out of the flex flow; z-index -1 is safe
+ * because .pk-final isolates.
+ */
+/*
+ * Type stays cream — the markup already asks for it via .pk-ink-light; the old
+ * dark override here outranked it and is gone. The button keeps the default lime
+ * primary, which now has a dark ground to sit on.
+ */
+
+/* ---------- product page ---------- */
+
+/* Clears the fixed header, then a little air. */
+.pk-pdp-top { padding-top: calc(var(--pk-header-h) + var(--sp-4)); }
+/* The 64px block rhythm is for stacked sections; a breadcrumb is a caption. */
+.pk-pdp-top .pk-container { gap: var(--sp-5); }
+
+.pk-pdp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 56px;
+  align-items: start;
+}
+/*
+ * Every block in this column used to be 18px from the next, so seven siblings
+ * arrived at one uniform rhythm and nothing grouped. The wider gap separates the
+ * blocks; the tighter gaps inside .pk-pdp__head and .pk-price do the grouping, so
+ * the column reads as four decisions (what it is / what it costs / why / which
+ * pack) rather than seven stacked paragraphs.
+ */
+.pk-pdp__buy {
+  --framer-text-alignment: left;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+/* Title and subtitle are one unit, so they sit tighter than the gap between blocks. */
+.pk-pdp__head { display: flex; flex-direction: column; gap: 6px; }
+/*
+ * The one piece of proof that exists today, at the top of the decision.
+ *
+ * It was a filled pill. At this copy length the pill ran nearly the full column,
+ * so it stopped reading as a chip and became a third container wedged between
+ * "what it is" and "what it costs" — the two things the eye is trying to connect.
+ * Stripping the fill keeps its position (the audit calls NFSU the deciding factor
+ * for competitive athletes, so it still leads) while handing the visual weight
+ * back to the price. The underline on hover is what now signals it is a link.
+ */
+
+/*
+ * A breadcrumb is a line of text, so it is set as one.
+ *
+ * It used to be a flex row of 24px-tall boxes. The links centred their text in
+ * that box while the separators and the current page, blockified as flex items,
+ * kept theirs at the top — so "Home / Shop" sat 3px below the rest of the line,
+ * and the underline was painted against the box rather than the baseline. Inline
+ * boxes put every crumb on one baseline and hand the underline back to the text.
+ */
+.pk-breadcrumb {
+  font-family: var(--pk-font-body);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--pickld-muted);
+}
+/*
+ * Breadcrumb and inline prose links need a 24px target like everything else.
+ * Block padding buys it without a box: on an inline element it grows the target
+ * and leaves the line box, and so the alignment, untouched.
+ */
+.pk-breadcrumb a {
+  color: var(--pickld-muted);
+  /* 18px of text plus 3px either side is the 24px the rest of the page uses. */
+  padding-block: 3px;
+}
+/* Carries the spacing the flex gap used to. */
+.pk-breadcrumb > span[aria-hidden="true"] { margin-inline: 8px; }
+.pk-pdp__buy p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* ---------- gallery ---------- */
+/*
+ * Rail beside the frame rather than a thumbnail row beneath it: the rail costs
+ * the page no vertical space, which is what keeps Add to Cart near the fold.
+ * The frame is sticky because the buy column is the taller of the two — the
+ * product stays in view for the whole read.
+ */
+.pk-gallery {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  position: sticky;
+  top: calc(var(--pk-header-h) - var(--sp-4));
+}
+.pk-gallery__rail { display: flex; flex-direction: column; gap: 10px; }
+.pk-gallery__thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--pickld-panel);
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+  opacity: 0.62;
+  transition: opacity 200ms ease, border-color 200ms ease;
+}
+.pk-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-gallery__thumb:hover { opacity: 1; }
+.pk-gallery__thumb[aria-current="true"] { border-color: var(--pickld-green); opacity: 1; }
+.pk-gallery__thumb:focus-visible { outline: 3px solid var(--pickld-lime); outline-offset: 2px; }
+
+.pk-gallery__frame {
+  position: relative;
+  min-width: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--pickld-panel);
+}
+/* One scroll-snap track at every breakpoint, so swipe and thumbs agree. */
+.pk-gallery__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  aspect-ratio: 4 / 5;
+}
+.pk-gallery__track::-webkit-scrollbar { display: none; }
+.pk-gallery__track:focus-visible { outline: 3px solid var(--pickld-lime); outline-offset: -3px; }
+.pk-gallery__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  margin: 0;
+  height: 100%;
+}
+.pk-gallery__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.pk-gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pickld-rule);
+  border-radius: 100px;
+  background: rgb(255 255 255 / 92%);
+  color: var(--pickld-green);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 200ms ease, background-color 200ms ease;
+}
+.pk-gallery__frame:hover .pk-gallery__arrow,
+.pk-gallery__arrow:focus-visible { opacity: 1; }
+.pk-gallery__arrow:hover { background: #fff; }
+.pk-gallery__arrow:disabled { opacity: 0 !important; pointer-events: none; }
+.pk-gallery__arrow--prev { left: 14px; }
+.pk-gallery__arrow--next { right: 14px; }
+.pk-gallery__arrow:focus-visible { outline: 3px solid var(--pickld-lime); outline-offset: 2px; }
+
+/* Answers the "is 80 ml really enough" objection on the photograph itself. */
+.pk-gallery__tag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 7px 14px 6px;
+  border-radius: 100px;
+  background: rgb(255 255 255 / 92%);
+  color: var(--pickld-green);
+  font-family: var(--pk-font-label);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.pk-gallery__dots { display: none; grid-column: 1 / -1; gap: 2px; justify-content: center; }
+/* The dot is 8px, but the control needs a 24px+ target, so the hit area is the
+   button and the dot is drawn in its middle. */
+.pk-gallery__dot {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.pk-gallery__dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 100px;
+  background: var(--pickld-rule);
+  transition: background-color 200ms ease, width 200ms ease;
+}
+.pk-gallery__dot[aria-current="true"]::before {
+  background: var(--pickld-green);
+  width: 20px;
+}
+.pk-gallery__dot:focus-visible { outline: 3px solid var(--pickld-lime); outline-offset: -2px; border-radius: 6px; }
+
+/* ---------- price ---------- */
+
+/* ---------- free-delivery meter ---------- */
+/*
+ * CRO §7.3: the entry pack is the only one under the ₹500 threshold, so the
+ * first thing many buyers meet at checkout is a shipping charge. The gap is
+ * shown here instead, with the upgrade one tap away.
+ */
+
+/* ---------- actions ---------- */
+
+/* ---------- assurances + certifications ---------- */
+
+/* ---------- detail section ---------- */
+
+.pk-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: start;
+}
+/* Vertical rail: five labels read as a list of questions, not two rows of chrome. */
+
+/* The numbers people come to this section to check, without reading for them. */
+
+/* ---------- sticky Add to Cart ---------- */
+/*
+ * Shown at every width once the buy box leaves the viewport (CRO 7.1). The
+ * [hidden] rule matters: a bare `display: flex` would beat the attribute's UA
+ * style and pin the bar open.
+ */
+
+/*
+ * The bar is fixed, so it sits on top of whatever the page ends with — on a
+ * phone that is the back-to-top control and the registered address. Reserving
+ * its height on the footer of any page that has one keeps the last row
+ * reachable. :has() scopes it to the product page without a body class.
+ */
+
+/* ---------- FAQ ---------- */
+
+.pk-faq { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1199.98px) {
+  .pk-pdp { gap: 40px; }
+  .pk-gallery { grid-template-columns: 68px minmax(0, 1fr); }
+  .pk-gallery__thumb { width: 68px; height: 68px; }
+  /* Below 1200 the 300px facts panel starves the prose column; stack them. */
+  .pk-detail { grid-template-columns: 1fr; gap: 32px; }
+  /*
+   * Below 1200 the media column is narrow enough that stretching it to a tall
+   * portrait screen would draw a sliver. Put it back on its ratio and let the
+   * extra height sit as air above it — the panel still ends on the hero floor.
+   */
+}
+
+/*
+ * Portrait tablets. The two-column split at this shape fills the screen with
+ * green rather than content, so stack it and hand the panel the leftover row:
+ * the fold stays full, the proof rail stays on it, and nothing stretches thin.
+ * Phones are narrower still and handled below, where their rules override these.
+ */
+
+/* ---------- tablet: 768-1023 ---------- */
+/*
+ * This range used to fall through to the phone rules at 810px and to the
+ * desktop rules above it, so a 768px iPad Mini rendered every grid single
+ * column at 728px wide. A 4:5 card at 728px is 910px tall; four of them made
+ * the sports section 3,900px on its own, and the homepage measured 19,499px —
+ * twice its desktop height. Two columns here is not a compromise between the
+ * two layouts, it is the layout this width wants.
+ */
+@media (max-width: 1023.98px) {
+
+  /*
+   * An odd card in a two-column grid would sit alone in the last row at half
+   * width, which reads as a mistake. The last child of a three-up set spans
+   * both columns and switches to a wide crop, so the row closes.
+   */
+
+  /* Four link columns at 768 leave 170px each, which wraps every label. */
+
+  .pk-btn { min-height: 52px; padding: 15px 26px; }
+
+  /*
+   * The stat breaks out of the media frame by 24px, which is a flourish when
+   * the hero has a 40px gutter. At the tablet gutter it lands flush with the
+   * viewport edge and reads as a clipped element, so it moves inside.
+   */
+}
+
+/*
+ * Tablet only — a floor as well as a ceiling on this one.
+ *
+ * The pack list is much taller than the photograph's 4:3 box, and centring the
+ * shorter column left a band of empty paper above and below it. Letting the
+ * media take the row height fixes that, but ONLY while the two are side by
+ * side. Stacked on a phone each item is its own row, so `stretch` plus
+ * `min-height` handed the ratio a definite height to solve the WIDTH from —
+ * 340px at 16/10 is 544px, inside a 390px column, and the whole page picked up
+ * 154px of content overflow. Hence the min-width: this rule has no business
+ * below the point where the layout is actually two columns.
+ */
+
+/* ---------- phone: <= 767 ---------- */
+
+@media (max-width: 767.98px) {
+  /* Stacked, the hero already runs past the fold — let it size to its content. */
+  /*
+   * The bloom was sized in vw (96vw wide, offset -34%), which measures the
+   * viewport — including, on a desktop browser, the scrollbar gutter. Sizing
+   * it against the hero instead means the decoration can never be a function
+   * of the page width, so it cannot contribute to a horizontal scroll even if
+   * the hero's own clipping is ever relaxed.
+   */
+
+  /*
+   * One thumb, one action. A pill sized to its label sits in the middle of a
+   * 280px column with no relationship to anything; full width makes the
+   * primary action the width of the content it belongs to, and the secondary
+   * link drops under it instead of competing for the same row.
+   */
+
+  /* minmax(0, …), not 1fr: the gallery's scroll track has a wide min-content
+     and a bare `1fr` lets it stretch the whole page sideways. */
+  
+  .pk-pdp { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .pk-pdp-top { padding-top: calc(var(--pk-header-h) + var(--sp-3)); }
+  /* Stacked, a sticky frame would sit on top of the pack selector. */
+  .pk-gallery { position: static; grid-template-columns: minmax(0, 1fr); }
+  .pk-gallery__rail { display: none; }
+  .pk-gallery__dots { display: flex; }
+  .pk-gallery__arrow { display: none; }
+  .pk-pdp__buy { gap: 20px; }
+
+  /*
+   * Narrow rows: shrink the type a step and tighten the gutters so the pack
+   * name and the price still share one line before the badge wraps under it.
+   */
+  /*
+   * Pack cards on a phone.
+   *
+   * At 375 the content column is ~220px. "Pack of 14 · Rs43/shot" fills it, so
+   * the badge can never share the title line and wraps to a line of its own —
+   * the L-shaped stack the desktop layout was built to avoid. It cannot be
+   * folded into the meta row without duplicating it in the markup, so instead
+   * the row is made cheap: a smaller pill, a tighter row-gap, and a meta line
+   * that fits more words per line.
+   *
+   * The dot also stopped making sense here. It spans both rows and was centred
+   * across them, which on a three-line card parked it beside the badge instead
+   * of the option it selects. Anchored to the top it reads against the name.
+   */
+  .pk-pack {
+    padding: 13px 14px;
+    column-gap: 11px;
+    row-gap: 2px;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+  }
+  .pk-pack__dot { align-self: start; margin-top: 2px; }
+  .pk-pack__head { gap: 4px 8px; }
+  .pk-pack__name,
+  .pk-pack > .pk-pack__amount { font-size: 18px; }
+  .pk-pack > .pk-pack__meta { font-size: 13.5px; line-height: 1.35; }
+  .pk-pack__was { font-size: 13px; }
+  .pk-pack .pk-badge--sm { font-size: 11.5px; padding: 3px 8px 2px; letter-spacing: 0.045em; }
+
+  /*
+   * Certification row: an even three, not a squeezed four plus an orphan.
+   *
+   * As a wrap-flex the five figures packed four onto the first line and let
+   * flex-shrink take them down to 65px, which is narrower than the captions
+   * need — "NFSU · WADA screened" came out over three lines — and stranded the
+   * fifth alone underneath. A three-column grid gives each caption ~95px and
+   * leaves a deliberate 3 + 2, which is why the 320 tier below only has to
+   * adjust the gaps rather than re-lay it out.
+   */
+
+  /*
+   * Phone header: one bar height for every phone.
+   *
+   * The bar was desktop metrics all the way down — 24px of padding around a
+   * 48px wordmark, so 96px of chrome, and with the announcement on top the
+   * header took 132px at 375 and 140px on an SE, a quarter of a 568px screen
+   * before any content. The 44px menu button is the real floor here, so the
+   * bar is built around it: 10px + 44px + 10px = 64px, the conventional mobile
+   * app-bar height, and the wordmark drops to 36px so it sits inside that
+   * rather than setting it.
+   *
+   * The bar is therefore a constant 64px on every phone. The announcement
+   * above it is not constant and cannot be: its one sentence wraps to two
+   * lines below ~360px, and shrinking the type enough to hold one line there
+   * would put it under 10px. Header.tsx measures the real total and publishes
+   * --pk-header-h, so the wrap stays correctly accounted for either way.
+   */
+
+  /*
+   * Text cards go single column — 140px is not a measure. Photographed cards
+   * stay two-up: this is the difference between a browsable shop grid and
+   * four 560px slabs you have to scroll past to reach the next section.
+   */
+
+  /*
+   * Single-column media cards: a 4:5 crop at full width is 420px of image
+   * before a word of copy. 4:3 keeps the photograph doing its job and hands
+   * roughly 170px per card back to the scroll.
+   */
+
+  /* Odd-child span is a two-column device; single column has no use for it. */
+
+  /*
+   * 52px for the primary action, 48px for everything else — the brief's
+   * numbers, and both comfortably over the 44px touch floor. Horizontal
+   * padding comes down because the label, not the pill, should be what
+   * decides whether a CTA fits.
+   */
+  .pk-btn { min-height: 48px; padding: 14px 20px; }
+  .pk-btn--primary { min-height: 52px; }
+
+  /*
+   * Stacked and full-width. `align-items: stretch` is what actually does it:
+   * the buttons are inline-flex, so without it they keep shrink-wrapping and
+   * a `width: 100%` on the child would still centre inside its own line box.
+   */
+
+  /* Thumb, name and the arrow glyph go; pack, price and the button stay. */
+
+  /* The tab rail turns back into a scrolling strip above its panel. */
+
+  /*
+   * The comparison table becomes a stack of cards, not a sideways scroll and
+   * not a squeezed three-column grid. Each row is one claim: the attribute as
+   * a heading, then the two answers as labelled lines, with ours carrying the
+   * accent rule so the comparison still reads at a glance.
+   */
+  /* Ours takes the accent and the weight; theirs stays a quiet counter-line. */
+}
+
+/* ---------- phone: 360-430 ---------- */
+/*
+ * The standard phone. Everything already fits here; this tier is about taking
+ * height back out of the page, because at 375px the homepage measured
+ * 15,665px — a minute and a half of scrolling.
+ */
+@media (max-width: 430.98px) {
+  .pk-faqitem__btn { padding: 18px 18px; min-height: 60px; gap: 14px; }
+  .pk-faqitem__inner > p { padding: 0 18px 20px; }
+}
+
+/* ---------- small phone: <= 359 (iPhone SE) ---------- */
+/*
+ * 320px with a 16px gutter leaves a 288px content box. Every rule here exists
+ * because something measured wider than that: the pack row's name and price,
+ * the step numerals, the badge pair, the sticky bar's three columns.
+ */
+@media (max-width: 359.98px) {
+
+  /*
+   * 288px minus the 20px dot, two 10px gutters and 28px of padding leaves
+   * 220px for the name and the price. At 19px the name alone measured 175px
+   * and the price 55px, so the pair wrapped on every row.
+   */
+  .pk-pack { padding: 14px; column-gap: 10px; }
+  .pk-pack__name,
+  .pk-pack > .pk-pack__amount { font-size: 17px; }
+  .pk-pack > .pk-pack__meta { font-size: 13.5px; }
+  .pk-pack__head { gap: 4px 8px; }
+
+  /* Two-up product cards stay two-up; the copy takes the step down instead. */
+
+  .pk-faqitem__btn { padding: 16px; gap: 12px; }
+  .pk-faqitem__inner > p { padding: 0 16px 18px; }
+
+  .pk-breadcrumb { font-size: 14px; }
+  .pk-breadcrumb > span[aria-hidden="true"] { margin-inline: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-btn,
+  .pk-pack,
+  .pk-gallery__thumb { transition: none; }
+}
+
+/* ---------- announcement + header ---------- */
+/* Metrics match the system header: 24px/80px padding, 130x48 logo, 48px link gap. */
+
+.pk-announce {
+  background: var(--pk-paper);
+  color: var(--pk-green);
+  font-family: var(--pk-font-body);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 9px 20px;
+  /*
+   * The strip now shares the bar's colour, so a hairline is what separates the
+   * two bands. Inset, because a border would add to --pk-header-h and every
+   * clearance rule reads that token.
+   */
+  box-shadow: inset 0 -1px 0 var(--pk-rule);
+}
+
+.pk-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--pk-paper);
+  color: var(--pk-green);
+  box-shadow: inset 0 -1px 0 var(--pk-rule);
+}
+.pk-header__bar {
+  /*
+   * The bar was on its own grid: a 1440px box inside 80px gutters, so its
+   * content resolved to 1280px wide. Every section below it resolves to
+   * --container (1200px) inside --section-x gutters. On a wide screen those two
+   * disagree by 40px a side, which is why the logo sat left of the hero's first
+   * character and the CTA overhung the right edge of the hero panel.
+   *
+   * --container plus its two gutters makes THIS element's content box identical
+   * to .pk-container's at every width: 1200px centred once there is room for
+   * it, and the same --section-x gutters as the sections before there is. The
+   * gutters now step with the breakpoints instead of staying at 80px, so the
+   * bar tracks the page rather than drifting from it.
+   */
+  max-width: calc(var(--container) + var(--section-x) * 2);
+  margin: 0 auto;
+  padding: 24px var(--section-x);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.pk-header__logo {
+  width: 130px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.pk-header__logo img { width: 100%; height: 100%; object-fit: contain; }
+.pk-header__nav { display: flex; align-items: center; gap: 48px; }
+.pk-navlink {
+  position: relative;
+  font-family: var(--pk-font-label);
+  font-size: 18px;
+  line-height: 1.2em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--pk-green);
+  text-decoration: none;
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+.pk-navlink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: var(--pk-green);
+  transition: width 240ms ease;
+}
+.pk-navlink:hover::after,
+.pk-navlink[aria-current="page"]::after { width: 100%; }
+.pk-navlink:focus-visible { outline: 3px solid var(--pickld-lime); outline-offset: 4px; }
+
+/*
+ * `flex: none` is load-bearing. The bar is a flex row, so the button's 44px
+ * was a *basis* the row was free to shrink — at 320px it measured 34px wide,
+ * under the 44px touch minimum, on the one control a phone user needs most.
+ */
+.pk-header__menu {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.pk-header__menu span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--pk-green);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+/* Three bars fold into a cross. transform only, so it stays on the compositor. */
+.pk-header[data-menu-open] .pk-header__menu span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.pk-header[data-menu-open] .pk-header__menu span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.pk-header[data-menu-open] .pk-header__menu span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.pk-header__end { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+/* ---------- mobile navigation drawer ---------- */
+/*
+ * A sheet, not a disclosure.
+ *
+ * This was a short stack of links appended to the header: it pushed the bar
+ * taller (so every --pk-header-h clearance was wrong while it was open), let
+ * the page keep scrolling behind it, and left its links tabbable and
+ * announced while closed. It is now a real overlay — it fills the viewport
+ * under the bar, scrolls internally, is inert when shut, and is dismissed by
+ * Escape, by the scrim and by navigating.
+ *
+ * `visibility` rather than `display`, because `display` cannot be transitioned:
+ * the old sheet appeared instantly and then faded, which reads as a flash.
+ */
+.pk-drawer {
+  position: fixed;
+  top: var(--pk-header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--sp-7);
+  padding: var(--sp-5) max(var(--section-x), env(safe-area-inset-left))
+    calc(var(--sp-6) + env(safe-area-inset-bottom))
+    max(var(--section-x), env(safe-area-inset-right));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  background: var(--pk-paper);
+  color: var(--pk-green);
+
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 220ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 220ms;
+}
+.pk-drawer[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition: opacity 220ms ease, transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+.pk-drawer__nav { display: flex; flex-direction: column; }
+/*
+ * A 56px row with 8px of padding gives the brief's 24-32px of visual spacing
+ * between labels while keeping the target itself well past 48px.
+ */
+.pk-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: 56px;
+  padding: var(--sp-2) 0;
+  font-family: var(--pk-font-label);
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--pk-green);
+  text-decoration: none;
+  border-bottom: 1px solid var(--pk-rule);
+  transition: padding-left 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+.pk-drawer__link:hover { padding-left: 6px; }
+/* A lime dot marks the current page; there is no underline rail in here. */
+.pk-drawer__link[aria-current="page"]::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 100px;
+  background: var(--pk-lime);
+  flex: none;
+}
+.pk-drawer__link:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
+
+.pk-drawer__foot { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2); }
+.pk-drawer__foot .pk-btn { margin-bottom: var(--sp-2); }
+.pk-drawer__contact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--pk-font-body);
+  font-size: 16px;
+  color: var(--pk-muted);
+  text-decoration: none;
+}
+.pk-drawer__contact:hover { color: var(--pk-green); text-decoration: underline; text-underline-offset: 4px; }
+.pk-drawer__contact:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
+
+/*
+ * Scrim. The sheet is opaque enough to cover the page on a phone; this exists
+ * for the tablet sliver and to make the whole surface a tap-to-close target.
+ */
+.pk-drawer__scrim {
+  position: fixed;
+  inset: var(--pk-header-h) 0 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: rgb(18 45 10 / 45%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+.pk-drawer__scrim[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms ease, visibility 0s;
+}
+
+/*
+ * Frosted, but only where the blur is real.
+ *
+ * The sheet was unconditionally 88% opaque with a backdrop-filter on top. Where
+ * the filter is unavailable — older Firefox, a GPU-blocklisted machine, a
+ * browser with it disabled — that is just a see-through panel with the hero
+ * showing through the menu labels. @supports makes the translucency
+ * conditional on the blur that makes it legible; everyone else gets the solid
+ * fill declared above.
+ */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .pk-drawer {
+    background: color-mix(in srgb, var(--pk-paper) 93%, transparent);
+    /*
+     * Prefixed first, standard last. The other order made the minifier treat
+     * the -webkit- declaration as the winning one and emit only that, which
+     * would have shipped the frost to Safari and dropped it in Firefox.
+     */
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+  }
+}
+
+/* Above the drawer breakpoint the sheet is not part of the page at all. */
+@media (min-width: 1024px) {
+  .pk-drawer,
+  .pk-drawer__scrim { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-drawer,
+  .pk-drawer__scrim,
+  .pk-drawer__link,
+  .pk-header__menu span { transition-duration: 1ms; }
+  .pk-drawer { transform: none; }
+}
+
+@media (max-width: 1199.98px) {
+  .pk-header__nav { gap: 18px; }
+  .pk-navlink { font-size: 16px; }
+}
+/*
+ * Six nav links, the logo and the CTA stop fitting at about 1024, so the
+ * drawer takes over for the whole tablet range rather than only for phones.
+ */
+@media (max-width: 1023.98px) {
+  .pk-header__nav { display: none; }
+  .pk-header__menu { display: flex; }
+  .pk-header__cta { padding: 12px 18px; font-size: 16px; min-height: 44px; }
+}
+
+/*
+ * Phones: the bar carries the wordmark and the menu button only.
+ *
+ * Note this reverses the audit's first finding, which was that buying must not
+ * sit behind the menu. The drawer's own "Shop the Shot" is now the only route
+ * to the product on a phone, so it is load-bearing — do not remove it from
+ * .pk-drawer__foot. The tablet range keeps the CTA in the bar, where there is
+ * still room for it beside the menu button.
+ */
+@media (max-width: 767.98px) {
+  .pk-header__cta { display: none; }
+}
+
+/*
+ * The bar at 320.
+ *
+ * This tier used to fight for space: 288px of content had to carry a 130px
+ * wordmark, the sitewide CTA and a 44px menu button — 302px of parts — so the
+ * pill was squeezed and pinned to nowrap. The CTA is no longer in the bar at
+ * this width, so only the wordmark and the announcement still need easing.
+ */
+/*
+ * Phone header: one bar height for every phone.
+ *
+ * The bar was desktop metrics all the way down — 24px of padding around a 48px
+ * wordmark, so 96px of chrome; with the announcement on top the header took
+ * 132px at 375 and 140px on an SE, a quarter of a 568px screen before any
+ * content. The 44px menu button is the real floor, so the bar is built around
+ * it: 10 + 44 + 10 = 64px, the conventional mobile app-bar height, and the
+ * wordmark drops to 36px so it sits inside that rather than setting it.
+ *
+ * This block has to live AFTER the base .pk-header rules above, not with the
+ * other phone rules earlier in the file: a media query adds no specificity, so
+ * an equal-specificity base rule that comes later simply wins.
+ */
+@media (max-width: 767.98px) {
+  .pk-header__bar { padding: 10px var(--section-x); }
+  /*
+   * 44px tall so the wordmark is a full-size tap target, not 36. The bar is
+   * 10 + 44 + 10 either way, so this costs no height; object-fit: contain on
+   * the image letterboxes the wordmark to about 38px inside it.
+   */
+  .pk-header__logo { width: 104px; height: 44px; }
+  .pk-announce { font-size: 13px; padding: 7px 16px; }
+}
+
+@media (max-width: 359.98px) {
+  /* The bar keeps its 64px; only the two-line announcement needs easing. */
+  .pk-header__bar { gap: 8px; }
+  .pk-announce { font-size: 12px; padding: 6px 14px; line-height: 1.25; }
+}
+
+/* The one CTA that must never wrap, at any width. */
+.pk-header__cta { white-space: nowrap; }
+
+/* ---------- footer ---------- */
+/*
+ * Three bands: club panel, a five-column brand + links lockup, then fine print.
+ * The brand column anchors the left edge so the four link columns stop floating
+ * in an otherwise empty 1200px row, which was the fault in the old layout.
+ */
+/* Same lime lead-in the split section heads carry, so the band reads as a set. */
+
+/* UA margins on p/h2 do not collapse inside flex children, so they were adding
+   ~40px on top of every gap this layout already sets. :where() keeps the reset
+   at zero specificity so the rules below still win. */
+/* The presets also carry a 20px paragraph spacing via `p.framer-text:not(
+   :first-child)`; matching that specificity hands spacing back to the gaps. */
+/* The page-wide eyebrow is inked for light bands; on green it needs the cream. */
+
+/* ---- club capture ---- */
+
+/* ---- brand + links ---- */
+/*
+ * The wordmark asset is the mid-green used on light bands; on this one it all
+ * but disappears. brightness(0) flattens it to its alpha and invert lifts that
+ * to the footer's light ink, so one asset serves both surfaces. A browser that
+ * drops the filter still shows a legible green mark.
+ */
+
+/* ---- fine print ---- */
+
+/* ---------- type ---------- */
+/*
+ * The nine `framer-styles-preset-*` classes carry the system's type scale but
+ * each hard-codes a colour. These helpers re-point that colour per surface so
+ * the same preset can sit on a light or a dark band.
+ */
+/* The preset selectors carry (0,3,0) specificity, so these need !important to land. */
+.pk-ink-dark { --framer-text-color: var(--pickld-green) !important; }
+.pk-ink-light { --framer-text-color: var(--pickld-cream) !important; }
+
+/* Tailwind is not loaded on this layout, so .sr-only needs a local equivalent. */
+.pk-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.pk-ink-muted { --framer-text-color: var(--pickld-muted) !important; }
+
+/*
+ * The 80px display is sized for a full-bleed hero. The size now comes from
+ * --fs-display-xl, which steps per tier in pickld-theme.css: the old single
+ * clamp had a 42px floor, so an iPhone SE got the same headline as a 480px
+ * phone and "Stop cramps." measured 296px inside a 280px column.
+ *
+ * Line height opens a little as the size comes down — 1.02 is a display
+ * setting and reads as collision at 32px.
+ */
+.pk-display-xl {
+  font-size: var(--fs-display-xl) !important;
+  line-height: 1.04em !important;
+  letter-spacing: -0.035em !important;
+  font-weight: 800 !important;
+  text-wrap: balance;
+}
+.pk-display {
+  font-size: var(--fs-display) !important;
+  line-height: 1.08em !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 800 !important;
+}
+@media (max-width: 767.98px) {
+  .pk-display-xl { line-height: 1.08em !important; letter-spacing: -0.028em !important; }
+  .pk-display { line-height: 1.14em !important; letter-spacing: -0.02em !important; }
+}
+
+/*
+ * Body and sub-heading sizes on touch widths.
+ *
+ * The presets publish their size as --framer-font-size and .framer-text reads
+ * it, so re-pointing the variable is the supported way in: it keeps the
+ * preset's family, colour, tracking and paragraph spacing intact and changes
+ * only the number. The selectors match the preset's own (0,3,0) exactly and
+ * this file loads after framer.css, so source order decides.
+ *
+ * Body drops 18 -> 16. At 18px in a 288px column a line holds about 31
+ * characters, which is half a readable measure and the reason the copy blocks
+ * read as ragged columns of three-word lines.
+ */
+@media (max-width: 1023.98px) {
+  .framer-G5IST .framer-styles-preset-x5rafm:not(.rich-text-wrapper) {
+    --framer-font-size: var(--fs-body);
+    --framer-line-height: 1.5em;
+    --framer-paragraph-spacing: 14px;
+  }
+}
+@media (max-width: 767.98px) {
+  /* The 20px lead is a pull quote; it needs less of a drop than the body. */
+  .framer-9FW2V .framer-styles-preset-mhsdx8:not(.rich-text-wrapper) {
+    --framer-font-size: 18px;
+  }
+}
+
+/* Card and section sub-headings: 24 on tablet, 22 on phone (was 20 for both). */
+@media (max-width: 1023.98px) {
+  .framer-Dw5A0 .framer-styles-preset-k718cb:not(.rich-text-wrapper) {
+    --framer-font-size: var(--fs-h3);
+  }
+}
+
+/* ---------- skip link ---------- */
+
+.pk-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--pickld-lime);
+  color: var(--pickld-lime-ink);
+  font-family: var(--pk-font-label);
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 0 0 8px;
+}
+.pk-skip:focus { left: 0; }
+
+/* Next/Image is given explicit width/height; let CSS drive the box. */
+
+.pk-gallery__slide img,
+.pk-gallery__thumb img { width: 100%; height: 100%; }
+
+/* ---------- touch targets ---------- */
+/*
+ * WCAG 2.2 asks for 24x24 minimum; the design system's link rows were coming out
+ * at 19-26px. Padding lifts them without changing the visual rhythm.
+ */
+.pk-navlink { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 1023.98px) {
+  /*
+   * Thumb-sized on touch screens. Every one of these measured under 44px on a
+   * phone: the gallery dots at 28, the breadcrumb links at 24, the free
+   * delivery nudge at 24, the NFSU proof pill at 39.
+   */
+  .pk-drawer__link { min-height: 56px; }
+
+  .pk-gallery__dots { gap: 0; }
+  .pk-gallery__dot { width: 44px; height: 44px; }
+  .pk-gallery__dot::before { width: 9px; height: 9px; }
+  .pk-gallery__dot[aria-current="true"]::before { width: 22px; }
+
+  .pk-breadcrumb { line-height: 44px; }
+  .pk-breadcrumb a { padding-block: 13px; }
+  .pk-pdp__buy p a { min-height: 40px; }
+
+  /*
+   * A 44px row and a 12px gap give a 56px pitch, which reads as a list with
+   * something missing between the items. The target stays 44; the gap goes.
+   */
+}
+
+/* The PDP title sits in a narrower column than a section heading, so it needs its
+   own step on the scale rather than the full 48px display size. */
+.pk-pdp__buy h1 {
+  font-size: clamp(30px, 3.2vw, 44px) !important;
+  line-height: 1.1em !important;
+  text-wrap: balance;
+}
+.pk-display { text-wrap: balance; }
+
+/* ================================================================
+   Motion chrome
+   ================================================================ */
+
+/* Brand curtain on first view of the session. */
+.pk-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--pickld-green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  will-change: transform;
+}
+.pk-loader__mark {
+  font-family: var(--pk-font-display);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: clamp(38px, 8vw, 76px);
+  line-height: 1;
+  color: var(--pickld-cream);
+  opacity: 0;
+  transform: translateY(14px);
+  /* the wordmark's descender would otherwise cross the rule below it */
+  padding-bottom: 0.16em;
+}
+.pk-loader__rule {
+  width: min(240px, 44vw);
+  height: 2px;
+  background: rgb(228 242 201 / 18%);
+  overflow: hidden;
+  border-radius: 2px;
+}
+.pk-loader__rule i {
+  display: block;
+  height: 100%;
+  background: var(--pickld-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+/* With motion off the curtain must never cover the page. */
+html[data-motion="off"] .pk-loader { display: none; }
+
+/* Scroll progress rule. */
+.pk-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  pointer-events: none;
+}
+.pk-progress i {
+  display: block;
+  height: 100%;
+  background: var(--pickld-lime);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+html[data-motion="off"] .pk-progress { display: none; }
+
+/* Elements animated in by GSAP start hidden, but only when motion is on and
+   JS has marked the document — otherwise they render at rest. */
+
+/* ---------- header states ---------- */
+
+.pk-header {
+  transition: box-shadow 300ms ease, background-color 300ms ease;
+}
+.pk-header[data-condensed="true"] {
+  /* Lifts from the page ground to the raised-panel white, then casts. */
+  background: var(--pk-surface);
+  box-shadow: inset 0 -1px 0 var(--pk-rule), 0 10px 30px rgb(18 45 10 / 12%);
+}
+.pk-header[data-condensed="true"] .pk-announce {
+  margin-top: -40px;
+  opacity: 0;
+}
+.pk-announce {
+  transition: margin-top 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-announce, .pk-header { transition: none; }
+}
+
+/* ---------- comparison fill ---------- */
+/* The highlight column fills as the table scrolls through the viewport. */
+/*
+ * The fill is a column effect and there is no column on a phone — the table is
+ * a stack of cards, so the gradient drew a green block that stopped partway
+ * across each row for no reason a reader could see. The accent rule down the
+ * left edge carries the same "this one is ours" signal in the stacked layout.
+ *
+ * This has to sit AFTER the rule above rather than inside the phone block:
+ * both selectors are (0,1,1) plus a pseudo-class, so source order decides and
+ * the phone block appears earlier in the file.
+ */
+
+/* ---------- FAQ accordion ---------- */
+
+.pk-faqitem {
+  background: var(--pickld-panel);
+  border: 1px solid var(--pickld-rule);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+.pk-faqitem[data-open="true"] {
+  border-color: var(--pickld-green);
+  background: #fff;
+}
+.pk-faqitem__h { margin: 0; }
+.pk-faqitem__btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 22px 24px;
+  min-height: 64px;
+  cursor: pointer;
+  --framer-text-alignment: left;
+}
+.pk-faqitem__btn:focus-visible { outline: 3px solid var(--pickld-lime); outline-offset: -3px; }
+.pk-faqitem__icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--pickld-rule);
+  color: var(--pickld-green);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, color 220ms ease;
+}
+.pk-faqitem[data-open="true"] .pk-faqitem__icon {
+  transform: rotate(135deg);
+  background: var(--pickld-lime);
+  border-color: var(--pickld-lime);
+  color: var(--pickld-lime-ink);
+}
+/* 0fr → 1fr animates to intrinsic height with no JS measuring */
+.pk-faqitem__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pk-faqitem__panel[hidden] { display: grid; }
+.pk-faqitem[data-open="true"] .pk-faqitem__panel { grid-template-rows: 1fr; }
+.pk-faqitem__inner { overflow: hidden; }
+.pk-faqitem__inner > p {
+  padding: 0 24px 24px;
+  max-width: 68ch;
+  --framer-text-alignment: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-faqitem__panel, .pk-faqitem__icon { transition: none; }
+}
+
+/* ---------- interaction polish ---------- */
+
+.pk-btn--primary {
+  transition: background-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+}
+.pk-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(143 212 76 / 34%);
+}
+.pk-btn--primary:active { transform: translateY(0); }
+.pk-btn svg { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.pk-btn:hover svg { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+   .pk-btn--primary, .pk-btn svg { transition: none; }
+   .pk-btn--primary:hover { transform: none; }
+}
+
+/* ---------- cross-column rhythm ---------- */
+/*
+ * Grid children stretch to equal height, but their inner content did not line up
+ * when one card's title or quote ran to an extra line. These rules pin the
+ * repeating parts to the same baseline across a row.
+ */
+
+/*
+ * Athlete quotes run to one or two lines. The reserve goes on the paragraph, not
+ * the blockquote — the blockquote inherits the system's 12px base, so an `em`
+ * there resolves to the wrong number.
+ */
+.pk-athlete blockquote > p { min-height: 2.8em; }
+
+/*
+ * Card bodies.
+ *
+ * Article titles run to one, two or three lines, so neither a min-height floor
+ * nor an auto margin lines the meta row up. A three-row grid does: the title
+ * takes the flexible row and the date is pinned to the bottom edge, and because
+ * grid children stretch to equal height the dates land on one line across a row.
+ */
+
+/* Step cards: reserve two title lines so the body copy starts on one line. */
+
+/* Step cards: copy tops align because the icon and number rows are fixed height. */
+
+@media (max-width: 767.98px) {
+  /* Single column on phones, so the reserved space is just dead air. */
+  .pk-athlete blockquote > p { min-height: 0; }
+}

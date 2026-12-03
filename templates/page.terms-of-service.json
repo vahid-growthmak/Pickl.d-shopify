@@ -1,0 +1,188 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "heading": "Terms of Service",
+        "intro": "This website is run by Vishaal Natural Food Products LLP, the company behind Pickl.d. In these terms, we, us and our mean Vishaal Natural Food Products LLP and Pickl.d.",
+        "tone": "panel"
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "heading": "1. Online store terms",
+            "text": "<p>You must be of legal age where you live, or have given consent for a minor in your care to use this site.</p><p>You may not use our products for anything unlawful or unauthorised. You must not send worms, viruses or any harmful code.</p><p>If you break any of these terms, your use of our services will end right away.</p>"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "heading": "2. General conditions",
+            "text": "<p>We may refuse service to anyone, for any reason, at any time.</p><p>Your content, apart from card details, may travel across networks without encryption.</p><p>You may not copy, sell, resell or use any part of our service without our written permission.</p>"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "heading": "3. Accuracy of information",
+            "text": "<p>Information on this site may not always be accurate, complete or up to date, and we are not responsible for that. It is for general information only and should not be the only thing you rely on to make decisions. We may update it, but we do not have to.</p>"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "heading": "4. Changes to the service and prices",
+            "text": "<p>Prices may change without notice. We may change or stop the service at any time without notice. We are not liable to you or anyone else for any change, pause or end of the service.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "heading": "5. Products",
+            "text": "<p>Some products may be sold only online and in limited quantities. Returns follow our <a href=\"/pages/returns-exchanges\">Returns and Exchanges policy</a>.</p><p>We show colours and images as accurately as we can, but your screen may show them differently.</p><p>We may limit sales by person, region or quantity, and may stop selling any product at any time.</p><p>We do not promise that a product will meet your expectations, or that every error in the service will be corrected.</p><p>Pickl.d is a food product, not a medicine. If you have high blood pressure, speak to your doctor before drinking it.</p>"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "heading": "6. Billing and account information",
+            "text": "<p>We may refuse or limit any order. If we change or cancel an order, we may contact you using the details you gave. Please keep your account and purchase details correct and up to date.</p>"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "heading": "7. Optional tools",
+            "text": "<p>We may give you access to tools from other companies that we do not control. You use them entirely at your own risk. Any new tools we add are also covered by these terms.</p>"
+          }
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "heading": "8. Links to other websites",
+            "text": "<p>Our site may include content or services from other companies. We do not review them and are not responsible for any loss that comes from their products or services. Please read their policies before you buy from them.</p>"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "heading": "9. Your comments and submissions",
+            "text": "<p>If you send us comments or ideas, we may edit, copy, publish and use them in any form at any time. We do not keep them private, do not pay for them and do not have to reply. Your comments must not break anyone's rights, be abusive or unlawful, or contain viruses or harmful code.</p>"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "heading": "10. Personal information",
+            "text": "<p>Personal information you share through our store is handled under our <a href=\"/pages/privacy-policy\">Privacy Policy</a>.</p>"
+          }
+        },
+        "section_11": {
+          "type": "section",
+          "settings": {
+            "heading": "11. Errors and omissions",
+            "text": "<p>Our site may contain errors in prices, descriptions, offers, delivery charges or stock. We may correct them at any time without notice, even after you have placed an order.</p>"
+          }
+        },
+        "section_12": {
+          "type": "section",
+          "settings": {
+            "heading": "12. Prohibited uses",
+            "text": "<p>You must not use our site to break any law or rule, to infringe anyone's intellectual property, to harass, abuse, insult, defame or discriminate against anyone, to give false or misleading information, to upload viruses or harmful code, to collect other people's personal information, for any obscene or immoral purpose, or to get around our security.</p><p>We may end your access if you break these rules.</p>"
+          }
+        },
+        "section_13": {
+          "type": "section",
+          "settings": {
+            "heading": "13. Warranties and liability",
+            "text": "<p>We do not promise that our service will always be available, on time or free of errors. You use the service at your own risk. Our products and service are provided as is and as available, without warranties. We are not liable for any direct or indirect damage, loss or claim that comes from using our website or products.</p>"
+          }
+        },
+        "section_14": {
+          "type": "section",
+          "settings": {
+            "heading": "14. Indemnity",
+            "text": "<p>You agree to protect us, our employees, officers, partners, affiliates and suppliers from any claim that comes from you breaking these terms, the law or someone else's rights.</p>"
+          }
+        },
+        "section_15": {
+          "type": "section",
+          "settings": {
+            "heading": "15. Severability",
+            "text": "<p>If any part of these terms is found unlawful or cannot be enforced, that part is removed and the rest still applies.</p>"
+          }
+        },
+        "section_16": {
+          "type": "section",
+          "settings": {
+            "heading": "16. Termination",
+            "text": "<p>These terms apply until you or we end them. You can end them by no longer using our site. We may end your access without notice if you break these terms.</p>"
+          }
+        },
+        "section_17": {
+          "type": "section",
+          "settings": {
+            "heading": "17. Entire agreement",
+            "text": "<p>These terms and our other policies are the full agreement between you and us. They replace any earlier agreement.</p>"
+          }
+        },
+        "section_18": {
+          "type": "section",
+          "settings": {
+            "heading": "18. Governing law",
+            "text": "<p>These terms are governed by the laws of India.</p>"
+          }
+        },
+        "section_19": {
+          "type": "section",
+          "settings": {
+            "heading": "19. Changes to these terms",
+            "text": "<p>We may update these terms at any time. If you keep using our website after a change, you accept it.</p>"
+          }
+        },
+        "section_20": {
+          "type": "section",
+          "settings": {
+            "heading": "20. Contact",
+            "text": "<p>Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or write to Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020, India.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5",
+        "section_6",
+        "section_7",
+        "section_8",
+        "section_9",
+        "section_10",
+        "section_11",
+        "section_12",
+        "section_13",
+        "section_14",
+        "section_15",
+        "section_16",
+        "section_17",
+        "section_18",
+        "section_19",
+        "section_20"
+      ],
+      "settings": {
+        "toc_title": "On this page",
+        "intro": "<p>When you visit our site or buy from us, you agree to these terms. They apply to everyone who uses the site, including people who browse, buy, sell or add content.</p><p>New features or tools added to the store are also covered by these terms. We may update these terms by posting changes on this page. If you keep using the site after a change, you accept it.</p><p>Our store is hosted on Shopify.</p>",
+        "numbered": true
+      }
+    }
+  },
+  "order": [
+    "header",
+    "policy"
+  ]
+}

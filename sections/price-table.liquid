@@ -1,0 +1,139 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container pk-container--narrow">
+    {%- liquid
+      assign product_for_table = s.product | default: settings.main_product
+      assign plan_on = false
+      if settings.subscription_live and product_for_table.selling_plan_groups.size > 0
+        assign plan_on = true
+      endif
+    -%}
+    {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+    <div class="pk-lrn-table">
+      <div class="pk-ctable">
+        <div class="pk-ctable__scroll" tabindex="0" role="region" aria-label="{{ s.caption | escape }}">
+          <table>
+            <caption class="pk-sr-only">{{ s.caption | escape }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ s.col_pack | escape }}</th>
+                <th scope="col">{{ s.col_once | escape }}</th>
+                <th scope="col" class="is-us">{{ s.col_subscribe | escape }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for variant in product_for_table.variants -%}
+                {%- liquid
+                  capture shots
+                    render 'pk-shots', variant: variant
+                  endcapture
+                  assign shots = shots | strip | plus: 0
+                  assign allocation = nil
+                  if plan_on
+                    assign allocation = variant.selling_plan_allocations.first
+                  endif
+                -%}
+                <tr>
+                  <th scope="row">
+                    {%- if shots > 0 -%}{{ 'products.pack.title' | t: count: shots }}{%- else -%}{{ variant.title | escape }}{%- endif -%}
+                  </th>
+                  <td>{% render 'pk-money', cents: variant.price %}</td>
+                  {%- if allocation and allocation.price < variant.price -%}
+                    <td class="is-us">{% render 'pk-money', cents: allocation.price %}</td>
+                  {%- else -%}
+                    <td class="is-us is-empty">–</td>
+                  {%- endif -%}
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        {%- if s.note != blank -%}<p class="pk-ctable__note">{{ s.note | escape }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Subscription prices",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "The main product from theme settings is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Table caption (read by screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "col_pack",
+      "label": "Column 1",
+      "default": "Pack"
+    },
+    {
+      "type": "text",
+      "id": "col_once",
+      "label": "Column 2",
+      "default": "One time"
+    },
+    {
+      "type": "text",
+      "id": "col_subscribe",
+      "label": "Column 3",
+      "default": "Subscription"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note under the table"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Subscription prices"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,147 @@
+{%- assign s = section.settings -%}
+{%- capture whatsapp_url -%}{% render 'pk-whatsapp-url' %}{%- endcapture -%}
+<footer class="pk-foot">
+  <div class="pk-foot__inner">
+    <div class="pk-foot__top">
+      <div class="pk-foot__brand">
+        <a href="{{ routes.root_url }}" class="pk-foot__logo" aria-label="{{ 'header.home' | t: brand: settings.brand_name }}">
+          {%- if settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 520 | image_tag: width: 144, height: 54, alt: settings.brand_name, loading: 'lazy', widths: '144,288,432', sizes: '144px' }}
+          {%- else -%}
+            <img src="{{ 'pickld-logo.webp' | asset_url }}" alt="{{ settings.brand_name | escape }}" width="144" height="54" loading="lazy">
+          {%- endif -%}
+        </a>
+        <p class="pk-foot__sentence">{{ settings.brand_sentence | escape }}</p>
+
+        {%- form 'customer', class: 'pk-foot__form', id: 'footer-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label for="pk-news-email" class="pk-foot__label">{{ s.newsletter_label | escape }}</label>
+          {%- if form.posted_successfully? -%}
+            <p class="pk-foot__status" role="status">{{ 'newsletter.success' | t }}</p>
+          {%- else -%}
+            <div class="pk-foot__row">
+              <input
+                id="pk-news-email"
+                name="contact[email]"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="{{ 'newsletter.placeholder' | t }}"
+                class="pk-foot__input"
+              >
+              <button type="submit" class="pk-btn pk-btn--primary pk-foot__submit">{{ s.newsletter_button | escape }}</button>
+            </div>
+            {%- if form.errors -%}
+              <p class="pk-foot__status" role="alert">{{ form.errors.messages.email | default: form.errors.messages.form }}</p>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if s.whatsapp_opt_in != blank and settings.whatsapp_number != blank -%}
+            <a class="pk-foot__wa" href="{{ whatsapp_url }}" target="_blank" rel="noreferrer noopener">
+              {{- s.whatsapp_opt_in | escape -}}
+              {%- render 'pk-icon', name: 'arrow-right', size: 14 -%}
+            </a>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- assign menu = block.settings.menu -%}
+        <nav class="pk-foot__col" aria-labelledby="foot-{{ block.id }}" {{ block.shopify_attributes }}>
+          <h2 id="foot-{{ block.id }}">{{ block.settings.heading | escape }}</h2>
+          <ul>
+            {%- if menu.links.size > 0 -%}
+              {%- for link in menu.links -%}
+                <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              {%- endfor -%}
+            {%- else -%}
+              {% render 'menu-fallback', links: block.settings.menu_fallback, list: true %}
+            {%- endif -%}
+          </ul>
+        </nav>
+      {%- endfor -%}
+    </div>
+
+    <div class="pk-foot__bottom">
+      <p class="pk-foot__legal">© {{ 'now' | date: '%Y' }} {{ s.legal_line | escape }}{% if s.fssai != blank %} FSSAI licence number {{ s.fssai | escape }}.{% endif %}</p>
+      <p class="pk-foot__contact">
+        <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>. <a href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a>
+      </p>
+    </div>
+    <ul class="pk-foot__social">
+      {%- if settings.instagram_url != blank -%}
+        <li><a href="{{ settings.instagram_url }}" target="_blank" rel="noreferrer noopener" aria-label="{{ settings.brand_name | escape }} on Instagram">{% render 'pk-icon', name: 'instagram', size: 18 %}</a></li>
+      {%- endif -%}
+      {%- if settings.facebook_url != blank -%}
+        <li><a href="{{ settings.facebook_url }}" target="_blank" rel="noreferrer noopener" aria-label="{{ settings.brand_name | escape }} on Facebook">{% render 'pk-icon', name: 'facebook', size: 18 %}</a></li>
+      {%- endif -%}
+    </ul>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "newsletter_label",
+      "label": "Newsletter label",
+      "default": "Get training tips and restock reminders"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button",
+      "label": "Newsletter button",
+      "default": "Sign up"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_opt_in",
+      "label": "WhatsApp link",
+      "default": "Or get them on WhatsApp"
+    },
+    {
+      "type": "textarea",
+      "id": "legal_line",
+      "label": "Legal line",
+      "info": "Printed after © and the year."
+    },
+    {
+      "type": "text",
+      "id": "fssai",
+      "label": "FSSAI licence number",
+      "info": "Printed after the legal line when set."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        },
+        {
+          "type": "textarea",
+          "id": "menu_fallback",
+          "label": "Links used when the menu is empty",
+          "info": "One per line: Label | /link"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

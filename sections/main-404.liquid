@@ -1,0 +1,53 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-404">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-head">
+      <p class="pk-eyebrow">404</p>
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark">{{ s.heading | newline_to_br }}</h1>
+      <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ s.text | escape }}</p>
+      <div class="pk-404__actions">
+        {%- if s.button_label != blank -%}<a href="{{ s.button_link }}" class="pk-btn pk-btn--primary">{{ s.button_label | escape }}</a>{%- endif -%}
+        {%- if s.second_label != blank -%}<a href="{{ s.second_link }}" class="pk-btn pk-btn--ghost">{{ s.second_label | escape }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page not found",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "That page has\ngone flat"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "second_label",
+      "label": "Second button label"
+    },
+    {
+      "type": "url",
+      "id": "second_link",
+      "label": "Second button link"
+    }
+  ]
+}
+{% endschema %}

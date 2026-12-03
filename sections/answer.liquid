@@ -1,0 +1,289 @@
+{%- liquid
+  assign s = section.settings
+  assign steps = section.blocks | where: 'type', 'step'
+  assign facts = section.blocks | where: 'type', 'fact'
+-%}
+<section class="pk-section pk-section--{{ s.tone }}" aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-answer">
+      <div class="pk-answer__main">
+        {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+        <p class="framer-text framer-styles-preset-x5rafm pk-ink-dark pk-answer__lead{% if s.style == 'kits' %} pk-kits-answer{% endif %}">{{ s.answer | escape }}</p>
+        {%- if steps.size > 0 -%}
+          <ul class="pk-kcards pk-kcards--3">
+            {%- for block in steps -%}
+              <li class="pk-kcard" {{ block.shopify_attributes }}>
+                <span class="pk-kcard__n">{{ block.settings.number | escape }}</span>
+                <h3 class="pk-kcard__title">{{ block.settings.title | escape }}</h3>
+                <p class="pk-kcard__text">{{ block.settings.text | escape }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if s.note_text != blank -%}{% render 'pk-note', title: s.note_title, text: s.note_text %}{%- endif -%}
+        {%- if s.link_label != blank -%}<p>{% render 'pk-textlink', href: s.link, label: s.link_label %}</p>{%- endif -%}
+      </div>
+      {%- if s.style == 'kits' -%}
+        <ul class="pk-kits-facts">
+          {%- for block in facts -%}
+            <li {{ block.shopify_attributes }}>
+              <span class="pk-kits-facts__icon">{% render 'pk-icon', name: block.settings.icon, size: 20 %}</span>
+              <span>{{ block.settings.value | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- elsif facts.size > 0 -%}
+        <aside class="pk-facts2" aria-labelledby="facts-{{ section.id }}">
+          <h3 class="pk-eyebrow pk-facts2__title" id="facts-{{ section.id }}">{{ s.fact_title | escape }}</h3>
+          <dl>
+            {%- for block in facts -%}
+              <div {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.term | escape }}</dt>
+                <dd>{{ block.settings.value | escape }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        </aside>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Short answer and facts",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "answer",
+      "label": "Answer"
+    },
+    {
+      "type": "text",
+      "id": "note_title",
+      "label": "Note title"
+    },
+    {
+      "type": "textarea",
+      "id": "note_text",
+      "label": "Note"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "fact_title",
+      "label": "Facts title"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Cards and a fact table"
+        },
+        {
+          "value": "kits",
+          "label": "Answer and icon facts"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Step"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "run",
+              "label": "run"
+            },
+            {
+              "value": "heart",
+              "label": "heart"
+            },
+            {
+              "value": "bag",
+              "label": "bag"
+            },
+            {
+              "value": "sunrise",
+              "label": "sunrise"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "bottle",
+              "label": "bottle"
+            },
+            {
+              "value": "shield",
+              "label": "shield"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "nosugar",
+              "label": "nosugar"
+            },
+            {
+              "value": "nocaffeine",
+              "label": "nocaffeine"
+            },
+            {
+              "value": "card",
+              "label": "card"
+            },
+            {
+              "value": "lock",
+              "label": "lock"
+            },
+            {
+              "value": "refresh",
+              "label": "refresh"
+            },
+            {
+              "value": "user",
+              "label": "user"
+            },
+            {
+              "value": "mail",
+              "label": "mail"
+            },
+            {
+              "value": "phone",
+              "label": "phone"
+            },
+            {
+              "value": "pin",
+              "label": "pin"
+            },
+            {
+              "value": "whatsapp",
+              "label": "whatsapp"
+            },
+            {
+              "value": "drop",
+              "label": "drop"
+            },
+            {
+              "value": "head",
+              "label": "head"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "calf",
+              "label": "calf"
+            },
+            {
+              "value": "whistle",
+              "label": "whistle"
+            },
+            {
+              "value": "bolt",
+              "label": "bolt"
+            }
+          ],
+          "default": "package"
+        },
+        {
+          "type": "text",
+          "id": "term",
+          "label": "Term"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "Value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Short answer and facts"
+    }
+  ]
+}
+{% endschema %}

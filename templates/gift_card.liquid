@@ -1,0 +1,65 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-motion="off">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    {%- assign value = gift_card.initial_value | money -%}
+    <title>{{ 'gift_card.title' | t: value: value }}</title>
+    <link rel="icon" type="image/png" href="{{ 'favicon.png' | asset_url }}">
+    {{ 'pickld-fonts.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-type.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-tokens.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-kit.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-pages.css' | asset_url | stylesheet_tag }}
+    {{ 'pickld-shopify.css' | asset_url | stylesheet_tag }}
+    {% render 'design-tokens' %}
+    {{ content_for_header }}
+  </head>
+  <body class="template-gift-card">
+    <div class="framer-wqc7b framer-L7e8I framer-Dw5A0 framer-9FW2V framer-pquQr framer-kNePm framer-DgdCZ framer-G5IST framer-03g8h">
+      <main id="content">
+        <section class="pk-section pk-password">
+          <div class="pk-container pk-container--narrow">
+            <div class="pk-kit-head pk-kit-head--center">
+              <img src="{{ 'pickld-logo.webp' | asset_url }}" alt="{{ settings.brand_name | escape }}" width="195" height="72">
+              <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-kit-title">
+                {{- 'gift_card.title' | t: value: value -}}
+              </h1>
+              <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">
+                {%- if gift_card.enabled == false -%}
+                  {{ 'gift_card.disabled' | t }}
+                {%- elsif gift_card.expired -%}
+                  {{ 'gift_card.expired' | t }}
+                {%- else -%}
+                  {%- assign balance = gift_card.balance | money -%}
+                  {{ 'gift_card.remaining' | t: balance: balance }}
+                  {%- if gift_card.expires_on -%}
+                    {%- assign expires = gift_card.expires_on | date: '%d %B %Y' -%}
+                    <br>{{ 'gift_card.expires' | t: date: expires }}
+                  {%- endif -%}
+                {%- endif -%}
+              </p>
+              <div id="gift-card-qr" data-text="{{ gift_card.qr_identifier }}"></div>
+              <p class="pk-eyebrow">{{ 'gift_card.code' | t }}</p>
+              <p class="framer-text framer-styles-preset-x5rafm pk-ink-dark"><strong>{{ gift_card.code | format_code }}</strong></p>
+              {%- if gift_card.pass_url -%}
+                <a href="{{ gift_card.pass_url }}" class="pk-btn pk-btn--ghost">Apple Wallet</a>
+              {%- endif -%}
+              <a href="{{ shop.url }}" class="pk-btn pk-btn--primary">{{ 'gift_card.shop' | t }}</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('gift-card-qr');
+        if (el && window.QRCode) new window.QRCode(el, { text: el.dataset.text, width: 160, height: 160, imageAltText: '' });
+      });
+    </script>
+  </body>
+</html>

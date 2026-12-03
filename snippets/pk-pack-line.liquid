@@ -1,0 +1,62 @@
+{%- doc -%}
+  The small line on a pack card, worked out from live prices, e.g.
+  "About ₹39 a shot. Save ₹301. Four boxes of 7".
+  @param {variant} variant - Pack variant
+  @param {number} shots - Shots in the pack
+  @param {string} [mode] - "card" (default), "per_shot" or "sticky"
+{%- enddoc -%}
+{%- liquid
+  assign mode = mode | default: 'card'
+  assign line = ''
+  assign threshold = settings.free_delivery_threshold | times: 100
+
+  if shots > 0
+    assign whole = shots | times: 100
+    assign rest = variant.price | modulo: whole
+    assign each_cents = variant.price | times: 1.0 | divided_by: whole | round | times: 100
+    capture each_money
+      render 'pk-money', cents: each_cents
+    endcapture
+    assign each_money = each_money | strip
+    if rest == 0
+      assign line = 'products.pack.per_shot' | t: price: each_money
+    else
+      assign line = 'products.pack.about_per_shot' | t: price: each_money
+    endif
+
+    if mode == 'sticky' and variant.price >= threshold
+      assign free = 'products.pack.free_delivery' | t
+      assign line = line | append: '. ' | append: free
+    endif
+
+    if mode == 'card'
+      if variant.price < threshold
+        assign short = threshold | minus: variant.price
+        capture short_money
+          render 'pk-money', cents: short
+        endcapture
+        assign short_money = short_money | strip
+        assign away = 'products.pack.away_from_free_delivery' | t: price: short_money
+        assign line = line | append: '. ' | append: away
+      endif
+      if variant.compare_at_price > variant.price
+        assign saved = variant.compare_at_price | minus: variant.price
+        capture saved_money
+          render 'pk-money', cents: saved
+        endcapture
+        assign saved_money = saved_money | strip
+        assign save_line = 'products.pack.save' | t: price: saved_money
+        assign line = line | append: '. ' | append: save_line
+      endif
+      assign note = variant.metafields.custom.pack_note.value
+      if note == blank and shots == 28
+        assign note = settings.pack_28_note
+      endif
+      if note != blank
+        assign line = line | append: '. ' | append: note
+      endif
+    endif
+  endif
+
+  echo line
+-%}

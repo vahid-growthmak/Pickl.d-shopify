@@ -1,0 +1,10 @@
+{%- doc -%}
+  Pill button that is a link.
+  @param {string} href - Link target
+  @param {string} label - Button text
+  @param {string} [variant] - "primary" (default) or "ghost"
+{%- enddoc -%}
+<a class="pk-btn pk-btn--{{ variant | default: 'primary' }}" href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noreferrer noopener"{% endif %}>
+  {{- label | escape -}}
+  {%- render 'pk-icon', name: 'arrow-right', size: 18 -%}
+</a>

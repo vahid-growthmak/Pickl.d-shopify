@@ -1,0 +1,69 @@
+{%- assign threshold = settings.free_delivery_threshold | times: 100 -%}
+<button type="button" class="pk-cart__scrim" data-open="false" tabindex="-1" aria-hidden="true" data-cart-close></button>
+<aside class="pk-cart" data-open="false" aria-label="{{ 'cart.drawer' | t }}" inert>
+  <div class="pk-cart__head">
+    <p class="pk-cart__title">{{ 'cart.title' | t }}</p>
+    <button type="button" class="pk-cart__close" aria-label="{{ 'cart.close' | t }}" data-cart-close>
+      {%- render 'pk-icon', name: 'close', size: 20 -%}
+    </button>
+  </div>
+
+  <div class="pk-cart__body" data-cart-body data-cart-count="{{ cart.item_count }}">
+    <p class="pk-cart__error" role="alert" data-cart-error hidden></p>
+    {%- if cart.item_count == 0 -%}
+      <p class="pk-cart__empty">{{ 'cart.empty' | t }}</p>
+    {%- else -%}
+      <ul class="pk-cart__lines">
+        {%- for item in cart.items -%}
+          {%- capture name -%}{% render 'pk-line-title', item: item %}{%- endcapture -%}
+          {%- assign minus = item.quantity | minus: 1 -%}
+          {%- assign plus = item.quantity | plus: 1 -%}
+          <li class="pk-cart__line">
+            <span class="pk-cart__name">
+              {{- name -}}
+              <small>{% render 'pk-line-meta', item: item %}</small>
+            </span>
+            <span class="pk-cart__qty" role="group" aria-label="{{ 'cart.quantity' | t: title: name }}">
+              <button type="button" aria-label="{{ 'cart.decrease' | t }}" data-cart-qty="{{ minus }}" data-line="{{ forloop.index }}">
+                {%- render 'pk-icon', name: 'minus', size: 16 -%}
+              </button>
+              <span aria-live="polite">{{ item.quantity }}</span>
+              <button type="button" aria-label="{{ 'cart.increase' | t }}" data-cart-qty="{{ plus }}" data-line="{{ forloop.index }}">
+                {%- render 'pk-icon', name: 'plus', size: 16 -%}
+              </button>
+            </span>
+            <span class="pk-cart__price">{% render 'pk-money', cents: item.final_line_price %}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <form class="pk-cart__foot" action="{{ routes.cart_url }}" method="post">
+      <p class="pk-cart__total">
+        <span>{{ 'cart.subtotal' | t }}</span>
+        <strong>{% render 'pk-money', cents: cart.total_price %}</strong>
+      </p>
+      <p class="pk-cart__note">
+        {%- if cart.total_price == 0 -%}
+          {{ settings.delivery_line | escape }}
+        {%- elsif cart.total_price < threshold -%}
+          {%- assign short = threshold | minus: cart.total_price -%}
+          {%- capture short_money -%}{% render 'pk-money', cents: short %}{%- endcapture -%}
+          {{ 'cart.away' | t: price: short_money }}
+        {%- else -%}
+          {{ 'cart.free' | t }}
+        {%- endif -%}
+      </p>
+      <button type="submit" name="checkout" class="pk-btn pk-btn--primary pk-btn--block" {% if cart.item_count == 0 %}disabled{% endif %}>
+        {{- 'cart.checkout' | t -}}
+      </button>
+    </form>
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

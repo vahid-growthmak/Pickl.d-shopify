@@ -1,0 +1,170 @@
+{%- doc -%}
+  Shared buy box: purchase type switch, pack cards as a radio group, price per
+  shot on every card. One component wherever a pack can be bought, so price and
+  offer always match. theme.js keeps every buy box and the sticky bar in step.
+
+  The subscription switch shows only when the product has a selling plan (a
+  subscription app is installed) and subscriptions are on in theme settings.
+
+  @param {product} [buybox_product] - Product to sell; the theme's main product by default
+  @param {string} id - Unique id for the form
+  @param {string} [preset_pack] - Shots pre selected on this page: "7", "14", "28" or "default"
+  @param {string} [preset_mode] - "subscribe" turns the subscription on
+  @param {string} [badge_7] - Badge on the pack of 7, for this page only
+  @param {string} [badge_14] - Badge on the pack of 14, for this page only
+  @param {string} [badge_28] - Badge on the pack of 28, for this page only
+{%- enddoc -%}
+{%- liquid
+  assign buy_product = buybox_product | default: settings.main_product
+
+  assign plan = nil
+  if settings.subscription_live and buy_product.selling_plan_groups.size > 0
+    assign plan = buy_product.selling_plan_groups.first.selling_plans.first
+  endif
+
+  assign wanted = settings.default_pack | plus: 0
+  if preset_pack != blank and preset_pack != 'default'
+    assign wanted = preset_pack | plus: 0
+  endif
+  assign current = nil
+  if buy_product.selected_variant
+    assign current = buy_product.selected_variant
+  else
+    for variant in buy_product.variants
+      capture shots
+        render 'pk-shots', variant: variant
+      endcapture
+      assign shots = shots | strip | plus: 0
+      if shots == wanted and variant.available
+        assign current = variant
+        break
+      endif
+    endfor
+  endif
+  if current == nil
+    assign current = buy_product.selected_or_first_available_variant
+  endif
+  capture current_shots
+    render 'pk-shots', variant: current
+  endcapture
+  assign current_shots = current_shots | strip | plus: 0
+  capture current_price
+    render 'pk-money', cents: current.price
+  endcapture
+  assign current_price = current_price | strip
+  assign mode = 'once'
+  if preset_mode == 'subscribe' and plan
+    assign mode = 'subscribe'
+  endif
+-%}
+{%- if buy_product == blank -%}
+  <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ 'products.not_set' | t }}</p>
+{%- else -%}
+  {%- form 'product', buy_product, id: id, class: 'pk-bb', data-pk-buybox: buy_product.id -%}
+    <input type="hidden" name="id" value="{{ current.id }}" data-pk-variant>
+    <input type="hidden" name="selling_plan" value="{% if mode == 'subscribe' %}{{ plan.id }}{% endif %}" data-pk-plan data-pk-plan-id="{{ plan.id }}">
+
+    {%- if plan -%}
+      <div class="pk-bb__switch" role="radiogroup" aria-label="{{ 'products.purchase_type' | t }}" data-pk-mode-group data-pk-preset-mode="{{ preset_mode }}">
+        <button type="button" role="radio" aria-checked="{% if mode == 'once' %}true{% else %}false{% endif %}" class="pk-bb__mode" data-pk-mode="once">
+          {{- settings.switch_one_time | escape -}}
+        </button>
+        <button type="button" role="radio" aria-checked="{% if mode == 'subscribe' %}true{% else %}false{% endif %}" class="pk-bb__mode" data-pk-mode="subscribe">
+          {{- settings.switch_subscribe | escape -}}
+        </button>
+      </div>
+      <p class="pk-bb__subline" data-pk-subline {% if mode == 'once' %}hidden{% endif %}>{{ settings.subscribe_line | escape }}</p>
+    {%- endif -%}
+
+    <div class="pk-packs" role="radiogroup" aria-labelledby="{{ id }}-packs" data-pk-packs>
+      <span id="{{ id }}-packs" class="pk-sr-only">{{ 'products.choose_pack' | t }}</span>
+      {%- for variant in buy_product.variants -%}
+        {%- liquid
+          capture shots
+            render 'pk-shots', variant: variant
+          endcapture
+          assign shots = shots | strip | plus: 0
+          assign badge = variant.metafields.custom.badge.value
+          case shots
+            when 7
+              assign badge = badge_7 | default: badge | default: settings.pack_7_badge
+            when 14
+              assign badge = badge_14 | default: badge | default: settings.pack_14_badge
+            when 28
+              assign badge = badge_28 | default: badge | default: settings.pack_28_badge
+          endcase
+          assign badge_class = 'pk-badge pk-badge--sm pk-badge--quiet'
+          if shots == 28
+            assign badge_class = 'pk-badge pk-badge--sm pk-badge--dark'
+          endif
+          assign is_current = false
+          if variant.id == current.id
+            assign is_current = true
+          endif
+        -%}
+        <button
+          type="button"
+          role="radio"
+          aria-checked="{{ is_current }}"
+          class="pk-pack"
+          data-pack="{{ shots }}"
+          data-variant-id="{{ variant.id }}"
+          {% unless variant.available %}disabled{% endunless %}
+        >
+          <span class="pk-pack__dot" aria-hidden="true"></span>
+          <span class="pk-pack__head">
+            <span class="pk-pack__name">
+              {%- if shots > 0 -%}{{ 'products.pack.title' | t: count: shots }}{%- else -%}{{ variant.title | escape }}{%- endif -%}
+            </span>
+            {%- if variant.available == false -%}
+              <span class="pk-badge pk-badge--sm pk-badge--quiet">{{ 'products.sold_out' | t }}</span>
+            {%- elsif badge != blank -%}
+              <span class="{{ badge_class }}">{{ badge | escape }}</span>
+            {%- endif -%}
+          </span>
+          <span class="pk-pack__amount">{% render 'pk-money', cents: variant.price %}</span>
+          <span class="pk-pack__meta">{% render 'pk-pack-line', variant: variant, shots: shots %}</span>
+          {%- if variant.compare_at_price > variant.price -%}
+            <span class="pk-pack__was">
+              <span class="pk-sr-only">{{ 'products.was' | t }}&nbsp;</span>
+              {%- render 'pk-money', cents: variant.compare_at_price -%}
+            </span>
+          {%- endif -%}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    <button
+      type="submit"
+      class="pk-btn pk-btn--primary pk-btn--block pk-bb__add"
+      data-pk-main-add
+      {% unless current.available %}disabled{% endunless %}
+    >
+      <span data-pk-add-label>
+        {%- if current.available == false -%}
+          {{ 'products.sold_out' | t }}
+        {%- elsif current_shots == 0 -%}
+          {{ 'products.add_to_cart_for' | t: price: current_price }}
+        {%- elsif mode == 'subscribe' -%}
+          {{ 'products.pack.subscribe' | t: count: current_shots }}
+        {%- else -%}
+          {{ 'products.pack.add' | t: count: current_shots, price: current_price }}
+        {%- endif -%}
+      </span>
+      {%- render 'pk-icon', name: 'arrow-right', size: 18 -%}
+    </button>
+    <p class="pk-bb__error" role="alert" data-pk-error hidden></p>
+
+    <ul class="pk-bb__lines">
+      <li>{% render 'pk-icon', name: 'truck', size: 18 %}<span>{{ settings.delivery_line | escape }}</span></li>
+      <li>{% render 'pk-icon', name: 'card', size: 18 %}<span>{{ settings.payment_line | escape }}</span></li>
+      <li>{% render 'pk-icon', name: 'heart', size: 18 %}<span>{{ settings.damage_line | escape }}</span></li>
+    </ul>
+    {%- if settings.blinkit_line != blank -%}
+      <a class="pk-bb__blinkit" href="{{ settings.blinkit_url }}" target="_blank" rel="noreferrer noopener">
+        {{- settings.blinkit_line | escape -}}
+        {%- render 'pk-icon', name: 'arrow-right', size: 16 -%}
+      </a>
+    {%- endif -%}
+  {%- endform -%}
+{%- endif -%}

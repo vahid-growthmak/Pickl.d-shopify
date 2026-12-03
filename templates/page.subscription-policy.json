@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "heading": "Subscription Policy",
+        "intro": "With a Pickl.d subscription you get your chosen pack every 4 weeks at a lower price, saving up to 10%.",
+        "tone": "panel"
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "heading": "Skip, pause, change or cancel",
+            "text": "<p>Manage your subscription from <a href=\"/account\">your account</a>.</p>"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "heading": "Delivery and returns",
+            "text": "<p>Subscription orders follow our <a href=\"/pages/shipping-policy\">Shipping Policy</a> and our <a href=\"/pages/returns-exchanges\">Returns and Exchanges policy</a>.</p><p>Questions? Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2"
+      ],
+      "settings": {
+        "toc_title": "On this page",
+        "numbered": false
+      }
+    }
+  },
+  "order": [
+    "header",
+    "policy"
+  ]
+}

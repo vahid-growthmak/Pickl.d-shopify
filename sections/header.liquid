@@ -1,0 +1,139 @@
+{%- assign s = section.settings -%}
+{%- assign menu = s.menu -%}
+{%- capture logo -%}
+  {%- if settings.logo != blank -%}
+    {{ settings.logo | image_url: width: 520 | image_tag: width: 130, height: 48, alt: settings.brand_name, loading: 'eager', widths: '130,260,390,520', sizes: '130px' }}
+  {%- else -%}
+    <img src="{{ 'pickld-logo.webp' | asset_url }}" alt="{{ settings.brand_name | escape }}" width="130" height="48" loading="eager">
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture account_url -%}{%- if customer -%}{{ routes.account_url }}{%- elsif shop.customer_accounts_enabled -%}{{ routes.account_login_url }}{%- else -%}{{ routes.account_url }}{%- endif -%}{%- endcapture -%}
+
+<header class="pk-header">
+  <div class="pk-announce" aria-label="{{ 'header.announcements' | t }}">
+    {%- assign first_message = '' -%}
+    <ul class="pk-announce__row">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.only_subscription and settings.subscription_live == false -%}{%- continue -%}{%- endif -%}
+        {%- if first_message == blank -%}{%- assign first_message = block.settings.text -%}{%- endif -%}
+        <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+      {%- endfor -%}
+    </ul>
+    <button type="button" class="pk-announce__rotor" aria-label="{{ 'header.pause_announcements' | t }}">
+      <span class="pk-announce__msg" aria-live="off">{{ first_message | escape }}</span>
+    </button>
+  </div>
+
+  <div class="pk-header__bar">
+    <a href="{{ routes.root_url }}" class="pk-header__logo" aria-label="{{ 'header.home' | t: brand: settings.brand_name }}">{{ logo }}</a>
+
+    <nav class="pk-header__nav" aria-label="{{ 'header.main' | t }}">
+      {%- if menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          <a href="{{ link.url }}" class="pk-navlink"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {% render 'menu-fallback', links: s.menu_fallback, class: 'pk-navlink' %}
+      {%- endif -%}
+    </nav>
+
+    <div class="pk-header__end">
+      <a href="{{ account_url }}" class="pk-iconbtn pk-iconbtn--account" aria-label="{{ 'header.account' | t }}">
+        {%- render 'pk-icon', name: 'user', size: 20 -%}
+      </a>
+      <a href="{{ routes.cart_url }}" class="pk-iconbtn" aria-label="{{ 'cart.label' | t: count: cart.item_count }}" data-cart-open>
+        {%- render 'pk-icon', name: 'bag', size: 20 -%}
+        <span class="pk-iconbtn__count" aria-hidden="true" data-cart-total-count>{{ cart.item_count }}</span>
+      </a>
+      {%- if s.button_label != blank -%}
+        <a href="{{ s.button_link }}" class="pk-btn pk-btn--primary pk-header__cta">{{ s.button_label | escape }}</a>
+      {%- endif -%}
+      <button type="button" class="pk-header__menu" aria-expanded="false" aria-controls="pk-drawer" aria-label="{{ 'header.open_menu' | t }}">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="pk-drawer" id="pk-drawer" data-open="false" role="dialog" aria-modal="true" aria-label="{{ 'header.site_menu' | t }}" inert>
+    <nav class="pk-drawer__nav" aria-label="{{ 'header.main_mobile' | t }}">
+      {%- if menu.links.size > 0 -%}
+        {%- for link in menu.links -%}
+          <a href="{{ link.url }}" class="pk-drawer__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {% render 'menu-fallback', links: s.menu_fallback, class: 'pk-drawer__link' %}
+      {%- endif -%}
+      <a href="{{ account_url }}" class="pk-drawer__link">{{ 'header.account' | t }}</a>
+    </nav>
+
+    <div class="pk-drawer__foot">
+      {%- if s.button_label != blank -%}
+        <a href="{{ s.button_link }}" class="pk-btn pk-btn--primary pk-btn--block">{{ s.button_label | escape }}</a>
+      {%- endif -%}
+      {%- if settings.whatsapp_number != blank -%}
+        <a class="pk-drawer__contact" href="{% render 'pk-whatsapp-url' %}" target="_blank" rel="noreferrer noopener">{{ settings.whatsapp_label | escape }}</a>
+      {%- endif -%}
+      <a class="pk-drawer__contact" href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+    </div>
+  </div>
+
+  <button type="button" class="pk-drawer__scrim" data-open="false" tabindex="-1" aria-hidden="true"></button>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "textarea",
+      "id": "menu_fallback",
+      "label": "Links used when the menu is empty",
+      "info": "One per line: Label | /link"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Announcement"
+        },
+        {
+          "type": "checkbox",
+          "id": "only_subscription",
+          "label": "Only while subscriptions are live",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,122 @@
+{%- liquid
+  assign s = section.settings
+  assign sections = section.blocks | where: 'type', 'section'
+-%}
+<div class="pk-pol{% if s.numbered %} pk-pol--numbered{% endif %}">
+  <section class="pk-section pk-section--surface">
+    <div class="pk-container">
+      <div class="pk-policy">
+        <nav class="pk-policy__toc" aria-label="{{ s.toc_title | escape }}">
+          <p class="pk-eyebrow">{{ s.toc_title | escape }}</p>
+          <ol>
+            {%- for block in sections -%}
+              <li><a href="#{{ block.settings.heading | handleize }}">{{ block.settings.heading | escape }}</a></li>
+            {%- endfor -%}
+          </ol>
+        </nav>
+        <div class="pk-policy__body">
+          {%- if s.summary != blank or s.intro != blank -%}
+            <div class="pk-copy pk-policy__intro">
+              {%- if s.summary != blank -%}<div class="pk-pol-summary">{{ s.summary }}</div>{%- endif -%}
+              {{ s.intro }}
+            </div>
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'section' -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign anchor = block.settings.heading | handleize
+              assign from = forloop.index
+              assign next = section.blocks[forloop.index]
+            -%}
+            <section id="{{ anchor }}" class="pk-policy__sec" aria-labelledby="{{ anchor }}-h" {{ block.shopify_attributes }}>
+              <h2 id="{{ anchor }}-h">{{ block.settings.heading | escape }}</h2>
+              {%- if next.type == 'row' -%}
+                <dl class="pk-kv" aria-label="{{ block.settings.heading | escape }}">
+                  {%- for row in section.blocks offset: from -%}
+                    {%- if row.type != 'row' -%}{%- break -%}{%- endif -%}
+                    <div {{ row.shopify_attributes }}>
+                      <dt>{{ row.settings.term | escape }}</dt>
+                      <dd>{{ row.settings.value }}</dd>
+                    </div>
+                  {%- endfor -%}
+                </dl>
+              {%- endif -%}
+              {%- if block.settings.text != blank -%}<div class="pk-copy">{{ block.settings.text }}</div>{%- endif -%}
+            </section>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Policy",
+  "settings": [
+    {
+      "type": "text",
+      "id": "toc_title",
+      "label": "Contents heading",
+      "default": "On this page"
+    },
+    {
+      "type": "richtext",
+      "id": "summary",
+      "label": "Key points"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Text before the first heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "numbered",
+      "label": "Headings carry their own numbers",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "section",
+      "name": "Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Row of the section above",
+      "settings": [
+        {
+          "type": "text",
+          "id": "term",
+          "label": "Term",
+          "default": "Term"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "value",
+          "label": "Value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Policy"
+    }
+  ]
+}
+{% endschema %}

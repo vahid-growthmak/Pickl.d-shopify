@@ -1,0 +1,107 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "heading": "Contact Pickl.d",
+        "intro": "Questions about an order, the product or bulk supply? We are happy to help.",
+        "tone": "panel"
+      }
+    },
+    "quick": {
+      "type": "link-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Questions about Pickl.d",
+            "link": "/pages/faqs",
+            "link_label": "Read the FAQs"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Damaged or wrong order",
+            "link": "/pages/returns-exchanges",
+            "link_label": "See returns and refunds"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Bulk orders for a gym, team or store",
+            "link": "/pages/partner-with-us",
+            "link_label": "Partner with us"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "nav_label": "Quick help",
+        "columns": "3",
+        "style": "contact",
+        "tone": "surface"
+      }
+    },
+    "contact": {
+      "type": "contact",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "icon": "whatsapp",
+            "term": "WhatsApp",
+            "kind": "whatsapp"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "icon": "mail",
+            "term": "Email",
+            "kind": "email"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "icon": "phone",
+            "term": "Phone",
+            "kind": "phone"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "icon": "pin",
+            "term": "Address",
+            "kind": "text",
+            "value": "Vishaal Natural Food Products LLP. 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020."
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "reach_heading": "Reach us",
+        "form_heading": "Send us a message",
+        "thanks": "Thanks. We have your message.",
+        "tone": "panel"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "quick",
+    "contact"
+  ]
+}

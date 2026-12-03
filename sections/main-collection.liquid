@@ -1,0 +1,42 @@
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}<div class="pk-copy pk-pagehead__intro">{{ collection.description }}</div>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface">
+  <div class="pk-container">
+    {%- paginate collection.products by section.settings.per_page -%}
+      {%- if collection.products.size == 0 -%}
+        <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted pk-center">{{ 'collections.empty' | t }}</p>
+      {%- else -%}
+        <ul class="pk-kcards pk-kcards--3">
+          {%- for item in collection.products -%}
+            <li>{% render 'pk-product-card', card_product: item %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {% render 'pk-pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 36,
+      "step": 3,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,182 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }} pk-kits-pick"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {% render 'pk-head', align: 'center', title: s.heading, uid: section.id %}
+    <ul class="pk-kits">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign kit = block.settings
+          assign kit_price = ''
+          assign kit_per_shot = ''
+          if kit.product != blank
+            assign kit_variant = kit.product.selected_or_first_available_variant
+            capture kit_price
+              render 'pk-money', cents: kit_variant.price
+            endcapture
+            assign kit_price = kit_price | strip
+          endif
+          assign kit_per_shot = kit.per_shot
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <article class="pk-kitcard" aria-labelledby="kit-{{ block.id }}">
+            <div class="pk-kitcard__media">
+              {% render 'pk-img', image: kit.image, asset: kit.image_asset, alt: kit.image_alt, width: 600, height: 560, sizes: '(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 25vw' %}
+              {%- if s.badge != blank -%}<span class="pk-kitcard__badge">{{ s.badge | escape }}</span>{%- endif -%}
+            </div>
+            <div class="pk-kitcard__body">
+              <h3 class="pk-kitcard__title" id="kit-{{ block.id }}">{{ kit.name | escape }}</h3>
+              <p class="pk-kitcard__for">{{ kit.for_line | escape }}</p>
+              <p class="pk-kitcard__moment">{{ kit.moment | escape }}</p>
+              <p class="pk-kitcard__inside">
+                {%- render 'pk-icon', name: 'package', size: 18 -%}
+                <span>{{ s.inside | escape }}</span>
+              </p>
+              {%- if kit_price != blank -%}
+                <p class="pk-kitcard__price">
+                  {{- kit_price -}}
+                  {%- if kit_per_shot != blank -%}<span>{{ kit_per_shot | escape }}</span>{%- endif -%}
+                </p>
+              {%- endif -%}
+              <div class="pk-kitcard__btn">
+                {% render 'pk-add', label: s.button, pack: s.pack, add_product: kit.product, kit: kit.name %}
+              </div>
+            </div>
+          </article>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kit cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Pick your kit"
+    },
+    {
+      "type": "textarea",
+      "id": "inside",
+      "label": "What is inside"
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge on the photo"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Add kit to cart"
+    },
+    {
+      "type": "select",
+      "id": "pack",
+      "label": "Pack added when a kit has no product",
+      "options": [
+        {
+          "value": "28",
+          "label": "28 shots"
+        },
+        {
+          "value": "14",
+          "label": "14 shots"
+        },
+        {
+          "value": "7",
+          "label": "7 shots"
+        }
+      ],
+      "default": "28",
+      "info": "The kit name is saved on the order line."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "kit",
+      "name": "Kit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Kit"
+        },
+        {
+          "type": "textarea",
+          "id": "for_line",
+          "label": "Who it is for"
+        },
+        {
+          "type": "textarea",
+          "id": "moment",
+          "label": "Moment line"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Kit product",
+          "info": "Optional. Adds its own price and stock."
+        },
+        {
+          "type": "text",
+          "id": "per_shot",
+          "label": "Price per shot line"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kit cards"
+    }
+  ]
+}
+{% endschema %}

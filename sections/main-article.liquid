@@ -1,0 +1,40 @@
+<article>
+  <section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+    <div class="pk-container pk-container--narrow">
+      <div class="pk-kit-head pk-kit-head--center">
+        {%- if article.tags.size > 0 -%}<p class="pk-eyebrow">{{ article.tags.first | escape }}</p>{%- endif -%}
+        <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ article.title | escape }}</h1>
+        <p class="pk-pagehead__meta">
+          {{ article.published_at | time_tag: format: 'date' }}
+          {%- if section.settings.show_author and article.author != blank %}. {{ 'blog.by' | t: author: article.author }}{% endif -%}
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="pk-section pk-section--surface">
+    <div class="pk-container pk-container--narrow">
+      {%- if article.image -%}
+        <div class="pk-cardmedia pk-cardmedia--article">
+          {% render 'pk-img', image: article.image, alt: article.image.alt, width: 1200, height: 675, sizes: '(max-width: 809px) 100vw, 800px', priority: true %}
+        </div>
+      {%- endif -%}
+      <div class="pk-copy pk-rte">{{ article.content }}</div>
+      {%- assign back = 'blog.back' | t: title: blog.title -%}
+      <p class="pk-rte-more">{% render 'pk-textlink', href: blog.url, label: back %}</p>
+    </div>
+  </section>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

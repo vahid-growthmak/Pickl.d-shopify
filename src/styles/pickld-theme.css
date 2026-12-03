@@ -1,0 +1,291 @@
+/*
+ * Pickl.d design tokens.
+ *
+ * Palette follows 60/30/10:
+ *
+ *   60%  Ground     paper + white. The page is mostly light; every content
+ *                   section sits on one of these two.
+ *   30%  Green      the brand mass — header, footer, two feature bands, and
+ *                   all heading and body ink. Includes the soft green tint
+ *                   used for panels, badges and table fills.
+ *   10%  Lime       accent only: primary CTA fills, the selected pack, the
+ *                   scroll rule, and the single commercial badge that matters
+ *                   ("Most popular"). Nothing else gets to use it.
+ *
+ * Colours were sampled from the product photography in /Website Assets:
+ * deep bottle green #1C4310, brine highlight #8FD44C.
+ */
+
+/*
+ * Spacing scale (4px base).
+ *
+ * On :root, not body. Tokens declared at :root — --pk-hero-top among them —
+ * resolve their var() references against :root, and body is a CHILD of html,
+ * so a scale declared on body is invisible to them. That is not a silent
+ * fallback: an unresolvable var() inside calc() makes the whole custom
+ * property guaranteed-invalid, which then makes any shorthand using it (the
+ * hero's `padding`) invalid at computed-value time and drops it to 0. Keeping
+ * the scale here keeps every :root-level token able to read it; everything
+ * under body inherits these exactly as before.
+ */
+:root {
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+}
+
+body {
+  /* ---- 60%: ground ------------------------------------------------ */
+  --pk-paper: #f8faf4;        /* page default */
+  --pk-surface: #ffffff;      /* cards and raised panels */
+
+  /* ---- 30%: green -------------------------------------------------- */
+  --pk-green: #1c4310;        /* dark surfaces + primary ink */
+  --pk-green-deep: #122d0a;   /* deepest, for the announcement bar */
+  --pk-green-soft: #e9f0e1;   /* low-intensity tint: badges, fills, rules */
+  --pk-cream: #e4f2c9;        /* type on dark green */
+  --pk-rule: #dde6d3;         /* hairlines */
+  --pk-muted: #5c6b53;        /* secondary ink, eyebrows */
+
+  /* ---- 10%: accent -------------------------------------------------- */
+  --pk-lime: #8fd44c;
+  --pk-lime-ink: #122d0a;
+  --pk-lime-hover: #7cc63a;
+
+  /* The 4px spacing scale lives on :root — see the note above the block. */
+
+  /* Section rhythm and measure — one place, stepped per breakpoint below. */
+  --section-y: var(--sp-10);
+  --section-x: 40px;
+  --block-gap: var(--sp-8);
+  --grid-gap: 20px;
+  --container: 1200px;
+  --container-narrow: 860px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+
+  /* ---- legacy Framer tokens repointed at the palette ------------------ */
+  --token-3ccfcc1d-161e-4ffd-b928-ced56f97c2c9: var(--pk-green);
+  --token-4e6405b7-9d07-4deb-9ada-6f1f0b232d04: var(--pk-green-deep);
+  --token-c476c4de-a43f-4c86-ac3a-6297a48d83b0: var(--pk-cream);
+  --token-28c9f99c-f605-4b70-8e6c-5a40eb83a9ea: var(--pk-lime);
+  --token-9b682c4d-cfa1-4200-b632-9483a9ae6e0b: var(--pk-green-soft);
+  --token-66fb81dd-88a0-4b9e-9501-66893127e7e8: var(--pk-paper);
+
+  /* Aliases kept so existing rules keep resolving. */
+  --pickld-green: var(--pk-green);
+  --pickld-green-deep: var(--pk-green-deep);
+  --pickld-lime: var(--pk-lime);
+  --pickld-lime-ink: var(--pk-lime-ink);
+  --pickld-cream: var(--pk-cream);
+  --pickld-panel: var(--pk-green-soft);
+  --pickld-rule: var(--pk-rule);
+  --pickld-muted: var(--pk-muted);
+}
+
+/*
+ * ====================================================================
+ * Fixed-header clearance
+ * ====================================================================
+ *
+ * The header is `position: fixed`, so every first-in-page block has to
+ * reserve its height. That height is NOT a constant: the announcement
+ * strip wraps to two lines below ~360px, which took the header from
+ * 132px to 160px and pushed the bar down over the hero eyebrow on an
+ * iPhone SE. A hand-tuned 132px could only ever be right at one width.
+ *
+ * So the value lives here as a per-tier floor, and Motion.tsx measures
+ * the real header with a ResizeObserver and writes the exact number
+ * back onto <html> as an inline style, which outranks these rules. The
+ * CSS alone is correct enough to render the first frame without a jump;
+ * the observer keeps it correct through font swap, rotation and the
+ * announcement bar collapsing on scroll.
+ *
+ * These live on :root, not body, precisely so the inline style on
+ * <html> wins. Declaring them on body would shadow it.
+ */
+:root {
+  --pk-header-h: 134px;
+  /* Header height plus a deliberate gap, so nothing in the hero touches the bar. */
+  --pk-hero-top: calc(var(--pk-header-h) + var(--sp-7));
+}
+@media (max-width: 1023.98px) {
+  :root { --pk-hero-top: calc(var(--pk-header-h) + var(--sp-6)); }
+}
+@media (max-width: 767.98px) {
+  :root {
+    /* 64px bar (10 + 44 menu button + 10) under a single-line announcement. */
+    --pk-header-h: 94px;
+    --pk-hero-top: calc(var(--pk-header-h) + var(--sp-5));
+  }
+}
+@media (max-width: 359.98px) {
+  /*
+   * The announcement used to wrap to two lines here and this tier carried
+   * 160px to cover it. At 12px it holds one line again, and the bar is the
+   * same 64px as every other phone, so the header is 3px shorter, not 28
+   * taller. Header.tsx still measures and publishes the real value.
+   */
+  :root { --pk-header-h: 91px; }
+}
+
+/*
+ * ====================================================================
+ * Type scale
+ * ====================================================================
+ *
+ * The nine Framer presets carry the desktop scale; these tokens carry
+ * the responsive one, and the rules in pickld.css read them. Split by
+ * tier rather than one global clamp because a single vw slope cannot
+ * hit 34px at 320 and 88px at 1440 without being wrong in the middle.
+ *
+ * Desktop values are deliberately identical to what shipped before —
+ * this pass only changes phone and tablet.
+ */
+body {
+  --fs-display-xl: clamp(56px, 6.4vw, 88px);  /* H1  1024+ : 66 -> 88 */
+  --fs-display: clamp(30px, 4vw, 54px);       /* H2  1024+ : 41 -> 54 */
+  --fs-h3: 28px;
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-btn: 18px;
+  --fs-eyebrow: 16px;
+}
+
+/* Tablet: 48-56 / 38 / 30 / 17, per the brief. */
+@media (max-width: 1023.98px) {
+  body {
+    --fs-display-xl: clamp(46px, 6vw, 56px);
+    --fs-display: clamp(32px, 3.9vw, 39px);
+    --fs-h3: 24px;
+    --fs-body: 17px;
+    --fs-small: 15px;
+    --fs-btn: 16px;
+    --fs-eyebrow: 15px;
+  }
+}
+
+/*
+ * Phone: 34-40 / 28-32 / 22 / 16. The H1 floor of 32px is what stops a
+ * two-word line ("Stop cramps.") from running off a 320px screen — at
+ * the old 42px floor it measured 296px inside a 280px box.
+ */
+@media (max-width: 767.98px) {
+  body {
+    --fs-display-xl: clamp(32px, 9.2vw, 42px);
+    --fs-display: clamp(27px, 7.6vw, 32px);
+    --fs-h3: 22px;
+    --fs-body: 16px;
+    --fs-small: 14px;
+    --fs-btn: 15px;
+    --fs-eyebrow: 14px;
+  }
+}
+
+/*
+ * ====================================================================
+ * Breakpoint ladder
+ * ====================================================================
+ *
+ * Five tiers, smallest first in intent even though the queries read
+ * max-width (the desktop values above are the base and each tier steps
+ * DOWN from it, so the cascade order matches the file's history):
+ *
+ *   >= 1024   desktop      96-128px band, 32-40px gutter
+ *   768-1023  tablet       80px band,     24px gutter
+ *   431-767   large phone  72px band,     20px gutter
+ *   360-430   phone        64px band,     20px gutter
+ *   <= 359    small phone  56px band,     16px gutter   (iPhone SE)
+ *
+ * Every value is on the 4px scale. Nothing below reintroduces a
+ * one-off number: sections, cards and grids all read these tokens.
+ */
+
+/* Tablet: 768-1023 */
+@media (max-width: 1199.98px) {
+  body {
+    --section-y: var(--sp-9);
+    --section-x: var(--sp-6);
+    --block-gap: var(--sp-7);
+  }
+}
+@media (max-width: 1023.98px) {
+  body {
+    --section-y: 80px;
+    --section-x: var(--sp-5);
+    --block-gap: var(--sp-7);
+    --grid-gap: var(--sp-5);
+  }
+}
+
+/* Large phone: 431-767 */
+@media (max-width: 767.98px) {
+  body {
+    --section-y: 72px;
+    --section-x: 20px;
+    --block-gap: var(--sp-6);
+    --grid-gap: var(--sp-4);
+  }
+}
+
+/* Phone: 360-430 */
+@media (max-width: 430.98px) {
+  body {
+    --section-y: 64px;
+    --section-x: 20px;
+    --block-gap: 40px;
+    --grid-gap: var(--sp-3);
+  }
+}
+
+/*
+ * Small phone: <= 359 (iPhone SE at 320). The gutter drops to 16px,
+ * which is the difference between a 288px content box and a 280px one —
+ * enough, at this width, for the pack rows to keep name and price on
+ * one line.
+ */
+@media (max-width: 359.98px) {
+  body {
+    --section-y: 56px;
+    --section-x: 16px;
+    --block-gap: var(--sp-6);
+    --grid-gap: var(--sp-3);
+  }
+}
+
+/*
+ * Display face.
+ *
+ * The system's two display presets asked for Boldonse; they now resolve to
+ * Manrope, which is narrower and lighter, so it wants a heavier weight and
+ * tighter tracking to hold the same presence. Sizes are set in pickld.css.
+ */
+body {
+  --pk-font-display: var(--font-display), "Manrope", system-ui, sans-serif;
+  --pk-font-label: "Bayon", "Bayon Placeholder", sans-serif;
+  --pk-font-body: "Cabin Condensed", "Cabin Condensed Placeholder", sans-serif;
+}
+
+.framer-styles-preset-1r422lg,
+.framer-styles-preset-v72n15 {
+  --framer-font-family: var(--pk-font-display) !important;
+  --framer-font-weight: 800 !important;
+  --framer-letter-spacing: -0.03em !important;
+  /*
+   * Both display presets hard-code `--framer-text-alignment: center` on the
+   * heading element itself, which beat the `left` the section wrappers set on
+   * their own box. Every left-aligned heading was therefore centred in its
+   * column and read as an arbitrary indent against the eyebrow above it.
+   * Inheriting hands the decision back to the wrapper (.pk-head, .pk-hero__copy,
+   * .pk-pdp__buy ...); with no wrapper in the chain it falls back to `start`.
+   */
+  --framer-text-alignment: inherit !important;
+}

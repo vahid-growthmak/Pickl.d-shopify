@@ -1,0 +1,68 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "heading": "Shipping Policy",
+        "intro": "We aim to ship your order as quickly and safely as possible.",
+        "tone": "panel"
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "heading": "Your address",
+            "text": "<p>Please give a full and correct address and pin code when you order. We are not responsible for delays caused by a wrong or incomplete address.</p>"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "heading": "Tracking your order",
+            "text": "<p>We send you tracking details as soon as your order ships.</p>"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "heading": "International orders",
+            "text": "<p>International orders take 7 to 14 business days. Customs duties and taxes are paid by you directly to the courier. International orders cannot be returned.</p>"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "heading": "Delays",
+            "text": "<p>We are not responsible for delays caused by things outside our control, such as weather, courier delays or a wrong or incomplete address.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "heading": "Returns, cancellations and refunds",
+            "text": "<p>See our <a href=\"/pages/returns-exchanges\">Returns and Exchanges page</a>.</p><p>Questions about shipping? Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5"
+      ],
+      "settings": {
+        "toc_title": "On this page",
+        "summary": "<ul><li>Orders ship in 24 to 48 hours.</li><li>Delivery in India takes 4 to 7 business days.</li><li>International delivery takes 7 to 14 business days.</li><li>Delivery is free on orders above ₹500.</li><li>All prices include GST.</li></ul>",
+        "numbered": false
+      }
+    }
+  },
+  "order": [
+    "header",
+    "policy"
+  ]
+}

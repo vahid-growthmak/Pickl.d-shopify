@@ -1,0 +1,98 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}{% unless s.style == 'learn' %} pk-related{% endunless %}" aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {%- if s.style == 'learn' -%}
+      <div class="pk-lrn-related">
+        <h2 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-kit-title" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <ul class="pk-lrn-related__links">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{% render 'pk-textlink', href: block.settings.link, label: block.settings.label %}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- else -%}
+      <div class="pk-related__row">
+        <h2 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-related__title" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <ul class="pk-related__list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>{% render 'pk-textlink', href: block.settings.link, label: block.settings.label %}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related links",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find out more"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Compact"
+        },
+        {
+          "value": "learn",
+          "label": "Large heading"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related links"
+    }
+  ]
+}
+{% endschema %}

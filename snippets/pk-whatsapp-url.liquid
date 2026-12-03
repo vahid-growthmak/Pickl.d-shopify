@@ -1,0 +1,7 @@
+{%- doc -%}
+  WhatsApp deep link with the pre filled message from theme settings.
+{%- enddoc -%}
+{%- liquid
+  assign message = settings.whatsapp_message | url_encode | replace: '+', '%20'
+  echo 'https://wa.me/' | append: settings.whatsapp_number | append: '?text=' | append: message
+-%}

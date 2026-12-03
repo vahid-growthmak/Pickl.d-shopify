@@ -1,0 +1,368 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Pickl.d",
+    "theme_version": "1.0.0",
+    "theme_author": "Growthmak Solutions",
+    "theme_documentation_url": "https://pickld.co.in",
+    "theme_support_url": "https://pickld.co.in/pages/contact"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "The bundled Pickl.d logo is used until one is picked."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Default share image"
+      },
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Pickl.d"
+      },
+      {
+        "type": "text",
+        "id": "legal_name",
+        "label": "Legal entity",
+        "default": "Vishaal Natural Food Products LLP"
+      },
+      {
+        "type": "textarea",
+        "id": "brand_sentence",
+        "label": "Brand sentence",
+        "default": "Pickl.d is an 80 ml fermented recovery shot inspired by pickle brine, from Bengaluru, India. Zero sugar. Zero calories. No caffeine.",
+        "info": "Used in the footer and in structured data."
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Ground"
+      },
+      {
+        "type": "color",
+        "id": "color_paper",
+        "label": "Paper",
+        "default": "#f8faf4"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface",
+        "default": "#ffffff"
+      },
+      {
+        "type": "header",
+        "content": "Green"
+      },
+      {
+        "type": "color",
+        "id": "color_green",
+        "label": "Green",
+        "default": "#1c4310"
+      },
+      {
+        "type": "color",
+        "id": "color_green_deep",
+        "label": "Deep green",
+        "default": "#122d0a"
+      },
+      {
+        "type": "color",
+        "id": "color_green_soft",
+        "label": "Soft green",
+        "default": "#e9f0e1"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream (type on green)",
+        "default": "#e4f2c9"
+      },
+      {
+        "type": "color",
+        "id": "color_rule",
+        "label": "Hairlines",
+        "default": "#dde6d3"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted ink",
+        "default": "#5c6b53"
+      },
+      {
+        "type": "header",
+        "content": "Accent"
+      },
+      {
+        "type": "color",
+        "id": "color_lime",
+        "label": "Lime",
+        "default": "#8fd44c"
+      },
+      {
+        "type": "color",
+        "id": "color_lime_ink",
+        "label": "Ink on lime",
+        "default": "#122d0a"
+      },
+      {
+        "type": "color",
+        "id": "color_lime_hover",
+        "label": "Lime hover",
+        "default": "#7cc63a"
+      }
+    ]
+  },
+  {
+    "name": "Product and packs",
+    "settings": [
+      {
+        "type": "product",
+        "id": "main_product",
+        "label": "Main product",
+        "info": "The recovery shot. Its variants are the packs in every buy box, the sticky bar and the add to cart buttons."
+      },
+      {
+        "type": "select",
+        "id": "default_pack",
+        "label": "Pack selected by default",
+        "options": [
+          {
+            "value": "7",
+            "label": "7 shots"
+          },
+          {
+            "value": "14",
+            "label": "14 shots"
+          },
+          {
+            "value": "28",
+            "label": "28 shots"
+          }
+        ],
+        "default": "14",
+        "info": "14 crosses the free delivery line."
+      },
+      {
+        "type": "number",
+        "id": "free_delivery_threshold",
+        "label": "Free delivery above (rupees)",
+        "default": 500
+      },
+      {
+        "type": "header",
+        "content": "Pack cards"
+      },
+      {
+        "type": "text",
+        "id": "pack_7_badge",
+        "label": "Badge on the pack of 7",
+        "default": "Try it"
+      },
+      {
+        "type": "text",
+        "id": "pack_14_badge",
+        "label": "Badge on the pack of 14",
+        "default": "Free delivery"
+      },
+      {
+        "type": "text",
+        "id": "pack_28_badge",
+        "label": "Badge on the pack of 28",
+        "default": "Best value"
+      },
+      {
+        "type": "text",
+        "id": "pack_28_note",
+        "label": "Extra line on the pack of 28",
+        "default": "Four boxes of 7"
+      },
+      {
+        "type": "header",
+        "content": "Buy box lines"
+      },
+      {
+        "type": "textarea",
+        "id": "delivery_line",
+        "label": "Delivery line",
+        "default": "Ships in 24 to 48 hours. Delivered in 4 to 7 business days. Free delivery above ₹500."
+      },
+      {
+        "type": "text",
+        "id": "payment_line",
+        "label": "Payment line",
+        "default": "Pay with UPI or card.",
+        "info": "Add cash on delivery here if you offer it."
+      },
+      {
+        "type": "text",
+        "id": "damage_line",
+        "label": "Damage line",
+        "default": "Arrived damaged? Tell us within 24 hours of delivery."
+      },
+      {
+        "type": "text",
+        "id": "blinkit_line",
+        "label": "Blinkit link text",
+        "default": "Need it now in Bengaluru? Find us on Blinkit"
+      },
+      {
+        "type": "text",
+        "id": "blinkit_url",
+        "label": "Blinkit URL",
+        "default": "https://blinkit.com/s/?q=pickl.d"
+      }
+    ]
+  },
+  {
+    "name": "Subscriptions and kits",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "subscription_live",
+        "label": "Subscriptions are live",
+        "default": true,
+        "info": "Shows the subscription messages. The purchase type switch in the buy box also needs a selling plan on the main product, which a subscription app creates."
+      },
+      {
+        "type": "text",
+        "id": "switch_one_time",
+        "label": "Switch, one time",
+        "default": "One time purchase"
+      },
+      {
+        "type": "text",
+        "id": "switch_subscribe",
+        "label": "Switch, subscribe",
+        "default": "Subscribe and save up to 10%"
+      },
+      {
+        "type": "text",
+        "id": "subscribe_line",
+        "label": "Line under the switch",
+        "default": "Delivered every 4 weeks. Skip, pause or cancel any time."
+      },
+      {
+        "type": "url",
+        "id": "subscription_manage_url",
+        "label": "Manage subscription link",
+        "info": "Shown on the account page when set."
+      },
+      {
+        "type": "checkbox",
+        "id": "kits_live",
+        "label": "Kits are live",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Contact",
+    "settings": [
+      {
+        "type": "text",
+        "id": "email",
+        "label": "Email",
+        "default": "info@pickld.co.in"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Phone",
+        "default": "+91 94489 92890"
+      },
+      {
+        "type": "text",
+        "id": "address_street",
+        "label": "Street",
+        "default": "147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram"
+      },
+      {
+        "type": "text",
+        "id": "address_city",
+        "label": "City",
+        "default": "Bengaluru"
+      },
+      {
+        "type": "text",
+        "id": "address_postcode",
+        "label": "Pin code",
+        "default": "560020"
+      },
+      {
+        "type": "text",
+        "id": "address_country",
+        "label": "Country code",
+        "default": "IN"
+      },
+      {
+        "type": "header",
+        "content": "WhatsApp"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "Number",
+        "default": "919448992890",
+        "info": "Country code first, digits only."
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_label",
+        "label": "Label",
+        "default": "Chat with us on WhatsApp"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_message",
+        "label": "Pre filled message",
+        "default": "Hi, I have a question about Pickl.d"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/getpickl.d/"
+      },
+      {
+        "type": "text",
+        "id": "facebook_url",
+        "label": "Facebook",
+        "default": "https://www.facebook.com/profile.php?id=61581184564013"
+      }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_loader",
+        "label": "Brand curtain on the first visit",
+        "default": true
+      }
+    ]
+  }
+]

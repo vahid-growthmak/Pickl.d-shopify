@@ -1,0 +1,40 @@
+{%- doc -%}
+  One accordion row. The answer stays in the HTML when closed, for search and
+  AI crawlers; CSS hides it. The question is an H3 inside a button.
+  @param {string} id - Unique id
+  @param {string} question - Question text
+  @param {string} answer - Answer, rich text HTML
+  @param {boolean} [open] - Open on load
+  @param {boolean} [inline_links] - Single paragraph answers keep their links inside one paragraph
+{%- enddoc -%}
+{%- liquid
+  assign is_open = open | default: false
+  assign plain = true
+  if answer contains '<a' or answer contains '<ul' or answer contains '<ol' or answer contains '</p><p'
+    assign plain = false
+  endif
+-%}
+<div
+  class="pk-faqitem"
+  data-open="{{ is_open }}"
+  data-border="true"
+  style="--border-bottom-width:1px;--border-color:var(--pickld-rule);--border-left-width:1px;--border-right-width:1px;--border-style:solid;--border-top-width:1px"
+>
+  <h3 class="pk-faqitem__h">
+    <button type="button" class="pk-faqitem__btn" aria-expanded="{{ is_open }}" aria-controls="faq-{{ id }}">
+      <span class="framer-text framer-styles-preset-k718cb pk-ink-dark">{{ question | escape }}</span>
+      <span class="pk-faqitem__icon" aria-hidden="true">{% render 'pk-icon', name: 'accordion', size: 22 %}</span>
+    </button>
+  </h3>
+  <div class="pk-faqitem__panel" id="faq-{{ id }}" role="region" aria-hidden="{% if is_open %}false{% else %}true{% endif %}" data-open="{{ is_open }}">
+    <div class="pk-faqitem__inner">
+      {%- if plain -%}
+        <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ answer | strip_html | strip }}</p>
+      {%- elsif inline_links -%}
+        <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ answer | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {%- else -%}
+        <div class="framer-text framer-styles-preset-x5rafm pk-ink-muted pk-faq-answer">{{ answer }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

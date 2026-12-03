@@ -1,0 +1,59 @@
+/* Policy pages (shipping, returns, subscription, privacy, terms). Uses kit tokens only. */
+
+/* Key points card at the top of the body (shipping and returns summaries). */
+.pk-pol-summary {
+  padding: 22px 26px;
+  border-radius: var(--radius);
+  background: var(--pk-green-soft, var(--pk-paper));
+  border: 1px solid var(--pk-rule);
+}
+.pk-copy .pk-pol-summary ul, .pk-pol-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pk-pol-summary li {
+  position: relative;
+  padding-left: 30px;
+  font-weight: 600;
+}
+.pk-pol-summary li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.3em;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--pk-lime);
+}
+.pk-pol-summary li::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: calc(0.3em + 4px);
+  width: 5px;
+  height: 9px;
+  border: solid var(--pk-green);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Returns: the request steps read as a numbered list. */
+.pk-pol #how-to-raise-a-request ul { list-style: decimal; }
+
+/* Terms: the H2s carry their own numbers, so the contents list drops its own. */
+.pk-pol--numbered .pk-policy__toc ol { list-style: none; padding-left: 0; }
+
+/* Links in the policy copy and the key/value tables. */
+.pk-pol .pk-kv a { color: var(--pk-green); text-decoration: underline; text-decoration-color: var(--pk-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.pk-pol .pk-copy a { overflow-wrap: anywhere; }
+
+/* PolicyBody renders an empty copy block when a section has only a table. */
+.pk-pol .pk-policy__sec > .pk-copy:empty { display: none; }
+
+/* Keep phone numbers on one line. */
+.pk-pol a[href^="tel:"] { white-space: nowrap; }

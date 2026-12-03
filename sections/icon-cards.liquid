@@ -1,0 +1,186 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+    <ul class="pk-ilines pk-ilines--cards">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <span class="pk-ilines__icon">{% render 'pk-icon', name: block.settings.icon, size: 22 %}</span>
+          <span class="pk-ilines__text">{{ block.settings.text | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Icon statements",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "run",
+              "label": "run"
+            },
+            {
+              "value": "heart",
+              "label": "heart"
+            },
+            {
+              "value": "bag",
+              "label": "bag"
+            },
+            {
+              "value": "sunrise",
+              "label": "sunrise"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "bottle",
+              "label": "bottle"
+            },
+            {
+              "value": "shield",
+              "label": "shield"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "nosugar",
+              "label": "nosugar"
+            },
+            {
+              "value": "nocaffeine",
+              "label": "nocaffeine"
+            },
+            {
+              "value": "card",
+              "label": "card"
+            },
+            {
+              "value": "lock",
+              "label": "lock"
+            },
+            {
+              "value": "refresh",
+              "label": "refresh"
+            },
+            {
+              "value": "user",
+              "label": "user"
+            },
+            {
+              "value": "mail",
+              "label": "mail"
+            },
+            {
+              "value": "phone",
+              "label": "phone"
+            },
+            {
+              "value": "pin",
+              "label": "pin"
+            },
+            {
+              "value": "whatsapp",
+              "label": "whatsapp"
+            },
+            {
+              "value": "drop",
+              "label": "drop"
+            },
+            {
+              "value": "head",
+              "label": "head"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "calf",
+              "label": "calf"
+            },
+            {
+              "value": "whistle",
+              "label": "whistle"
+            },
+            {
+              "value": "bolt",
+              "label": "bolt"
+            }
+          ],
+          "default": "drop"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Statement"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon statements"
+    }
+  ]
+}
+{% endschema %}

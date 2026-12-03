@@ -1,0 +1,33 @@
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ 'collections.title' | t }}</h1>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface">
+  <div class="pk-container">
+    {%- paginate collections by 24 -%}
+      <ul class="pk-kcards pk-kcards--3">
+        {%- for item in collections -%}
+          <li class="pk-kcard pk-kcard--link">
+            <h2 class="pk-kcard__title pk-kcard__title--lg">{{ item.title | escape }}</h2>
+            <span class="pk-kcard__link">
+              {%- assign view = 'collections.view_collection' | t -%}
+              {% render 'pk-textlink', href: item.url, label: view %}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {% render 'pk-pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections",
+  "settings": []
+}
+{% endschema %}

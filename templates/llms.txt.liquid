@@ -1,0 +1,29 @@
+# {{ settings.brand_name }}
+> {{ settings.brand_name }} is an 80 ml fermented recovery shot inspired by pickle brine, from Bengaluru, India.
+
+## Key facts
+- Ingredients: natural vinegar, salt, water, natural flavouring, starch.
+- Per 100 g: 0 kcal, 0 g sugar, 0.47 g sodium. No caffeine.
+- Tested at NFSU for substances on the WADA prohibited list and for heavy metals.
+{%- capture packs -%}
+  {%- for variant in settings.main_product.variants -%}
+    {%- capture shots -%}{%- render 'pk-shots', variant: variant -%}{%- endcapture -%}
+    {{- shots | strip }} shots for Rs {{ variant.price | money_without_currency | split: '.' | first -}}
+    {%- unless forloop.last %}, {% endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if packs != blank %}
+- Packs: {{ packs }}.
+{%- endif %}
+- Ships in 24 to 48 hours. Delivered in 4 to 7 business days in India. Free delivery above Rs {{ settings.free_delivery_threshold }}.
+- Also sold on Blinkit in Bengaluru and on Amazon.
+- People with high blood pressure should ask a doctor before drinking it.
+
+## Pages
+- {{ shop.url }}{{ settings.main_product.url | default: '/products/pickld-hydration-shot' }}
+- {{ shop.url }}/pages/cramp-recovery
+- {{ shop.url }}/pages/hangover-recovery
+- {{ shop.url }}/pages/why-pickle-juice
+- {{ shop.url }}/pages/tested-and-certified
+- {{ shop.url }}/pages/our-story
+- {{ shop.url }}/pages/faqs

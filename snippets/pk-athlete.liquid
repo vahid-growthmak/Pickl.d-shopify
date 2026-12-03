@@ -1,0 +1,15 @@
+{%- doc -%}
+  Athlete photo, quote and name.
+  @param {block} block - Athlete block
+  @param {string} [sep] - Separator between name and role
+{%- enddoc -%}
+{%- assign a = block.settings -%}
+<figure class="pk-athlete2" {{ block.shopify_attributes }}>
+  <div class="pk-athlete2__media">
+    {% render 'pk-img', image: a.image, asset: a.image_asset, alt: a.image_alt, width: 600, height: 460, sizes: '(max-width: 809px) 100vw, 33vw' %}
+  </div>
+  <blockquote class="pk-athlete2__quote">“{{ a.quote | escape }}”</blockquote>
+  <figcaption class="pk-athlete2__who">
+    <strong>{{ a.name | escape }}</strong>{% if a.role != blank %}{{ sep }}{{ a.role | escape }}{% endif -%}
+  </figcaption>
+</figure>

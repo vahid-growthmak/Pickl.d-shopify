@@ -1,0 +1,180 @@
+{%- liquid
+  assign s = section.settings
+  assign anchor = s.anchor | default: 'shop'
+  assign form_id = section.id | prepend: 'buy-'
+-%}
+<section class="pk-section pk-section--{{ s.tone }}" id="{{ anchor | escape }}" aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-packsec">
+      <div class="pk-packsec__media">
+        {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1080, sizes: '(max-width: 809px) 100vw, 46vw' %}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="pk-packsec__badges">
+            {%- for block in section.blocks -%}
+              <li{% if forloop.first %} class="is-dark"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="pk-packsec__buy">
+        <div class="pk-head pk-head--start">
+          {%- if s.eyebrow != blank -%}<p class="pk-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          {%- if s.intro != blank -%}<p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ s.intro | escape }}</p>{%- endif -%}
+        </div>
+        {% render 'pk-buybox', buybox_product: s.product, id: form_id, preset_pack: s.preset_pack, preset_mode: s.preset_mode, badge_7: s.badge_7, badge_14: s.badge_14, badge_28: s.badge_28 %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Choose your pack",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "header",
+      "content": "Buy box"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "The main product from theme settings is used when empty."
+    },
+    {
+      "type": "select",
+      "id": "preset_pack",
+      "label": "Pack selected on this page",
+      "options": [
+        {
+          "value": "default",
+          "label": "Theme default"
+        },
+        {
+          "value": "7",
+          "label": "7 shots"
+        },
+        {
+          "value": "14",
+          "label": "14 shots"
+        },
+        {
+          "value": "28",
+          "label": "28 shots"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "preset_mode",
+      "label": "Purchase type on this page",
+      "options": [
+        {
+          "value": "once",
+          "label": "One time"
+        },
+        {
+          "value": "subscribe",
+          "label": "Subscribe"
+        }
+      ],
+      "default": "once"
+    },
+    {
+      "type": "text",
+      "id": "badge_7",
+      "label": "Badge on the pack of 7, this page only"
+    },
+    {
+      "type": "text",
+      "id": "badge_14",
+      "label": "Badge on the pack of 14, this page only"
+    },
+    {
+      "type": "text",
+      "id": "badge_28",
+      "label": "Badge on the pack of 28, this page only"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Photo badge",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Badge"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "Choose your pack"
+    }
+  ]
+}
+{% endschema %}

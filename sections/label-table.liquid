@@ -1,0 +1,136 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-cols pk-lrn-label">
+      <div class="pk-stack">
+        <h2 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-kit-title" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <p class="pk-lrn-label__ingr"><strong>{{ s.ingredients_label | escape }}.</strong> {{ s.ingredients | escape }}</p>
+        {%- if s.serving != blank -%}<p class="pk-lrn-small">{{ s.serving | escape }}</p>{%- endif -%}
+        {%- if s.caution != blank -%}{% render 'pk-note', icon: 'heart', text: s.caution %}{%- endif -%}
+      </div>
+      <div class="pk-lrn-table">
+        <div class="pk-ctable">
+          <div class="pk-ctable__scroll" tabindex="0" role="region" aria-label="{{ s.caption | escape }}">
+            <table>
+              <caption class="pk-sr-only">{{ s.caption | escape }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ s.col_1 | escape }}</th>
+                  <th scope="col">{{ s.col_2 | escape }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for block in section.blocks -%}
+                  <tr {{ block.shopify_attributes }}>
+                    <th scope="row">{{ block.settings.label | escape }}</th>
+                    <td>{{ block.settings.value | escape }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Label and nutrition",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What is on our label"
+    },
+    {
+      "type": "text",
+      "id": "ingredients_label",
+      "label": "Ingredients label",
+      "default": "Ingredients"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredients",
+      "label": "Ingredients"
+    },
+    {
+      "type": "textarea",
+      "id": "serving",
+      "label": "Serving line"
+    },
+    {
+      "type": "textarea",
+      "id": "caution",
+      "label": "Caution note"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Table caption (read by screen readers)"
+    },
+    {
+      "type": "text",
+      "id": "col_1",
+      "label": "Column 1"
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Column 2"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Energy"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Label and nutrition"
+    }
+  ]
+}
+{% endschema %}

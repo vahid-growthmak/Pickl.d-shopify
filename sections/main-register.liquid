@@ -1,0 +1,44 @@
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ 'customer.register' | t }}</h1>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface">
+  <div class="pk-container pk-container--narrow">
+    {%- form 'create_customer', class: 'pk-form pk-narrowform' -%}
+      {%- if form.errors -%}<div class="pk-form__note pk-form__note--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="pk-form__row">
+        <div class="pk-field">
+        <label for="reg-first">{{ 'customer.first_name' | t }}</label>
+        <input id="reg-first" type="text" name="customer[first_name]" autocomplete="given-name">
+      </div>
+        <div class="pk-field">
+        <label for="reg-last">{{ 'customer.last_name' | t }}</label>
+        <input id="reg-last" type="text" name="customer[last_name]" autocomplete="family-name">
+      </div>
+      </div>
+      <div class="pk-field">
+        <label for="reg-email">{{ 'customer.email' | t }}</label>
+        <input id="reg-email" type="email" name="customer[email]" autocomplete="email" required>
+      </div>
+      <div class="pk-field">
+        <label for="reg-password">{{ 'customer.password' | t }}</label>
+        <input id="reg-password" type="password" name="customer[password]" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="pk-btn pk-btn--primary">{{ 'customer.register' | t }}</button>
+      <p class="pk-form__note">
+        {{ 'customer.have_account' | t }} <a class="pk-help-link" href="{{ routes.account_login_url }}">{{ 'customer.login' | t }}</a>
+      </p>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Create account",
+  "settings": []
+}
+{% endschema %}

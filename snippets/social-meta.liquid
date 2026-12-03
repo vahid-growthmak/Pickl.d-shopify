@@ -1,0 +1,45 @@
+{%- doc -%}
+  Open Graph and Twitter tags. The share image is, in order: the page's
+  custom.share_image metafield, the resource image, the template's hero photo,
+  then the theme setting.
+{%- enddoc -%}
+{%- liquid
+  assign og_type = 'website'
+  if request.page_type == 'article' or template.suffix == 'why-pickle-juice'
+    assign og_type = 'article'
+  elsif request.page_type == 'product'
+    assign og_type = 'product'
+  endif
+
+  assign share_asset = ''
+  case template.suffix
+    when 'cramp-recovery'
+      assign share_asset = 'moment-running.webp'
+    when 'hangover-recovery'
+      assign share_asset = 'moment-morning-after.webp'
+    when 'why-pickle-juice'
+      assign share_asset = 'photo-bottles-table.webp'
+    when 'kits', 'our-story'
+      assign share_asset = 'photo-pour-gherkins.webp'
+    else
+      assign share_asset = 'photo-athlete-drinking.webp'
+  endcase
+
+  assign share_image = page.metafields.custom.share_image.value | default: page_image | default: settings.share_image
+-%}
+<meta property="og:site_name" content="{{ shop.name | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:type" content="{{ og_type }}">
+{%- if page_description -%}
+  <meta property="og:description" content="{{ page_description | escape }}">
+  <meta name="twitter:description" content="{{ page_description | escape }}">
+{%- endif -%}
+{%- if share_image != blank -%}
+  <meta property="og:image" content="https:{{ share_image | image_url: width: 1200 }}">
+  <meta property="og:image:width" content="1200">
+{%- else -%}
+  <meta property="og:image" content="https:{{ share_asset | asset_url }}">
+{%- endif -%}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | escape }}">

@@ -1,0 +1,20 @@
+# Only the theme folders are deployed. Everything else in this repo is the
+# Next.js source, documents and tooling.
+src/*
+public/*
+scripts/*
+node_modules/*
+.next/*
+Pickl.d Website Content Doc/*
+Website Assets/*
+*.docx
+*.pdf
+*.csv
+*.md
+*.txt
+*.mjs
+*.ts
+package.json
+package-lock.json
+tsconfig.json
+components.json

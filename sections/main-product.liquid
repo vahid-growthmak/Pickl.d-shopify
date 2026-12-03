@@ -1,0 +1,244 @@
+{%- liquid
+  assign s = section.settings
+  assign title = s.title | default: product.title
+  assign shots = section.blocks | where: 'type', 'gallery_image'
+  assign use_media = false
+  if s.gallery == 'product' and product.media.size > 0
+    assign use_media = true
+  endif
+  if shots.size == 0
+    assign use_media = true
+  endif
+  assign total = shots.size
+  if use_media
+    assign total = product.images.size
+  endif
+  assign form_id = section.id | prepend: 'buy-'
+-%}
+<section class="pk-section pk-pdp-top" aria-labelledby="pk-h1">
+  <div class="pk-container">
+    <nav class="pk-breadcrumb" aria-label="{{ 'products.breadcrumb' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      {%- if s.crumb_label != blank -%}
+        <a href="{{ s.crumb_link | default: product.url }}">{{ s.crumb_label | escape }}</a>
+        <span aria-hidden="true">/</span>
+      {%- endif -%}
+      <span aria-current="page">{{ s.crumb_current | default: product.title | escape }}</span>
+    </nav>
+
+    <div class="pk-pdp">
+      {%- if total > 0 -%}
+      <div class="pk-gallery">
+        <div class="pk-gallery__rail" role="group" aria-label="{{ 'products.gallery.choose' | t }}">
+          {%- if use_media -%}
+            {%- for image in product.images -%}
+              <button type="button" class="pk-gallery__thumb" aria-current="{{ forloop.first }}" aria-label="{{ 'products.gallery.show' | t: number: forloop.index, alt: image.alt }}" data-gallery-to="{{ forloop.index0 }}">
+                {{ image | image_url: width: 304 | image_tag: width: 152, height: 152, alt: '', loading: 'lazy', widths: '76,152,228,304', sizes: '76px', aria-hidden: 'true' }}
+              </button>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in shots -%}
+              <button type="button" class="pk-gallery__thumb" aria-current="{{ forloop.first }}" aria-label="{{ 'products.gallery.show' | t: number: forloop.index, alt: block.settings.image_alt }}" data-gallery-to="{{ forloop.index0 }}">
+                {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: '', width: 152, height: 152, sizes: '76px' %}
+              </button>
+            {%- endfor -%}
+          {%- endif -%}
+        </div>
+
+        <div class="pk-gallery__frame">
+          <div class="pk-gallery__track" tabindex="0" role="group" aria-label="{{ 'products.gallery.label' | t }}">
+            {%- if use_media -%}
+              {%- for image in product.images -%}
+                <figure class="pk-gallery__slide">
+                  {% render 'pk-img', image: image, alt: image.alt, width: 1000, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: forloop.first %}
+                </figure>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for block in shots -%}
+                <figure class="pk-gallery__slide" {{ block.shopify_attributes }}>
+                  {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 1000, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: forloop.first %}
+                </figure>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+
+          <button type="button" class="pk-gallery__arrow pk-gallery__arrow--prev" aria-label="{{ 'products.gallery.previous' | t }}" disabled>
+            {%- render 'pk-icon', name: 'chevron-left', size: 20 -%}
+          </button>
+          <button type="button" class="pk-gallery__arrow pk-gallery__arrow--next" aria-label="{{ 'products.gallery.next' | t }}">
+            {%- render 'pk-icon', name: 'chevron-right', size: 20 -%}
+          </button>
+          {%- if s.gallery_tag != blank -%}<span class="pk-gallery__tag">{{ s.gallery_tag | escape }}</span>{%- endif -%}
+        </div>
+
+        <div class="pk-gallery__dots">
+          {%- for i in (1..total) -%}
+            <button type="button" class="pk-gallery__dot" aria-current="{{ forloop.first }}" aria-label="{{ 'products.gallery.position' | t: number: i, total: total }}" data-gallery-to="{{ forloop.index0 }}"></button>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      <div class="pk-pdp__buy" id="shop">
+        <header class="pk-pdp__head">
+          <h1 id="pk-h1" class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pdp__title">{{ title | escape }}</h1>
+          {%- if s.description != blank -%}
+            <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ s.description | escape }}</p>
+          {%- elsif product.description != blank -%}
+            <div class="pk-copy">{{ product.description }}</div>
+          {%- endif -%}
+        </header>
+        {% render 'pk-buybox', buybox_product: product, id: form_id, preset_pack: s.preset_pack %}
+        {%- if s.review_quote != blank -%}
+          <figure class="pk-pdp-review">
+            <blockquote>“{{ s.review_quote | escape }}”</blockquote>
+            <figcaption><strong>{{ s.review_name | escape }}</strong>{% if s.review_context != blank %}, {{ s.review_context | escape }}.{% endif %}</figcaption>
+          </figure>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "info": "The product title is used when empty."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "info": "The product description is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "crumb_label",
+      "label": "Breadcrumb, middle label"
+    },
+    {
+      "type": "url",
+      "id": "crumb_link",
+      "label": "Breadcrumb, middle link"
+    },
+    {
+      "type": "text",
+      "id": "crumb_current",
+      "label": "Breadcrumb, current page",
+      "info": "The product title is used when empty."
+    },
+    {
+      "type": "header",
+      "content": "Review"
+    },
+    {
+      "type": "textarea",
+      "id": "review_quote",
+      "label": "Quote"
+    },
+    {
+      "type": "text",
+      "id": "review_name",
+      "label": "Name"
+    },
+    {
+      "type": "text",
+      "id": "review_context",
+      "label": "Context"
+    },
+    {
+      "type": "header",
+      "content": "Gallery"
+    },
+    {
+      "type": "select",
+      "id": "gallery",
+      "label": "Images",
+      "options": [
+        {
+          "value": "blocks",
+          "label": "Gallery image blocks"
+        },
+        {
+          "value": "product",
+          "label": "Product images"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "text",
+      "id": "gallery_tag",
+      "label": "Tag on the photo"
+    },
+    {
+      "type": "header",
+      "content": "Buy box"
+    },
+    {
+      "type": "select",
+      "id": "preset_pack",
+      "label": "Pack selected on this page",
+      "options": [
+        {
+          "value": "default",
+          "label": "Theme default"
+        },
+        {
+          "value": "7",
+          "label": "7 shots"
+        },
+        {
+          "value": "14",
+          "label": "14 shots"
+        },
+        {
+          "value": "28",
+          "label": "28 shots"
+        }
+      ],
+      "default": "default"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "gallery_image",
+      "name": "Gallery image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

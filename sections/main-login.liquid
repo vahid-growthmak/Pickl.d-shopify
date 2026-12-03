@@ -1,0 +1,52 @@
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center">
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ 'customer.login' | t }}</h1>
+    </div>
+  </div>
+</section>
+
+<section class="pk-section pk-section--surface">
+  <div class="pk-container pk-container--narrow">
+    {%- form 'customer_login', class: 'pk-form pk-narrowform' -%}
+      {%- if form.errors -%}<div class="pk-form__note pk-form__note--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="pk-field">
+        <label for="login-email">{{ 'customer.email' | t }}</label>
+        <input id="login-email" type="email" name="customer[email]" autocomplete="email" required>
+      </div>
+      {%- if form.password_needed -%}
+        <div class="pk-field">
+        <label for="login-password">{{ 'customer.password' | t }}</label>
+        <input id="login-password" type="password" name="customer[password]" autocomplete="current-password" required>
+      </div>
+      {%- endif -%}
+      <button type="submit" class="pk-btn pk-btn--primary">{{ 'customer.login' | t }}</button>
+      <p class="pk-form__note">
+        {{ 'customer.no_account' | t }} <a class="pk-help-link" href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a>
+      </p>
+    {%- endform -%}
+
+    <details class="pk-narrowform pk-recover" id="recover">
+      <summary>{{ 'customer.forgot' | t }}</summary>
+      {%- form 'recover_customer_password', class: 'pk-form' -%}
+        <p class="pk-form__note">{{ 'customer.recover_text' | t }}</p>
+        {%- if form.errors -%}<div class="pk-form__note pk-form__note--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        {%- if form.posted_successfully? -%}
+          <p class="pk-form__note" role="status">{{ 'customer.recover_success' | t }}</p>
+        {%- endif -%}
+        <div class="pk-field">
+          <label for="recover-email">{{ 'customer.email' | t }}</label>
+          <input id="recover-email" type="email" name="email" autocomplete="email" required>
+        </div>
+        <button type="submit" class="pk-btn pk-btn--ghost">{{ 'customer.submit' | t }}</button>
+      {%- endform -%}
+    </details>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Login",
+  "settings": []
+}
+{% endschema %}

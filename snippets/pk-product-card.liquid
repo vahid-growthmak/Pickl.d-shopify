@@ -1,0 +1,18 @@
+{%- doc -%}
+  Product card for the generic collection and search pages.
+  @param {product} card_product - The product
+{%- enddoc -%}
+{%- assign view = 'collections.view' | t -%}
+<article class="pk-kcard pk-kcard--link pk-pcard">
+  {%- if card_product.featured_image -%}
+    <div class="pk-cardmedia">
+      {% render 'pk-img', image: card_product.featured_image, alt: card_product.featured_image.alt, width: 600, height: 600, sizes: '(max-width: 809px) 100vw, 33vw' %}
+    </div>
+  {%- endif -%}
+  <h2 class="pk-kcard__title pk-kcard__title--lg">{{ card_product.title | escape }}</h2>
+  <p class="pk-kcard__price">
+    {%- if card_product.price_varies -%}{{ 'products.from' | t }}&nbsp;{%- endif -%}
+    {%- render 'pk-money', cents: card_product.price -%}
+  </p>
+  <span class="pk-kcard__link">{% render 'pk-textlink', href: card_product.url, label: view %}</span>
+</article>

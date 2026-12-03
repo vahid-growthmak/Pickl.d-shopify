@@ -1,0 +1,114 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container pk-container--narrow">
+    {%- liquid
+      assign in_lines = s.in_list | newline_to_br | split: '<br />'
+      assign out_lines = s.out_list | newline_to_br | split: '<br />'
+    -%}
+    {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+    <div class="pk-lrn-inout">
+      <div class="pk-lrn-inout__card">
+        <h3>{{ s.in_title | escape }}</h3>
+        <ul>
+          {%- for line in in_lines -%}
+            {%- assign label = line | strip -%}
+            {%- if label != blank -%}<li>{{ label | escape }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="pk-lrn-inout__card is-out">
+        <h3>{{ s.out_title | escape }}</h3>
+        <ul>
+          {%- for line in out_lines -%}
+            {%- assign label = line | strip -%}
+            {%- if label != blank -%}<li>{{ label | escape }}</li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+    {%- if s.line != blank -%}<p class="pk-lrn-labelline">{{ s.line | escape }}</p>{%- endif -%}
+    {%- if s.caution != blank -%}{% render 'pk-note', icon: 'heart', text: s.caution %}{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "In it and not in it",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "in_title",
+      "label": "First title",
+      "default": "In it"
+    },
+    {
+      "type": "textarea",
+      "id": "in_list",
+      "label": "First list, one per line"
+    },
+    {
+      "type": "text",
+      "id": "out_title",
+      "label": "Second title",
+      "default": "Not in it"
+    },
+    {
+      "type": "textarea",
+      "id": "out_list",
+      "label": "Second list, one per line"
+    },
+    {
+      "type": "textarea",
+      "id": "line",
+      "label": "Line under the lists"
+    },
+    {
+      "type": "textarea",
+      "id": "caution",
+      "label": "Caution note"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "In it and not in it"
+    }
+  ]
+}
+{% endschema %}

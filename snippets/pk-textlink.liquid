@@ -1,0 +1,10 @@
+{%- doc -%}
+  Underlined text link with an arrow.
+  @param {string} href - Link target
+  @param {string} label - Link text
+  @param {boolean} [dark] - Light ink for dark bands
+{%- enddoc -%}
+<a class="pk-arrowlink{% if dark %} pk-arrowlink--dark{% endif %}" href="{{ href }}"{% if href contains '://' %} target="_blank" rel="noreferrer noopener"{% endif %}>
+  {{- label | escape -}}
+  {%- render 'pk-icon', name: 'arrow-right', size: 16 -%}
+</a>

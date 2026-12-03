@@ -1,0 +1,137 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-inside">
+      <div class="pk-inside__copy">
+        {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
+        {%- if s.ingredients != blank -%}<p class="pk-inside__ingredients">{{ s.ingredients | escape }}</p>{%- endif -%}
+        <table class="pk-nutri">
+          <caption>{{ s.table_title | escape }}</caption>
+          <tbody>
+            {%- for block in section.blocks -%}
+              <tr {{ block.shopify_attributes }}>
+                <th scope="row">{{ block.settings.term | escape }}</th>
+                <td>{{ block.settings.value | escape }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+        {%- if s.serving != blank -%}<p class="pk-inside__serving">{{ s.serving | escape }}</p>{%- endif -%}
+        {%- if s.caution != blank -%}{% render 'pk-note', icon: 'heart', text: s.caution %}{%- endif -%}
+      </div>
+      <div class="pk-inside__media">
+        {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 649, height: 837, sizes: '(max-width: 1023px) 100vw, 40vw' %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "What is inside",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "textarea",
+      "id": "ingredients",
+      "label": "Ingredients"
+    },
+    {
+      "type": "text",
+      "id": "table_title",
+      "label": "Table title"
+    },
+    {
+      "type": "textarea",
+      "id": "serving",
+      "label": "Serving line"
+    },
+    {
+      "type": "textarea",
+      "id": "caution",
+      "label": "Caution note"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Nutrition row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "term",
+          "label": "Term",
+          "default": "Energy"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "What is inside"
+    }
+  ]
+}
+{% endschema %}

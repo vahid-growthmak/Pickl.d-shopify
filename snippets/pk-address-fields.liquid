@@ -1,0 +1,61 @@
+{%- doc -%}
+  Address form fields, shared by the new and edit address forms.
+  @param {form} address_form - The form object
+  @param {string} uid - Suffix for ids
+{%- enddoc -%}
+{%- if address_form.errors -%}
+  <div class="pk-form__note pk-form__note--error" role="alert">{{ address_form.errors | default_errors }}</div>
+{%- endif -%}
+<div class="pk-form__row">
+  <div class="pk-field">
+    <label for="first-{{ uid }}">{{ 'customer.first_name' | t }}</label>
+    <input id="first-{{ uid }}" type="text" name="address[first_name]" value="{{ address_form.first_name | escape }}" autocomplete="given-name">
+  </div>
+  <div class="pk-field">
+    <label for="last-{{ uid }}">{{ 'customer.last_name' | t }}</label>
+    <input id="last-{{ uid }}" type="text" name="address[last_name]" value="{{ address_form.last_name | escape }}" autocomplete="family-name">
+  </div>
+</div>
+<div class="pk-field">
+  <label for="company-{{ uid }}">{{ 'customer.addresses.company' | t }}</label>
+  <input id="company-{{ uid }}" type="text" name="address[company]" value="{{ address_form.company | escape }}" autocomplete="organization">
+</div>
+<div class="pk-field">
+  <label for="a1-{{ uid }}">{{ 'customer.addresses.address1' | t }}</label>
+  <input id="a1-{{ uid }}" type="text" name="address[address1]" value="{{ address_form.address1 | escape }}" autocomplete="address-line1">
+</div>
+<div class="pk-field">
+  <label for="a2-{{ uid }}">{{ 'customer.addresses.address2' | t }}</label>
+  <input id="a2-{{ uid }}" type="text" name="address[address2]" value="{{ address_form.address2 | escape }}" autocomplete="address-line2">
+</div>
+<div class="pk-form__row">
+  <div class="pk-field">
+    <label for="city-{{ uid }}">{{ 'customer.addresses.city' | t }}</label>
+    <input id="city-{{ uid }}" type="text" name="address[city]" value="{{ address_form.city | escape }}" autocomplete="address-level2">
+  </div>
+  <div class="pk-field">
+    <label for="zip-{{ uid }}">{{ 'customer.addresses.zip' | t }}</label>
+    <input id="zip-{{ uid }}" type="text" name="address[zip]" value="{{ address_form.zip | escape }}" autocomplete="postal-code">
+  </div>
+</div>
+<div class="pk-form__row">
+  <div class="pk-field">
+    <label for="country-{{ uid }}">{{ 'customer.addresses.country' | t }}</label>
+    <select id="country-{{ uid }}" name="address[country]" data-default="{{ address_form.country | escape }}" data-pk-country="province-{{ uid }}" autocomplete="country-name">
+      {{ all_country_option_tags }}
+    </select>
+  </div>
+  <div class="pk-field">
+    <label for="province-{{ uid }}">{{ 'customer.addresses.province' | t }}</label>
+    <select id="province-{{ uid }}" name="address[province]" data-default="{{ address_form.province | escape }}" autocomplete="address-level1"></select>
+  </div>
+</div>
+<div class="pk-field">
+  <label for="phone-{{ uid }}">{{ 'customer.phone' | t }}</label>
+  <input id="phone-{{ uid }}" type="tel" name="address[phone]" value="{{ address_form.phone | escape }}" autocomplete="tel">
+</div>
+<label class="pk-check">
+  {{ address_form.set_as_default_checkbox }}
+  <span>{{ 'customer.addresses.set_default' | t }}</span>
+</label>
+<button type="submit" class="pk-btn pk-btn--primary">{{ 'customer.addresses.save' | t }}</button>

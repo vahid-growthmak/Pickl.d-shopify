@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "heading": "Returns, Refunds and Cancellations",
+        "intro": "Pickl.d is a food product, so returns are very limited. They apply only in the cases below.",
+        "tone": "panel"
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "heading": "When we accept a return",
+            "text": "<ul><li>A manufacturing defect.</li><li>A seal, label or pack that is broken or tampered with on arrival.</li><li>A product that was damaged or leaking in transit.</li><li>The wrong product, or an incomplete order.</li></ul>"
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "heading": "When we cannot accept a return",
+            "text": "<ul><li>You do not like the taste, changed your mind or ordered the wrong item.</li><li>The pack has been opened, used or partly consumed.</li><li>Damage from misuse after delivery.</li><li>Sale items, discounted items, promotional bundles and gift cards.</li><li>Products marked non returnable.</li><li>International orders.</li></ul>"
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "heading": "How to raise a request",
+            "text": "<ul><li>Contact us within 24 hours of delivery at <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or <a href=\"tel:+919448992890\">+91 94489 92890</a>.</li><li>Share your order number, the courier tracking number and the reason.</li><li>Share clear photos. For a defect or leak, the product. For a wrong or incomplete order, the product, its label and the outer box. For a broken seal, the seal or label.</li><li>Our quality team inspects the product. Refunds are issued only after they approve the claim.</li></ul>"
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "heading": "Refunds",
+            "text": "<p>We refund an order when there is a verified manufacturing defect, a broken seal or leak on arrival, a wrong product when the right one is out of stock, or when we cannot fulfil your order.</p><p>Refunds go to your original payment method. Cards and net banking take 10 to 14 working days. In busy periods it can take 15 to 18 business days.</p><p>Cash on delivery orders are refunded by NEFT once you share your bank details.</p><p>If a free gift came with your order, please return it with the item.</p><p>Return shipping costs are refunded only if the mistake was ours. We may charge shipping in cases that need legal review.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "heading": "Cancelling an order",
+            "text": "<p>You can cancel within 12 hours of placing your order, as long as it has not been packed or shipped.</p><p>Orders that have shipped, and orders placed during a sale or special offer, cannot be cancelled.</p><p>To cancel, email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> with your order number. Your refund starts once we verify the cancellation.</p>"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "heading": "Return address",
+            "text": "<p>Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "section_2",
+        "section_3",
+        "section_4",
+        "section_5",
+        "section_6"
+      ],
+      "settings": {
+        "toc_title": "On this page",
+        "summary": "<ul><li>Damaged, leaking, tampered or wrong order? Tell us within 24 hours of delivery.</li><li>We cannot take returns for taste or for opened packs.</li><li>You can cancel within 12 hours if the order has not been packed or shipped.</li></ul>",
+        "numbered": false
+      }
+    }
+  },
+  "order": [
+    "header",
+    "policy"
+  ]
+}

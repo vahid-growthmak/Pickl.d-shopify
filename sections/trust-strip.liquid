@@ -1,0 +1,178 @@
+<section class="pk-trust{% if section.settings.overlap %} pk-trust--overlap{% endif %}" aria-label="{{ section.settings.label | escape }}">
+  <ul class="pk-trust__list">
+    {%- for block in section.blocks -%}
+      {%- capture inner -%}
+        <span class="pk-trust__icon">{% render 'pk-icon', name: block.settings.icon, size: 22 %}</span>
+        <span class="pk-trust__text">
+          <strong>{{ block.settings.bold | escape }}</strong>
+          <span>{{ block.settings.small | escape }}</span>
+        </span>
+      {%- endcapture -%}
+      <li {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" class="pk-trust__item">{{ inner }}</a>
+        {%- else -%}
+          <span class="pk-trust__item">{{ inner }}</span>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible label",
+      "default": "Why people trust Pickl.d"
+    },
+    {
+      "type": "checkbox",
+      "id": "overlap",
+      "label": "Overlap the hero above",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "run",
+              "label": "run"
+            },
+            {
+              "value": "heart",
+              "label": "heart"
+            },
+            {
+              "value": "bag",
+              "label": "bag"
+            },
+            {
+              "value": "sunrise",
+              "label": "sunrise"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "bottle",
+              "label": "bottle"
+            },
+            {
+              "value": "shield",
+              "label": "shield"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "nosugar",
+              "label": "nosugar"
+            },
+            {
+              "value": "nocaffeine",
+              "label": "nocaffeine"
+            },
+            {
+              "value": "card",
+              "label": "card"
+            },
+            {
+              "value": "lock",
+              "label": "lock"
+            },
+            {
+              "value": "refresh",
+              "label": "refresh"
+            },
+            {
+              "value": "user",
+              "label": "user"
+            },
+            {
+              "value": "mail",
+              "label": "mail"
+            },
+            {
+              "value": "phone",
+              "label": "phone"
+            },
+            {
+              "value": "pin",
+              "label": "pin"
+            },
+            {
+              "value": "whatsapp",
+              "label": "whatsapp"
+            },
+            {
+              "value": "drop",
+              "label": "drop"
+            },
+            {
+              "value": "head",
+              "label": "head"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "calf",
+              "label": "calf"
+            },
+            {
+              "value": "whistle",
+              "label": "whistle"
+            },
+            {
+              "value": "bolt",
+              "label": "bolt"
+            }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "bold",
+          "label": "Bold line",
+          "default": "Bold line"
+        },
+        {
+          "type": "text",
+          "id": "small",
+          "label": "Small line"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Trust strip"
+    }
+  ]
+}
+{% endschema %}

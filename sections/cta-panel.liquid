@@ -1,0 +1,170 @@
+{%- liquid
+  assign visible = true
+  if section.settings.show_if == 'kits' and settings.kits_live == false
+    assign visible = false
+  elsif section.settings.show_if == 'subscription' and settings.subscription_live == false
+    assign visible = false
+  endif
+-%}
+
+{%- assign s = section.settings -%}
+{%- if visible -%}
+  <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+    <div class="pk-container">
+      <div class="pk-ctapanel">
+        <div class="pk-ctapanel__copy">
+          <h2 class="pk-ctapanel__title" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          {%- if s.text != blank -%}
+            <p class="pk-ctapanel__text">
+              {{- s.text | escape -}}
+              {%- if s.text_link_label != blank %} {% render 'pk-textlink', href: s.text_link, label: s.text_link_label, dark: true %}{% endif -%}
+            </p>
+          {%- endif -%}
+        </div>
+        <div class="pk-ctapanel__action">
+          {%- liquid
+            assign add_style = 'primary'
+            if s.button_label != blank
+              assign add_style = 'ghost'
+            endif
+          -%}
+          {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
+          {%- if s.add_label != blank -%}{% render 'pk-add', pack: s.add_pack, label: s.add_label, variant: add_style %}{%- endif -%}
+          {%- if s.small != blank -%}<p class="pk-ctapanel__small">{{ s.small | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Call to action panel",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "text_link_label",
+      "label": "Link after the text"
+    },
+    {
+      "type": "url",
+      "id": "text_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Link button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Add to cart button"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Label"
+    },
+    {
+      "type": "select",
+      "id": "add_pack",
+      "label": "Pack",
+      "options": [
+        {
+          "value": "7",
+          "label": "7 shots"
+        },
+        {
+          "value": "14",
+          "label": "14 shots"
+        },
+        {
+          "value": "28",
+          "label": "28 shots"
+        }
+      ],
+      "default": "7"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "textarea",
+      "id": "small",
+      "label": "Small line"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "select",
+      "id": "show_if",
+      "label": "Show",
+      "options": [
+        {
+          "value": "always",
+          "label": "Always"
+        },
+        {
+          "value": "kits",
+          "label": "Only while kits are live"
+        },
+        {
+          "value": "subscription",
+          "label": "Only while subscriptions are live"
+        }
+      ],
+      "default": "always"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Call to action panel"
+    }
+  ]
+}
+{% endschema %}

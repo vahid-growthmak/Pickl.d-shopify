@@ -1,0 +1,17 @@
+{%- doc -%}
+  Name of a cart line: "28 shots" for packs of the main product, otherwise the
+  product title.
+  @param {line_item} item - Cart line
+{%- enddoc -%}
+{%- liquid
+  capture shots
+    render 'pk-shots', variant: item.variant
+  endcapture
+  assign shots = shots | strip | plus: 0
+  if item.product_id == settings.main_product.id and shots > 0
+    assign title = 'products.pack.title' | t: count: shots
+    echo title
+  else
+    echo item.product.title | default: item.title | escape
+  endif
+-%}

@@ -1,0 +1,72 @@
+{%- doc -%}
+  Pack data for theme.js: labels for the buy button and the mobile sticky bar,
+  rendered here so every price string comes from Liquid.
+{%- enddoc -%}
+{%- liquid
+  assign main = settings.main_product
+  if request.page_type == 'product'
+    assign main = product
+  endif
+  assign plan = nil
+  if settings.subscription_live and main.selling_plan_groups.size > 0
+    assign plan = main.selling_plan_groups.first.selling_plans.first
+  endif
+-%}
+<script type="application/json" id="pk-packs">
+  {
+    "productId": {{ main.id | json }},
+    "defaultPack": {{ settings.default_pack | json }},
+    "plan": {{ plan.id | json }},
+    "routes": {
+      "add": {{ routes.cart_add_url | json }},
+      "change": {{ routes.cart_change_url | json }},
+      "cart": {{ routes.cart_url | json }},
+      "root": {{ routes.root_url | json }}
+    },
+    "strings": {
+      "error": {{ 'cart.error' | t | json }},
+      "soldOut": {{ 'products.sold_out' | t | json }},
+      "cartLabel": {{ 'cart.label' | t: count: '[count]' | json }},
+      "openMenu": {{ 'header.open_menu' | t | json }},
+      "closeMenu": {{ 'header.close_menu' | t | json }},
+      "pause": {{ 'header.pause_announcements' | t | json }},
+      "resume": {{ 'header.resume_announcements' | t | json }}
+    },
+    "packs": [
+      {%- for variant in main.variants -%}
+        {%- liquid
+          capture shots
+            render 'pk-shots', variant: variant
+          endcapture
+          assign shots = shots | strip | plus: 0
+          capture price
+            render 'pk-money', cents: variant.price
+          endcapture
+          assign price = price | strip
+          capture sticky_line
+            render 'pk-pack-line', variant: variant, shots: shots, mode: 'sticky'
+          endcapture
+          if shots > 0
+            assign once = 'products.pack.add' | t: count: shots, price: price
+            assign sub = 'products.pack.subscribe' | t: count: shots
+            assign line1 = 'products.pack.sticky' | t: count: shots, price: price
+          else
+            assign once = 'products.add_to_cart_for' | t: price: price
+            assign sub = once
+            assign line1 = variant.title | append: ' ' | append: price
+          endif
+        -%}
+        {
+          "id": {{ variant.id }},
+          "shots": {{ shots }},
+          "available": {{ variant.available }},
+          "once": {{ once | json }},
+          "subscribe": {{ sub | json }},
+          "line1": {{ line1 | json }},
+          "line2": {{ sticky_line | strip | json }}
+        }
+        {%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  }
+</script>

@@ -1,0 +1,32 @@
+{%- doc -%}
+  One contact or company value, linked where it makes sense.
+  @param {string} kind - "text", "email", "phone", "whatsapp" or "company"
+  @param {string} [value] - Text, for kind "text"
+  @param {string} [link] - Link, for kind "text"
+{%- enddoc -%}
+{%- case kind -%}
+  {%- when 'email' -%}
+    <a class="pk-help-link" href="mailto:{{ settings.email }}">{{ settings.email }}</a>
+  {%- when 'phone' -%}
+    <a class="pk-help-link" href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a>
+  {%- when 'whatsapp' -%}
+    {%- liquid
+      assign number = settings.whatsapp_number
+      assign start = number | slice: 0, 2
+      assign shown = number | prepend: '+'
+      if start == '91' and number.size == 12
+        assign part_a = number | slice: 2, 5
+        assign part_b = number | slice: 7, 5
+        assign shown = '+91 ' | append: part_a | append: ' ' | append: part_b
+      endif
+    -%}
+    <a class="pk-help-link" href="{% render 'pk-whatsapp-url' %}" target="_blank" rel="noreferrer noopener">{{ shown }}</a>
+  {%- when 'company' -%}
+    {{- settings.legal_name | escape -}}
+  {%- else -%}
+    {%- if link != blank -%}
+      <a class="pk-help-link" href="{{ link }}"{% if link contains '://' %} target="_blank" rel="noreferrer noopener"{% endif %}>{{ value | escape }}</a>
+    {%- else -%}
+      {{- value | escape -}}
+    {%- endif -%}
+{%- endcase -%}

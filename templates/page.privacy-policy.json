@@ -1,0 +1,168 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "heading": "Privacy Policy",
+        "intro": "This policy explains how Vishaal Natural Food Products LLP, the company behind Pickl.d, handles your information when you use pickld.co.in or buy from us.",
+        "tone": "panel"
+      }
+    },
+    "policy": {
+      "type": "policy",
+      "blocks": {
+        "section_1": {
+          "type": "section",
+          "settings": {
+            "heading": "What we collect"
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "term": "Device information",
+            "value": "When you visit, we collect details about your device. This includes your browser, IP address, time zone, some cookies, the pages and products you view, the site or search that brought you here and how you use the site."
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "term": "Order information",
+            "value": "When you buy or try to buy, we collect your name, billing and delivery address, payment details such as card or UPI details, email address and phone number."
+          }
+        },
+        "section_2": {
+          "type": "section",
+          "settings": {
+            "heading": "How we collect it"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "term": "Cookies",
+            "value": "Small data files placed on your device, often with an anonymous ID. <a href=\"https://www.allaboutcookies.org\" target=\"_blank\">Learn more about cookies</a>."
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "term": "Log files",
+            "value": "Records of your IP address, browser, internet provider, the pages you came from and left to, and the date and time."
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "term": "Tags and pixels",
+            "value": "Small files that record how you browse the site."
+          }
+        },
+        "section_3": {
+          "type": "section",
+          "settings": {
+            "heading": "How we use it"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "term": "Order information",
+            "value": "To process payments, ship your order, send invoices and order confirmations, talk to you, check orders for risk or fraud and show you information or ads based on what you have shared with us."
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "term": "Device information",
+            "value": "To check for risk or fraud, mainly through your IP address, and to improve the site, for example by studying how people use it and how our ads perform."
+          }
+        },
+        "section_4": {
+          "type": "section",
+          "settings": {
+            "heading": "Who we share it with",
+            "text": "<p>We share your information with other companies to do the things above.</p><ul><li><strong>Shopify.</strong> Shopify runs our online store. Read <a href=\"https://www.shopify.com/legal/privacy\" target=\"_blank\">Shopify's privacy policy</a>.</li><li><strong>Google Analytics.</strong> We use Google Analytics to understand how people use our site. Read <a href=\"https://policies.google.com/privacy\" target=\"_blank\">Google's privacy policy</a> or <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\">opt out of Google Analytics</a>.</li></ul><p>We may also share information to follow the law, respond to a lawful request or protect our rights.</p>"
+          }
+        },
+        "section_5": {
+          "type": "section",
+          "settings": {
+            "heading": "Ads based on your interests",
+            "text": "<p>We use your information to show you ads we think you may like. You can turn these off with the links below.</p><ul><li><a href=\"https://thenai.org/about-online-advertising/\" target=\"_blank\">How online ads work</a></li><li><a href=\"https://www.facebook.com/settings/?tab=ads\" target=\"_blank\">Facebook ad settings</a></li><li><a href=\"https://www.google.com/settings/ads/anonymous\" target=\"_blank\">Google ad settings</a></li><li><a href=\"https://about.ads.microsoft.com/en-us/resources/policies/personalized-ads\" target=\"_blank\">Bing personalised ads</a></li><li><a href=\"https://optout.aboutads.info/\" target=\"_blank\">Other ad services</a></li></ul>"
+          }
+        },
+        "section_6": {
+          "type": "section",
+          "settings": {
+            "heading": "Do Not Track",
+            "text": "<p>We do not change how we collect or use data when your browser sends a Do Not Track signal.</p>"
+          }
+        },
+        "section_7": {
+          "type": "section",
+          "settings": {
+            "heading": "Your rights",
+            "text": "<p>If you live in Europe, you can ask to see, correct, update or delete your information. Contact us to do this. We process it to fulfil your orders or for our legitimate business needs. Your information may be moved outside Europe, including to India, Canada and the United States.</p>"
+          }
+        },
+        "section_8": {
+          "type": "section",
+          "settings": {
+            "heading": "How long we keep it",
+            "text": "<p>We keep your order information for our records unless you ask us to delete it.</p>"
+          }
+        },
+        "section_9": {
+          "type": "section",
+          "settings": {
+            "heading": "Age",
+            "text": "<p>Our site is not meant for anyone under 18.</p>"
+          }
+        },
+        "section_10": {
+          "type": "section",
+          "settings": {
+            "heading": "Changes to this policy",
+            "text": "<p>We may update this policy from time to time, for example when our practices change or for operational, legal or regulatory reasons.</p>"
+          }
+        },
+        "section_11": {
+          "type": "section",
+          "settings": {
+            "heading": "Contact us",
+            "text": "<p>Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a>, call <a href=\"tel:+919448992890\">+91 94489 92890</a> or write to Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020, India.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "section_1",
+        "row_1",
+        "row_2",
+        "section_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "section_3",
+        "row_6",
+        "row_7",
+        "section_4",
+        "section_5",
+        "section_6",
+        "section_7",
+        "section_8",
+        "section_9",
+        "section_10",
+        "section_11"
+      ],
+      "settings": {
+        "toc_title": "On this page",
+        "numbered": false
+      }
+    }
+  },
+  "order": [
+    "header",
+    "policy"
+  ]
+}

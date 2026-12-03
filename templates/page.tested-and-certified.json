@@ -1,0 +1,306 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "blocks": {
+        "mark_1": {
+          "type": "mark",
+          "settings": {
+            "name": "FSSAI",
+            "image_asset": "mark-fssai.webp",
+            "image_alt": "FSSAI mark"
+          }
+        },
+        "mark_2": {
+          "type": "mark",
+          "settings": {
+            "name": "BRCGS",
+            "image_asset": "mark-brcgs.webp",
+            "image_alt": "BRCGS mark"
+          }
+        },
+        "mark_3": {
+          "type": "mark",
+          "settings": {
+            "name": "IFS",
+            "image_asset": "mark-ifs.webp",
+            "image_alt": "IFS mark"
+          }
+        },
+        "mark_4": {
+          "type": "mark",
+          "settings": {
+            "name": "Orthodox",
+            "image_asset": "mark-orthodox.webp",
+            "image_alt": "Orthodox mark"
+          }
+        }
+      },
+      "block_order": [
+        "mark_1",
+        "mark_2",
+        "mark_3",
+        "mark_4"
+      ],
+      "settings": {
+        "eyebrow": "Tested and certified",
+        "heading": "Tested at NFSU. Made under food safety standards.",
+        "intro": "We had Pickl.d tested so athletes do not have to guess. Here is what was checked and the certificate to prove it.",
+        "button_label": "Download the NFSU certificate",
+        "button_link": "#nfsu-test",
+        "marks_label": "Made under food safety standards",
+        "tone": "panel"
+      }
+    },
+    "nfsu": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "shield",
+            "title": "Who tested it",
+            "text": "NFSU, the National Forensic Sciences University, India's national university for forensic science."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "shield",
+            "title": "What was checked",
+            "text": "Substances on the WADA prohibited list, the list used in tested sport. Heavy metals too."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "shield",
+            "title": "What was found",
+            "text": "No banned or doping substances."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "eyebrow": "The test",
+        "heading": "What NFSU checked",
+        "align": "split",
+        "columns": "3",
+        "tone": "surface",
+        "show_if": "always",
+        "anchor": "nfsu-test"
+      }
+    },
+    "athletes": {
+      "type": "dark-cta",
+      "settings": {
+        "eyebrow": "For tested athletes",
+        "heading": "Compete in tested sport?",
+        "text": "Download the certificate and show it to your coach or team doctor. You stay in charge of what you take, so always check with them first.",
+        "button_label": "Download the NFSU certificate",
+        "button_link": "#nfsu-test",
+        "tone": "dark"
+      }
+    },
+    "safety": {
+      "type": "logo-row",
+      "blocks": {
+        "mark_1": {
+          "type": "mark",
+          "settings": {
+            "name": "FSSAI",
+            "image_asset": "mark-fssai.webp",
+            "image_alt": "FSSAI mark"
+          }
+        },
+        "mark_2": {
+          "type": "mark",
+          "settings": {
+            "name": "BRCGS",
+            "image_asset": "mark-brcgs.webp",
+            "image_alt": "BRCGS mark"
+          }
+        },
+        "mark_3": {
+          "type": "mark",
+          "settings": {
+            "name": "IFS",
+            "image_asset": "mark-ifs.webp",
+            "image_alt": "IFS mark"
+          }
+        },
+        "mark_4": {
+          "type": "mark",
+          "settings": {
+            "name": "Orthodox",
+            "image_asset": "mark-orthodox.webp",
+            "image_alt": "Orthodox mark"
+          }
+        }
+      },
+      "block_order": [
+        "mark_1",
+        "mark_2",
+        "mark_3",
+        "mark_4"
+      ],
+      "settings": {
+        "eyebrow": "Food safety",
+        "heading": "Made under food safety standards",
+        "tone": "panel"
+      }
+    },
+    "process": {
+      "type": "split-media",
+      "settings": {
+        "eyebrow": "Our process",
+        "heading": "Made in batches, by us",
+        "intro": "We make our brine in house from fermented vinegar, salt and water, then bottle it in batches as 80 ml shots.",
+        "image_asset": "photo-pour-gherkins.webp",
+        "image_alt": "Pickl.d shots being bottled in batches",
+        "reverse": true,
+        "tone": "surface"
+      }
+    },
+    "label": {
+      "type": "label-table",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Energy",
+            "value": "0 kcal"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Protein",
+            "value": "0 g"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Total sugars",
+            "value": "0 g"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Sodium",
+            "value": "0.47 g"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Calcium",
+            "value": "Present"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Iron",
+            "value": "Present"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6"
+      ],
+      "settings": {
+        "heading": "What is on our label",
+        "ingredients_label": "Ingredients",
+        "ingredients": "Natural vinegar, salt, water, natural flavouring and starch.",
+        "serving": "Values per 100 g. One serving is one 80 ml bottle.",
+        "caution": "If you have high blood pressure, speak to your doctor before drinking Pickl.d.",
+        "caption": "Nutrition per 100 g",
+        "col_1": "Nutrition",
+        "col_2": "Per 100 g",
+        "tone": "panel"
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Is Pickl.d safe for athletes who get tested?",
+            "answer": "<p>Pickl.d was tested at NFSU and checked for substances on the WADA prohibited list. No banned or doping substances were found. Show the certificate to your coach or team doctor before you use it.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is Pickl.d WADA approved?",
+            "answer": "<p>WADA does not approve products. Pickl.d was checked at NFSU against the WADA prohibited list, the list used in tested sport.</p>",
+            "in_schema": true
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I see the certificate?",
+            "answer": "<p>Yes. Download it from the top of this page.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is Pickl.d FSSAI licensed?",
+            "answer": "<p>Yes.</p>",
+            "in_schema": true
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "heading": "Testing questions",
+        "tone": "surface",
+        "anchor": "faq"
+      }
+    },
+    "try": {
+      "type": "buy-strip",
+      "settings": {
+        "heading": "Ready to try it?",
+        "text": "Start with 7 shots for ₹350.",
+        "add_label": "Add the pack of 7",
+        "add_pack": "7",
+        "link_label": "See all packs",
+        "link": "/products/pickld-hydration-shot",
+        "tone": "panel"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "nfsu",
+    "athletes",
+    "safety",
+    "process",
+    "label",
+    "faq",
+    "try"
+  ]
+}

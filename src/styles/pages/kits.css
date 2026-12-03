@@ -1,0 +1,180 @@
+/*
+ * Kits page (/collections/kits). Built only from the kit tokens in
+ * pickld-kit.css / pickld-theme.css, so it matches every other page.
+ */
+
+/* ---------- 1. Hero: "Only on our website" badge next to the H1 ---------- */
+.pk-kits-hero .pk-mhero__eyebrow {
+  align-self: flex-start;
+  display: inline-flex;
+  padding: 7px 14px 6px;
+  border-radius: 100px;
+  background: var(--pk-lime);
+  color: var(--pk-green);
+}
+
+/* ---------- 2. What is a Pickl.d kit ---------- */
+.pk-kits-answer { max-width: 56ch; }
+.pk-kits-facts {
+  list-style: none;
+  margin: 0;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--pk-green);
+  color: var(--pk-cream);
+}
+.pk-kits-facts li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  padding: 14px 0;
+  font-family: var(--pk-font-body);
+  font-size: 17px;
+  line-height: 1.45;
+  color: #fff;
+}
+.pk-kits-facts li + li { border-top: 1px solid rgb(228 242 201 / 16%); }
+.pk-kits-facts li:first-child { padding-top: 0; }
+.pk-kits-facts li:last-child { padding-bottom: 0; }
+.pk-kits-facts__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgb(143 212 76 / 16%);
+  color: var(--pk-lime);
+}
+
+/* ---------- 3. Pick your kit ---------- */
+.pk-kits-pick .pk-kit-head { margin-bottom: var(--sp-7); }
+.pk-kits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.pk-kitcard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--pk-surface);
+  border: 1px solid var(--pk-rule);
+}
+.pk-kitcard__media { position: relative; aspect-ratio: 15 / 14; background: var(--pk-green-soft); overflow: hidden; }
+.pk-kitcard__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-kitcard__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px 5px;
+  border-radius: 100px;
+  background: var(--pk-green);
+  color: var(--pk-lime);
+  font-family: var(--pk-font-label);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.pk-kitcard__body { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 22px; }
+.pk-kitcard__title {
+  margin: 0;
+  font-family: var(--pk-font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--pk-green);
+}
+.pk-kitcard__for { margin: 0; font-family: var(--pk-font-body); font-size: 16px; line-height: 1.5; color: var(--pk-muted); }
+.pk-kitcard__moment {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--pk-lime);
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--pk-green);
+}
+.pk-kitcard__inside {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--pk-green-soft);
+  font-family: var(--pk-font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--pk-green);
+}
+.pk-kitcard__inside svg { flex: none; margin-top: 1px; }
+.pk-kitcard__price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-family: var(--pk-font-display); font-weight: 800; font-size: 24px; color: var(--pk-green); }
+.pk-kitcard__price span { font-family: var(--pk-font-body); font-weight: 400; font-size: 15px; color: var(--pk-muted); }
+.pk-kitcard__btn { margin-top: auto; padding-top: 6px; }
+.pk-kitcard__btn .pk-btn { width: 100%; justify-content: center; }
+@media (max-width: 1199.98px) {
+  .pk-kits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk-kitcard__media { aspect-ratio: 16 / 11; }
+}
+@media (max-width: 767.98px) {
+  .pk-kits { grid-template-columns: 1fr; }
+}
+
+/* ---------- 4. Wedding and party ---------- */
+.pk-kits-wedding .pk-kit-head { margin: 0; }
+.pk-kits-age {
+  margin: 0;
+  align-self: flex-start;
+  padding: 6px 12px 5px;
+  border-radius: 100px;
+  background: var(--pk-green-soft);
+  font-family: var(--pk-font-body);
+  font-size: 15px;
+  color: var(--pk-green);
+}
+.pk-kits-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+@media (max-width: 767.98px) {
+  .pk-kits-actions, .pk-kits-actions .pk-btn { width: 100%; }
+  .pk-kits-actions .pk-btn { justify-content: center; }
+}
+
+/* ---------- 5 and 6. Table and why buy here ---------- */
+.pk-kits-points { margin-top: var(--sp-7); }
+.pk-kits-points__text { margin: 0; font-family: var(--pk-font-display); font-weight: 700; font-size: 19px; line-height: 1.35; color: var(--pk-green); }
+.pk-kits-small { margin: var(--sp-6) 0 0; text-align: center; }
+
+/* ---------- 7. Proof ---------- */
+.pk-kits-proof { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--sp-8); align-items: center; }
+.pk-kits-proof__copy { display: flex; flex-direction: column; gap: var(--sp-5); }
+.pk-kits-proof__copy .pk-kit-title, .pk-kits-proof__copy p { margin: 0; }
+.pk-kits-proof__nfsu {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  max-width: 52ch;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  border: 1px solid rgb(228 242 201 / 18%);
+  background: rgb(255 255 255 / 5%);
+  font-family: var(--pk-font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--pk-cream);
+}
+.pk-kits-proof__shield {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--pk-lime);
+  color: var(--pk-green);
+}
+.pk-kits-proof__quote { margin: 0; }
+@media (max-width: 1023.98px) {
+  .pk-kits-proof { grid-template-columns: 1fr; gap: var(--sp-7); }
+}

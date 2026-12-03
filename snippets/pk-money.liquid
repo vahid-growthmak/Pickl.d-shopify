@@ -1,0 +1,18 @@
+{%- doc -%}
+  Price in the site's style: ₹1,099 with no paise unless there are some. Any
+  other currency falls back to the shop's own money format.
+  @param {number} cents - Amount in the currency's subunit
+{%- enddoc -%}
+{%- liquid
+  assign amount = cents | plus: 0
+  if cart.currency.iso_code == 'INR'
+    assign plain = amount | money_without_currency
+    assign paise = amount | modulo: 100
+    if paise == 0
+      assign plain = plain | split: '.' | first
+    endif
+    echo '₹' | append: plain
+  else
+    echo amount | money_without_trailing_zeros
+  endif
+-%}

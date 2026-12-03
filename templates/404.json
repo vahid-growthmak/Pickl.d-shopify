@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading": "That page has\ngone flat",
+        "text": "The link you followed does not exist any more. The shot, happily, still does.",
+        "button_label": "Shop the Shot",
+        "button_link": "/products/pickld-hydration-shot",
+        "second_label": "Read the Learn hub",
+        "second_link": "/blogs/news"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

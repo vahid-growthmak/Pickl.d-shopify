@@ -1,0 +1,161 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}{% if s.style == 'contact' %} pk-contact-quick{% endif %}"{% if s.heading != blank %} aria-labelledby="title-{{ section.id }}"{% endif %}>
+  <div class="pk-container">
+    {%- if s.heading != blank -%}
+      {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, uid: section.id, link_label: s.link_label, link_url: s.link %}
+    {%- endif -%}
+    {%- capture cards -%}
+      <ul class="pk-kcards pk-kcards--{{ s.columns }}">
+        {%- for block in section.blocks -%}
+          {%- assign card_label = block.settings.link_label | default: s.card_link -%}
+          <li class="pk-kcard pk-kcard--link" {{ block.shopify_attributes }}>
+            {%- if block.settings.tag != blank -%}<span class="pk-tag">{{ block.settings.tag | escape }}</span>{%- endif -%}
+            <h3 class="pk-kcard__title pk-kcard__title--lg">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.line != blank -%}<p class="pk-kcard__text">{{ block.settings.line | escape }}</p>{%- endif -%}
+            <span class="pk-kcard__link">{% render 'pk-textlink', href: block.settings.link, label: card_label %}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endcapture -%}
+    {%- if s.nav_label != blank -%}
+      <nav aria-label="{{ s.nav_label | escape }}">{{ cards }}</nav>
+    {%- else -%}
+      {{ cards }}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Link cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "card_link",
+      "label": "Link text on cards",
+      "default": "Read more"
+    },
+    {
+      "type": "text",
+      "id": "nav_label",
+      "label": "Navigation label",
+      "info": "Marks the cards up as navigation when set."
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "contact",
+          "label": "Contact page"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "panel"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "line",
+          "label": "Line"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Link cards"
+    }
+  ]
+}
+{% endschema %}

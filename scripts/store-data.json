@@ -1,0 +1,235 @@
+{
+  "product": {
+    "handle": "pickld-hydration-shot",
+    "seoTitle": "Buy Pickle Juice Shots Online in India from ₹350 by Pickl.d",
+    "seoDescription": "Buy the Pickl.d pickle juice shot. 80 ml for cramp, muscle and hangover recovery. Zero sugar and no caffeine. Packs from ₹350. Ships in 24 to 48 hours."
+  },
+  "home": {
+    "seoTitle": "Pickle Juice Recovery Shot 80 ml with Zero Sugar by Pickl.d",
+    "seoDescription": "Pickl.d is an 80 ml pickle juice shot for cramp, muscle and hangover recovery. Zero sugar and no caffeine. NFSU tested. Ships across India."
+  },
+  "collection": {
+    "handle": "kits",
+    "title": "Kits",
+    "templateSuffix": "kits",
+    "seoTitle": "Hangover Kits and Race Day Kits by Pickl.d. Website Only",
+    "seoDescription": "Pickl.d kits are only on our website. Each kit holds 28 zero sugar shots. A wedding hangover kit, a race day kit, a gym month kit and a squad box."
+  },
+  "pages": [
+    {
+      "handle": "cramp-recovery",
+      "title": "Cramp and Muscle Recovery",
+      "templateSuffix": "cramp-recovery",
+      "seoTitle": "Pickle Juice for Cramps and Muscle Recovery by Pickl.d",
+      "seoDescription": "Pickl.d is an 80 ml pickle juice shot for cramp and muscle recovery. Zero sugar, no caffeine and NFSU tested for athletes. Packs from ₹350."
+    },
+    {
+      "handle": "hangover-recovery",
+      "title": "Hangover Recovery",
+      "templateSuffix": "hangover-recovery",
+      "seoTitle": "Hangover Drink in an 80 ml Shot with Zero Sugar by Pickl.d",
+      "seoDescription": "A hangover drink inspired by pickle brine. One 80 ml shot with zero sugar and no caffeine. Have it before bed or the next morning."
+    },
+    {
+      "handle": "why-pickle-juice",
+      "title": "Why Pickle Juice",
+      "templateSuffix": "why-pickle-juice",
+      "seoTitle": "What Is Pickle Juice and Why Do Athletes Drink It? Pickl.d",
+      "seoDescription": "Pickle juice is the salty, sour brine pickles sit in. See how Pickl.d turns it into an 80 ml shot with zero sugar, and when athletes carry it."
+    },
+    {
+      "handle": "subscribe",
+      "title": "Subscribe and Save",
+      "templateSuffix": "subscribe",
+      "seoTitle": "Subscribe and Save on Pickl.d Pickle Juice Shots",
+      "seoDescription": "Get Pickl.d pickle juice shots every 4 weeks and save. Skip, pause or cancel any time from your account. Free delivery above ₹500."
+    },
+    {
+      "handle": "tested-and-certified",
+      "title": "Tested and Certified",
+      "templateSuffix": "tested-and-certified",
+      "seoTitle": "Pickl.d Is NFSU Tested for Substances Banned in Sport",
+      "seoDescription": "See the NFSU test for Pickl.d. Checked for substances on the WADA prohibited list and for heavy metals. FSSAI licensed. Download the certificate."
+    },
+    {
+      "handle": "our-story",
+      "title": "Our Story",
+      "templateSuffix": "our-story",
+      "seoTitle": "The Story Behind Pickl.d, From a Gherkin Growing Family",
+      "seoDescription": "Pickl.d was started by brothers Skanda and Pranav, from a family that has grown and exported gherkins for decades. Here is why they made it."
+    },
+    {
+      "handle": "faqs",
+      "title": "FAQs",
+      "templateSuffix": "faqs",
+      "seoTitle": "Pickle Juice Questions and Answers from Pickl.d",
+      "seoDescription": "Answers on taste, ingredients, sodium, testing, hangovers, delivery and returns for Pickl.d, the 80 ml pickle juice shot with zero sugar."
+    },
+    {
+      "handle": "contact",
+      "title": "Contact",
+      "templateSuffix": "contact",
+      "seoTitle": "Contact Pickl.d. WhatsApp, Email, Phone and Address",
+      "seoDescription": "Contact Pickl.d by WhatsApp, email at info@pickld.co.in or phone. Vishaal Natural Food Products LLP, Seshadripuram, Bengaluru."
+    },
+    {
+      "handle": "shipping-policy",
+      "title": "Shipping Policy",
+      "templateSuffix": "shipping-policy",
+      "seoTitle": "Shipping Policy. Delivery Times and Charges. Pickl.d",
+      "seoDescription": "Pickl.d ships in 24 to 48 hours. Delivery takes 4 to 7 business days in India and 7 to 14 business days abroad. Free delivery above ₹500."
+    },
+    {
+      "handle": "returns-exchanges",
+      "title": "Returns and Exchanges",
+      "templateSuffix": "returns-exchanges",
+      "seoTitle": "Returns, Refunds and Cancellations Policy. Pickl.d",
+      "seoDescription": "When you can return Pickl.d, how to cancel an order and how long refunds take. Tell us within 24 hours of delivery if an order arrives damaged."
+    },
+    {
+      "handle": "subscription-policy",
+      "title": "Subscription Policy",
+      "templateSuffix": "subscription-policy",
+      "seoTitle": "Subscription Policy. Pickl.d Subscribe and Save",
+      "seoDescription": "How the Pickl.d subscription works. Delivery every 4 weeks, how you are charged and how to skip, pause or cancel from your account."
+    },
+    {
+      "handle": "privacy-policy",
+      "title": "Privacy Policy",
+      "templateSuffix": "privacy-policy",
+      "seoTitle": "Privacy Policy. Pickl.d",
+      "seoDescription": "How Pickl.d collects, uses and shares your information when you visit our website or place an order."
+    },
+    {
+      "handle": "terms-of-service",
+      "title": "Terms of Service",
+      "templateSuffix": "terms-of-service",
+      "seoTitle": "Terms of Service. Pickl.d",
+      "seoDescription": "The terms for using pickld.co.in and buying Pickl.d, the 80 ml pickle juice shot by Vishaal Natural Food Products LLP."
+    }
+  ],
+  "blog": {
+    "handle": "news",
+    "title": "News"
+  },
+  "menus": [
+    {
+      "handle": "pickld-main",
+      "title": "Pickl.d main menu",
+      "items": [
+        {
+          "title": "Shop",
+          "path": "/products/pickld-hydration-shot"
+        },
+        {
+          "title": "Cramp and Muscle Recovery",
+          "path": "/pages/cramp-recovery"
+        },
+        {
+          "title": "Hangover Recovery",
+          "path": "/pages/hangover-recovery"
+        },
+        {
+          "title": "Why Pickle Juice",
+          "path": "/pages/why-pickle-juice"
+        },
+        {
+          "title": "Kits",
+          "path": "/collections/kits"
+        },
+        {
+          "title": "Our Story",
+          "path": "/pages/our-story"
+        }
+      ]
+    },
+    {
+      "handle": "pickld-footer-shop",
+      "title": "Pickl.d footer: Shop",
+      "items": [
+        {
+          "title": "Shop",
+          "path": "/products/pickld-hydration-shot"
+        },
+        {
+          "title": "Subscribe and Save",
+          "path": "/pages/subscribe"
+        },
+        {
+          "title": "Kits",
+          "path": "/collections/kits"
+        },
+        {
+          "title": "Where to Buy",
+          "path": "/pages/where-to-buy"
+        }
+      ]
+    },
+    {
+      "handle": "pickld-footer-learn",
+      "title": "Pickl.d footer: Learn",
+      "items": [
+        {
+          "title": "Why Pickle Juice",
+          "path": "/pages/why-pickle-juice"
+        },
+        {
+          "title": "Learn",
+          "path": "/blogs/news"
+        },
+        {
+          "title": "Our Story",
+          "path": "/pages/our-story"
+        },
+        {
+          "title": "Tested and Certified",
+          "path": "/pages/tested-and-certified"
+        }
+      ]
+    },
+    {
+      "handle": "pickld-footer-help",
+      "title": "Pickl.d footer: Help",
+      "items": [
+        {
+          "title": "FAQs",
+          "path": "/pages/faqs"
+        },
+        {
+          "title": "Partner with Us",
+          "path": "/pages/partner-with-us"
+        },
+        {
+          "title": "Contact",
+          "path": "/pages/contact"
+        }
+      ]
+    },
+    {
+      "handle": "pickld-footer-policies",
+      "title": "Pickl.d footer: Policies",
+      "items": [
+        {
+          "title": "Shipping Policy",
+          "path": "/pages/shipping-policy"
+        },
+        {
+          "title": "Returns and Exchanges",
+          "path": "/pages/returns-exchanges"
+        },
+        {
+          "title": "Subscription Policy",
+          "path": "/pages/subscription-policy"
+        },
+        {
+          "title": "Privacy Policy",
+          "path": "/pages/privacy-policy"
+        },
+        {
+          "title": "Terms of Service",
+          "path": "/pages/terms-of-service"
+        }
+      ]
+    }
+  ]
+}
