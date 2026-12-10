@@ -2,7 +2,39 @@
   "product": {
     "handle": "pickld-hydration-shot",
     "seoTitle": "Buy Pickle Juice Shots Online in India from ₹350 by Pickl.d",
-    "seoDescription": "Buy the Pickl.d pickle juice shot. 80 ml for cramp, muscle and hangover recovery. Zero sugar and no caffeine. Packs from ₹350. Ships in 24 to 48 hours."
+    "seoDescription": "Buy the Pickl.d pickle juice shot. 80 ml for cramp, muscle and hangover recovery. Zero sugar and no caffeine. Packs from ₹350. Ships in 24 to 48 hours.",
+    "create": {
+      "title": "Pickld Hydro Shot",
+      "vendor": "Pickl.d",
+      "productType": "Recovery shot",
+      "descriptionHtml": "<p>Buy the Pickl.d pickle juice shot. 80 ml for cramp, muscle and hangover recovery. Zero sugar and no caffeine. Packs from ₹350. Ships in 24 to 48 hours.</p>",
+      "option": "Pack",
+      "variants": [
+        {
+          "name": "Pack of 7",
+          "price": "350.00",
+          "compareAtPrice": null
+        },
+        {
+          "name": "Pack of 14",
+          "price": "600.00",
+          "compareAtPrice": "700.00"
+        },
+        {
+          "name": "Pack of 28",
+          "price": "1099.00",
+          "compareAtPrice": "1400.00"
+        }
+      ],
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_1_2.png",
+        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Untitled-1.png",
+        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_5_1.png",
+        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_4_1.png",
+        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_6.png",
+        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_7.png"
+      ]
+    }
   },
   "home": {
     "seoTitle": "Pickle Juice Recovery Shot 80 ml with Zero Sugar by Pickl.d",

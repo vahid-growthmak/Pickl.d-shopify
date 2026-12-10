@@ -60,13 +60,6 @@
             "image_asset": "moment-morning-after.webp",
             "image_alt": "Pickl.d shot on a morning table"
           }
-        },
-        "easy_subscriptions_subscription_widget_8Uk8RW": {
-          "type": "shopify://apps/easy-subscriptions/blocks/subscription-widget/62ae0f16-e4ee-41c3-a62d-125b812e0b06",
-          "settings": {
-            "widget-feature-product": "pickld-hydration-shot",
-            "show-currency-code": true
-          }
         }
       },
       "block_order": [
@@ -76,8 +69,7 @@
         "gallery_image_4",
         "gallery_image_5",
         "gallery_image_6",
-        "gallery_image_7",
-        "easy_subscriptions_subscription_widget_8Uk8RW"
+        "gallery_image_7"
       ],
       "settings": {
         "title": "Pickl.d Pickle Juice Recovery Shot 80 ml",

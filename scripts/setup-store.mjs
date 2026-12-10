@@ -12,7 +12,9 @@
  * It never deletes anything, never changes page text, prices, stock or titles,
  * and never touches a menu that already exists.
  *
- * .env needs SHOPIFY_STORE (xxx.myshopify.com) and SHOPIFY_ADMIN_ACCESS_TOKEN.
+ * .env needs SHOPIFY_STORE (xxx.myshopify.com) and either the Dev Dashboard app's
+ * SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET (the app must be installed on the store and
+ * belong to the same Shopify organization), or an existing SHOPIFY_ADMIN_ACCESS_TOKEN.
  * Scopes: read_products, write_products, read_content, write_content,
  * read_online_store_pages, write_online_store_pages,
  * read_online_store_navigation, write_online_store_navigation,
@@ -20,16 +22,36 @@
  */
 import { readFileSync } from 'node:fs';
 
-const { SHOPIFY_STORE, SHOPIFY_ADMIN_ACCESS_TOKEN, SHOPIFY_API_VERSION = '2026-10' } = process.env;
+const { SHOPIFY_STORE, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOPIFY_API_VERSION = '2026-10' } = process.env;
+let { SHOPIFY_ADMIN_ACCESS_TOKEN } = process.env;
 const flags = new Set(process.argv.slice(2));
 const APPLY = flags.has('--apply');
 const UPDATE = flags.has('--update');
 const PRODUCT_SEO = flags.has('--product-seo');
 const data = JSON.parse(readFileSync(new URL('./store-data.json', import.meta.url), 'utf8'));
 
-if (!SHOPIFY_STORE || !SHOPIFY_ADMIN_ACCESS_TOKEN) {
-  console.error('Set SHOPIFY_STORE and SHOPIFY_ADMIN_ACCESS_TOKEN in .env first.');
+if (!SHOPIFY_STORE || !(SHOPIFY_ADMIN_ACCESS_TOKEN || (SHOPIFY_CLIENT_ID && SHOPIFY_CLIENT_SECRET))) {
+  console.error('Set SHOPIFY_STORE and SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET in .env first.');
   process.exit(1);
+}
+
+// Dev Dashboard apps: swap the client ID and secret for a 24 hour token. The token is never printed.
+if (!SHOPIFY_ADMIN_ACCESS_TOKEN) {
+  const res = await fetch(`https://${SHOPIFY_STORE}/admin/oauth/access_token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: SHOPIFY_CLIENT_ID, client_secret: SHOPIFY_CLIENT_SECRET }),
+  });
+  const text = await res.text();
+  let body = {};
+  try { body = JSON.parse(text); } catch { body = { error: text.match(/Oauth error [^<]+/)?.[0] }; }
+  if (!res.ok || !body.access_token) {
+    console.error(`Shopify refused the app credentials (${res.status}): ${body.error_description || body.error || 'no token returned'}`);
+    console.error('Check that the app is installed on this store and belongs to the same organization as the store.');
+    process.exit(1);
+  }
+  SHOPIFY_ADMIN_ACCESS_TOKEN = body.access_token;
+  console.log(`App token received. Scopes: ${body.scope || 'not reported'}`);
 }
 
 async function gql(query, variables = {}) {
@@ -128,16 +150,20 @@ async function collection() {
     'collectionCreate',
   );
   ids[`/collections/${c.handle}`] = ['COLLECTION', made.id];
+  await publish(made.id, `/collections/${c.handle}`);
+}
+
+async function publish(id, path) {
   try {
     const publicationId = await onlineStoreId();
     if (!publicationId) throw new Error('Online Store channel not found');
     await mutate(
       'mutation ($id: ID!, $input: [PublicationInput!]!) { publishablePublish(id: $id, input: $input) { userErrors { field message } } }',
-      { id: made.id, input: [{ publicationId }] },
+      { id, input: [{ publicationId }] },
       'publishablePublish',
     );
   } catch (error) {
-    console.log(`         publish /collections/${c.handle} to Online Store by hand (${error.message})`);
+    console.log(`         publish ${path} to Online Store by hand (${error.message})`);
   }
 }
 
@@ -147,7 +173,30 @@ async function product() {
     'query ($handle: String!) { productByIdentifier(identifier: { handle: $handle }) { id title variants(first: 10) { nodes { title price } } } }',
     { handle: p.handle },
   );
-  if (!found) return log('MISSING', `product "${p.handle}". The theme's main product must be picked in Theme settings.`);
+  if (!found) {
+    const c = p.create;
+    log('create', `product "${c.title}" (${c.variants.map((v) => `${v.name} ${v.price}`).join(', ')}, ${c.images.length} photos), published to Online Store`);
+    if (!APPLY) return;
+    const { product: made } = await mutate(
+      'mutation ($input: ProductSetInput!) { productSet(input: $input, synchronous: true) { product { id } userErrors { field message } } }',
+      {
+        input: {
+          title: c.title, handle: p.handle, vendor: c.vendor, productType: c.productType, descriptionHtml: c.descriptionHtml,
+          status: 'ACTIVE', seo: { title: p.seoTitle, description: p.seoDescription },
+          productOptions: [{ name: c.option, values: c.variants.map((v) => ({ name: v.name })) }],
+          variants: c.variants.map((v) => ({
+            optionValues: [{ optionName: c.option, name: v.name }], price: v.price, compareAtPrice: v.compareAtPrice,
+            taxable: true, inventoryItem: { tracked: false, requiresShipping: true },
+          })),
+          files: c.images.map((src) => ({ originalSource: src, contentType: 'IMAGE', alt: c.title })),
+        },
+      },
+      'productSet',
+    );
+    ids[`/products/${p.handle}`] = ['PRODUCT', made.id];
+    await publish(made.id, `/products/${p.handle}`);
+    return;
+  }
   ids[`/products/${p.handle}`] = ['PRODUCT', found.id];
   log('keep', `product "${found.title}": ${found.variants.nodes.map((v) => `${v.title} ${v.price}`).join(', ')}`);
   if (!PRODUCT_SEO) return;
@@ -179,7 +228,14 @@ async function blog() {
 }
 
 async function menus() {
-  const { menus: found } = await gql('{ menus(first: 100) { nodes { handle } } }');
+  let found;
+  try {
+    ({ menus: found } = await gql('{ menus(first: 100) { nodes { handle } } }'));
+  } catch (error) {
+    if (!/ACCESS_DENIED/.test(error.message)) throw error;
+    log('skip', 'menus: the app lacks the online store navigation scopes. The theme shows its built-in links until the menus exist.');
+    return;
+  }
   for (const m of data.menus) {
     if (found.nodes.some((n) => n.handle === m.handle)) {
       log('keep', `menu ${m.handle} exists`);

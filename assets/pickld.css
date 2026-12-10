@@ -389,6 +389,9 @@ object { max-width: 100%; }
   text-decoration: line-through;
   font-variant-numeric: tabular-nums;
 }
+/* Purchase type: each pack card carries a one time and a subscription price; the buy box shows one. */
+.pk-bb[data-mode="once"] [data-pk-show="subscribe"],
+.pk-bb[data-mode="subscribe"] [data-pk-show="once"] { display: none; }
 /*
  * Only the commercial badge that matters — "Most popular" on the free-delivery
  * pack — gets the accent. Everything else uses the soft green tint.

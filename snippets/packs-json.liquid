@@ -46,14 +46,32 @@
           capture sticky_line
             render 'pk-pack-line', variant: variant, shots: shots, mode: 'sticky'
           endcapture
+          assign sub_cents = variant.price
+          if plan
+            for allocation in variant.selling_plan_allocations
+              if allocation.selling_plan.id == plan.id
+                assign sub_cents = allocation.price
+                break
+              endif
+            endfor
+          endif
+          capture sub_price
+            render 'pk-money', cents: sub_cents
+          endcapture
+          assign sub_price = sub_price | strip
+          capture sub_sticky_line
+            render 'pk-pack-line', variant: variant, shots: shots, mode: 'sticky', price: sub_cents
+          endcapture
           if shots > 0
             assign once = 'products.pack.add' | t: count: shots, price: price
-            assign sub = 'products.pack.subscribe' | t: count: shots
+            assign sub = 'products.pack.subscribe' | t: count: shots, price: sub_price
             assign line1 = 'products.pack.sticky' | t: count: shots, price: price
+            assign sub_line1 = 'products.pack.sticky' | t: count: shots, price: sub_price
           else
             assign once = 'products.add_to_cart_for' | t: price: price
             assign sub = once
             assign line1 = variant.title | append: ' ' | append: price
+            assign sub_line1 = line1
           endif
         -%}
         {
@@ -63,7 +81,9 @@
           "once": {{ once | json }},
           "subscribe": {{ sub | json }},
           "line1": {{ line1 | json }},
-          "line2": {{ sticky_line | strip | json }}
+          "line2": {{ sticky_line | strip | json }},
+          "line1Sub": {{ sub_line1 | json }},
+          "line2Sub": {{ sub_sticky_line | strip | json }}
         }
         {%- unless forloop.last -%},{%- endunless -%}
       {%- endfor -%}

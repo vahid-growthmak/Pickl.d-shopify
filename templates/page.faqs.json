@@ -273,7 +273,7 @@
           "type": "question",
           "settings": {
             "question": "How does the subscription work?",
-            "answer": "<p>Pick a pack and get it every 4 weeks. Skip, pause, change your pack or cancel from <a href=\"/account\">your account</a>.</p>",
+            "answer": "<p>Pick a pack and get it every month. Skip, pause, change your pack or cancel from <a href=\"/account\">your account</a>.</p>",
             "in_schema": true
           }
         },

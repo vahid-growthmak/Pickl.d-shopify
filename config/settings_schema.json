@@ -251,13 +251,13 @@
         "type": "text",
         "id": "switch_subscribe",
         "label": "Switch, subscribe",
-        "default": "Subscribe and save up to 10%"
+        "default": "Subscribe and save 10%"
       },
       {
         "type": "text",
         "id": "subscribe_line",
         "label": "Line under the switch",
-        "default": "Delivered every 4 weeks. Skip, pause or cancel any time."
+        "default": "Delivered every month. Skip, pause or cancel any time."
       },
       {
         "type": "url",

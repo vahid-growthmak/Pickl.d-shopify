@@ -254,7 +254,7 @@
       "type": "cta-panel",
       "settings": {
         "heading": "Need shots every month?",
-        "text": "Get 28 shots every 4 weeks and save up to 10%. Skip, pause or cancel any time.",
+        "text": "Get 28 shots every month and save 10%. Skip, pause or cancel any time.",
         "tone": "surface",
         "show_if": "subscription",
         "button_label": "See Subscribe and Save",

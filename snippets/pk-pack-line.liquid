@@ -4,16 +4,20 @@
   @param {variant} variant - Pack variant
   @param {number} shots - Shots in the pack
   @param {string} [mode] - "card" (default), "per_shot" or "sticky"
+  @param {number} [price] - Price in cents to describe; the variant price by default (a subscription price, for example)
+  @param {number} [was] - Price in cents to show the saving against; the compare at price by default
 {%- enddoc -%}
 {%- liquid
   assign mode = mode | default: 'card'
   assign line = ''
   assign threshold = settings.free_delivery_threshold | times: 100
+  assign amount = price | default: variant.price
+  assign before = was | default: variant.compare_at_price | default: 0
 
   if shots > 0
     assign whole = shots | times: 100
-    assign rest = variant.price | modulo: whole
-    assign each_cents = variant.price | times: 1.0 | divided_by: whole | round | times: 100
+    assign rest = amount | modulo: whole
+    assign each_cents = amount | times: 1.0 | divided_by: whole | round | times: 100
     capture each_money
       render 'pk-money', cents: each_cents
     endcapture
@@ -24,14 +28,14 @@
       assign line = 'products.pack.about_per_shot' | t: price: each_money
     endif
 
-    if mode == 'sticky' and variant.price >= threshold
+    if mode == 'sticky' and amount >= threshold
       assign free = 'products.pack.free_delivery' | t
       assign line = line | append: '. ' | append: free
     endif
 
     if mode == 'card'
-      if variant.price < threshold
-        assign short = threshold | minus: variant.price
+      if amount < threshold
+        assign short = threshold | minus: amount
         capture short_money
           render 'pk-money', cents: short
         endcapture
@@ -39,8 +43,8 @@
         assign away = 'products.pack.away_from_free_delivery' | t: price: short_money
         assign line = line | append: '. ' | append: away
       endif
-      if variant.compare_at_price > variant.price
-        assign saved = variant.compare_at_price | minus: variant.price
+      if before > amount
+        assign saved = before | minus: amount
         capture saved_money
           render 'pk-money', cents: saved
         endcapture

@@ -272,10 +272,12 @@
         });
         var sub = $('[data-pk-subline]', box);
         if (sub) sub.hidden = state.mode !== 'subscribe';
+        box.setAttribute('data-mode', state.mode);
       });
       if (bar && state.pack) {
-        $('[data-pk-sticky-l1]', bar).textContent = state.pack.line1;
-        $('[data-pk-sticky-l2]', bar).textContent = state.pack.line2;
+        var subscribing = state.mode === 'subscribe' && data.plan;
+        $('[data-pk-sticky-l1]', bar).textContent = subscribing ? state.pack.line1Sub : state.pack.line1;
+        $('[data-pk-sticky-l2]', bar).textContent = subscribing ? state.pack.line2Sub : state.pack.line2;
         $('[data-pk-sticky-add]', bar).disabled = !state.pack.available;
       }
     }

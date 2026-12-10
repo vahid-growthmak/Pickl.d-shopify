@@ -52,6 +52,18 @@
     render 'pk-money', cents: current.price
   endcapture
   assign current_price = current_price | strip
+  assign current_sub_price = current_price
+  if plan
+    for allocation in current.selling_plan_allocations
+      if allocation.selling_plan.id == plan.id
+        capture current_sub_price
+          render 'pk-money', cents: allocation.price
+        endcapture
+        assign current_sub_price = current_sub_price | strip
+        break
+      endif
+    endfor
+  endif
   assign mode = 'once'
   if preset_mode == 'subscribe' and plan
     assign mode = 'subscribe'
@@ -60,7 +72,7 @@
 {%- if buy_product == blank -%}
   <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ 'products.not_set' | t }}</p>
 {%- else -%}
-  {%- form 'product', buy_product, id: id, class: 'pk-bb', data-pk-buybox: buy_product.id -%}
+  {%- form 'product', buy_product, id: id, class: 'pk-bb', data-pk-buybox: buy_product.id, data-mode: mode -%}
     <input type="hidden" name="id" value="{{ current.id }}" data-pk-variant>
     <input type="hidden" name="selling_plan" value="{% if mode == 'subscribe' %}{{ plan.id }}{% endif %}" data-pk-plan data-pk-plan-id="{{ plan.id }}">
 
@@ -101,6 +113,15 @@
           if variant.id == current.id
             assign is_current = true
           endif
+          assign sub = nil
+          if plan
+            for allocation in variant.selling_plan_allocations
+              if allocation.selling_plan.id == plan.id
+                assign sub = allocation
+                break
+              endif
+            endfor
+          endif
         -%}
         <button
           type="button"
@@ -122,12 +143,36 @@
               <span class="{{ badge_class }}">{{ badge | escape }}</span>
             {%- endif -%}
           </span>
-          <span class="pk-pack__amount">{% render 'pk-money', cents: variant.price %}</span>
-          <span class="pk-pack__meta">{% render 'pk-pack-line', variant: variant, shots: shots %}</span>
+          {%- comment -%}
+            With a subscription price, each part comes twice and the buy box's
+            data-mode shows one: data-pk-show="once" or "subscribe".
+          {%- endcomment -%}
+          <span class="pk-pack__amount">
+            {%- if sub -%}
+              <span data-pk-show="once">{% render 'pk-money', cents: variant.price %}</span>
+              <span data-pk-show="subscribe">{% render 'pk-money', cents: sub.price %}</span>
+            {%- else -%}
+              {%- render 'pk-money', cents: variant.price -%}
+            {%- endif -%}
+          </span>
+          <span class="pk-pack__meta">
+            {%- if sub -%}
+              <span data-pk-show="once">{% render 'pk-pack-line', variant: variant, shots: shots %}</span>
+              <span data-pk-show="subscribe">{% render 'pk-pack-line', variant: variant, shots: shots, price: sub.price, was: variant.price %}</span>
+            {%- else -%}
+              {%- render 'pk-pack-line', variant: variant, shots: shots -%}
+            {%- endif -%}
+          </span>
           {%- if variant.compare_at_price > variant.price -%}
-            <span class="pk-pack__was">
+            <span class="pk-pack__was"{% if sub %} data-pk-show="once"{% endif %}>
               <span class="pk-sr-only">{{ 'products.was' | t }}&nbsp;</span>
               {%- render 'pk-money', cents: variant.compare_at_price -%}
+            </span>
+          {%- endif -%}
+          {%- if sub and sub.price < variant.price -%}
+            <span class="pk-pack__was" data-pk-show="subscribe">
+              <span class="pk-sr-only">{{ 'products.was' | t }}&nbsp;</span>
+              {%- render 'pk-money', cents: variant.price -%}
             </span>
           {%- endif -%}
         </button>
@@ -146,7 +191,7 @@
         {%- elsif current_shots == 0 -%}
           {{ 'products.add_to_cart_for' | t: price: current_price }}
         {%- elsif mode == 'subscribe' -%}
-          {{ 'products.pack.subscribe' | t: count: current_shots }}
+          {{ 'products.pack.subscribe' | t: count: current_shots, price: current_sub_price }}
         {%- else -%}
           {{ 'products.pack.add' | t: count: current_shots, price: current_price }}
         {%- endif -%}

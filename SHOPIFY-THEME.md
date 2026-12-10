@@ -32,8 +32,8 @@ With the GitHub connection, edits made in the theme editor are committed back to
 
 The theme needs pages, a collection, a blog and menus that a theme cannot create by itself. `scripts/setup-store.mjs` creates them.
 
-1. Create a custom app in the Shopify admin with the scopes listed at the top of the script.
-2. Copy `.env.example` to `.env` and fill it in.
+1. Create an app in the Shopify Dev Dashboard, in the same organization as the store. Give its version the scopes listed at the top of the script, and install it on the store.
+2. Copy `.env.example` to `.env` and paste in the app's Client ID and Client secret. The script swaps them for a 24 hour token each time it runs.
 3. Run it without flags first. That is a dry run.
 
 ```bash
@@ -42,7 +42,9 @@ node --env-file=.env scripts/setup-store.mjs --apply            # create what is
 node --env-file=.env scripts/setup-store.mjs --apply --update   # also set template and SEO on existing pages
 ```
 
-Run `--apply` shortly before publishing the theme. The new pages have no body text because their content is in the theme, so they look empty under the current live theme.
+`--apply` only creates what is missing, so it is safe to run before publishing. The new pages have no body text because their content is in the theme, so they look empty under the current live theme, but nothing links to them there.
+
+Run `--update` at the moment you publish the new theme, not before. It switches the existing pages to the new templates, and the current live theme does not have them, so those pages would lose their layout on the live site.
 
 Without the script, do this by hand: create each page below, pick its template in the page's "Theme template" box, and paste the SEO title and description from `scripts/store-data.json`.
 
@@ -70,7 +72,14 @@ Menus the theme reads: `pickld-main`, `pickld-footer-shop`, `pickld-footer-learn
 
 - **Home page SEO:** Online Store > Preferences. The text is in `scripts/store-data.json` under `home`.
 - **Product:** Theme settings > Product and packs > Main product should be `pickld-hydration-shot`. The buy box reads the number in each variant name, so keep names in the form "Pack of 7".
-- **Subscriptions:** the subscribe switch appears only when the product has a selling plan from a subscription app. Until then, turn off Theme settings > Subscriptions are live, and unpublish `/pages/subscribe` and `/pages/subscription-policy`. Also remove "Subscribe and save" from the announcement bar.
+- **Subscriptions:** the store runs on Easy Subscriptions (ECA Subscriptions), because Indian stores can't use Shopify Payments and most subscription apps aren't offered in India. Easy Subscriptions charges through the store's Razorpay account with UPI AutoPay or card mandates. To set it up on a store:
+  1. Ask Razorpay to turn on Subscriptions and UPI AutoPay for the account.
+  2. Install the app, then enter the Razorpay API keys under its Settings > Payment Gateways.
+  3. In the app, create one plan under Subscription Plan: "One-time + Subscription", all three packs, delivery and billing every 1 month, 10% off.
+  4. Add the subscription portal in the theme editor under Checkout and customer accounts > Apps > Add to accounts. It needs Shopify's new customer accounts.
+  5. Don't add the app's "Easy Subscription Widget" block to the product page. The buy box has its own One time / Subscribe switch, which reads the plan and shows its prices.
+
+  Until a plan exists, the switch stays hidden. If subscriptions are not live, turn off Theme settings > Subscriptions are live, unpublish `/pages/subscribe` and `/pages/subscription-policy`, and remove "Subscribe and save" from the announcement bar.
 - **Kits:** until kit products exist, each kit button adds a pack of 28 with `Kit: <name>` on the order line. When they exist, pick each one in the kits page sections.
 - **Customer accounts:** the templates in `templates/customers/` are used only with classic accounts. With new customer accounts Shopify hosts those pages.
 - **Contact form and newsletter:** the form goes to the store's sender email. Newsletter sign-ups become customers tagged `newsletter`.
@@ -92,7 +101,7 @@ The buy box, cart, pack cards and price tables use live prices. These sentences 
 | --- | --- |
 | FSSAI licence number | Footer section, "FSSAI licence number" |
 | Cash on delivery, yes or no | Theme settings, "Payment line" |
-| Final subscription discount | Theme settings, "Switch, subscribe", and the subscription copy |
+| Subscription discount and delivery (now 10% every month) | The plan in Easy Subscriptions; then Theme settings, "Switch, subscribe" and "Line under the switch", and the subscription copy on the Subscribe, Subscription Policy, FAQs and Kits pages |
 | WhatsApp number (the published phone is used now) | Theme settings > Contact |
 | NFSU certificate PDF | Link in the NFSU badge sections |
 | Kit price, extras, returns rule, photos and products | `collection.kits.json` sections |

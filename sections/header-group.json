@@ -22,7 +22,7 @@
         "message_3": {
           "type": "message",
           "settings": {
-            "text": "Subscribe and save up to 10%",
+            "text": "Subscribe and save 10%",
             "only_subscription": true
           }
         }
