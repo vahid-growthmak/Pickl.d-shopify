@@ -179,6 +179,11 @@
       {%- endfor -%}
     </div>
 
+    {%- comment -%} Order from the product page doc: pack cards, delivery line, Add to cart, payment and damage lines. {%- endcomment -%}
+    <ul class="pk-bb__lines">
+      <li>{% render 'pk-icon', name: 'truck', size: 18 %}<span>{{ settings.delivery_line | escape }}</span></li>
+    </ul>
+
     <button
       type="submit"
       class="pk-btn pk-btn--primary pk-btn--block pk-bb__add"
@@ -201,7 +206,6 @@
     <p class="pk-bb__error" role="alert" data-pk-error hidden></p>
 
     <ul class="pk-bb__lines">
-      <li>{% render 'pk-icon', name: 'truck', size: 18 %}<span>{{ settings.delivery_line | escape }}</span></li>
       <li>{% render 'pk-icon', name: 'card', size: 18 %}<span>{{ settings.payment_line | escape }}</span></li>
       <li>{% render 'pk-icon', name: 'heart', size: 18 %}<span>{{ settings.damage_line | escape }}</span></li>
     </ul>

@@ -27,10 +27,8 @@
         }
       ],
       "images": [
-        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_1_2.png",
         "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Untitled-1.png",
         "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_5_1.png",
-        "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_4_1.png",
         "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_6.png",
         "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_7.png"
       ]
@@ -44,6 +42,7 @@
     "handle": "kits",
     "title": "Kits",
     "templateSuffix": "kits",
+    "published": false,
     "seoTitle": "Hangover Kits, Gifts for Runners and Gym Lovers by Pickl.d",
     "seoDescription": "Website only Pickl.d kits. A wedding hangover kit, a race day kit for runners and a gym month box. Zero sugar shots. Free delivery above ₹500."
   },
@@ -74,7 +73,7 @@
       "title": "Subscribe and Save",
       "templateSuffix": "subscribe",
       "seoTitle": "Subscribe and Save on Pickl.d Pickle Juice Shots",
-      "seoDescription": "Get Pickl.d pickle juice shots every month and save. Skip, pause or cancel any time from your account. Free delivery above ₹500."
+      "seoDescription": "Get Pickl.d pickle juice shots every 4 weeks and save. Skip, pause or cancel any time from your account. Free delivery above ₹500."
     },
     {
       "handle": "tested-and-certified",
@@ -123,7 +122,7 @@
       "title": "Subscription Policy",
       "templateSuffix": "subscription-policy",
       "seoTitle": "Subscription Policy. Pickl.d Subscribe and Save",
-      "seoDescription": "How the Pickl.d subscription works. Delivery every month, how you are charged and how to skip, pause or cancel from your account."
+      "seoDescription": "How the Pickl.d subscription works. Delivery every 4 weeks, how you are charged and how to skip, pause or cancel from your account."
     },
     {
       "handle": "privacy-policy",

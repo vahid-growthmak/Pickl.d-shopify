@@ -75,12 +75,12 @@ Menus the theme reads: `pickld-main`, `pickld-footer-shop`, `pickld-footer-learn
 - **Subscriptions:** the store runs on Easy Subscriptions (ECA Subscriptions), because Indian stores can't use Shopify Payments and most subscription apps aren't offered in India. Easy Subscriptions charges through the store's Razorpay account with UPI AutoPay or card mandates. To set it up on a store:
   1. Ask Razorpay to turn on Subscriptions and UPI AutoPay for the account.
   2. Install the app, then enter the Razorpay API keys under its Settings > Payment Gateways.
-  3. In the app, create one plan under Subscription Plan: "One-time + Subscription", all three packs, delivery and billing every 1 month, 10% off.
+  3. In the app, create one plan under Subscription Plan: "One-time + Subscription", all three packs, delivery and billing every 4 weeks (Delivery interval Week, count 4), 10% off. The site copy says "every 4 weeks", as the content docs do.
   4. Add the subscription portal in the theme editor under Checkout and customer accounts > Apps > Add to accounts. It needs Shopify's new customer accounts.
   5. Don't add the app's "Easy Subscription Widget" block to the product page. The buy box has its own One time / Subscribe switch, which reads the plan and shows its prices.
 
   Until a plan exists, the switch stays hidden. If subscriptions are not live, turn off Theme settings > Subscriptions are live, unpublish `/pages/subscribe` and `/pages/subscription-policy`, and remove "Subscribe and save" from the announcement bar.
-- **Kits:** until kit products exist, each kit button adds a pack of 28 with `Kit: <name>` on the order line. When they exist, pick each one in the kits page sections.
+- **Kits:** the Kits doc keeps the page hidden and out of the menu until at least two kits exist with contents, price and photos. So Theme settings > Kits are live is off, and the kits collection is unpublished (the setup script creates it hidden: `"published": false` in store-data.json). To launch: create the kit products, pick each one in the kits page sections, publish the collection and turn the setting on. Until kit products are picked, each kit button adds a pack of 28 with `Kit: <name>` on the order line.
 - **Customer accounts:** the templates in `templates/customers/` are used only with classic accounts. With new customer accounts Shopify hosts those pages.
 - **Contact form and newsletter:** the form goes to the store's sender email. Newsletter sign-ups become customers tagged `newsletter`.
 - **Free delivery:** the cart bar uses Theme settings > Free delivery above. It does not change shipping rates, so match it in Settings > Shipping.
@@ -101,7 +101,7 @@ The buy box, cart, pack cards and price tables use live prices. These sentences 
 | --- | --- |
 | FSSAI licence number | Footer section, "FSSAI licence number" |
 | Cash on delivery, yes or no | Theme settings, "Payment line" |
-| Subscription discount and delivery (now 10% every month) | The plan in Easy Subscriptions; then Theme settings, "Switch, subscribe" and "Line under the switch", and the subscription copy on the Subscribe, Subscription Policy, FAQs and Kits pages |
+| Subscription discount and delivery (now 10% every 4 weeks) | The plan in Easy Subscriptions; then Theme settings, "Switch, subscribe" and "Line under the switch", and the subscription copy on the Subscribe, Subscription Policy, FAQs and Kits pages |
 | WhatsApp number (the published phone is used now) | Theme settings > Contact |
 | NFSU certificate PDF | Link in the NFSU badge sections |
 | Kit price, extras, returns rule, photos and products | `collection.kits.json` sections |

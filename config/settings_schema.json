@@ -257,7 +257,7 @@
         "type": "text",
         "id": "subscribe_line",
         "label": "Line under the switch",
-        "default": "Delivered every month. Skip, pause or cancel any time."
+        "default": "Delivered every 4 weeks. Skip, pause or cancel any time."
       },
       {
         "type": "url",

@@ -5,7 +5,7 @@
       "settings": {
         "eyebrow": "Subscribe and save",
         "heading": "Never run out of Pickl.d",
-        "intro": "Get your shots every month and save 10%. Skip, pause or cancel any time.",
+        "intro": "Get your shots every 4 weeks and save 10%. Skip, pause or cancel any time.",
         "button_label": "Start my subscription",
         "button_link": "#choose",
         "image_asset": "shoot-hands-shots.webp",
@@ -31,8 +31,8 @@
           "settings": {
             "icon": "none",
             "number": "02",
-            "title": "Get it every month",
-            "text": "We ship your pack every month, right to your door."
+            "title": "Get it every 4 weeks",
+            "text": "We ship your pack every 4 weeks, right to your door."
           }
         },
         "card_3": {
@@ -77,7 +77,7 @@
       "settings": {
         "eyebrow": "Start now",
         "heading": "Choose your pack",
-        "intro": "Training 4 times a week? 28 shots a month means one shot a session.",
+        "intro": "Training 4 times a week? 28 shots every 4 weeks means one shot a session.",
         "image_asset": "shoot-drinking-after-workout.webp",
         "image_alt": "Athlete drinking a Pickl.d shot after a workout",
         "preset_pack": "28",

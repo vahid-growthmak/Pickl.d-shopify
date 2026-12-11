@@ -37,28 +37,28 @@
           "type": "gallery_image",
           "settings": {
             "image_asset": "shoot-runners-drinking.webp",
-            "image_alt": "Pickl.d shots after a run"
+            "image_alt": "Pickl.d shot on a run"
           }
         },
         "gallery_image_5": {
           "type": "gallery_image",
           "settings": {
             "image_asset": "shoot-drinking-after-workout.webp",
-            "image_alt": "Pickl.d shot after a workout"
+            "image_alt": "Pickl.d shot after the gym"
           }
         },
         "gallery_image_6": {
           "type": "gallery_image",
           "settings": {
             "image_asset": "shoot-kit-bag.webp",
-            "image_alt": "Pickl.d shot going into a kit bag on match day"
+            "image_alt": "Pickl.d shot in a kit bag on match day"
           }
         },
         "gallery_image_7": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "shoot-friends-table.webp",
-            "image_alt": "Two friends with Pickl.d shots at a table"
+            "image_asset": "shoot-shots-table.webp",
+            "image_alt": "Pickl.d shot on a morning table"
           }
         }
       },
@@ -81,7 +81,7 @@
         "review_name": "Priyal Kabra, 23",
         "review_context": "training for a half marathon",
         "gallery": "blocks",
-        "gallery_tag": "80 ml · one shot",
+        "gallery_tag": "",
         "preset_pack": "14"
       }
     },
@@ -486,7 +486,7 @@
         "link_label": "Tried Pickl.d? Tell us what you think.",
         "link": "",
         "link_whatsapp": true,
-        "review_label": "Customer review",
+        "review_label": "",
         "separator": "comma",
         "layout": "split",
         "anchor": "reviews"
@@ -515,7 +515,7 @@
           "settings": {
             "question": "How much pickle juice should I drink for cramps?",
             "answer": "<p>One serving is one 80 ml bottle.</p>",
-            "in_schema": true
+            "in_schema": false
           }
         },
         "question_3": {
@@ -578,7 +578,7 @@
           "settings": {
             "question": "Can I drink it every day?",
             "answer": "<p>If you have high blood pressure, speak to your doctor first.</p>",
-            "in_schema": true
+            "in_schema": false
           }
         },
         "tab_3": {

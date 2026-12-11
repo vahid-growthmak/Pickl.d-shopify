@@ -10,7 +10,7 @@
         "button_link": "#shop",
         "button_line": "About ₹39 a shot in the pack of 28",
         "image_asset": "shoot-runners-drinking.webp",
-        "image_alt": "Two runners drinking Pickl.d pickle juice shots after a run",
+        "image_alt": "Runner holding a Pickl.d pickle juice shot during a long run",
         "style": "default",
         "overlap": true,
         "line_cramp": "An 80 ml shot for long runs, rides and race day. Zero sugar. No caffeine. Fits in your pocket.",
@@ -143,7 +143,7 @@
         "heading": "Where pickle juice fits in for cramps",
         "text": "<p>Most people who buy Pickl.d are athletes. They carry it for the cramp moment, and nobody wants to carry a jar of pickles to a race.</p><p>Pickl.d puts it in one 80 ml shot. It is made from fermented vinegar, salt and water. It has zero sugar, zero calories and no caffeine. Open it and drink it in one go.</p>",
         "image_asset": "shoot-players-sharing.webp",
-        "image_alt": "Two players in running shoes sharing a Pickl.d pickle juice shot",
+        "image_alt": "Pickl.d pickle juice shot next to running shoes",
         "reverse": true,
         "tone": "surface"
       }
@@ -264,7 +264,7 @@
       "settings": {
         "eyebrow": "Real athletes",
         "heading": "Carried by people who train hard",
-        "review_label": "Customer review",
+        "review_label": "",
         "separator": "comma",
         "layout": "split",
         "anchor": "athletes"
@@ -403,7 +403,7 @@
           "settings": {
             "question": "How much pickle juice should I drink for cramps?",
             "answer": "<p>One serving is one 80 ml bottle.</p>",
-            "in_schema": true
+            "in_schema": false
           }
         },
         "question_3": {

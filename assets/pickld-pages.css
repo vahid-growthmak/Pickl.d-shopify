@@ -513,6 +513,7 @@
   color: var(--pk-green);
 }
 .pk-faqgroup__list { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-5); }
+.pk-faqgroup__more { margin: 0; }
 .pk-faqgroup .pk-faq--flat .pk-faqitem:first-child { border-top: 0; }
 .pk-faqgroup .pk-faq-answer a { text-decoration-color: var(--pk-lime); text-decoration-thickness: 2px; }
 

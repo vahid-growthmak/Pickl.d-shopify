@@ -298,11 +298,11 @@
       "settings": {
         "eyebrow": "Proof",
         "heading": "Tested at NFSU. Trusted by athletes.",
-        "nfsu_title": "NFSU tested",
+        "nfsu_title": "",
         "nfsu_text": "NFSU checked Pickl.d for substances on the WADA prohibited list and for heavy metals.",
         "nfsu_link_label": "See the certificate",
         "nfsu_link": "/pages/tested-and-certified",
-        "review_label": "Customer review",
+        "review_label": "",
         "separator": "comma",
         "layout": "split",
         "anchor": "why-proof"
@@ -370,7 +370,7 @@
           "settings": {
             "question": "How much should I drink?",
             "answer": "<p>One serving is one 80 ml bottle.</p>",
-            "in_schema": true
+            "in_schema": false
           }
         }
       },

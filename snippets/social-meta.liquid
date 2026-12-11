@@ -26,6 +26,10 @@
     else
       assign share_asset = 'shoot-drinking-after-training.webp'
   endcase
+  # Home doc: hero photo with the line The pickle juice recovery shot, 1200 by 630.
+  if request.page_type == 'index'
+    assign share_asset = 'og-home.jpg'
+  endif
 
   assign share_image = page.metafields.custom.share_image.value | default: page_image | default: settings.share_image
 -%}
@@ -42,6 +46,10 @@
   <meta property="og:image:width" content="1200">
 {%- else -%}
   <meta property="og:image" content="https:{{ share_asset | asset_url }}">
+  {%- if share_asset == 'og-home.jpg' -%}
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+  {%- endif -%}
 {%- endif -%}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page_title | escape }}">

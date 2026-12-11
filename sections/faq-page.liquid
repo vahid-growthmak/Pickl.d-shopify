@@ -29,7 +29,6 @@
         <section id="{{ anchor | escape }}" class="pk-faqgroup" aria-labelledby="{{ anchor | escape }}-title" {{ block.shopify_attributes }}>
           <div class="pk-faqgroup__head">
             <h2 class="pk-faqgroup__title" id="{{ anchor | escape }}-title">{{ block.settings.heading | escape }}</h2>
-            {%- if block.settings.link_label != blank -%}{% render 'pk-textlink', href: block.settings.link, label: block.settings.link_label %}{%- endif -%}
           </div>
           <div class="pk-faqgroup__list">
             <div class="pk-faq pk-faq--flat">
@@ -40,6 +39,8 @@
                 {%- endif -%}
               {%- endfor -%}
             </div>
+            {%- comment -%} The FAQs doc puts the group's link after its answers. {%- endcomment -%}
+            {%- if block.settings.link_label != blank -%}<p class="pk-faqgroup__more">{% render 'pk-textlink', href: block.settings.link, label: block.settings.link_label %}</p>{%- endif -%}
             {%- for item in section.blocks offset: from -%}
               {%- if item.type == 'group' -%}{%- break -%}{%- endif -%}
               {%- if item.type == 'whatsapp_box' -%}

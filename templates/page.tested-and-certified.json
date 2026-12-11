@@ -264,7 +264,7 @@
           "settings": {
             "question": "Is Pickl.d FSSAI licensed?",
             "answer": "<p>Yes.</p>",
-            "in_schema": true
+            "in_schema": false
           }
         }
       },

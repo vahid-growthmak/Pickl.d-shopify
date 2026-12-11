@@ -34,7 +34,7 @@
           "settings": {
             "heading": "Policies",
             "menu": "pickld-footer-policies",
-            "menu_fallback": "Shipping Policy | /pages/shipping-policy\nReturns and Exchanges | /pages/returns-exchanges\nSubscription Policy | /pages/subscription-policy\nPrivacy Policy | /pages/privacy-policy\nTerms of Service | /pages/terms-of-service"
+            "menu_fallback": "Shipping Policy | /pages/shipping-policy\nReturns and Exchanges | /pages/returns-exchanges\nPrivacy Policy | /pages/privacy-policy\nTerms of Service | /pages/terms-of-service"
           }
         }
       },

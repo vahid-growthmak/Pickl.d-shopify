@@ -14,11 +14,11 @@
     {%- else -%}
       <div class="pk-proof2__head">
         {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, dark: true, uid: section.id %}
-        {%- if s.nfsu_title != blank -%}
+        {%- if s.nfsu_title != blank or s.nfsu_text != blank -%}
           <div class="pk-callout pk-callout--dark">
             <span class="pk-callout__icon">{% render 'pk-icon', name: 'shield', size: 24 %}</span>
             <div>
-              <p class="pk-callout__title">{{ s.nfsu_title | escape }}</p>
+              {%- if s.nfsu_title != blank -%}<p class="pk-callout__title">{{ s.nfsu_title | escape }}</p>{%- endif -%}
               <p class="pk-callout__text">
                 {{ s.nfsu_text | escape }}
                 {%- if s.nfsu_link_label != blank %} <a href="{{ s.nfsu_link }}" class="pk-callout__link">{{ s.nfsu_link_label | escape }} →</a>{% endif -%}
@@ -42,7 +42,7 @@
         {%- for block in reviews -%}
           <li>
             <figure class="pk-review2" {{ block.shopify_attributes }}>
-              <p class="pk-review2__label">{{ s.review_label | escape }}</p>
+              {%- if s.review_label != blank -%}<p class="pk-review2__label">{{ s.review_label | escape }}</p>{%- endif -%}
               <blockquote class="pk-review2__quote">“{{ block.settings.quote | escape }}”</blockquote>
               <figcaption class="pk-review2__who">
                 <strong>{{ block.settings.name | escape }}</strong>{% if block.settings.context != blank %}{{ sep }}{{ block.settings.context | escape }}{% endif -%}

@@ -170,7 +170,7 @@
             "link_label": "Post workout recovery drink",
             "link": "/pages/cramp-recovery?for=gym",
             "image_asset": "shoot-drinking-after-workout.webp",
-            "image_alt": "Athlete drinking a Pickl.d shot after a workout"
+            "image_alt": "Gym goer holding a Pickl.d shot after a strength session"
           }
         },
         "tile_3": {
@@ -192,7 +192,7 @@
             "link_label": "Hangover drink",
             "link": "/pages/hangover-recovery",
             "image_asset": "shoot-woman-drinking.webp",
-            "image_alt": "Woman starting her day with a Pickl.d shot"
+            "image_alt": "Person starting the next morning with a Pickl.d shot"
           }
         }
       },
@@ -441,7 +441,7 @@
         "nfsu_link": "/pages/tested-and-certified",
         "link_label": "Read all reviews",
         "link": "/products/pickld-hydration-shot#reviews",
-        "review_label": "Customer review",
+        "review_label": "",
         "separator": "dot",
         "layout": "split",
         "anchor": "proof"

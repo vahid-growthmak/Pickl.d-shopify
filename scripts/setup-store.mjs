@@ -144,7 +144,9 @@ async function collection() {
       'collectionUpdate',
     );
   }
-  log('create', `/collections/${c.handle} with template "${c.templateSuffix}", published to Online Store`);
+  // The Kits doc keeps the page hidden until at least two real kits exist: "published": false in store-data.json.
+  const live = c.published !== false;
+  log('create', `/collections/${c.handle} with template "${c.templateSuffix}", ${live ? 'published to Online Store' : 'hidden until kits are live'}`);
   if (!APPLY) return;
   const { collection: made } = await mutate(
     'mutation ($collection: CollectionCreateInput!) { collectionCreate(collection: $collection) { collection { id } userErrors { field message } } }',
@@ -152,7 +154,7 @@ async function collection() {
     'collectionCreate',
   );
   ids[`/collections/${c.handle}`] = ['COLLECTION', made.id];
-  await publish(made.id, `/collections/${c.handle}`);
+  if (live) await publish(made.id, `/collections/${c.handle}`);
 }
 
 async function publish(id, path) {
