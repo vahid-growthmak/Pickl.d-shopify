@@ -9,8 +9,8 @@
         "intro": "Pickl.d started with a simple question. Why was it so hard to find a drink without sugar, chemicals and big claims?",
         "button_label": "Shop now",
         "button_link": "/products/pickld-hydration-shot",
-        "image_asset": "founders-story.webp",
-        "image_alt": "Skanda and Pranav, the brothers who started Pickl.d"
+        "image_asset": "story-pickld-court.webp",
+        "image_alt": "Pickl.d 80 ml pickle juice shots on a green court with a tennis racket and balls"
       }
     },
     "family": {
@@ -140,7 +140,7 @@
         "button_label": "Shop on our website",
         "button_link": "/products/pickld-hydration-shot",
         "button_2_label": "Partner with us",
-        "button_2_link": "/pages/for-your-players#sell",
+        "button_2_link": "/pages/for-your-players#quote-sell",
         "tone": "panel",
         "anchor": ""
       }
@@ -285,7 +285,9 @@
       "settings": {
         "heading": "Who we are",
         "tone": "surface",
-        "anchor": ""
+        "anchor": "",
+        "image_asset": "founders-story.webp",
+        "image_alt": "Skanda and Pranav, the brothers who started Pickl.d"
       }
     },
     "faq": {

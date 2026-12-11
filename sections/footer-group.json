@@ -26,7 +26,7 @@
           "settings": {
             "heading": "Help",
             "menu": "pickld-footer-help",
-            "menu_fallback": "FAQs | /pages/faqs\nPartner with Us | /pages/for-your-players#sell\nContact | /pages/contact"
+            "menu_fallback": "FAQs | /pages/faqs\nPartner with Us | /pages/for-your-players#quote-sell\nContact | /pages/contact"
           }
         },
         "column_4": {

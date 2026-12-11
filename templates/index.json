@@ -250,26 +250,7 @@
             "title": "Take it when it counts",
             "text": "Have it before or after a workout or a match, or after a party."
           }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3"
-      ],
-      "settings": {
-        "eyebrow": "The short answer",
-        "heading": "What is a pickle juice recovery shot?",
-        "answer": "A pickle juice recovery shot is a small bottle of salty, sour pickle water that you drink in one go. Pickl.d takes its idea from the salty water that pickles are kept in. We make it from natural vinegar, salt and water, with natural flavouring and starch, and pack it in an 80 ml bottle.",
-        "note_title": "Honest taste note",
-        "note_text": "It tastes tangy and salty. Most people say it is like pani puri water or jaljeera. Most people drink it as one quick shot.",
-        "tone": "surface",
-        "anchor": ""
-      }
-    },
-    "glance": {
-      "type": "home-glance",
-      "blocks": {
+        },
         "row_1": {
           "type": "row",
           "settings": {
@@ -328,6 +309,9 @@
         }
       },
       "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
         "row_1",
         "row_2",
         "row_3",
@@ -338,11 +322,12 @@
         "row_8"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "",
-        "caption": "",
+        "eyebrow": "The short answer",
+        "heading": "What is a pickle juice recovery shot?",
+        "answer": "A pickle juice recovery shot is a small bottle of salty, sour pickle water that you drink in one go. Pickl.d takes its idea from the salty water that pickles are kept in. We make it from natural vinegar, salt and water, with natural flavouring and starch, and pack it in an 80 ml bottle.",
+        "note_title": "Honest taste note",
+        "note_text": "It tastes tangy and salty. Most people say it is like pani puri water or jaljeera. Most people drink it as one quick shot.",
         "tone": "surface",
-        "joined": true,
         "anchor": ""
       }
     },
@@ -544,7 +529,7 @@
             "link": "",
             "small_text": "Want to sell Pickl.d at your gym or store?",
             "small_link_label": "Partner with us",
-            "small_link": "/pages/for-your-players#sell",
+            "small_link": "/pages/for-your-players#quote-sell",
             "dark": false,
             "anchor": ""
           }
@@ -682,7 +667,6 @@
     "features",
     "moments",
     "answer",
-    "glance",
     "shop",
     "athletes",
     "compare",

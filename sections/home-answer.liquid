@@ -1,4 +1,6 @@
 {%- assign s = section.settings -%}
+{%- assign steps = section.blocks | where: 'type', 'step' -%}
+{%- assign rows = section.blocks | where: 'type', 'row' -%}
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
     <div class="pk-hans">
@@ -6,38 +8,90 @@
       {%- if s.answer != blank -%}
         <p class="framer-text framer-styles-preset-x5rafm pk-ink-dark pk-answer__lead">{{ s.answer | escape }}</p>
       {%- endif -%}
-      {%- if section.blocks.size > 0 -%}
-        <ol class="pk-kcards pk-kcards--3 pk-hans__steps">
-          {%- for block in section.blocks -%}
-            <li class="pk-kcard" {{ block.shopify_attributes }}>
-              {%- if block.settings.number != blank -%}<span class="pk-kcard__n">{{ block.settings.number | escape }}</span>{%- endif -%}
-              <h3 class="pk-kcard__title">{{ block.settings.title | escape }}</h3>
-              {%- if block.settings.text != blank -%}<p class="pk-kcard__text">{{ block.settings.text | escape }}</p>{%- endif -%}
-            </li>
-          {%- endfor -%}
-        </ol>
-      {%- endif -%}
-      {%- if s.note_title != blank or s.note_text != blank -%}
-        <div class="pk-note pk-hans__note">
-          <span class="pk-note__icon">{% render 'pk-icon', name: 'bottle', size: 20 %}</span>
-          <div class="pk-hans__notebody">
-            {%- if s.note_title != blank -%}<p><strong>{{ s.note_title | escape }}</strong></p>{%- endif -%}
-            {%- if s.note_text != blank -%}<p>{{ s.note_text | escape }}</p>{%- endif -%}
-          </div>
+      <div class="pk-hans__grid{% if rows.size > 0 %} pk-hans__grid--table{% endif %}">
+        <div class="pk-hans__side">
+          {%- if steps.size > 0 -%}
+            <ol class="pk-kcards pk-hans__steps">
+              {%- for block in steps -%}
+                <li class="pk-kcard" {{ block.shopify_attributes }}>
+                  {%- if block.settings.number != blank -%}<span class="pk-kcard__n">{{ block.settings.number | escape }}</span>{%- endif -%}
+                  <h3 class="pk-kcard__title">{{ block.settings.title | escape }}</h3>
+                  {%- if block.settings.text != blank -%}<p class="pk-kcard__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ol>
+          {%- endif -%}
+          {%- if s.note_title != blank or s.note_text != blank -%}
+            <div class="pk-note pk-hans__note">
+              <span class="pk-note__icon">{% render 'pk-icon', name: 'bottle', size: 20 %}</span>
+              <div class="pk-hans__notebody">
+                {%- if s.note_title != blank -%}<p><strong>{{ s.note_title | escape }}</strong></p>{%- endif -%}
+                {%- if s.note_text != blank -%}<p>{{ s.note_text | escape }}</p>{%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
         </div>
-      {%- endif -%}
+        {%- if rows.size > 0 -%}
+          <div class="pk-hans__glance">
+            <table class="pk-hans__table">
+              {%- if s.table_caption != blank -%}<caption class="pk-sr-only">{{ s.table_caption | escape }}</caption>{%- endif -%}
+              <tbody>
+                {%- for block in rows -%}
+                  <tr {{ block.shopify_attributes }}>
+                    <th scope="row">{{ block.settings.label | escape }}</th>
+                    <td>{{ block.settings.value | escape }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </section>
-
 {% stylesheet %}
   .pk-hans { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
   .pk-hans > .pk-kit-head { margin-bottom: 0; }
   .pk-hans .pk-answer__lead { max-width: 860px; }
   .pk-hans__notebody { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .pk-hans__note { max-width: 860px; }
+  .pk-hans__side { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+  .pk-hans__grid:not(.pk-hans__grid--table) .pk-hans__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pk-hans__grid:not(.pk-hans__grid--table) .pk-hans__note { max-width: 860px; }
+  .pk-hans__grid--table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+  .pk-hans__grid--table .pk-hans__steps { grid-template-columns: minmax(0, 1fr); }
+  .pk-hans__glance {
+    padding: 12px 32px;
+    border-radius: var(--radius-lg);
+    background: var(--pk-green);
+    color: var(--pk-cream);
+  }
+  .pk-hans__table { width: 100%; border-collapse: collapse; }
+  .pk-hans__table th,
+  .pk-hans__table td {
+    padding: 15px 0;
+    text-align: left;
+    vertical-align: top;
+    font-family: var(--pk-font-body);
+    font-size: 17px;
+    line-height: 1.4;
+    border-bottom: 1px solid rgb(228 242 201 / 16%);
+  }
+  .pk-hans__table tr:last-child > * { border-bottom: 0; }
+  .pk-hans__table th { width: 38%; padding-right: 24px; font-weight: 400; color: rgb(228 242 201 / 72%); }
+  .pk-hans__table td { color: #fff; }
+  @media (max-width: 1023.98px) {
+    .pk-hans__grid--table { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767.98px) {
+    .pk-hans__grid:not(.pk-hans__grid--table) .pk-hans__steps { grid-template-columns: minmax(0, 1fr); }
+    .pk-hans__glance { padding: 8px 22px; }
+    .pk-hans__table tr { display: flex; flex-direction: column; gap: 4px; padding: 13px 0; border-bottom: 1px solid rgb(228 242 201 / 16%); }
+    .pk-hans__table tr:last-child { border-bottom: 0; }
+    .pk-hans__table th,
+    .pk-hans__table td { width: auto; padding: 0; border-bottom: 0; font-size: 16px; }
+  }
 {% endstylesheet %}
-
 {% schema %}
 {
   "name": "Short answer",
@@ -74,6 +128,16 @@
     },
     {
       "type": "header",
+      "content": "At a glance table"
+    },
+    {
+      "type": "text",
+      "id": "table_caption",
+      "label": "Table caption (read by screen readers)",
+      "info": "Add Table row blocks to show the table on the right, with the steps and note stacked on the left."
+    },
+    {
+      "type": "header",
       "content": "Layout"
     },
     {
@@ -81,8 +145,14 @@
       "id": "tone",
       "label": "Background",
       "options": [
-        { "value": "panel", "label": "Paper" },
-        { "value": "surface", "label": "White" }
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
       ],
       "default": "surface"
     },
@@ -115,15 +185,39 @@
           "label": "Line"
         }
       ]
+    },
+    {
+      "type": "row",
+      "name": "Table row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "Value"
+        }
+      ]
     }
   ],
   "presets": [
     {
       "name": "Short answer",
       "blocks": [
-        { "type": "step" },
-        { "type": "step" },
-        { "type": "step" }
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
       ]
     }
   ]

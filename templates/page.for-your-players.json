@@ -324,54 +324,6 @@
         "anchor": "quote"
       }
     },
-    "sell": {
-      "type": "players-points",
-      "blocks": {
-        "point_1": {
-          "type": "point",
-          "settings": {
-            "icon": "shield",
-            "title": "Tested by NFSU",
-            "text": "Pickl.d is NFSU certified for substances banned in sport, so coaches and athletes can trust what they buy from you."
-          }
-        },
-        "point_2": {
-          "type": "point",
-          "settings": {
-            "icon": "package",
-            "title": "Simple to stock",
-            "text": "One 80 ml shot with nothing to mix, packed in boxes of 7."
-          }
-        },
-        "point_3": {
-          "type": "point",
-          "settings": {
-            "icon": "user",
-            "title": "Word of mouth",
-            "text": "Our growth so far has come from word of mouth, not paid influencers."
-          }
-        }
-      },
-      "block_order": [
-        "point_1",
-        "point_2",
-        "point_3"
-      ],
-      "settings": {
-        "eyebrow": "Sell Pickl.d",
-        "heading": "Want to sell Pickl.d at your business?",
-        "text": "If your members or customers train hard, we would like to work with you. Pickl.d is already stocked by 35 gyms and centres around Bengaluru, and we would like to hear from turfs, cafes, health stores, chemists and distributors too.",
-        "caution": "",
-        "link_label": "",
-        "link": "",
-        "button_label": "Apply to sell Pickl.d",
-        "button_link": "#quote-sell",
-        "align": "split",
-        "columns": "3",
-        "tone": "surface",
-        "anchor": "sell"
-      }
-    },
     "faq": {
       "type": "faq-split",
       "blocks": {
@@ -466,7 +418,6 @@
     "trust",
     "proof",
     "quote",
-    "sell",
     "faq",
     "cta"
   ]

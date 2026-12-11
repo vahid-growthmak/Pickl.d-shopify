@@ -94,7 +94,7 @@ The buy box, cart, pack cards and price tables use live prices. These sentences 
 
 The site follows the final page documents in `Pickl.d Website Content/` (the `_Final.docx` files). Each page template matches its document section by section; new sections carry the page prefix (home-, pdp-, recovery-, facts-, players-, plan-, story-v2-, faqs-, contact-, blog-, legal-). Page titles, search titles, meta descriptions and share text (custom.og_title, custom.og_description metafields) come from `scripts/store-data.json`; run `node --env-file=.env scripts/setup-store.mjs --apply --update --product-seo --product-copy` after a deploy. Share images are the page hero photos cropped to 1200 by 630 (`assets/og-*.jpg`). The home page title and description are set by hand in Online Store > Preferences; its share text is in Theme settings > Brand.
 
-Set in the Shopify admin: URL redirects for the old blog posts (to the Cramp, Hangover and Why pages), `/pages/partner-with-us` to `/pages/for-your-players#sell`, `/pages/where-to-buy` to `/`, and `/collections/kits` to `/pages/for-your-players`; the store contact email (info@pickld.co.in) so contact and quote forms arrive there; the policy texts in Settings > Policies.
+Set in the Shopify admin: URL redirects for the old blog posts (to the Cramp, Hangover and Why pages), `/pages/partner-with-us` to `/pages/for-your-players#quote-sell`, `/pages/where-to-buy` to `/`, and `/collections/kits` to `/pages/for-your-players`; the store contact email (info@pickld.co.in) so contact and quote forms arrive there; the policy texts in Settings > Policies.
 
 ## Not built, because the Next.js site has no page for them
 
