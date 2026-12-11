@@ -45,6 +45,7 @@
   {%- endif -%}
   {%- if s.note != blank -%}<p class="pk-rsplit__note">{{ s.note | escape }}</p>{%- endif -%}
   {%- if links.size > 0 -%}
+    {%- if s.links_label != blank -%}<p class="pk-rsplit__links-label{% if s.link_style == 'source' %} pk-rsplit__links-label--source{% endif %}">{{ s.links_label | escape }}</p>{%- endif -%}
     <ul class="pk-rsplit__links{% if s.link_style == 'source' %} pk-rsplit__links--source{% endif %}">
       {%- for block in links -%}
         {%- assign l = block.settings -%}
@@ -230,6 +231,17 @@
     border-top: 1px solid var(--pk-rule);
   }
   .pk-rsplit__links--source .pk-arrowlink { font-size: 15px; }
+  .pk-rsplit__links-label {
+    margin: 0 0 calc(var(--sp-2) * -1);
+    font-family: var(--pk-font-label);
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--pk-muted);
+  }
+  .pk-rsplit__links-label--source { padding-top: var(--sp-4); border-top: 1px solid var(--pk-rule); }
+  .pk-rsplit__links-label--source + .pk-rsplit__links--source { padding-top: 0; border-top: 0; }
+  .pk-section--dark .pk-rsplit__links-label { color: rgb(228 242 201 / 75%); }
 
   @media (max-width: 1023.98px) {
     .pk-rsplit--solo { grid-template-columns: 1fr; }
@@ -270,10 +282,22 @@
       "id": "fact_icon",
       "label": "Fact chip icon",
       "options": [
-        { "value": "bottle", "label": "Bottle" },
-        { "value": "drop", "label": "Drop" },
-        { "value": "shield", "label": "Shield" },
-        { "value": "bolt", "label": "Bolt" }
+        {
+          "value": "bottle",
+          "label": "Bottle"
+        },
+        {
+          "value": "drop",
+          "label": "Drop"
+        },
+        {
+          "value": "shield",
+          "label": "Shield"
+        },
+        {
+          "value": "bolt",
+          "label": "Bolt"
+        }
       ],
       "default": "bottle"
     },
@@ -292,10 +316,22 @@
       "id": "link_style",
       "label": "Links",
       "options": [
-        { "value": "links", "label": "Links in a row" },
-        { "value": "source", "label": "Sources, one per line" }
+        {
+          "value": "links",
+          "label": "Links in a row"
+        },
+        {
+          "value": "source",
+          "label": "Sources, one per line"
+        }
       ],
       "default": "links"
+    },
+    {
+      "type": "text",
+      "id": "links_label",
+      "label": "Label above the links",
+      "info": "For example: Sources for these facts. Leave empty for none."
     },
     {
       "type": "header",
@@ -322,8 +358,14 @@
       "id": "image_style",
       "label": "Image style",
       "options": [
-        { "value": "photo", "label": "Photo beside the copy" },
-        { "value": "badge", "label": "Small badge in a card" }
+        {
+          "value": "photo",
+          "label": "Photo beside the copy"
+        },
+        {
+          "value": "badge",
+          "label": "Small badge in a card"
+        }
       ],
       "default": "photo"
     },
@@ -342,9 +384,18 @@
       "id": "tone",
       "label": "Background",
       "options": [
-        { "value": "panel", "label": "Paper" },
-        { "value": "surface", "label": "White" },
-        { "value": "dark", "label": "Green" }
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Green"
+        }
       ],
       "default": "panel"
     },
@@ -395,17 +446,50 @@
           "id": "icon",
           "label": "Icon",
           "options": [
-            { "value": "none", "label": "None" },
-            { "value": "bottle", "label": "Bottle" },
-            { "value": "nosugar", "label": "No sugar" },
-            { "value": "nocaffeine", "label": "No caffeine" },
-            { "value": "bag", "label": "Bag" },
-            { "value": "run", "label": "Run" },
-            { "value": "heart", "label": "Heart" },
-            { "value": "drop", "label": "Drop" },
-            { "value": "clock", "label": "Clock" },
-            { "value": "shield", "label": "Shield" },
-            { "value": "package", "label": "Package" }
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "bottle",
+              "label": "Bottle"
+            },
+            {
+              "value": "nosugar",
+              "label": "No sugar"
+            },
+            {
+              "value": "nocaffeine",
+              "label": "No caffeine"
+            },
+            {
+              "value": "bag",
+              "label": "Bag"
+            },
+            {
+              "value": "run",
+              "label": "Run"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "drop",
+              "label": "Drop"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "package",
+              "label": "Package"
+            }
           ],
           "default": "none"
         },
@@ -455,9 +539,18 @@
           "id": "cite_type",
           "label": "Citation type",
           "options": [
-            { "value": "ScholarlyArticle", "label": "Scholarly article" },
-            { "value": "MedicalWebPage", "label": "Medical web page" },
-            { "value": "WebPage", "label": "Web page" }
+            {
+              "value": "ScholarlyArticle",
+              "label": "Scholarly article"
+            },
+            {
+              "value": "MedicalWebPage",
+              "label": "Medical web page"
+            },
+            {
+              "value": "WebPage",
+              "label": "Web page"
+            }
           ],
           "default": "ScholarlyArticle"
         },

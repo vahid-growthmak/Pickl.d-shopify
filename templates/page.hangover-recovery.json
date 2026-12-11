@@ -154,7 +154,8 @@
         "schema_name": "The hangover drink to keep at home",
         "schema_about": "Hangover",
         "schema_mentions": "Pickl.d Pickle Juice Recovery Shot 80 ml",
-        "schema_mentions_link": "/products/pickld-hydration-shot"
+        "schema_mentions_link": "/products/pickld-hydration-shot",
+        "links_label": "Sources for these facts"
       }
     },
     "fit": {
