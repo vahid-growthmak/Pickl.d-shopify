@@ -296,6 +296,50 @@
         "anchor": ""
       }
     },
+    "benefits": {
+      "type": "photo-cards",
+      "blocks": {
+        "hydration": {
+          "type": "card",
+          "settings": {
+            "image_asset": "benefit-hydration.webp",
+            "image_alt": "Athlete drinking a Pickl.d pickle juice shot outdoors",
+            "title": "Hydration & Cramp Relief",
+            "text": "Replenish essential electrolytes in just 80ml. Pickl.d helps support hydration and provides a convenient way to support muscle cramp relief."
+          }
+        },
+        "gut": {
+          "type": "card",
+          "settings": {
+            "image_asset": "benefit-gut.webp",
+            "image_alt": "Woman holding a Pickl.d shot and a yoga mat",
+            "title": "Gut Health Support",
+            "text": "Made with fermented pickle juice, Pickl.d brings natural tangy goodness to your daily routine and supports digestive wellness."
+          }
+        },
+        "morning": {
+          "type": "card",
+          "settings": {
+            "image_asset": "benefit-morning.webp",
+            "image_alt": "Pickl.d shots on a party table with fries",
+            "title": "Morning-After Refresh",
+            "text": "After a long night, give your body a refreshing boost. Pickl.d provides electrolytes to help replenish what your body may have lost."
+          }
+        }
+      },
+      "block_order": [
+        "hydration",
+        "gut",
+        "morning"
+      ],
+      "settings": {
+        "eyebrow": "Small shot, big benefits",
+        "heading": "Why people choose Pickl.d pickle juice?",
+        "intro": "",
+        "tone": "dark",
+        "anchor": ""
+      }
+    },
     "compare": {
       "type": "data-table",
       "blocks": {
@@ -644,6 +688,7 @@
     "athletes",
     "research",
     "label",
+    "benefits",
     "compare",
     "taste",
     "proof",
