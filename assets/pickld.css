@@ -3,7 +3,7 @@
  *
  * These rules follow the same rhythm as the rest of the system rather than
  * inventing a second one: 100/80/60px section padding down the breakpoints,
- * a 1200px outer container, 48px between stacked blocks, and colour taken
+ * a 1400px outer container, 48px between stacked blocks, and colour taken
  * from the design tokens so the theme stays in one place.
  *
  * Breakpoints match the system: >=1440 desktop, 810-1439 tablet, <=809 phone.
@@ -1012,12 +1012,12 @@ object { max-width: 100%; }
   /*
    * The bar was on its own grid: a 1440px box inside 80px gutters, so its
    * content resolved to 1280px wide. Every section below it resolves to
-   * --container (1200px) inside --section-x gutters. On a wide screen those two
+   * --container (1400px) inside --section-x gutters. On a wide screen those two
    * disagree by 40px a side, which is why the logo sat left of the hero's first
    * character and the CTA overhung the right edge of the hero panel.
    *
    * --container plus its two gutters makes THIS element's content box identical
-   * to .pk-container's at every width: 1200px centred once there is room for
+   * to .pk-container's at every width: 1400px centred once there is room for
    * it, and the same --section-x gutters as the sections before there is. The
    * gutters now step with the breakpoints instead of staying at 80px, so the
    * bar tracks the page rather than drifting from it.
