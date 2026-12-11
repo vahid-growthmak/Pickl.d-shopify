@@ -8,9 +8,10 @@
  *   ... --apply --update                                    also set template and SEO on pages and
  *                                                           the collection that already exist
  *   ... --apply --product-seo                               also set the product's SEO title and description
+ *   ... --apply --product-copy                              also set the product's shown title and description
  *
- * It never deletes anything, never changes page text, prices, stock or titles,
- * and never touches a menu that already exists.
+ * It never deletes anything, never changes page text, prices or stock, changes a
+ * title only with --product-copy, and never touches a menu that already exists.
  *
  * .env needs SHOPIFY_STORE (xxx.myshopify.com) and either the Dev Dashboard app's
  * SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET (the app must be installed on the store and
@@ -28,6 +29,7 @@ const flags = new Set(process.argv.slice(2));
 const APPLY = flags.has('--apply');
 const UPDATE = flags.has('--update');
 const PRODUCT_SEO = flags.has('--product-seo');
+const PRODUCT_COPY = flags.has('--product-copy');
 const data = JSON.parse(readFileSync(new URL('./store-data.json', import.meta.url), 'utf8'));
 
 if (!SHOPIFY_STORE || !(SHOPIFY_ADMIN_ACCESS_TOKEN || (SHOPIFY_CLIENT_ID && SHOPIFY_CLIENT_SECRET))) {
@@ -199,12 +201,21 @@ async function product() {
   }
   ids[`/products/${p.handle}`] = ['PRODUCT', found.id];
   log('keep', `product "${found.title}": ${found.variants.nodes.map((v) => `${v.title} ${v.price}`).join(', ')}`);
-  if (!PRODUCT_SEO) return;
-  log('update', 'product SEO title and description');
+  if (!PRODUCT_SEO && !PRODUCT_COPY) return;
+  const changes = { id: found.id };
+  if (PRODUCT_SEO) {
+    log('update', 'product SEO title and description');
+    changes.seo = { title: p.seoTitle, description: p.seoDescription };
+  }
+  if (PRODUCT_COPY) {
+    log('update', `product title "${found.title}" to "${p.create.title}", and its description`);
+    changes.title = p.create.title;
+    changes.descriptionHtml = p.create.descriptionHtml;
+  }
   if (APPLY) {
     await mutate(
       'mutation ($product: ProductUpdateInput!) { productUpdate(product: $product) { product { id } userErrors { field message } } }',
-      { product: { id: found.id, seo: { title: p.seoTitle, description: p.seoDescription } } },
+      { product: changes },
       'productUpdate',
     );
   }

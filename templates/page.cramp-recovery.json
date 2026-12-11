@@ -9,8 +9,8 @@
         "button_label": "Shop now from ₹350",
         "button_link": "#shop",
         "button_line": "About ₹39 a shot in the pack of 28",
-        "image_asset": "moment-running.webp",
-        "image_alt": "Runner holding a Pickl.d pickle juice shot during a long run",
+        "image_asset": "shoot-runners-drinking.webp",
+        "image_alt": "Two runners drinking Pickl.d pickle juice shots after a run",
         "style": "default",
         "overlap": true,
         "line_cramp": "An 80 ml shot for long runs, rides and race day. Zero sugar. No caffeine. Fits in your pocket.",
@@ -142,8 +142,8 @@
         "eyebrow": "The fix athletes carry",
         "heading": "Where pickle juice fits in for cramps",
         "text": "<p>Most people who buy Pickl.d are athletes. They carry it for the cramp moment, and nobody wants to carry a jar of pickles to a race.</p><p>Pickl.d puts it in one 80 ml shot. It is made from fermented vinegar, salt and water. It has zero sugar, zero calories and no caffeine. Open it and drink it in one go.</p>",
-        "image_asset": "moment-match-day.webp",
-        "image_alt": "Pickl.d pickle juice shot next to running shoes",
+        "image_asset": "shoot-players-sharing.webp",
+        "image_alt": "Two players in running shoes sharing a Pickl.d pickle juice shot",
         "reverse": true,
         "tone": "surface"
       }
@@ -242,7 +242,7 @@
           "type": "review",
           "settings": {
             "name": "Priyal Kabra, 23",
-            "context": "Training for a half marathon",
+            "context": "training for a half marathon",
             "quote": "This is the only thing that has given me actual relief."
           }
         },
@@ -334,8 +334,8 @@
         "eyebrow": "Pickle juice shots for cramps",
         "heading": "One for every session",
         "intro": "Training 4 times a week? The pack of 28 lasts about 7 weeks at one shot a session.",
-        "image_asset": "photo-bottles-table.webp",
-        "image_alt": "Pickl.d pack of 28 recovery shots in four boxes",
+        "image_asset": "shoot-hands-shots.webp",
+        "image_alt": "Hands holding four Pickl.d 80 ml recovery shots",
         "preset_pack": "28",
         "preset_mode": "once",
         "tone": "panel",

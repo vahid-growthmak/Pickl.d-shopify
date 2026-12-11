@@ -8,8 +8,8 @@
         "intro": "Pickle juice is the salty, sour brine that pickles sit in. Pickl.d puts it in one 80 ml shot with zero sugar and no caffeine. Most people who buy it are athletes who carry it for the cramp moment.",
         "button_label": "Read the 2 minute guide",
         "button_link": "#basics",
-        "image_asset": "photo-bottles-table.webp",
-        "image_alt": "Pickl.d pickle juice shot next to a jar of gherkins",
+        "image_asset": "shoot-handing-shot.webp",
+        "image_alt": "One person handing a Pickl.d pickle juice shot to another",
         "style": "default",
         "overlap": false,
         "secondary_label": "Or shop now",
@@ -100,7 +100,7 @@
         "heading": "How Pickl.d pickle juice is made",
         "intro": "Pickl.d comes from a family that has grown and exported gherkins for decades. Brothers Skanda and Pranav started it to make a pickle brine you can drink.",
         "banner_asset": "photo-pour-gherkins.webp",
-        "banner_alt": "Pickl.d brine being made in batches",
+        "banner_alt": "Pickl.d 80 ml shots with gherkins on a green background",
         "align": "split",
         "columns": "3",
         "tone": "surface",
@@ -117,8 +117,8 @@
             "line": "Before or after long runs, rides and race day.",
             "link_label": "See how it is used",
             "link": "/pages/cramp-recovery?for=cramp",
-            "image_asset": "moment-running.webp",
-            "image_alt": "Runner carrying a Pickl.d shot on a long road run"
+            "image_asset": "shoot-runner-road.webp",
+            "image_alt": "Runner on a long road run"
           }
         },
         "tile_2": {
@@ -128,8 +128,8 @@
             "line": "Before or after a heavy session.",
             "link_label": "See how it is used",
             "link": "/pages/cramp-recovery?for=gym",
-            "image_asset": "moment-gym.webp",
-            "image_alt": "Gym goer holding a Pickl.d shot after a strength session"
+            "image_asset": "shoot-drinking-after-workout.webp",
+            "image_alt": "Athlete drinking a Pickl.d shot after a workout"
           }
         },
         "tile_3": {
@@ -139,8 +139,8 @@
             "line": "Football, cricket and badminton. In the kit bag.",
             "link_label": "See how it is used",
             "link": "/pages/cramp-recovery?for=match",
-            "image_asset": "moment-match-day.webp",
-            "image_alt": "Two players with Pickl.d shots and kit bags at a match"
+            "image_asset": "shoot-players-sharing.webp",
+            "image_alt": "Two players resting by a wall and sharing a Pickl.d shot"
           }
         },
         "tile_4": {
@@ -150,8 +150,8 @@
             "line": "Before bed or the next morning. For adults of legal drinking age.",
             "link_label": "See how it is used",
             "link": "/pages/hangover-recovery",
-            "image_asset": "moment-morning-after.webp",
-            "image_alt": "Person starting the next morning with a Pickl.d shot"
+            "image_asset": "shoot-woman-drinking.webp",
+            "image_alt": "Woman starting her day with a Pickl.d shot"
           }
         }
       },
@@ -303,7 +303,7 @@
         "nfsu_link_label": "See the certificate",
         "nfsu_link": "/pages/tested-and-certified",
         "review_label": "Customer review",
-        "separator": "dot",
+        "separator": "comma",
         "layout": "split",
         "anchor": "why-proof"
       }
@@ -314,7 +314,7 @@
         "eyebrow": "Try it",
         "heading": "Start with 7 shots for ₹350",
         "intro": "Try one at your next run, workout or match. Move to 14 or 28 when you know you like it.",
-        "image_asset": "photo-bottle-in-hand.webp",
+        "image_asset": "shoot-shot-in-hand.webp",
         "image_alt": "Pickl.d 80 ml recovery shot held in one hand",
         "preset_pack": "7",
         "preset_mode": "once",

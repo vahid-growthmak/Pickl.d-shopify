@@ -6,8 +6,8 @@
         "eyebrow": "Our story",
         "heading": "The story behind Pickl.d",
         "intro": "Two brothers, a family that grows gherkins and one simple idea. Make a pickle brine you can carry and drink.",
-        "image_asset": "photo-pour-gherkins.webp",
-        "image_alt": "Pickl.d 80 ml shots with gherkins on a green background",
+        "image_asset": "shoot-pocket-bag.webp",
+        "image_alt": "Pickl.d 80 ml shot in a jeans pocket next to a Pickl.d bag",
         "style": "default",
         "overlap": false
       }
@@ -18,7 +18,6 @@
         "eyebrow": "Where we come from",
         "heading": "A family that grows gherkins",
         "lead": "Our family has grown and exported gherkins for decades.",
-        "text": "<p>Pickles have always been part of our work. Brothers Skanda and Pranav saw pickle juice shots sold abroad and decided to make one in India, from a family that knows pickles.</p>",
         "tone": "surface"
       }
     },
@@ -34,7 +33,7 @@
       "settings": {
         "eyebrow": "Why Pickl.d",
         "heading": "Why India needed its own",
-        "text": "<p>In India, pickle juice shots were only available through costly resellers.</p><p>At the same time, most drinks on the shelf were full of sugar or caffeine. Skanda and Pranav wanted something simple that people could rely on instead.</p><p>They wanted to give back with something honest, with nothing to hide on the label.</p><p>So they made Pickl.d. A pickle juice recovery shot, made for India.</p>",
+        "text": "<p>Pickle juice shots are sold abroad. In India they were only available through costly resellers.</p><p>At the same time, most drinks on the shelf were full of sugar or caffeine. Brothers Skanda and Pranav wanted something simple that people could rely on instead.</p><p>So they made Pickl.d. A pickle juice recovery shot, made for India.</p>",
         "tone": "panel"
       }
     },
@@ -45,40 +44,32 @@
           "type": "step",
           "settings": {
             "icon": "heart",
-            "title": "The gherkins",
-            "text": "Our family grows and exports gherkins."
+            "title": "Made by us",
+            "text": "We make our brine in house and bottle it in batches."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
             "icon": "bottle",
-            "title": "The brine",
-            "text": "We make our brine in house from fermented vinegar, salt and water."
+            "title": "Five simple ingredients",
+            "text": "Natural vinegar, salt, water, natural flavouring and starch."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
             "icon": "nosugar",
-            "title": "The shot",
-            "text": "We bottle it in batches as an 80 ml shot. Zero sugar, zero calories and no caffeine."
+            "title": "Nothing you do not need",
+            "text": "Zero sugar. Zero calories. No caffeine."
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
             "icon": "shield",
-            "title": "The test",
-            "text": "NFSU checked it for substances banned in sport and for heavy metals."
-          }
-        },
-        "step_5": {
-          "type": "step",
-          "settings": {
-            "icon": "run",
-            "title": "The people",
-            "text": "Runners, gym regulars and players carry it for the cramp moment."
+            "title": "Tested",
+            "text": "Checked at NFSU for substances banned in sport and for heavy metals."
           }
         }
       },
@@ -86,12 +77,11 @@
         "step_1",
         "step_2",
         "step_3",
-        "step_4",
-        "step_5"
+        "step_4"
       ],
       "settings": {
-        "eyebrow": "How it is made",
-        "heading": "From our family to your kit bag",
+        "eyebrow": "What we make",
+        "heading": "One shot, made with care",
         "link_label": "See the test certificate",
         "link": "/pages/tested-and-certified",
         "tone": "surface"
@@ -180,9 +170,6 @@
       "settings": {
         "eyebrow": "Carried by athletes",
         "heading": "Who drinks Pickl.d",
-        "intro": "Most people who buy Pickl.d are athletes. Ironman level athletes carry it too.",
-        "link_label": "Read all reviews",
-        "link": "/products/pickld-hydration-shot#reviews",
         "review_label": "Customer review",
         "separator": "comma",
         "layout": "stacked"
@@ -211,7 +198,7 @@
           "settings": {
             "term": "Founders",
             "kind": "text",
-            "value": "Skanda Preetham and Pranav"
+            "value": "Skanda and Pranav"
           }
         },
         "row_4": {

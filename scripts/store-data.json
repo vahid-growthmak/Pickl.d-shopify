@@ -4,10 +4,10 @@
     "seoTitle": "Buy Pickle Juice Shots Online in India from ₹350 by Pickl.d",
     "seoDescription": "Buy the Pickl.d pickle juice shot. 80 ml for cramp, muscle and hangover recovery. Zero sugar and no caffeine. Packs from ₹350. Ships in 24 to 48 hours.",
     "create": {
-      "title": "Pickld Hydro Shot",
+      "title": "Pickl.d Pickle Juice Recovery Shot 80 ml",
       "vendor": "Pickl.d",
       "productType": "Recovery shot",
-      "descriptionHtml": "<p>Buy the Pickl.d pickle juice shot. 80 ml for cramp, muscle and hangover recovery. Zero sugar and no caffeine. Packs from ₹350. Ships in 24 to 48 hours.</p>",
+      "descriptionHtml": "<p>A fermented recovery shot inspired by pickle brine, for cramp, muscle and hangover recovery. Zero sugar. No caffeine.</p>",
       "option": "Pack",
       "variants": [
         {
@@ -44,8 +44,8 @@
     "handle": "kits",
     "title": "Kits",
     "templateSuffix": "kits",
-    "seoTitle": "Hangover Kits and Race Day Kits by Pickl.d. Website Only",
-    "seoDescription": "Pickl.d kits are only on our website. Each kit holds 28 zero sugar shots. A wedding hangover kit, a race day kit, a gym month kit and a squad box."
+    "seoTitle": "Hangover Kits, Gifts for Runners and Gym Lovers by Pickl.d",
+    "seoDescription": "Website only Pickl.d kits. A wedding hangover kit, a race day kit for runners and a gym month box. Zero sugar shots. Free delivery above ₹500."
   },
   "pages": [
     {
@@ -74,7 +74,7 @@
       "title": "Subscribe and Save",
       "templateSuffix": "subscribe",
       "seoTitle": "Subscribe and Save on Pickl.d Pickle Juice Shots",
-      "seoDescription": "Get Pickl.d pickle juice shots every 4 weeks and save. Skip, pause or cancel any time from your account. Free delivery above ₹500."
+      "seoDescription": "Get Pickl.d pickle juice shots every month and save. Skip, pause or cancel any time from your account. Free delivery above ₹500."
     },
     {
       "handle": "tested-and-certified",
@@ -123,7 +123,7 @@
       "title": "Subscription Policy",
       "templateSuffix": "subscription-policy",
       "seoTitle": "Subscription Policy. Pickl.d Subscribe and Save",
-      "seoDescription": "How the Pickl.d subscription works. Delivery every 4 weeks, how you are charged and how to skip, pause or cancel from your account."
+      "seoDescription": "How the Pickl.d subscription works. Delivery every month, how you are charged and how to skip, pause or cancel from your account."
     },
     {
       "handle": "privacy-policy",

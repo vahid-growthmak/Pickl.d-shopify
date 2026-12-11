@@ -15,50 +15,50 @@
         "gallery_image_1": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "photo-bottle-in-hand.webp",
+            "image_asset": "product-box-of-7.webp",
             "image_alt": "Pickl.d 80 ml recovery shot with a box of 7 shots"
           }
         },
         "gallery_image_2": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "photo-bottles-table.webp",
-            "image_alt": "Pickl.d pack of 28 recovery shots in four boxes"
+            "image_asset": "shoot-hands-shots.webp",
+            "image_alt": "Hands holding four Pickl.d 80 ml recovery shots"
           }
         },
         "gallery_image_3": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "photo-swimmer.webp",
-            "image_alt": "Pickl.d label with ingredients and nutrition panel"
+            "image_asset": "shoot-cupped-hands.webp",
+            "image_alt": "Pickl.d 80 ml shot held in cupped hands"
           }
         },
         "gallery_image_4": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "moment-running.webp",
-            "image_alt": "Pickl.d shot on a run"
+            "image_asset": "shoot-runners-drinking.webp",
+            "image_alt": "Pickl.d shots after a run"
           }
         },
         "gallery_image_5": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "moment-gym.webp",
-            "image_alt": "Pickl.d shot after the gym"
+            "image_asset": "shoot-drinking-after-workout.webp",
+            "image_alt": "Pickl.d shot after a workout"
           }
         },
         "gallery_image_6": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "moment-match-day.webp",
-            "image_alt": "Pickl.d shot in a kit bag on match day"
+            "image_asset": "shoot-kit-bag.webp",
+            "image_alt": "Pickl.d shot going into a kit bag on match day"
           }
         },
         "gallery_image_7": {
           "type": "gallery_image",
           "settings": {
-            "image_asset": "moment-morning-after.webp",
-            "image_alt": "Pickl.d shot on a morning table"
+            "image_asset": "shoot-friends-table.webp",
+            "image_alt": "Two friends with Pickl.d shots at a table"
           }
         }
       },
@@ -336,8 +336,8 @@
         "table_title": "Nutrition per 100 g",
         "serving": "One serving is one 80 ml bottle.",
         "caution": "If you have high blood pressure, speak to your doctor before drinking Pickl.d.",
-        "image_asset": "photo-swimmer.webp",
-        "image_alt": "Pickl.d label with ingredients and nutrition panel",
+        "image_asset": "shoot-label-closeup.webp",
+        "image_alt": "Pickl.d 80 ml bottle and label held in two hands",
         "tone": "panel",
         "anchor": ""
       }
@@ -446,7 +446,7 @@
           "type": "review",
           "settings": {
             "name": "Priyal Kabra, 23",
-            "context": "Training for a half marathon",
+            "context": "training for a half marathon",
             "quote": "This is the only thing that has given me actual relief."
           }
         },
@@ -454,7 +454,7 @@
           "type": "review",
           "settings": {
             "name": "Manjunath, 29",
-            "context": "Switched from energy drinks",
+            "context": "switched from energy drinks",
             "quote": "I'm never switching back now."
           }
         },

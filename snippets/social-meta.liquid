@@ -14,15 +14,17 @@
   assign share_asset = ''
   case template.suffix
     when 'cramp-recovery'
-      assign share_asset = 'moment-running.webp'
+      assign share_asset = 'shoot-runners-drinking.webp'
     when 'hangover-recovery'
-      assign share_asset = 'moment-morning-after.webp'
+      assign share_asset = 'shoot-woman-drinking.webp'
     when 'why-pickle-juice'
-      assign share_asset = 'photo-bottles-table.webp'
-    when 'kits', 'our-story'
-      assign share_asset = 'photo-pour-gherkins.webp'
+      assign share_asset = 'shoot-handing-shot.webp'
+    when 'kits'
+      assign share_asset = 'shoot-shots-raised.webp'
+    when 'our-story'
+      assign share_asset = 'shoot-pocket-bag.webp'
     else
-      assign share_asset = 'photo-athlete-drinking.webp'
+      assign share_asset = 'shoot-drinking-after-training.webp'
   endcase
 
   assign share_image = page.metafields.custom.share_image.value | default: page_image | default: settings.share_image

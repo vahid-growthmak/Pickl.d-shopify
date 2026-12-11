@@ -41,7 +41,7 @@
           "type": "row",
           "settings": {
             "term": "Cookies",
-            "value": "Small data files placed on your device, often with an anonymous ID. <a href=\"https://www.allaboutcookies.org\" target=\"_blank\">Learn more about cookies</a>."
+            "value": "Small data files placed on your device, often with an anonymous ID. <a href=\"http://www.allaboutcookies.org\" target=\"_blank\">Learn more about cookies</a>."
           }
         },
         "row_4": {
@@ -82,14 +82,14 @@
           "type": "section",
           "settings": {
             "heading": "Who we share it with",
-            "text": "<p>We share your information with other companies to do the things above.</p><ul><li><strong>Shopify.</strong> Shopify runs our online store. Read <a href=\"https://www.shopify.com/legal/privacy\" target=\"_blank\">Shopify's privacy policy</a>.</li><li><strong>Google Analytics.</strong> We use Google Analytics to understand how people use our site. Read <a href=\"https://policies.google.com/privacy\" target=\"_blank\">Google's privacy policy</a> or <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\">opt out of Google Analytics</a>.</li></ul><p>We may also share information to follow the law, respond to a lawful request or protect our rights.</p>"
+            "text": "<p>We share your information with other companies to do the things above.</p><ul><li>Shopify runs our online store. Read <a href=\"https://www.shopify.com/legal/privacy\" target=\"_blank\">Shopify's privacy policy</a>.</li><li>We use Google Analytics to understand how people use our site. Read <a href=\"https://www.google.com/intl/en/policies/privacy/\" target=\"_blank\">Google's privacy policy</a> or <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\">opt out of Google Analytics</a>.</li></ul><p>We may also share information to follow the law, respond to a lawful request or protect our rights.</p>"
           }
         },
         "section_5": {
           "type": "section",
           "settings": {
             "heading": "Ads based on your interests",
-            "text": "<p>We use your information to show you ads we think you may like. You can turn these off with the links below.</p><ul><li><a href=\"https://thenai.org/about-online-advertising/\" target=\"_blank\">How online ads work</a></li><li><a href=\"https://www.facebook.com/settings/?tab=ads\" target=\"_blank\">Facebook ad settings</a></li><li><a href=\"https://www.google.com/settings/ads/anonymous\" target=\"_blank\">Google ad settings</a></li><li><a href=\"https://about.ads.microsoft.com/en-us/resources/policies/personalized-ads\" target=\"_blank\">Bing personalised ads</a></li><li><a href=\"https://optout.aboutads.info/\" target=\"_blank\">Other ad services</a></li></ul>"
+            "text": "<p>We use your information to show you ads we think you may like. You can turn these off with the links below.</p><ul><li><a href=\"http://www.networkadvertising.org/understanding-online-advertising/how-does-it-work\" target=\"_blank\">How online ads work</a></li><li><a href=\"https://www.facebook.com/settings/?tab=ads\" target=\"_blank\">Facebook ad settings</a></li><li><a href=\"https://www.google.com/settings/ads/anonymous\" target=\"_blank\">Google ad settings</a></li><li><a href=\"https://advertise.bingads.microsoft.com/en-us/resources/policies/personalized-ads\" target=\"_blank\">Bing personalised ads</a></li><li><a href=\"http://optout.aboutads.info/\" target=\"_blank\">Other ad services</a></li></ul>"
           }
         },
         "section_6": {

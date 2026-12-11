@@ -9,8 +9,8 @@
         "button_label": "Shop the party pack from ₹350",
         "button_link": "#shop",
         "button_line": "For adults of legal drinking age.",
-        "image_asset": "moment-morning-after.webp",
-        "image_alt": "Morning table with water, breakfast and a Pickl.d hangover recovery shot",
+        "image_asset": "shoot-woman-drinking.webp",
+        "image_alt": "Woman drinking a Pickl.d hangover recovery shot the next morning",
         "style": "default",
         "overlap": true
       }
@@ -107,8 +107,8 @@
         "eyebrow": "The morning after drink",
         "heading": "Where pickle juice fits in after a night out",
         "text": "<p>Pickle brine is salty and sour. Drinking it from a jar of pickles the morning after is no fun.</p><p>Pickl.d puts it in one 80 ml hangover shot. It is made from fermented vinegar, salt and water. Zero sugar. Zero calories. No caffeine. Open it and drink it in one go.</p>",
-        "image_asset": "photo-bedside-shot.webp",
-        "image_alt": "Pickl.d hangover shot on a bedside table",
+        "image_asset": "shoot-shots-table.webp",
+        "image_alt": "Pickl.d hangover recovery shots on a small table",
         "reverse": true,
         "tone": "surface"
       }
@@ -200,7 +200,7 @@
         "eyebrow": "Hangover shots",
         "heading": "Keep a pack at home",
         "intro": "A hangover drink delivered across India. Start with the party pack. Pick 14 or 28 for weddings and trips.",
-        "image_asset": "photo-holding-shot.webp",
+        "image_asset": "shoot-holding-out.webp",
         "image_alt": "Person holding a Pickl.d 80 ml recovery shot",
         "preset_pack": "7",
         "preset_mode": "once",

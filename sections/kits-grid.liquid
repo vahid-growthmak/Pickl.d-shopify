@@ -26,7 +26,7 @@
             <div class="pk-kitcard__body">
               <h3 class="pk-kitcard__title" id="kit-{{ block.id }}">{{ kit.name | escape }}</h3>
               <p class="pk-kitcard__for">{{ kit.for_line | escape }}</p>
-              <p class="pk-kitcard__moment">{{ kit.moment | escape }}</p>
+              {%- if kit.moment != blank -%}<p class="pk-kitcard__moment">{{ kit.moment | escape }}</p>{%- endif -%}
               <p class="pk-kitcard__inside">
                 {%- render 'pk-icon', name: 'package', size: 18 -%}
                 <span>{{ s.inside | escape }}</span>

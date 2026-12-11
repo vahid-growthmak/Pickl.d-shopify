@@ -8,8 +8,8 @@
         "intro": "Get your shots every month and save 10%. Skip, pause or cancel any time.",
         "button_label": "Start my subscription",
         "button_link": "#choose",
-        "image_asset": "photo-athlete-drinking.webp",
-        "image_alt": "Pickl.d pack of 28 pickle juice shots delivered to a home",
+        "image_asset": "shoot-hands-shots.webp",
+        "image_alt": "Hands holding four Pickl.d pickle juice shots",
         "style": "default",
         "overlap": false
       }
@@ -78,8 +78,8 @@
         "eyebrow": "Start now",
         "heading": "Choose your pack",
         "intro": "Training 4 times a week? 28 shots a month means one shot a session.",
-        "image_asset": "moment-gym.webp",
-        "image_alt": "Gym goer holding a Pickl.d shot after a strength session",
+        "image_asset": "shoot-drinking-after-workout.webp",
+        "image_alt": "Athlete drinking a Pickl.d shot after a workout",
         "preset_pack": "28",
         "preset_mode": "subscribe",
         "tone": "panel",
