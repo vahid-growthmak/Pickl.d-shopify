@@ -163,7 +163,7 @@
             "title": "Training and races",
             "text": "Have one before a long run or ride, or straight after you finish.",
             "link_label": "Pickle juice for runners",
-            "link": "/pages/cramp-recovery"
+            "link": "/pages/cramp-recovery?for=cramp"
           }
         },
         "card_2": {
@@ -175,7 +175,7 @@
             "title": "Gym",
             "text": "Drink one before you start lifting, or after your last set.",
             "link_label": "Muscle recovery for the gym",
-            "link": "/pages/cramp-recovery"
+            "link": "/pages/cramp-recovery?for=gym"
           }
         },
         "card_3": {
@@ -187,7 +187,7 @@
             "title": "Match day",
             "text": "Have one during a break in the game or once it is over.",
             "link_label": "Pickle juice for sports",
-            "link": "/pages/cramp-recovery"
+            "link": "/pages/cramp-recovery?for=match"
           }
         },
         "card_4": {
@@ -392,7 +392,7 @@
         "image_asset": "shoot-label-closeup.webp",
         "image_alt": "Pickl.d nutrition table and ingredients label",
         "tone": "panel",
-        "anchor": ""
+        "anchor": "nutrition"
       }
     },
     "tested": {
@@ -488,7 +488,7 @@
         "text_link_label": "",
         "text_link": "",
         "button_label": "Request a bulk quote",
-        "button_link": "/pages/for-your-players",
+        "button_link": "/pages/for-your-players#quote",
         "add_label": "",
         "add_pack": "7",
         "small": "",

@@ -16,6 +16,18 @@
             {%- endfor -%}
           </ul>
         {%- endif -%}
+        {%- if s.list_heading != blank -%}<h3 class="pk-split__subhead">{{ s.list_heading | escape }}</h3>{%- endif -%}
+        {%- if s.list_items != blank -%}
+          {%- assign list_items = s.list_items | newline_to_br | split: '<br />' -%}
+          <ul class="pk-split__list">
+            {%- for item in list_items -%}
+              {%- assign item_text = item | strip -%}
+              {%- if item_text != blank -%}<li>{{ item_text | escape }}</li>{%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if s.link_label != blank -%}<p class="pk-split__link">{% render 'pk-textlink', href: s.link, label: s.link_label %}</p>{%- endif -%}
+        {%- if s.small_line != blank -%}<p class="pk-split__small">{{ s.small_line | escape }}</p>{%- endif -%}
       </div>
       <div class="pk-split__media">
         {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
@@ -23,6 +35,14 @@
     </div>
   </div>
 </section>
+
+{% stylesheet %}
+  .pk-split__subhead { margin: var(--sp-2) 0 0; font-family: var(--pk-font-display); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--pk-green); }
+  .pk-split__list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; font-family: var(--pk-font-body); font-size: 17px; line-height: 1.45; color: var(--pk-ink, #1d2a16); }
+  .pk-split__list li::marker { color: var(--pk-lime); }
+  .pk-split__link { margin: 0; }
+  .pk-split__small { margin: 0; font-family: var(--pk-font-body); font-size: 14px; color: var(--pk-muted); }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -48,6 +68,32 @@
       "type": "richtext",
       "id": "text",
       "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "list_heading",
+      "label": "List heading (H3)"
+    },
+    {
+      "type": "textarea",
+      "id": "list_items",
+      "label": "List items",
+      "info": "One item per line."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "text",
+      "id": "small_line",
+      "label": "Small line under the link"
     },
     {
       "type": "image_picker",

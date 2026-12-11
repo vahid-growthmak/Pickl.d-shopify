@@ -1,16 +1,17 @@
 {%- assign s = section.settings -%}
 <section class="pk-section pk-section--{{ s.tone }}{% if s.after_trust %} pk-section--after-trust{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
-    {%- assign lines = section.blocks -%}
+    {%- assign count_1 = 0 -%}{%- assign count_2 = 0 -%}
+    {%- for block in section.blocks -%}{%- if block.settings.card == '2' -%}{%- assign count_2 = count_2 | plus: 1 -%}{%- else -%}{%- assign count_1 = count_1 | plus: 1 -%}{%- endif -%}{%- endfor -%}
     <div class="pk-stack">
       {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
       <ul class="pk-kcards pk-kcards--2">
         <li class="pk-kcard">
           <h3 class="pk-kcard__title pk-kcard__title--lg">{{ s.card_1_title | escape }}</h3>
           <p class="pk-kcard__text">{{ s.card_1_text | escape }}</p>
-          {%- if lines.size > 0 -%}
+          {%- if count_1 > 0 -%}
             <ul class="pk-ilines pk-ilines--small">
-              {%- for block in lines -%}
+              {%- for block in section.blocks -%}{%- if block.settings.card == '2' -%}{%- continue -%}{%- endif -%}
                 <li {{ block.shopify_attributes }}>
                   <span class="pk-ilines__icon">{% render 'pk-icon', name: block.settings.icon, size: 22 %}</span>
                   <span class="pk-ilines__text">{{ block.settings.text | escape }}</span>
@@ -22,6 +23,16 @@
         <li class="pk-kcard">
           <h3 class="pk-kcard__title pk-kcard__title--lg">{{ s.card_2_title | escape }}</h3>
           <p class="pk-kcard__text">{{ s.card_2_text | escape }}</p>
+          {%- if count_2 > 0 -%}
+            <ul class="pk-ilines pk-ilines--small">
+              {%- for block in section.blocks -%}{%- if block.settings.card != '2' -%}{%- continue -%}{%- endif -%}
+                <li {{ block.shopify_attributes }}>
+                  <span class="pk-ilines__icon">{% render 'pk-icon', name: block.settings.icon, size: 22 %}</span>
+                  <span class="pk-ilines__text">{{ block.settings.text | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
         </li>
       </ul>
       {%- if s.note != blank -%}{% render 'pk-note', icon: 'heart', text: s.note %}{%- endif -%}
@@ -116,6 +127,22 @@
       "type": "line",
       "name": "Line",
       "settings": [
+        {
+          "type": "select",
+          "id": "card",
+          "label": "Card",
+          "options": [
+            {
+              "value": "1",
+              "label": "First card"
+            },
+            {
+              "value": "2",
+              "label": "Second card"
+            }
+          ],
+          "default": "1"
+        },
         {
           "type": "select",
           "id": "icon",

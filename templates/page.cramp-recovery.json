@@ -81,28 +81,64 @@
           "type": "line",
           "settings": {
             "icon": "calf",
-            "text": "The calf that locks up late in a long run."
+            "text": "The calf that locks up late in a long run.",
+            "card": "1"
           }
         },
         "line_2": {
           "type": "line",
           "settings": {
             "icon": "whistle",
-            "text": "The hamstring that goes in the last part of a match."
+            "text": "The hamstring that goes in the last part of a match.",
+            "card": "1"
           }
         },
         "line_3": {
           "type": "line",
           "settings": {
             "icon": "bolt",
-            "text": "The cramp that hits during or after a hard workout."
+            "text": "The cramp that hits during or after a hard workout.",
+            "card": "1"
           }
         },
         "line_4": {
           "type": "line",
           "settings": {
             "icon": "sunrise",
-            "text": "Cramps are more common when you exercise in hot weather."
+            "text": "Cramps are more common when you exercise in hot weather.",
+            "card": "1"
+          }
+        },
+        "recovery_line_1": {
+          "type": "line",
+          "settings": {
+            "card": "2",
+            "icon": "refresh",
+            "text": "The muscles repair and rebuild after the stress of exercise."
+          }
+        },
+        "recovery_line_2": {
+          "type": "line",
+          "settings": {
+            "card": "2",
+            "icon": "heart",
+            "text": "Muscle soreness gradually decreases as your body recovers."
+          }
+        },
+        "recovery_line_3": {
+          "type": "line",
+          "settings": {
+            "card": "2",
+            "icon": "clock",
+            "text": "The energy used during exercise is restored over time."
+          }
+        },
+        "recovery_line_4": {
+          "type": "line",
+          "settings": {
+            "card": "2",
+            "icon": "run",
+            "text": "Tired muscles regain strength and become ready for your next workout."
           }
         }
       },
@@ -110,7 +146,11 @@
         "line_1",
         "line_2",
         "line_3",
-        "line_4"
+        "line_4",
+        "recovery_line_1",
+        "recovery_line_2",
+        "recovery_line_3",
+        "recovery_line_4"
       ],
       "settings": {
         "eyebrow": "In plain words",
@@ -118,7 +158,7 @@
         "card_1_title": "A muscle cramp",
         "card_1_text": "A muscle cramp is a sudden, tight pull in a muscle that you cannot control. It often hits the calf, the back of the thigh or the foot.",
         "card_2_title": "Muscle recovery",
-        "card_2_text": "Muscle recovery is the time your body needs after hard training, so you can train well again. Rest, food, water and sleep all play a part.",
+        "card_2_text": "Muscle recovery is the process your body goes through after exercise to repair muscle tissue, restore energy and reduce muscle fatigue. It helps your body get ready for your next workout.",
         "note": "",
         "tone": "panel",
         "after_trust": true
@@ -397,7 +437,7 @@
         "heading": "Training a team or running a gym?",
         "text": "Coaches, gym owners and turf owners can order for the whole group. Tell us the number and we will share a custom quote.",
         "button_label": "Request a bulk quote",
-        "button_link": "/pages/for-your-players",
+        "button_link": "/pages/for-your-players#quote",
         "tone": "dark"
       }
     },

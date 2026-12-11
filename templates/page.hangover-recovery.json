@@ -161,14 +161,19 @@
     "fit": {
       "type": "split-media",
       "settings": {
-        "eyebrow": "The morning after drink",
+        "eyebrow": "The morning-after drink",
         "heading": "Where pickle juice fits in after a night out",
         "intro": "",
-        "text": "<p>Pickle juice is salty and sour, and drinking it straight from a jar of pickles the morning after is no fun.</p><p>Pickl.d is the easier way. One 80 ml hangover shot, ready to drink straight from the bottle, with nothing to open, pour or mix.</p>",
+        "text": "<p>After a night out, water, food and sleep come first. Pickle juice fits in next to them as a small, salty drink, and Pickl.d gives you that in one 80 ml hangover shot.</p><p>Drinking pickle juice straight from a jar of pickles is no fun the morning after. Pickl.d is the easier way. Most people say it tastes like pani puri water, and you drink it straight from the bottle with nothing to pour or mix.</p>",
         "image_asset": "shoot-shots-table.webp",
-        "image_alt": "Pickl.d hangover shot on a bedside table",
+        "image_alt": "Pickl.d pickle juice shots on a table after a night out",
         "reverse": true,
-        "tone": "panel"
+        "tone": "panel",
+        "list_heading": "What is in one Pickl.d shot?",
+        "list_items": "0.47 g of sodium in every 80 ml bottle\n0 g sugar and 0 kcal\nNo caffeine, so you can have it before bed\nFive ingredients: natural vinegar, salt, water, natural flavouring and starch\nNFSU certified and made in Karnataka",
+        "link_label": "See the full label",
+        "link": "/products/pickld-hydration-shot#nutrition",
+        "small_line": "Pickl.d is not a cure or a medicine. For adults of legal drinking age."
       }
     },
     "steps": {
@@ -290,7 +295,7 @@
           "type": "link",
           "settings": {
             "label": "Request a bulk quote",
-            "link": "/pages/for-your-players",
+            "link": "/pages/for-your-players#quote",
             "new_tab": false,
             "cite": false
           }
