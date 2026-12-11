@@ -3,35 +3,28 @@
   (product not created yet) it links to the product page instead.
   @param {string} label - Button text
   @param {string} [pack] - Shots in the pack of the main product: "7", "14" or "28"
-  @param {product} [add_product] - Use this product's first available variant instead
   @param {string} [variant] - "primary" (default) or "ghost"
-  @param {string} [kit] - Kit name stored on the line item, so the order says which kit it is
 {%- enddoc -%}
 {%- liquid
   assign button_variant = variant | default: 'primary'
   assign add_variant = nil
-  if add_product != blank
-    assign add_variant = add_product.selected_or_first_available_variant
-  else
-    assign wanted = pack | plus: 0
-    for candidate in settings.main_product.variants
-      capture shots
-        render 'pk-shots', variant: candidate
-      endcapture
-      assign shots = shots | strip | plus: 0
-      if shots == wanted
-        assign add_variant = candidate
-        break
-      endif
-    endfor
-  endif
+  assign wanted = pack | plus: 0
+  for candidate in settings.main_product.variants
+    capture shots
+      render 'pk-shots', variant: candidate
+    endcapture
+    assign shots = shots | strip | plus: 0
+    if shots == wanted
+      assign add_variant = candidate
+      break
+    endif
+  endfor
 -%}
 {%- if add_variant -%}
   <button
     type="button"
     class="pk-btn pk-btn--{{ button_variant }}"
     data-pk-add="{{ add_variant.id }}"
-    {% if kit != blank %}data-pk-kit="{{ kit | escape }}"{% endif %}
     {% unless add_variant.available %}disabled{% endunless %}
   >
     {%- if add_variant.available -%}{{ label | escape }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}

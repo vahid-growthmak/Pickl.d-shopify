@@ -13,7 +13,6 @@
     assign href = parts[1] | strip
   -%}
   {%- if label == blank or href == blank -%}{%- continue -%}{%- endif -%}
-  {%- if settings.kits_live == false and href contains '/collections/kits' -%}{%- continue -%}{%- endif -%}
   {%- if settings.subscription_live == false and href contains '/pages/subscri' -%}{%- continue -%}{%- endif -%}
   {%- if list -%}
     <li><a href="{{ href | escape }}">{{ label | escape }}</a></li>

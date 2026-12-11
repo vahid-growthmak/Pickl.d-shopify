@@ -38,14 +38,6 @@
     "seoTitle": "Pickle Juice Recovery Shot 80 ml with Zero Sugar by Pickl.d",
     "seoDescription": "Pickl.d is an 80 ml pickle juice shot for cramp, muscle and hangover recovery. Zero sugar and no caffeine. NFSU tested. Ships across India."
   },
-  "collection": {
-    "handle": "kits",
-    "title": "Kits",
-    "templateSuffix": "kits",
-    "published": false,
-    "seoTitle": "Hangover Kits, Gifts for Runners and Gym Lovers by Pickl.d",
-    "seoDescription": "Website only Pickl.d kits. A wedding hangover kit, a race day kit for runners and a gym month box. Zero sugar shots. Free delivery above ₹500."
-  },
   "pages": [
     {
       "handle": "cramp-recovery",
@@ -74,6 +66,13 @@
       "templateSuffix": "subscribe",
       "seoTitle": "Subscribe and Save on Pickl.d Pickle Juice Shots",
       "seoDescription": "Get Pickl.d pickle juice shots every 4 weeks and save. Skip, pause or cancel any time from your account. Free delivery above ₹500."
+    },
+    {
+      "handle": "for-our-players",
+      "title": "For our players",
+      "templateSuffix": "for-our-players",
+      "seoTitle": "For Our Players. Athletes Who Carry Pickl.d",
+      "seoDescription": "Meet the athletes who carry Pickl.d, the 80 ml pickle juice recovery shot. Zero sugar, no caffeine and NFSU tested for substances banned in sport."
     },
     {
       "handle": "tested-and-certified",
@@ -141,7 +140,7 @@
   ],
   "blog": {
     "handle": "news",
-    "title": "News"
+    "title": "Blogs"
   },
   "menus": [
     {
@@ -165,8 +164,12 @@
           "path": "/pages/why-pickle-juice"
         },
         {
-          "title": "Kits",
-          "path": "/collections/kits"
+          "title": "For our players",
+          "path": "/pages/for-our-players"
+        },
+        {
+          "title": "Blogs",
+          "path": "/blogs/news"
         },
         {
           "title": "Our Story",
@@ -187,10 +190,6 @@
           "path": "/pages/subscribe"
         },
         {
-          "title": "Kits",
-          "path": "/collections/kits"
-        },
-        {
           "title": "Where to Buy",
           "path": "/pages/where-to-buy"
         }
@@ -205,7 +204,7 @@
           "path": "/pages/why-pickle-juice"
         },
         {
-          "title": "Learn",
+          "title": "Blogs",
           "path": "/blogs/news"
         },
         {
@@ -227,8 +226,8 @@
           "path": "/pages/faqs"
         },
         {
-          "title": "Partner with Us",
-          "path": "/pages/partner-with-us"
+          "title": "For our players",
+          "path": "/pages/for-our-players"
         },
         {
           "title": "Contact",
@@ -247,10 +246,6 @@
         {
           "title": "Returns and Exchanges",
           "path": "/pages/returns-exchanges"
-        },
-        {
-          "title": "Subscription Policy",
-          "path": "/pages/subscription-policy"
         },
         {
           "title": "Privacy Policy",

@@ -123,8 +123,8 @@
         "button_label": "Shop on our website",
         "button_link": "/products/pickld-hydration-shot",
         "line": "Run a gym, a team or a store?",
-        "link_label": "Partner with us",
-        "link": "/pages/partner-with-us",
+        "link_label": "Contact us",
+        "link": "/pages/contact",
         "tone": "panel"
       }
     },

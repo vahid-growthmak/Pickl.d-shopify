@@ -1,6 +1,6 @@
 <section class="pk-section pk-section--{{ section.settings.tone }}">
   <div class="pk-container">
-    <div class="pk-duo">
+    <div class="pk-duo{% if section.blocks.size == 1 %} pk-duo--single{% endif %}">
       {%- for block in section.blocks -%}
         {%- assign c = block.settings -%}
         <article class="pk-duo__card{% if c.dark %} is-dark{% endif %}" {{ block.shopify_attributes }}>

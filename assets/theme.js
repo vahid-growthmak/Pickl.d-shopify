@@ -219,8 +219,6 @@
       var add = e.target.closest('[data-pk-add]');
       if (add && add.getAttribute('aria-busy') !== 'true') {
         var item = { id: Number(add.getAttribute('data-pk-add')), quantity: 1 };
-        var kit = add.getAttribute('data-pk-kit');
-        if (kit) item.properties = { Kit: kit };
         busy(add, cart.add(item), cartError);
       }
     });

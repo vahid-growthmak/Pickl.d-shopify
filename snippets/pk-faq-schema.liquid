@@ -9,11 +9,6 @@
 {%- enddoc -%}
 {%- liquid
   assign faq_live = true
-  if request.page_type == 'collection' and settings.kits_live == false
-    if template.suffix == 'kits' or collection.handle == 'kits'
-      assign faq_live = false
-    endif
-  endif
   if request.page_type == 'page' and template.suffix == 'subscribe' and settings.subscription_live == false
     assign faq_live = false
   endif

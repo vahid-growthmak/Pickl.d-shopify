@@ -342,7 +342,7 @@
         "badge_1": {
           "type": "badge",
           "settings": {
-            "text": "Subscription and kits only on our website"
+            "text": "Subscription only on our website"
           }
         },
         "badge_2": {
@@ -518,23 +518,10 @@
             "link": "/pages/our-story",
             "dark": true
           }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "eyebrow": "For gyms, teams and stores",
-            "heading": "Stock Pickl.d where people train",
-            "text": "A grab and go 80 ml shot with zero sugar. Tested at NFSU for substances banned in sport. Already sold at 35 gyms and centres in Bengaluru.",
-            "chips": "Gyms and studios\nTeams and academies\nRace organisers\nChemists and stores",
-            "button_label": "Send a bulk enquiry",
-            "button_link": "/pages/partner-with-us",
-            "dark": false
-          }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2"
+        "card_1"
       ],
       "settings": {
         "tone": "panel"
@@ -609,54 +596,6 @@
         "whatsapp_button": "Still have a question? WhatsApp us"
       }
     },
-    "learn": {
-      "type": "link-cards",
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "tag": "Cramps",
-            "title": "How to stop a muscle cramp fast",
-            "line": "Simple steps for when a cramp hits during a run, a match or a workout.",
-            "link": "/blogs/news/how-to-stop-a-muscle-cramp-fast"
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "tag": "Pickle juice",
-            "title": "Pickle juice benefits and what we know so far",
-            "line": "What pickle juice is, how it is made and what research does and does not say.",
-            "link": "/blogs/news/pickle-juice-benefits"
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "tag": "After the party",
-            "title": "Is there a hangover cure? What helps the morning after",
-            "line": "How to plan ahead for a big night and feel more like yourself the next day.",
-            "link": "/blogs/news/hangover-cure"
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3"
-      ],
-      "disabled": true,
-      "settings": {
-        "eyebrow": "From the Learn page",
-        "heading": "Simple answers to common questions",
-        "link_label": "Visit the Learn page",
-        "link": "/blogs/news",
-        "card_link": "Read article",
-        "columns": "3",
-        "style": "default",
-        "tone": "panel"
-      }
-    },
     "final": {
       "type": "cta-panel",
       "settings": {
@@ -680,7 +619,6 @@
     "compare",
     "story",
     "faq",
-    "learn",
     "final"
   ]
 }

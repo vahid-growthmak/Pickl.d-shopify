@@ -608,7 +608,7 @@
           "type": "question",
           "settings": {
             "question": "Can my team or academy order in bulk?",
-            "answer": "<p>Yes. Send us a bulk enquiry on our <a href=\"/pages/partner-with-us\">Partner with Us page</a>.</p>",
+            "answer": "<p>Yes. Send us a bulk enquiry on our <a href=\"/pages/contact\">Contact page</a>.</p>",
             "in_schema": true
           }
         },
@@ -736,81 +736,6 @@
         "anchor": "questions"
       }
     },
-    "kits": {
-      "type": "cards-grid",
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "icon": "package",
-            "number": "",
-            "tag": "",
-            "title": "Race Day Kit",
-            "text": "28 Pickl.d shots.",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "icon": "package",
-            "number": "",
-            "tag": "",
-            "title": "Gym Month",
-            "text": "28 Pickl.d shots.",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "icon": "package",
-            "number": "",
-            "tag": "",
-            "title": "Squad Box",
-            "text": "28 Pickl.d shots.",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "card_4": {
-          "type": "card",
-          "settings": {
-            "icon": "package",
-            "number": "",
-            "tag": "",
-            "title": "Wedding and Party Pack",
-            "text": "28 Pickl.d shots.",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3",
-        "card_4"
-      ],
-      "settings": {
-        "eyebrow": "Only on our website",
-        "heading": "Kits you will only find here",
-        "intro": "",
-        "link_label": "View all kits",
-        "link": "/collections/kits",
-        "banner_asset": "",
-        "banner_alt": "",
-        "align": "split",
-        "columns": "4",
-        "tone": "panel",
-        "after_trust": false,
-        "for_scope": false,
-        "show_if": "kits",
-        "anchor": ""
-      }
-    },
     "story": {
       "type": "story-strip",
       "settings": {
@@ -870,7 +795,6 @@
     "taste",
     "reviews",
     "questions",
-    "kits",
     "story",
     "related"
   ]

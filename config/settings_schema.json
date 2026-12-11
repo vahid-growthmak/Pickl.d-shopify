@@ -232,7 +232,7 @@
     ]
   },
   {
-    "name": "Subscriptions and kits",
+    "name": "Subscriptions",
     "settings": [
       {
         "type": "checkbox",
@@ -264,12 +264,6 @@
         "id": "subscription_manage_url",
         "label": "Manage subscription link",
         "info": "Shown on the account page when set."
-      },
-      {
-        "type": "checkbox",
-        "id": "kits_live",
-        "label": "Kits are live",
-        "default": true
       }
     ]
   },

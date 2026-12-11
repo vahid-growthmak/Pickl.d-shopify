@@ -1,8 +1,6 @@
 {%- liquid
   assign visible = true
-  if section.settings.show_if == 'kits' and settings.kits_live == false
-    assign visible = false
-  elsif section.settings.show_if == 'subscription' and settings.subscription_live == false
+  if section.settings.show_if == 'subscription' and settings.subscription_live == false
     assign visible = false
   endif
 -%}
@@ -142,10 +140,6 @@
         {
           "value": "always",
           "label": "Always"
-        },
-        {
-          "value": "kits",
-          "label": "Only while kits are live"
         },
         {
           "value": "subscription",

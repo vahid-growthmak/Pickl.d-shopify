@@ -343,50 +343,6 @@
         "badge_28": "Race season"
       }
     },
-    "kits": {
-      "type": "cards-grid",
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "icon": "package",
-            "title": "Race Day Kit",
-            "text": "28 Pickl.d shots."
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "icon": "package",
-            "title": "Gym Month",
-            "text": "28 Pickl.d shots."
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "icon": "package",
-            "title": "Squad Box",
-            "text": "28 Pickl.d shots."
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3"
-      ],
-      "settings": {
-        "eyebrow": "Only on our website",
-        "heading": "Kits for race day, the gym and your team",
-        "link_label": "View all kits",
-        "link": "/collections/kits",
-        "align": "split",
-        "columns": "3",
-        "tone": "surface",
-        "show_if": "kits"
-      }
-    },
     "faq": {
       "type": "faq-split",
       "blocks": {
@@ -450,7 +406,7 @@
           "type": "question",
           "settings": {
             "question": "Can my team or academy order in bulk?",
-            "answer": "<p>Yes. Send us a bulk enquiry on our <a href=\"/pages/partner-with-us\">Partner with Us page</a>.</p>",
+            "answer": "<p>Yes. Send us a bulk enquiry on our <a href=\"/pages/contact\">Contact page</a>.</p>",
             "in_schema": true
           }
         }
@@ -523,7 +479,6 @@
     "athletes",
     "compare",
     "shop",
-    "kits",
     "faq",
     "final",
     "related"

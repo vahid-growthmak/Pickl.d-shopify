@@ -34,7 +34,7 @@
       ],
       "settings": {
         "menu": "pickld-main",
-        "menu_fallback": "Shop | /products/pickld-hydration-shot\nCramp and Muscle Recovery | /pages/cramp-recovery\nHangover Recovery | /pages/hangover-recovery\nWhy Pickle Juice | /pages/why-pickle-juice\nKits | /collections/kits\nOur Story | /pages/our-story",
+        "menu_fallback": "Shop | /products/pickld-hydration-shot\nCramp and Muscle Recovery | /pages/cramp-recovery\nHangover Recovery | /pages/hangover-recovery\nWhy Pickle Juice | /pages/why-pickle-juice\nFor our players | /pages/for-our-players\nBlogs | /blogs/news\nOur Story | /pages/our-story",
         "button_label": "Shop now",
         "button_link": "/products/pickld-hydration-shot"
       }

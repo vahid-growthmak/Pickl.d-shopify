@@ -10,7 +10,7 @@
           "settings": {
             "heading": "Shop",
             "menu": "pickld-footer-shop",
-            "menu_fallback": "Shop | /products/pickld-hydration-shot\nSubscribe and Save | /pages/subscribe\nKits | /collections/kits\nWhere to Buy | /pages/where-to-buy"
+            "menu_fallback": "Shop | /products/pickld-hydration-shot\nSubscribe and Save | /pages/subscribe\nWhere to Buy | /pages/where-to-buy"
           }
         },
         "column_2": {
@@ -18,7 +18,7 @@
           "settings": {
             "heading": "Learn",
             "menu": "pickld-footer-learn",
-            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nLearn | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/tested-and-certified"
+            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nBlogs | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/tested-and-certified"
           }
         },
         "column_3": {
@@ -26,7 +26,7 @@
           "settings": {
             "heading": "Help",
             "menu": "pickld-footer-help",
-            "menu_fallback": "FAQs | /pages/faqs\nPartner with Us | /pages/partner-with-us\nContact | /pages/contact"
+            "menu_fallback": "FAQs | /pages/faqs\nFor our players | /pages/for-our-players\nContact | /pages/contact"
           }
         },
         "column_4": {

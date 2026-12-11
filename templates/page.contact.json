@@ -26,20 +26,11 @@
             "link": "/pages/returns-exchanges",
             "link_label": "See returns and refunds"
           }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "title": "Bulk orders for a gym, team or store",
-            "link": "/pages/partner-with-us",
-            "link_label": "Partner with us"
-          }
         }
       },
       "block_order": [
         "card_1",
-        "card_2",
-        "card_3"
+        "card_2"
       ],
       "settings": {
         "nav_label": "Quick help",

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
  * Sets up the Shopify store content the theme expects: pages with their
- * templates and SEO, the kits collection, the blog and the menus.
+ * templates and SEO, the blog and the menus.
  *
  *   node --env-file=.env scripts/setup-store.mjs            dry run, changes nothing
  *   node --env-file=.env scripts/setup-store.mjs --apply    create what is missing
- *   ... --apply --update                                    also set template and SEO on pages and
- *                                                           the collection that already exist
+ *   ... --apply --update                                    also set template and SEO on pages that
+ *                                                           already exist, and the blog's title
  *   ... --apply --product-seo                               also set the product's SEO title and description
  *   ... --apply --product-copy                              also set the product's shown title and description
  *
@@ -127,36 +127,6 @@ async function onlineStoreId() {
   return publications.nodes.find((p) => p.channels?.nodes.some((c) => c.name === 'Online Store'))?.id;
 }
 
-async function collection() {
-  const c = data.collection;
-  const { collectionByIdentifier: found } = await gql(
-    'query ($handle: String!) { collectionByIdentifier(identifier: { handle: $handle }) { id templateSuffix } }',
-    { handle: c.handle },
-  );
-  if (found) {
-    ids[`/collections/${c.handle}`] = ['COLLECTION', found.id];
-    if (!UPDATE) return log('keep', `/collections/${c.handle} exists (template: ${found.templateSuffix || 'default'})`);
-    log('update', `/collections/${c.handle} template "${c.templateSuffix}" and SEO`);
-    if (!APPLY) return;
-    return mutate(
-      'mutation ($collection: CollectionUpdateInput!) { collectionUpdate(collection: $collection) { collection { id } userErrors { field message } } }',
-      { collection: { id: found.id, templateSuffix: c.templateSuffix, seo: { title: c.seoTitle, description: c.seoDescription } } },
-      'collectionUpdate',
-    );
-  }
-  // The Kits doc keeps the page hidden until at least two real kits exist: "published": false in store-data.json.
-  const live = c.published !== false;
-  log('create', `/collections/${c.handle} with template "${c.templateSuffix}", ${live ? 'published to Online Store' : 'hidden until kits are live'}`);
-  if (!APPLY) return;
-  const { collection: made } = await mutate(
-    'mutation ($collection: CollectionCreateInput!) { collectionCreate(collection: $collection) { collection { id } userErrors { field message } } }',
-    { collection: { title: c.title, handle: c.handle, templateSuffix: c.templateSuffix, seo: { title: c.seoTitle, description: c.seoDescription } } },
-    'collectionCreate',
-  );
-  ids[`/collections/${c.handle}`] = ['COLLECTION', made.id];
-  if (live) await publish(made.id, `/collections/${c.handle}`);
-}
-
 async function publish(id, path) {
   try {
     const publicationId = await onlineStoreId();
@@ -224,11 +194,20 @@ async function product() {
 }
 
 async function blog() {
-  const { blogs } = await gql('query ($q: String!) { blogs(first: 5, query: $q) { nodes { id handle } } }', { q: `handle:'${data.blog.handle}'` });
+  const { blogs } = await gql('query ($q: String!) { blogs(first: 5, query: $q) { nodes { id handle title } } }', { q: `handle:'${data.blog.handle}'` });
   const found = blogs.nodes.find((b) => b.handle === data.blog.handle);
   if (found) {
     ids[`/blogs/${data.blog.handle}`] = ['BLOG', found.id];
-    return log('keep', `/blogs/${data.blog.handle} exists`);
+    if (!UPDATE || found.title === data.blog.title) return log('keep', `/blogs/${data.blog.handle} exists`);
+    log('update', `/blogs/${data.blog.handle} title "${found.title}" to "${data.blog.title}"`);
+    if (APPLY) {
+      await mutate(
+        'mutation ($id: ID!, $blog: BlogUpdateInput!) { blogUpdate(id: $id, blog: $blog) { blog { id } userErrors { field message } } }',
+        { id: found.id, blog: { title: data.blog.title } },
+        'blogUpdate',
+      );
+    }
+    return;
   }
   log('create', `/blogs/${data.blog.handle}`);
   if (!APPLY) return;
@@ -274,7 +253,6 @@ async function menus() {
 await shopInfo();
 await product();
 await pages();
-await collection();
 await blog();
 await menus();
 

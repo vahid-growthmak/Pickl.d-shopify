@@ -2,12 +2,10 @@
   JSON-LD from Part C of the page content documents.
   Home: Organization and WebSite. Product: Product with one Offer per pack and
   BreadcrumbList (Home, Shop, product). Pages and collections: BreadcrumbList,
-  plus AboutPage on Our Story and ContactPage on Contact. Kits collection:
-  BreadcrumbList and ItemList of the kits. FAQPage is printed by the sections
-  that hold questions (pk-faq-schema).
-  Nothing is printed for parts that are not live: the Kits collection and kit
-  products until kits are live, Subscribe and Subscription Policy until
-  subscriptions are live. Account, cart and search pages get no schema. No
+  plus AboutPage on Our Story and ContactPage on Contact. FAQPage is printed
+  by the sections that hold questions (pk-faq-schema).
+  Nothing is printed for parts that are not live: Subscribe and Subscription
+  Policy until subscriptions are live. Account, cart and search pages get no schema. No
   Review or AggregateRating: those come only from a reviews app with real
   reviews. Client values still in brackets in the documents (Amazon and Blinkit
   listings, founders' full names) are left out.
@@ -79,14 +77,6 @@
         assign is_main = true
       endif
 
-      assign hide_product = false
-      if settings.kits_live == false and is_main == false
-        assign collection_handles = product.collections | map: 'handle'
-        if collection_handles contains 'kits'
-          assign hide_product = true
-        endif
-      endif
-
       assign crumb_name = product.title
       if is_main
         assign crumb_name = 'Pickle Juice Recovery Shot'
@@ -95,7 +85,6 @@
       assign product_sku = product.variants.first.sku
       assign description = product.description | strip_html | replace: '&nbsp;', ' ' | replace: '&amp;', '&' | strip | truncate: 500
     -%}
-    {%- unless hide_product -%}
       <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -157,20 +146,8 @@
           ]
         }
       </script>
-    {%- endunless -%}
 
   {%- when 'collection' -%}
-    {%- liquid
-      assign is_kits = false
-      if template.suffix == 'kits' or collection.handle == 'kits'
-        assign is_kits = true
-      endif
-      assign collection_live = true
-      if is_kits and settings.kits_live == false
-        assign collection_live = false
-      endif
-    -%}
-    {%- if collection_live -%}
       <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -181,21 +158,6 @@
           ]
         }
       </script>
-      {%- if is_kits and collection.products_count > 0 -%}
-        <script type="application/ld+json">
-          {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "itemListElement": [
-              {%- for kit in collection.products -%}
-                { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ shop.url | append: kit.url | json }} }
-                {%- unless forloop.last -%},{%- endunless -%}
-              {%- endfor -%}
-            ]
-          }
-        </script>
-      {%- endif -%}
-    {%- endif -%}
 
   {%- when 'page' -%}
     {%- liquid

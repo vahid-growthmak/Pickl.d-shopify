@@ -228,19 +228,6 @@
         "tone": "surface"
       }
     },
-    "kit": {
-      "type": "kit-feature",
-      "settings": {
-        "eyebrow": "Only on our website",
-        "heading": "Planning a wedding or a party?",
-        "link_label": "View all kits",
-        "link": "/collections/kits",
-        "card_title": "Wedding and Party Pack",
-        "card_text": "28 Pickl.d shots.",
-        "tone": "panel",
-        "show_if": "kits"
-      }
-    },
     "faq": {
       "type": "faq-split",
       "blocks": {
@@ -359,7 +346,6 @@
     "shop",
     "story",
     "now",
-    "kit",
     "faq",
     "final",
     "related"
