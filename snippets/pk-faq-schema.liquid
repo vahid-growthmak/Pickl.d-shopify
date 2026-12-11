@@ -1,35 +1,60 @@
 {%- doc -%}
-  FAQPage JSON-LD from question blocks, each question once. Questions in a
-  group that is hidden (subscriptions off) are left out.
+  FAQPage JSON-LD from question blocks, each question once, word for word.
+  Left out: questions with "Include in FAQ structured data" off, questions or answers that still
+  hold a [client placeholder], and questions in a group that is hidden
+  (subscriptions off). The whole FAQPage is left out on the Kits collection
+  until kits are live and on the Subscribe page until subscriptions are live.
+  Nothing is printed when no question is left.
   @param blocks - The section's blocks; only type "question" is read
 {%- enddoc -%}
 {%- liquid
+  assign faq_live = true
+  if request.page_type == 'collection' and settings.kits_live == false
+    if template.suffix == 'kits' or collection.handle == 'kits'
+      assign faq_live = false
+    endif
+  endif
+  if request.page_type == 'page' and template.suffix == 'subscribe' and settings.subscription_live == false
+    assign faq_live = false
+  endif
+
   assign seen = '|'
   assign count = 0
   assign skip = false
 -%}
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {%- for block in blocks -%}
-        {%- if block.type == 'group' -%}
-          {%- assign skip = false -%}
-          {%- if block.settings.only_subscription and settings.subscription_live == false -%}{%- assign skip = true -%}{%- endif -%}
-        {%- endif -%}
-        {%- if skip or block.type != 'question' or block.settings.in_schema == false -%}{%- continue -%}{%- endif -%}
-        {%- assign key = block.settings.question | handleize | prepend: '|' | append: '|' -%}
-        {%- if seen contains key -%}{%- continue -%}{%- endif -%}
-        {%- assign seen = seen | append: key -%}
-        {%- if count > 0 -%},{%- endif -%}
-        {
-          "@type": "Question",
-          "name": {{ block.settings.question | json }},
-          "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} }
-        }
-        {%- assign count = count | plus: 1 -%}
-      {%- endfor -%}
-    ]
-  }
-</script>
+{%- if faq_live -%}
+  {%- capture entries -%}
+    {%- for block in blocks -%}
+      {%- if block.type == 'group' -%}
+        {%- assign skip = false -%}
+        {%- if block.settings.only_subscription and settings.subscription_live == false -%}{%- assign skip = true -%}{%- endif -%}
+      {%- endif -%}
+      {%- if skip or block.type != 'question' or block.settings.in_schema == false -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign question = block.settings.question | strip
+        assign answer = block.settings.answer | replace: '</p>', '</p> ' | replace: '</li>', '</li> ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | replace: '&nbsp;', ' ' | replace: '&amp;', '&' | replace: '  ', ' ' | strip
+      -%}
+      {%- if question == blank or answer == blank -%}{%- continue -%}{%- endif -%}
+      {%- if question contains '[' or answer contains '[' -%}{%- continue -%}{%- endif -%}
+      {%- assign key = question | handleize | prepend: '|' | append: '|' -%}
+      {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+      {%- assign seen = seen | append: key -%}
+      {%- if count > 0 -%},{%- endif -%}
+      {
+        "@type": "Question",
+        "name": {{ question | json }},
+        "acceptedAnswer": { "@type": "Answer", "text": {{ answer | json }} }
+      }
+      {%- assign count = count | plus: 1 -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if count > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{{ entries }}]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
