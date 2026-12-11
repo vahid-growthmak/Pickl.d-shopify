@@ -1,17 +1,25 @@
 {
   "sections": {
     "hero": {
-      "type": "moment-hero",
+      "type": "recovery-hero",
       "settings": {
+        "crumb_home": "Home",
+        "crumb_current": "Hangover Recovery",
         "eyebrow": "Big night? Better morning.",
         "heading": "The hangover drink to keep at home",
-        "intro": "Pickl.d is an 80 ml recovery shot inspired by pickle brine. Have one before bed after a night out, or the next morning. Zero sugar. No caffeine.",
+        "intro": "Keep a pack of Pickl.d at home for the morning after. Have one 80 ml shot before you go to bed, or with breakfast the next day. It has no sugar and no caffeine.",
+        "line_cramp": "",
+        "line_gym": "",
+        "line_match": "",
         "button_label": "Shop the party pack from ₹350",
         "button_link": "#shop",
         "button_line": "For adults of legal drinking age.",
-        "image_asset": "shoot-woman-drinking.webp",
-        "image_alt": "Woman drinking a Pickl.d hangover recovery shot the next morning",
-        "style": "default",
+        "line_position": "under",
+        "image_asset": "shoot-friends-table.webp",
+        "image_alt": "Morning table with water, breakfast and a Pickl.d hangover recovery shot",
+        "image_cramp_asset": "",
+        "image_gym_asset": "",
+        "image_match_asset": "",
         "overlap": true
       }
     },
@@ -23,7 +31,7 @@
           "settings": {
             "icon": "nosugar",
             "bold": "Zero sugar and zero calories",
-            "small": "0 g sugar and 0 kcal on the label"
+            "small": ""
           }
         },
         "item_2": {
@@ -31,15 +39,15 @@
           "settings": {
             "icon": "nocaffeine",
             "bold": "No caffeine",
-            "small": "Take it any time of day"
+            "small": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
             "icon": "shield",
-            "bold": "NFSU tested",
-            "small": "Checked for substances banned in sport",
+            "bold": "NFSU certified",
+            "small": "",
             "link": "/pages/tested-and-certified"
           }
         },
@@ -48,7 +56,7 @@
           "settings": {
             "icon": "truck",
             "bold": "Ships in 24 to 48 hours",
-            "small": "Free delivery above ₹500"
+            "small": ""
           }
         }
       },
@@ -70,7 +78,7 @@
           "type": "line",
           "settings": {
             "icon": "drop",
-            "text": "Dry mouth."
+            "text": "A dry mouth."
           }
         },
         "line_2": {
@@ -84,7 +92,7 @@
           "type": "line",
           "settings": {
             "icon": "clock",
-            "text": "A function or a meeting in three hours."
+            "text": "A family function or a work meeting in three hours."
           }
         }
       },
@@ -96,9 +104,57 @@
       "settings": {
         "eyebrow": "In plain words",
         "heading": "What is hangover recovery?",
-        "intro": "A hangover is how you feel the morning after drinking. Hangover recovery is getting through that morning and back to your day.",
+        "intro": "A hangover is how you feel the morning after drinking. Hangover recovery is getting through that morning and back to your day. Water and rest come first, and Pickl.d is a small shot you can add to that plan.",
         "tone": "panel",
         "after_trust": true
+      }
+    },
+    "alcohol": {
+      "type": "recovery-split",
+      "blocks": {
+        "source_1": {
+          "type": "link",
+          "settings": {
+            "label": "Cleveland Clinic. Hangover",
+            "link": "https://my.clevelandclinic.org/health/diseases/16627-hangover",
+            "new_tab": true,
+            "cite": true,
+            "cite_type": "MedicalWebPage",
+            "cite_name": ""
+          }
+        },
+        "source_2": {
+          "type": "link",
+          "settings": {
+            "label": "Alcohol journal, 2024 review on hangover and dehydration",
+            "link": "https://www.sciencedirect.com/science/article/pii/S0741832924001009",
+            "new_tab": true,
+            "cite": true,
+            "cite_type": "ScholarlyArticle",
+            "cite_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "source_1",
+        "source_2"
+      ],
+      "settings": {
+        "eyebrow": "Why the morning feels dry",
+        "heading": "What alcohol does to the water in your body",
+        "text": "<p>Alcohol makes you pee more than usual, so your body loses water through the night. It also holds back a hormone that helps your body keep water in. That is why you can wake up thirsty, tired and with a heavy head.</p><p>Losing that much water also throws off the salts in your body, called electrolytes. Researchers say losing water is not the only reason for a hangover, so water, food and sleep still matter most.</p>",
+        "fact": "",
+        "line": "Pickl.d has 0.47 g of sodium, one of those salts, in every 80 ml bottle.",
+        "note": "",
+        "link_style": "source",
+        "image_asset": "",
+        "image_alt": "",
+        "tone": "surface",
+        "schema_webpage": true,
+        "schema_name": "The hangover drink to keep at home",
+        "schema_about": "Hangover",
+        "schema_mentions": "Pickl.d Pickle Juice Recovery Shot 80 ml",
+        "schema_mentions_link": "/products/pickld-hydration-shot"
       }
     },
     "fit": {
@@ -106,11 +162,12 @@
       "settings": {
         "eyebrow": "The morning after drink",
         "heading": "Where pickle juice fits in after a night out",
-        "text": "<p>Pickle brine is salty and sour. Drinking it from a jar of pickles the morning after is no fun.</p><p>Pickl.d puts it in one 80 ml hangover shot. It is made from fermented vinegar, salt and water. Zero sugar. Zero calories. No caffeine. Open it and drink it in one go.</p>",
+        "intro": "",
+        "text": "<p>Pickle juice is salty and sour, and drinking it straight from a jar of pickles the morning after is no fun.</p><p>Pickl.d is the easier way. One 80 ml hangover shot, ready to drink straight from the bottle, with nothing to open, pour or mix.</p>",
         "image_asset": "shoot-shots-table.webp",
-        "image_alt": "Pickl.d hangover recovery shots on a small table",
+        "image_alt": "Pickl.d hangover shot on a bedside table",
         "reverse": true,
-        "tone": "surface"
+        "tone": "panel"
       }
     },
     "steps": {
@@ -122,7 +179,7 @@
             "icon": "none",
             "number": "01",
             "title": "Order a week ahead",
-            "text": "Orders ship in 24 to 48 hours and reach you in 4 to 7 business days. Order a week before the wedding or the trip."
+            "text": "Orders leave in 24 to 48 hours and take 4 to 7 business days to arrive, so order about 10 days before the big night. Eat a proper meal before you go out."
           }
         },
         "card_2": {
@@ -131,7 +188,7 @@
             "icon": "none",
             "number": "02",
             "title": "Have one before bed",
-            "text": "After the party, have one shot before you sleep."
+            "text": "Drink a glass of water and one Pickl.d shot before you go to sleep."
           }
         },
         "card_3": {
@@ -140,7 +197,7 @@
             "icon": "none",
             "number": "03",
             "title": "Or have it the next morning",
-            "text": "Start the morning with one shot."
+            "text": "Start with water and breakfast. If you did not have a shot the night before, have one now."
           }
         }
       },
@@ -152,46 +209,60 @@
       "settings": {
         "eyebrow": "How to use it",
         "heading": "Plan ahead for the big night",
+        "intro": "",
         "align": "split",
         "columns": "3",
-        "tone": "panel",
+        "tone": "surface",
+        "for_scope": false,
         "show_if": "always"
       }
     },
     "why": {
-      "type": "icon-cards",
+      "type": "recovery-split",
       "blocks": {
-        "card_1": {
-          "type": "card",
+        "point_1": {
+          "type": "point",
           "settings": {
             "icon": "bottle",
-            "text": "Nothing to swallow or mix. Open and drink."
+            "title": "Nothing to mix",
+            "text": "No pills and no powders. Open the bottle and drink it in one go."
           }
         },
-        "card_2": {
-          "type": "card",
+        "point_2": {
+          "type": "point",
           "settings": {
             "icon": "nosugar",
-            "text": "Zero sugar and no caffeine."
+            "title": "No sugar, no caffeine",
+            "text": "It has zero sugar, zero calories and no caffeine, so it suits a late night."
           }
         },
-        "card_3": {
-          "type": "card",
+        "point_3": {
+          "type": "point",
           "settings": {
             "icon": "bag",
-            "text": "80 ml. Fits in a bag for weddings and trips."
+            "title": "Fits in a bag",
+            "text": "At 80 ml, it is easy to pack for weddings, weekends and trips."
           }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2",
-        "card_3"
+        "point_1",
+        "point_2",
+        "point_3"
       ],
       "settings": {
         "eyebrow": "Why a shot",
         "heading": "Why pick a hangover shot?",
-        "tone": "surface"
+        "text": "",
+        "fact": "",
+        "line": "",
+        "note": "",
+        "image_asset": "shoot-holding-out.webp",
+        "image_alt": "Person holding a Pickl.d 80 ml recovery shot",
+        "image_style": "photo",
+        "reverse": false,
+        "tone": "panel",
+        "schema_webpage": false
       }
     },
     "shop": {
@@ -199,33 +270,48 @@
       "settings": {
         "eyebrow": "Hangover shots",
         "heading": "Keep a pack at home",
-        "intro": "A hangover drink delivered across India. Start with the party pack. Pick 14 or 28 for weddings and trips.",
-        "image_asset": "shoot-holding-out.webp",
-        "image_alt": "Person holding a Pickl.d 80 ml recovery shot",
+        "intro": "Start with the party pack of 7. Pick 14 or 28 if friends are staying over or you have a wedding weekend coming up.",
+        "image_asset": "product-box-of-7.webp",
+        "image_alt": "",
         "preset_pack": "7",
         "preset_mode": "once",
-        "tone": "panel",
-        "anchor": "shop",
         "badge_7": "Party pack",
-        "badge_28": "For weddings"
+        "badge_14": "Free delivery",
+        "badge_28": "For weddings",
+        "tone": "surface",
+        "anchor": "shop"
       }
     },
-    "story": {
-      "type": "story-band",
+    "groups": {
+      "type": "recovery-split",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Request a bulk quote",
+            "link": "/pages/for-your-players",
+            "new_tab": false,
+            "cite": false
+          }
+        }
+      },
+      "block_order": [
+        "link_1"
+      ],
       "settings": {
-        "eyebrow": "It really happened",
-        "heading": "The morning after a wedding",
-        "text": "After one wedding night, the guests ordered about 50 bottles the next morning, before the next day's ceremonies.",
-        "tone": "dark"
-      }
-    },
-    "now": {
-      "type": "line-link",
-      "settings": {
-        "label": "Need it right now in Bengaluru? Find Pickl.d on Blinkit.",
-        "link": "https://blinkit.com/s/?q=pickl.d",
-        "style": "now",
-        "tone": "surface"
+        "eyebrow": "Big groups",
+        "heading": "Hosting a wedding or a big party?",
+        "text": "<p>Planning for a lot of guests? Share your guest count and date with us, and we will quote for a custom order.</p>",
+        "fact": "",
+        "line": "",
+        "note": "",
+        "link_style": "links",
+        "image_asset": "shoot-hands-shots.webp",
+        "image_alt": "Breakfast table with Pickl.d shots the morning after a wedding",
+        "image_style": "photo",
+        "reverse": true,
+        "tone": "panel",
+        "schema_webpage": false
       }
     },
     "faq": {
@@ -235,7 +321,7 @@
           "type": "question",
           "settings": {
             "question": "Is pickle juice good for a hangover?",
-            "answer": "<p>Pickl.d is a recovery shot for the morning after, inspired by pickle brine. It has zero sugar and no caffeine. It is for adults of legal drinking age.</p>",
+            "answer": "<p>Pickl.d is a recovery shot for the morning after, with zero sugar and no caffeine. Have it before you sleep or with breakfast. For adults of legal drinking age.</p>",
             "in_schema": true
           }
         },
@@ -243,39 +329,31 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d a hangover cure?",
-            "answer": "<p>No. Pickl.d is not a cure or a medicine. It is a zero sugar recovery shot for the morning after. Drink water and rest too.</p>",
+            "answer": "<p>No. Pickl.d is not a cure or a medicine. It is a small salty shot to add to water, food and rest the next day.</p>",
             "in_schema": true
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "When should I take it?",
-            "answer": "<p>Have one before bed after a night out, or the next morning.</p>",
+            "question": "What is the best drink for a hangover?",
+            "answer": "<p>Water is the best place to start, along with food and sleep. No drink is a cure. Pickl.d is a caffeine free 80 ml shot to go with them.</p>",
             "in_schema": true
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "Can I order before a wedding or a trip?",
-            "answer": "<p>Yes. Packs of 14 and 28 are good for groups. Orders ship in 24 to 48 hours and reach you in 4 to 7 business days, so order a week ahead.</p>",
+            "question": "When should I drink pickle juice after a night out?",
+            "answer": "<p>Have one before bed after a night out, or first thing the next morning. Keep a pack at home so it is ready for weddings, weekends and trips.</p>",
             "in_schema": true
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "Who should check with a doctor first?",
-            "answer": "<p>If you have high blood pressure, speak to your doctor before drinking Pickl.d. It has 0.47 g of sodium in every 100 g.</p>",
-            "in_schema": true
-          }
-        },
-        "question_6": {
-          "type": "question",
-          "settings": {
-            "question": "Who is Pickl.d for?",
-            "answer": "<p>Hangover recovery is for adults of legal drinking age. Pickl.d is also used by athletes for cramp and muscle recovery.</p>",
+            "question": "Can I order before a wedding or a trip?",
+            "answer": "<p>Yes. Order about 10 days ahead, since delivery takes 4 to 7 business days. For a big wedding group, send us a bulk enquiry and we share a custom quote.</p>",
             "in_schema": true
           }
         }
@@ -285,12 +363,13 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5",
-        "question_6"
+        "question_5"
       ],
       "settings": {
         "eyebrow": "Questions",
         "heading": "Hangover drink questions",
+        "side": "",
+        "whatsapp_button": "",
         "tone": "surface",
         "anchor": "faq"
       }
@@ -299,16 +378,18 @@
       "type": "cta-panel",
       "settings": {
         "heading": "Stock up before the big night",
-        "text": "7 shots for ₹350. Keep them at home for the next big night.",
-        "small": "Free delivery above ₹500. Ships in 24 to 48 hours. For adults of legal drinking age.",
-        "tone": "panel",
-        "show_if": "always",
+        "text": "Start with the party pack of 7 shots for ₹350 and keep it ready at home.",
+        "text_link_label": "",
+        "button_label": "",
         "add_label": "Add the party pack",
-        "add_pack": "7"
+        "add_pack": "7",
+        "small": "For adults of legal drinking age.",
+        "tone": "panel",
+        "show_if": "always"
       }
     },
     "related": {
-      "type": "related-links",
+      "type": "recovery-links",
       "blocks": {
         "link_1": {
           "type": "link",
@@ -320,6 +401,13 @@
         "link_2": {
           "type": "link",
           "settings": {
+            "label": "What is pickle juice",
+            "link": "/pages/why-pickle-juice"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
             "label": "Our story",
             "link": "/pages/our-story"
           }
@@ -327,11 +415,11 @@
       },
       "block_order": [
         "link_1",
-        "link_2"
+        "link_2",
+        "link_3"
       ],
       "settings": {
-        "heading": "Find out more",
-        "style": "default",
+        "label": "Find out more",
         "tone": "surface"
       }
     }
@@ -340,12 +428,12 @@
     "hero",
     "trust",
     "explain",
+    "alcohol",
     "fit",
     "steps",
     "why",
     "shop",
-    "story",
-    "now",
+    "groups",
     "faq",
     "final",
     "related"

@@ -1,0 +1,191 @@
+{%- comment -%}
+  Ways to reach us: one card per channel with an icon, a title (H3), the detail
+  and a button. Email and phone buttons use the theme settings; other buttons
+  use the link typed on the card (WhatsApp, Google Maps). Links that leave the
+  site open in a new tab (pk-btn).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }} pk-cways"{% if s.label != blank %} aria-label="{{ s.label | escape }}"{% endif %}>
+  <div class="pk-container">
+    <ul class="pk-kcards pk-kcards--{{ s.columns }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign c = block.settings
+          case c.action
+            when 'email'
+              assign href = 'mailto:' | append: settings.email
+            when 'phone'
+              assign href = settings.phone | remove: ' ' | prepend: 'tel:'
+            else
+              assign href = c.link
+          endcase
+        -%}
+        <li class="pk-kcard pk-cways__card" {{ block.shopify_attributes }}>
+          {%- if c.icon != 'none' -%}
+            <span class="pk-kcard__icon" aria-hidden="true">{% render 'pk-icon', name: c.icon, size: 22 %}</span>
+          {%- endif -%}
+          <h3 class="pk-kcard__title">{{ c.title | escape }}</h3>
+          {%- if c.detail != blank -%}<p class="pk-kcard__text pk-cways__detail">{{ c.detail | escape }}</p>{%- endif -%}
+          {%- if c.button_label != blank and href != blank -%}
+            <div class="pk-cways__action">{% render 'pk-btn', href: href, label: c.button_label, variant: 'ghost' %}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-cways .pk-kcard { gap: 12px; padding: 26px; }
+  .pk-cways__detail { color: var(--pk-green); overflow-wrap: anywhere; }
+  .pk-cways__action { margin-top: auto; padding-top: 6px; }
+  .pk-cways__action .pk-btn { width: 100%; justify-content: center; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ways to reach us",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label for screen readers"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "way",
+      "name": "Way to reach us",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "mail",
+              "label": "mail"
+            },
+            {
+              "value": "phone",
+              "label": "phone"
+            },
+            {
+              "value": "whatsapp",
+              "label": "whatsapp"
+            },
+            {
+              "value": "pin",
+              "label": "pin"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "user",
+              "label": "user"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            }
+          ],
+          "default": "mail"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (H3)",
+          "default": "Email"
+        },
+        {
+          "type": "textarea",
+          "id": "detail",
+          "label": "Detail"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "select",
+          "id": "action",
+          "label": "Button opens",
+          "options": [
+            {
+              "value": "email",
+              "label": "Email from theme settings"
+            },
+            {
+              "value": "phone",
+              "label": "Phone call to the number in theme settings"
+            },
+            {
+              "value": "link",
+              "label": "The link below"
+            }
+          ],
+          "default": "link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ways to reach us",
+      "blocks": [
+        {
+          "type": "way"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

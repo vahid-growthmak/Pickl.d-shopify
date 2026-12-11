@@ -1,168 +1,211 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
-      "settings": {
-        "heading": "Privacy Policy",
-        "intro": "This policy explains how Vishaal Natural Food Products LLP, the company behind Pickl.d, handles your information when you use pickld.co.in or buy from us.",
-        "tone": "panel"
-      }
-    },
-    "policy": {
-      "type": "policy",
+    "main": {
+      "type": "legal-page",
       "blocks": {
-        "section_1": {
-          "type": "section",
+        "heading_1": {
+          "type": "heading",
           "settings": {
-            "heading": "What we collect"
+            "heading": "Personal information we collect",
+            "level": "h2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>When you visit the Site, we automatically collect certain information about your device, including information about your web browser, IP address, time zone, and some of the cookies installed on your device. As you browse the Site, we also collect information about the individual web pages or products you view, what websites or search terms referred you to the Site, and information about how you interact with the Site. We refer to this automatically collected information as Device Information.</p><p>We collect Device Information using the following technologies.</p>"
+          }
+        },
+        "table_1": {
+          "type": "table",
+          "settings": {
+            "head_1": "Technology",
+            "head_2": "What it is"
           }
         },
         "row_1": {
           "type": "row",
           "settings": {
-            "term": "Device information",
-            "value": "When you visit, we collect details about your device. This includes your browser, IP address, time zone, some cookies, the pages and products you view, the site or search that brought you here and how you use the site."
+            "label": "Cookies",
+            "value": "Data files placed on your device or computer, often including an anonymous unique identifier. To learn more about cookies and how to disable them, visit <a href=\"http://www.allaboutcookies.org\">http://www.allaboutcookies.org</a>."
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "term": "Order information",
-            "value": "When you buy or try to buy, we collect your name, billing and delivery address, payment details such as card or UPI details, email address and phone number."
-          }
-        },
-        "section_2": {
-          "type": "section",
-          "settings": {
-            "heading": "How we collect it"
+            "label": "Log files",
+            "value": "Track actions on the Site and collect data such as your IP address, browser type, Internet service provider, referring and exit pages, and date and time stamps."
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "term": "Cookies",
-            "value": "Small data files placed on your device, often with an anonymous ID. <a href=\"http://www.allaboutcookies.org\" target=\"_blank\">Learn more about cookies</a>."
+            "label": "Web beacons, tags and pixels",
+            "value": "Electronic files used to record information about how you browse the Site."
           }
         },
-        "row_4": {
-          "type": "row",
+        "text_2": {
+          "type": "text",
           "settings": {
-            "term": "Log files",
-            "value": "Records of your IP address, browser, internet provider, the pages you came from and left to, and the date and time."
+            "text": "<p>Additionally, when you make or attempt to make a purchase through the Site, we collect certain information from you, including your name, billing address, shipping address, payment information, including credit or debit card numbers or UPI information, email address, and phone number. We refer to this information as Order Information.</p><p>When you fill in a form on the Site, such as the contact form, the bulk quote form, the sell Pickl.d form or the newsletter sign up, we collect the details you share in it.</p><p>When we use the term Personal Information in this Privacy Policy, we refer to Device Information, Order Information and the details you share in our forms.</p>"
           }
         },
-        "row_5": {
-          "type": "row",
+        "heading_2": {
+          "type": "heading",
           "settings": {
-            "term": "Tags and pixels",
-            "value": "Small files that record how you browse the site."
+            "heading": "How we use your personal information",
+            "level": "h2"
           }
         },
-        "section_3": {
-          "type": "section",
+        "text_3": {
+          "type": "text",
           "settings": {
-            "heading": "How we use it"
+            "text": "<p>We use the Order Information collected to fulfil any orders placed through the Site, including processing payment information, arranging shipping, and providing invoices and order confirmations.</p><p>Additionally, Order Information is used to communicate with you, screen orders for potential risk or fraud, and provide information or advertising relating to our products or services based on the preferences you have shared with us.</p><p>We use the Device Information collected to help screen for potential risk or fraud, especially your IP address, and more generally to improve and optimise our Site, such as by generating analytics about how customers browse or interact with the Site and assessing the performance of our marketing campaigns.</p>"
           }
         },
-        "row_6": {
-          "type": "row",
+        "heading_3": {
+          "type": "heading",
           "settings": {
-            "term": "Order information",
-            "value": "To process payments, ship your order, send invoices and order confirmations, talk to you, check orders for risk or fraud and show you information or ads based on what you have shared with us."
+            "heading": "Sharing your personal information",
+            "level": "h2"
           }
         },
-        "row_7": {
-          "type": "row",
+        "text_4": {
+          "type": "text",
           "settings": {
-            "term": "Device information",
-            "value": "To check for risk or fraud, mainly through your IP address, and to improve the site, for example by studying how people use it and how our ads perform."
+            "text": "<p>We share your Personal Information with third parties to help us use it as described above.</p><p>We use Shopify to power our online store. You can read more about how Shopify uses your Personal Information at <a href=\"https://www.shopify.com/legal/privacy\">https://www.shopify.com/legal/privacy</a>.</p><p>We use Google Analytics to understand how customers use the Site. You can read more about how Google uses your Personal Information at <a href=\"https://www.google.com/intl/en/policies/privacy/\">https://www.google.com/intl/en/policies/privacy/</a>. You can opt out of Google Analytics at <a href=\"https://tools.google.com/dlpage/gaoptout\">https://tools.google.com/dlpage/gaoptout</a>.</p><p>We may also share your Personal Information to comply with applicable laws and regulations, respond to subpoenas or lawful requests for information, or protect our rights.</p>"
           }
         },
-        "section_4": {
-          "type": "section",
+        "heading_4": {
+          "type": "heading",
           "settings": {
-            "heading": "Who we share it with",
-            "text": "<p>We share your information with other companies to do the things above.</p><ul><li>Shopify runs our online store. Read <a href=\"https://www.shopify.com/legal/privacy\" target=\"_blank\">Shopify's privacy policy</a>.</li><li>We use Google Analytics to understand how people use our site. Read <a href=\"https://www.google.com/intl/en/policies/privacy/\" target=\"_blank\">Google's privacy policy</a> or <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\">opt out of Google Analytics</a>.</li></ul><p>We may also share information to follow the law, respond to a lawful request or protect our rights.</p>"
+            "heading": "Behavioural advertising",
+            "level": "h2"
           }
         },
-        "section_5": {
-          "type": "section",
+        "text_5": {
+          "type": "text",
           "settings": {
-            "heading": "Ads based on your interests",
-            "text": "<p>We use your information to show you ads we think you may like. You can turn these off with the links below.</p><ul><li><a href=\"http://www.networkadvertising.org/understanding-online-advertising/how-does-it-work\" target=\"_blank\">How online ads work</a></li><li><a href=\"https://www.facebook.com/settings/?tab=ads\" target=\"_blank\">Facebook ad settings</a></li><li><a href=\"https://www.google.com/settings/ads/anonymous\" target=\"_blank\">Google ad settings</a></li><li><a href=\"https://advertise.bingads.microsoft.com/en-us/resources/policies/personalized-ads\" target=\"_blank\">Bing personalised ads</a></li><li><a href=\"http://optout.aboutads.info/\" target=\"_blank\">Other ad services</a></li></ul>"
+            "text": "<p>We use your Personal Information to deliver targeted advertisements or marketing communications that we believe may interest you. To understand how targeted advertising works, visit the NAI educational page at <a href=\"http://www.networkadvertising.org/understanding-online-advertising/how-does-it-work\">http://www.networkadvertising.org/understanding-online-advertising/how-does-it-work</a>.</p><p>You can opt out of targeted advertising via Facebook at <a href=\"https://www.facebook.com/settings/?tab=ads\">https://www.facebook.com/settings/?tab=ads</a>, Google at <a href=\"https://www.google.com/settings/ads/anonymous\">https://www.google.com/settings/ads/anonymous</a>, and Bing at <a href=\"https://advertise.bingads.microsoft.com/en-us/resources/policies/personalized-ads\">https://advertise.bingads.microsoft.com/en-us/resources/policies/personalized-ads</a>.</p><p>Additionally, you can opt out of some services by visiting <a href=\"http://optout.aboutads.info/\">http://optout.aboutads.info/</a>.</p>"
           }
         },
-        "section_6": {
-          "type": "section",
+        "heading_5": {
+          "type": "heading",
           "settings": {
             "heading": "Do Not Track",
-            "text": "<p>We do not change how we collect or use data when your browser sends a Do Not Track signal.</p>"
+            "level": "h2"
           }
         },
-        "section_7": {
-          "type": "section",
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We do not alter our Site's data collection or usage practices when we receive a Do Not Track signal from your browser.</p>"
+          }
+        },
+        "heading_6": {
+          "type": "heading",
           "settings": {
             "heading": "Your rights",
-            "text": "<p>If you live in Europe, you can ask to see, correct, update or delete your information. Contact us to do this. We process it to fulfil your orders or for our legitimate business needs. Your information may be moved outside Europe, including to India, Canada and the United States.</p>"
+            "level": "h2"
           }
         },
-        "section_8": {
-          "type": "section",
+        "text_7": {
+          "type": "text",
           "settings": {
-            "heading": "How long we keep it",
-            "text": "<p>We keep your order information for our records unless you ask us to delete it.</p>"
+            "text": "<p>If you are a European resident, you have the right to access personal information we hold about you and to request correction, updates, or deletion. To exercise this right, contact us using the information below.</p><p>Additionally, if you are a European resident, note that we process your information to fulfil contracts we may have with you, for example when you place an order, or to pursue our legitimate business interests. Your information may also be transferred outside of Europe, including to India, Canada, and the United States.</p>"
           }
         },
-        "section_9": {
-          "type": "section",
+        "heading_7": {
+          "type": "heading",
           "settings": {
-            "heading": "Age",
-            "text": "<p>Our site is not meant for anyone under 18.</p>"
+            "heading": "Data retention",
+            "level": "h2"
           }
         },
-        "section_10": {
-          "type": "section",
+        "text_8": {
+          "type": "text",
           "settings": {
-            "heading": "Changes to this policy",
-            "text": "<p>We may update this policy from time to time, for example when our practices change or for operational, legal or regulatory reasons.</p>"
+            "text": "<p>When you place an order through the Site, we retain your Order Information for our records unless you ask us to delete it.</p>"
           }
         },
-        "section_11": {
-          "type": "section",
+        "heading_8": {
+          "type": "heading",
+          "settings": {
+            "heading": "Changes",
+            "level": "h2"
+          }
+        },
+        "text_9": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We may update this Privacy Policy occasionally to reflect changes to our practices or for operational, legal, or regulatory reasons.</p>"
+          }
+        },
+        "heading_9": {
+          "type": "heading",
+          "settings": {
+            "heading": "Minors",
+            "level": "h2"
+          }
+        },
+        "text_10": {
+          "type": "text",
+          "settings": {
+            "text": "<p>The Site is not intended for individuals under the age of 18.</p>"
+          }
+        },
+        "heading_10": {
+          "type": "heading",
           "settings": {
             "heading": "Contact us",
-            "text": "<p>Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a>, call <a href=\"tel:+919448992890\">+91 94489 92890</a> or write to Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020, India.</p>"
+            "level": "h2"
+          }
+        },
+        "text_11": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For more information about our privacy practices, if you have questions, or if you would like to make a complaint, contact us by email at <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a>, by phone at <a href=\"tel:+919448992890\">+91 94489 92890</a>, or by mail at Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020, India.</p>"
           }
         }
       },
       "block_order": [
-        "section_1",
+        "heading_1",
+        "text_1",
+        "table_1",
         "row_1",
         "row_2",
-        "section_2",
         "row_3",
-        "row_4",
-        "row_5",
-        "section_3",
-        "row_6",
-        "row_7",
-        "section_4",
-        "section_5",
-        "section_6",
-        "section_7",
-        "section_8",
-        "section_9",
-        "section_10",
-        "section_11"
+        "text_2",
+        "heading_2",
+        "text_3",
+        "heading_3",
+        "text_4",
+        "heading_4",
+        "text_5",
+        "heading_5",
+        "text_6",
+        "heading_6",
+        "text_7",
+        "heading_7",
+        "text_8",
+        "heading_8",
+        "text_9",
+        "heading_9",
+        "text_10",
+        "heading_10",
+        "text_11"
       ],
       "settings": {
-        "toc_title": "On this page",
-        "numbered": false
+        "breadcrumb": "Privacy Policy",
+        "heading": "Privacy Policy",
+        "updated": "Last updated December 2026.",
+        "intro": "<p>This Privacy Policy describes how your personal information is collected, used, and shared when you visit or make a purchase from www.pickld.co.in, the Site.</p>",
+        "schema_date": "2026-12",
+        "schema_needs_subscription": false
       }
     }
   },
   "order": [
-    "header",
-    "policy"
+    "main"
   ]
 }

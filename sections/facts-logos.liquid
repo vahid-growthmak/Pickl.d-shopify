@@ -1,0 +1,124 @@
+{%- comment -%}
+  A row of certification logos with their names and no heading, for the strip
+  under a hero.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }} pk-facts-logos"{% if s.label != blank %} aria-label="{{ s.label | escape }}"{% endif %}>
+  <div class="pk-container">
+    <ul class="pk-facts-logos__list">
+      {%- for block in section.blocks -%}
+        <li class="pk-facts-logos__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank or block.settings.image_asset != blank -%}
+            {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 144, height: 144, sizes: '64px' %}
+          {%- endif -%}
+          <span>{{ block.settings.name | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-facts-logos { padding-block: var(--sp-6); }
+  .pk-facts-logos__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .pk-facts-logos__item {
+    flex: 1 1 160px;
+    max-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 12px 16px;
+    border-radius: var(--radius);
+    background: var(--pk-surface);
+    border: 1px solid var(--pk-rule);
+    text-align: center;
+  }
+  .pk-facts-logos__item img { width: 64px; height: 64px; object-fit: contain; }
+  .pk-facts-logos__item span {
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--pk-green);
+  }
+  @media (max-width: 559.98px) {
+    .pk-facts-logos__item { flex-basis: 140px; padding: 14px 10px 12px; }
+    .pk-facts-logos__item img { width: 52px; height: 52px; }
+    .pk-facts-logos__item span { font-size: 14px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Logo row",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label read by screen readers",
+      "info": "Optional. The row has no visible heading."
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "panel"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "FSSAI"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text",
+          "info": "Leave empty when the name beside it says the same."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo row"
+    }
+  ]
+}
+{% endschema %}

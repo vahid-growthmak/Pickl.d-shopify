@@ -1,0 +1,221 @@
+{%- liquid
+  assign s = section.settings
+  assign athletes = section.blocks | where: 'type', 'athlete'
+  assign reviews = section.blocks | where: 'type', 'review'
+-%}
+<section class="pk-section pk-section--dark pk-proof2 pk-hath"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-proof2__head">
+      {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, dark: true, uid: section.id %}
+      {%- if s.callout_title != blank or s.callout_text != blank -%}
+        <div class="pk-callout pk-callout--dark">
+          <span class="pk-callout__icon">{% render 'pk-icon', name: 'shield', size: 24 %}</span>
+          <div class="pk-hath__callout">
+            {%- if s.callout_title != blank -%}<p class="pk-callout__title">{{ s.callout_title | escape }}</p>{%- endif -%}
+            {%- if s.callout_text != blank -%}<p class="pk-callout__text">{{ s.callout_text | escape }}</p>{%- endif -%}
+            {%- if s.callout_link_label != blank -%}
+              <p class="pk-hath__calloutlink">{% render 'pk-textlink', href: s.callout_link, label: s.callout_link_label, dark: true %}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if athletes.size > 0 -%}
+      <ul class="pk-athletes2{% if athletes.size == 2 %} pk-athletes2--2{% endif %}">
+        {%- for block in athletes -%}
+          {%- assign a = block.settings -%}
+          <li>
+            <figure class="pk-athlete2" {{ block.shopify_attributes }}>
+              {%- if a.image != blank or a.image_asset != blank -%}
+                <div class="pk-athlete2__media">
+                  {% render 'pk-img', image: a.image, asset: a.image_asset, alt: a.image_alt, width: 600, height: 460, sizes: '(max-width: 809px) 100vw, 33vw' %}
+                </div>
+              {%- endif -%}
+              <blockquote class="pk-athlete2__quote">“{{ a.quote | escape }}”</blockquote>
+              <figcaption class="pk-athlete2__who pk-hath__who">
+                <strong>{{ a.name | escape }}</strong>
+                {%- if a.role != blank -%}<span>{{ a.role | escape }}</span>{%- endif -%}
+              </figcaption>
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if reviews.size > 0 -%}
+      <ul class="pk-reviews2">
+        {%- for block in reviews -%}
+          {%- assign r = block.settings -%}
+          <li>
+            <figure class="pk-review2" {{ block.shopify_attributes }}>
+              <blockquote class="pk-review2__quote">“{{ r.quote | escape }}”</blockquote>
+              <figcaption class="pk-review2__who pk-hath__who">
+                <strong>{{ r.name | escape }}</strong>
+                {%- if r.context != blank -%}<span>{{ r.context | escape }}</span>{%- endif -%}
+              </figcaption>
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if s.line != blank -%}
+      <p class="pk-hath__line">{{ s.line | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-hath__callout { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .pk-hath__callout .pk-callout__title { margin: 0; }
+  .pk-hath__calloutlink { margin: 8px 0 0; }
+  .pk-hath__who { display: flex; flex-direction: column; gap: 2px; }
+  .pk-hath__line {
+    margin: 0 auto;
+    max-width: 62ch;
+    text-align: center;
+    font-family: var(--pk-font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    color: rgb(228 242 201 / 85%);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Athletes and quotes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "header",
+      "content": "Callout"
+    },
+    {
+      "type": "text",
+      "id": "callout_title",
+      "label": "Callout title"
+    },
+    {
+      "type": "textarea",
+      "id": "callout_text",
+      "label": "Callout text"
+    },
+    {
+      "type": "text",
+      "id": "callout_link_label",
+      "label": "Callout link label"
+    },
+    {
+      "type": "url",
+      "id": "callout_link",
+      "label": "Callout link",
+      "info": "Links to other websites open in a new tab."
+    },
+    {
+      "type": "header",
+      "content": "Under the quotes"
+    },
+    {
+      "type": "textarea",
+      "id": "line",
+      "label": "Line under the quotes"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "athlete",
+      "name": "Athlete with photo",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text"
+        }
+      ]
+    },
+    {
+      "type": "review",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Name"
+        },
+        {
+          "type": "text",
+          "id": "context",
+          "label": "Line under the name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Athletes and quotes",
+      "blocks": [
+        { "type": "athlete" },
+        { "type": "athlete" },
+        { "type": "athlete" },
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

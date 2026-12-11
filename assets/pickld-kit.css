@@ -732,6 +732,8 @@ a.pk-trust__item:hover strong { text-decoration: underline; text-underline-offse
 }
 
 .pk-bb { display: flex; flex-direction: column; gap: 14px; }
+.pk-bb__heading { margin: 0 0 4px; font-family: var(--pk-font-label); font-size: 22px; line-height: 1.2; color: var(--pickld-green); font-weight: 400; }
+.pk-bb__note { margin: 0; font-family: var(--pk-font-body); font-size: 15px; color: var(--pk-muted); }
 .pk-bb__switch {
   display: grid;
   grid-template-columns: 1fr 1fr;

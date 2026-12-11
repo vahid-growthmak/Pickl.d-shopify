@@ -249,6 +249,15 @@
     state.pack = initial || null;
     if (boxes.length && data.plan && $('[data-pk-preset-mode="subscribe"]', boxes[0])) state.mode = 'subscribe';
 
+    /* The subscription is offered only on some packs (14 and 28 shots). */
+    function fitPackToMode() {
+      if (state.mode !== 'subscribe' || !state.pack || state.pack.sub !== false) return;
+      state.pack = packs.find(function (p) { return p.sub !== false && p.available && String(p.shots) === String(data.defaultPack); })
+        || packs.find(function (p) { return p.sub !== false && p.available; })
+        || state.pack;
+    }
+    fitPackToMode();
+
     var bar = $('[data-pk-sticky]');
     var wa = $('[data-pk-wa]');
 
@@ -259,8 +268,13 @@
           $('[data-pk-variant]', box).value = state.pack.id;
           $$('.pk-pack', box).forEach(function (card) {
             card.setAttribute('aria-checked', String(card === known));
+            var p = byId(card.getAttribute('data-variant-id'));
+            if (p) card.disabled = !p.available || (state.mode === 'subscribe' && p.sub === false);
           });
-          $('[data-pk-add-label]', box).textContent = label(state.pack);
+          var subLabel = $('[data-pk-main-add]', box).getAttribute('data-pk-sub-label');
+          $('[data-pk-add-label]', box).textContent = (subLabel && state.mode === 'subscribe' && state.pack.available)
+            ? subLabel.replace('[count]', state.pack.shots)
+            : label(state.pack);
           $('[data-pk-main-add]', box).disabled = !state.pack.available;
         }
         var plan = $('[data-pk-plan]', box);
@@ -298,6 +312,7 @@
         var mode = e.target.closest('[data-pk-mode]');
         if (mode) {
           state.mode = mode.getAttribute('data-pk-mode');
+          fitPackToMode();
           paint();
         }
       });

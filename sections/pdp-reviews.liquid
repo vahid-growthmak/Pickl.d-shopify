@@ -1,0 +1,117 @@
+{%- comment -%}
+  Reviews: eyebrow, H2, quotes copied from the live site, then the reviews app
+  block. Until an app block is added, the empty state line shows instead.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign quotes = section.blocks | where: 'type', 'quote'
+  assign has_app = false
+  for block in section.blocks
+    if block.type == '@app'
+      assign has_app = true
+      break
+    endif
+  endfor
+-%}
+<section class="pk-section pk-section--dark pk-proof2 pk-pdpx-reviews"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, dark: true, uid: section.id %}
+
+    {%- if quotes.size > 0 -%}
+      <ul class="pk-reviews2">
+        {%- for block in quotes -%}
+          <li>
+            <figure class="pk-review2" {{ block.shopify_attributes }}>
+              <blockquote class="pk-review2__quote">“{{ block.settings.quote | escape }}”</blockquote>
+              <figcaption class="pk-review2__who"><strong>{{ block.settings.name | escape }}</strong></figcaption>
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if has_app -%}
+      <div class="pk-pdpx-reviews__app">
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- elsif s.empty != blank -%}
+      <p class="pk-pdpx-reviews__empty">{{ s.empty | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-pdpx-reviews > .pk-container > .pk-kit-head { margin-bottom: var(--sp-7); }
+  .pk-pdpx-reviews__app { margin-top: var(--sp-7); padding: var(--sp-6); border-radius: var(--radius-lg); background: var(--pk-paper); color: var(--pk-green); }
+  .pk-pdpx-reviews__empty {
+    margin: var(--sp-7) 0 0;
+    text-align: center;
+    font-family: var(--pk-font-body);
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--pk-cream);
+  }
+  @media (min-width: 1024px) {
+    .pk-pdpx-reviews .pk-reviews2:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "empty",
+      "label": "Empty state",
+      "info": "Shows until a reviews app block is added to this section."
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews"
+    }
+  ]
+}
+{% endschema %}

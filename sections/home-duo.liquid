@@ -1,0 +1,175 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="pk-container">
+    <div class="pk-duo{% if section.blocks.size == 1 %} pk-duo--single{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings -%}
+        <article class="pk-duo__card pk-hduo{% if c.dark %} is-dark{% endif %}"{% if c.anchor != blank %} id="{{ c.anchor | escape }}"{% endif %} aria-labelledby="title-{{ block.id }}" {{ block.shopify_attributes }}>
+          {%- if c.eyebrow != blank -%}<p class="pk-eyebrow">{{ c.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="pk-duo__title" id="title-{{ block.id }}">{{ c.heading | escape }}</h2>
+          {%- if c.text != blank -%}<div class="pk-duo__text"><p>{{ c.text | escape }}</p></div>{%- endif -%}
+          {%- if c.mission != blank -%}<p class="pk-hduo__mission">{{ c.mission | escape }}</p>{%- endif -%}
+          {%- if c.list != blank -%}
+            {%- assign items = c.list | newline_to_br | split: '<br />' -%}
+            <ul class="pk-chips{% if c.dark %} pk-chips--dark{% endif %}">
+              {%- for item in items -%}
+                {%- assign label = item | strip -%}
+                {%- if label != blank -%}<li>{{ label | escape }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if c.button_label != blank -%}
+            <div class="pk-duo__btn">{% render 'pk-btn', href: c.button_link, label: c.button_label %}</div>
+          {%- endif -%}
+          {%- if c.link_label != blank -%}
+            <p class="pk-duo__link">{% render 'pk-textlink', href: c.link, label: c.link_label, dark: c.dark %}</p>
+          {%- endif -%}
+          {%- if c.small_text != blank or c.small_link_label != blank -%}
+            <p class="pk-hduo__small">
+              {{- c.small_text | escape -}}
+              {%- if c.small_link_label != blank %} <a href="{{ c.small_link }}"{% if c.small_link contains '://' %} target="_blank" rel="noreferrer noopener"{% endif %}>{{ c.small_link_label | escape }}</a>{% endif -%}
+            </p>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-hduo__mission {
+    margin: 0;
+    padding-left: 16px;
+    border-left: 3px solid var(--pk-lime);
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .pk-hduo .pk-duo__link { margin-top: auto; }
+  .pk-hduo__small {
+    margin: 0;
+    font-family: var(--pk-font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+  .pk-hduo__small a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .pk-hduo.is-dark .pk-hduo__small a { color: var(--pk-lime); }
+  .pk-hduo__small a:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Story and partner cards",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "panel", "label": "Paper" },
+        { "value": "surface", "label": "White" }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "mission",
+          "label": "Highlighted line",
+          "info": "Shown under the text with a lime rule."
+        },
+        {
+          "type": "textarea",
+          "id": "list",
+          "label": "List",
+          "info": "One item per line."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Arrow link label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Arrow link"
+        },
+        {
+          "type": "text",
+          "id": "small_text",
+          "label": "Small line"
+        },
+        {
+          "type": "text",
+          "id": "small_link_label",
+          "label": "Small line link label"
+        },
+        {
+          "type": "url",
+          "id": "small_link",
+          "label": "Small line link"
+        },
+        {
+          "type": "checkbox",
+          "id": "dark",
+          "label": "Dark green card",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Anchor"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "Story and partner cards",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

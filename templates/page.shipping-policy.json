@@ -1,68 +1,152 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
-      "settings": {
-        "heading": "Shipping Policy",
-        "intro": "We aim to ship your order as quickly and safely as possible.",
-        "tone": "panel"
-      }
-    },
-    "policy": {
-      "type": "policy",
+    "main": {
+      "type": "legal-page",
       "blocks": {
-        "section_1": {
-          "type": "section",
+        "heading_1": {
+          "type": "heading",
+          "settings": {
+            "heading": "Dispatch and tracking",
+            "level": "h2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Orders are dispatched within 24 to 48 hours.</p><p>Once the order is placed, you will receive tracking details on dispatch.</p>"
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shipping timelines",
+            "level": "h2"
+          }
+        },
+        "table_1": {
+          "type": "table",
+          "settings": {
+            "head_1": "Where",
+            "head_2": "Timeline"
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Within India",
+            "value": "4 to 7 business days"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "International shipping",
+            "value": "7 to 14 business days. Customs duties or taxes must be paid by the customer directly to the courier partner"
+          }
+        },
+        "heading_3": {
+          "type": "heading",
+          "settings": {
+            "heading": "Delivery charges",
+            "level": "h2"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Free delivery above ₹500. Orders below ₹500 have a delivery charge, which is shown at checkout.</p><p>All prices displayed on the website are inclusive of GST.</p>"
+          }
+        },
+        "heading_4": {
+          "type": "heading",
           "settings": {
             "heading": "Your address",
-            "text": "<p>Please give a full and correct address and pin code when you order. We are not responsible for delays caused by a wrong or incomplete address.</p>"
+            "level": "h2"
           }
         },
-        "section_2": {
-          "type": "section",
+        "text_3": {
+          "type": "text",
           "settings": {
-            "heading": "Tracking your order",
-            "text": "<p>We send you tracking details as soon as your order ships.</p>"
+            "text": "<p>Customers must provide a complete and accurate address and pin code at the time of placing the order. We will not be liable for delays arising from incorrect or incomplete addresses.</p>"
           }
         },
-        "section_3": {
-          "type": "section",
+        "heading_5": {
+          "type": "heading",
           "settings": {
-            "heading": "International orders",
-            "text": "<p>International orders take 7 to 14 business days. Customs duties and taxes are paid by you directly to the courier. International orders cannot be returned.</p>"
+            "heading": "Monthly Plan orders",
+            "level": "h2"
           }
         },
-        "section_4": {
-          "type": "section",
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Monthly Plan orders follow the same delivery times, with one order sent to you every month.</p>"
+          }
+        },
+        "heading_6": {
+          "type": "heading",
           "settings": {
             "heading": "Delays",
-            "text": "<p>We are not responsible for delays caused by things outside our control, such as weather, courier delays or a wrong or incomplete address.</p>"
+            "level": "h2"
           }
         },
-        "section_5": {
-          "type": "section",
+        "text_5": {
+          "type": "text",
           "settings": {
-            "heading": "Returns, cancellations and refunds",
-            "text": "<p>See our <a href=\"/pages/returns-exchanges\">Returns and Exchanges page</a>.</p><p>Questions about shipping? Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+            "text": "<p>Pickl.d is not responsible for delays caused by unforeseen circumstances such as weather, logistics delays, or incorrect address inputs.</p>"
+          }
+        },
+        "heading_7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Shipping queries",
+            "level": "h2"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>For any shipping queries, please contact <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Returns, refunds and cancellation",
+            "link": "/pages/returns-exchanges"
           }
         }
       },
       "block_order": [
-        "section_1",
-        "section_2",
-        "section_3",
-        "section_4",
-        "section_5"
+        "heading_1",
+        "text_1",
+        "heading_2",
+        "table_1",
+        "row_1",
+        "row_2",
+        "heading_3",
+        "text_2",
+        "heading_4",
+        "text_3",
+        "heading_5",
+        "text_4",
+        "heading_6",
+        "text_5",
+        "heading_7",
+        "text_6",
+        "link_1"
       ],
       "settings": {
-        "toc_title": "On this page",
-        "summary": "<ul><li>Orders ship in 24 to 48 hours.</li><li>Delivery in India takes 4 to 7 business days.</li><li>International delivery takes 7 to 14 business days.</li><li>Delivery is free on orders above ₹500.</li><li>All prices include GST.</li></ul>",
-        "numbered": false
+        "breadcrumb": "Shipping Policy",
+        "heading": "Shipping Policy",
+        "updated": "Last updated December 2026.",
+        "intro": "<p>We aim to ship your Pickl.d products as quickly and safely as possible.</p>",
+        "schema_date": "2026-12",
+        "schema_needs_subscription": false
       }
     }
   },
   "order": [
-    "header",
-    "policy"
+    "main"
   ]
 }

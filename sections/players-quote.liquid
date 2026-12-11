@@ -1,0 +1,377 @@
+{%- comment -%}
+  Request a quote form on For Your Players. A Shopify contact form: every
+  entry is emailed to the store's contact email (Settings > Notifications),
+  with the hidden Subject field marking it as a bulk quote request.
+
+  Shopify only accepts a contact form that carries contact[email]. The page
+  keeps Email optional, so when it is left empty the theme's contact email
+  (theme settings, then the store email) is sent in its place.
+
+  A link to #<anchor>-sell (#quote-sell) scrolls here and picks "Sell Pickl.d
+  at my business". Business name shows only while that option is picked.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign anchor = s.anchor | default: 'quote'
+  assign uid = section.id
+  assign form_id = 'quote-form-' | append: uid
+  assign title_id = 'title-' | append: uid
+  assign hint_id = 'quote-shots-hint-' | append: uid
+  assign fallback_email = settings.email | default: shop.email
+  assign types = s.types | strip | newline_to_br | split: '<br />'
+-%}
+<section class="pk-section pk-section--{{ s.tone }}" id="{{ anchor | escape }}" aria-labelledby="{{ title_id }}" data-pk-quote data-pk-quote-hash="{{ anchor | escape }}-sell">
+  <div class="pk-container pk-container--narrow" id="{{ anchor | escape }}-sell">
+    {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: uid %}
+
+    {%- form 'contact', id: form_id, class: 'pk-form pk-quote', aria-labelledby: title_id -%}
+      <input type="hidden" name="contact[Subject]" value="{{ s.subject | escape }}">
+
+      <div role="status" aria-live="polite" class="pk-quote__status">
+        {%- if form.posted_successfully? -%}
+          <p class="pk-form__note pk-quote__ok">{{ s.success | escape }}</p>
+        {%- elsif form.errors -%}
+          <div class="pk-form__note pk-form__note--error">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+      </div>
+
+      <fieldset class="pk-quote__want">
+        <legend>{{ s.label_want | escape }}</legend>
+        <div class="pk-quote__options">
+          <label class="pk-quote__option">
+            <input type="radio" name="contact[{{ s.label_want | escape }}]" value="{{ s.option_buy | escape }}" required>
+            <span>{{ s.option_buy | escape }}</span>
+          </label>
+          <label class="pk-quote__option">
+            <input type="radio" name="contact[{{ s.label_want | escape }}]" value="{{ s.option_sell | escape }}" required data-pk-quote-sell>
+            <span>{{ s.option_sell | escape }}</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="pk-field pk-quote__biz">
+        <label for="quote-business-{{ uid }}">{{ s.label_business | escape }}</label>
+        <input id="quote-business-{{ uid }}" name="contact[{{ s.label_business | escape }}]" type="text" autocomplete="organization">
+      </div>
+
+      <div class="pk-form__row">
+        <div class="pk-field">
+          <label for="quote-name-{{ uid }}">{{ s.label_name | escape }}</label>
+          <input id="quote-name-{{ uid }}" name="contact[name]" type="text" autocomplete="name" required aria-required="true" value="{{ form.name | escape }}">
+        </div>
+        <div class="pk-field">
+          <label for="quote-phone-{{ uid }}">{{ s.label_phone | escape }}</label>
+          <input id="quote-phone-{{ uid }}" name="contact[phone]" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" value="{{ form.phone | escape }}">
+        </div>
+      </div>
+
+      <div class="pk-form__row">
+        <div class="pk-field">
+          <label for="quote-email-{{ uid }}">{{ s.label_email | escape }}</label>
+          <input id="quote-email-{{ uid }}" name="contact[email]" type="email" autocomplete="email" value="{{ form.email | default: customer.email | escape }}" data-pk-quote-email>
+        </div>
+        <div class="pk-field">
+          <label for="quote-city-{{ uid }}">{{ s.label_city | escape }}</label>
+          <input id="quote-city-{{ uid }}" name="contact[{{ s.label_city | escape }}]" type="text" autocomplete="address-level2" required aria-required="true">
+        </div>
+      </div>
+
+      <div class="pk-form__row">
+        <div class="pk-field">
+          <label for="quote-type-{{ uid }}">{{ s.label_type | escape }}</label>
+          <select id="quote-type-{{ uid }}" name="contact[{{ s.label_type | escape }}]">
+            <option value=""></option>
+            {%- for type in types -%}
+              {%- assign option_text = type | strip -%}
+              {%- if option_text != blank -%}<option value="{{ option_text | escape }}">{{ option_text | escape }}</option>{%- endif -%}
+            {%- endfor -%}
+          </select>
+        </div>
+        <div class="pk-field">
+          <label for="quote-shots-{{ uid }}">{{ s.label_shots | escape }}</label>
+          <input id="quote-shots-{{ uid }}" name="contact[{{ s.label_shots | escape }}]" type="number" min="1" step="1" inputmode="numeric" required aria-required="true"{% if s.shots_hint != blank %} aria-describedby="{{ hint_id }}"{% endif %}>
+          {%- if s.shots_hint != blank -%}<p class="pk-field__hint pk-quote__hint" id="{{ hint_id }}">{{ s.shots_hint | escape }}</p>{%- endif -%}
+        </div>
+      </div>
+
+      <div class="pk-form__row">
+        <div class="pk-field">
+          <label for="quote-date-{{ uid }}">{{ s.label_date | escape }}</label>
+          <input id="quote-date-{{ uid }}" name="contact[{{ s.label_date | escape }}]" type="date">
+        </div>
+      </div>
+
+      <div class="pk-field">
+        <label for="quote-more-{{ uid }}">{{ s.label_more | escape }}</label>
+        <textarea id="quote-more-{{ uid }}" name="contact[body]" rows="4">{{ form.body | escape }}</textarea>
+      </div>
+
+      {%- if fallback_email != blank -%}
+        <input type="hidden" name="contact[email]" value="{{ fallback_email | escape }}" disabled data-pk-quote-email-fallback>
+      {%- endif -%}
+
+      <div class="pk-quote__foot">
+        <button type="submit" class="pk-btn pk-btn--primary">
+          {{- s.button | escape -}}
+          {%- render 'pk-icon', name: 'arrow-right', size: 18 -%}
+        </button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-quote__status:empty { display: none; }
+  .pk-quote__ok { color: var(--pk-green); font-family: var(--pk-font-display); font-weight: 700; font-size: 17px; }
+  .pk-quote__want { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pk-quote__want legend {
+    padding: 0;
+    margin-bottom: 6px;
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--pk-green);
+  }
+  .pk-quote__options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .pk-quote__option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--pk-rule);
+    border-radius: 12px;
+    background: var(--pk-paper);
+    color: var(--pk-green);
+    font-family: var(--pk-font-body);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .pk-quote__option input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--pk-green); }
+  .pk-quote__option:has(input:checked) { border-color: var(--pk-green); background: var(--pk-green-soft); }
+  .pk-quote__option:has(input:focus-visible) { outline: 3px solid var(--pk-lime); outline-offset: 1px; }
+  .pk-quote__biz { display: none; }
+  .pk-quote:has([data-pk-quote-sell]:checked) .pk-quote__biz { display: flex; }
+  .pk-quote__hint { margin: 0; }
+  .pk-quote textarea { min-height: 120px; font-family: var(--pk-font-body); }
+  .pk-quote__foot { display: flex; margin-top: 4px; }
+  @media (max-width: 767.98px) {
+    .pk-quote__options { grid-template-columns: 1fr; }
+    .pk-quote__foot .pk-btn { width: 100%; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function setup(root) {
+      if (!root || root.hasAttribute('data-pk-quote-ready')) return;
+      root.setAttribute('data-pk-quote-ready', '');
+      var hash = '#' + root.getAttribute('data-pk-quote-hash');
+
+      function pickSell() {
+        var sell = root.querySelector('[data-pk-quote-sell]');
+        if (sell) sell.checked = true;
+      }
+      if (window.location.hash === hash) pickSell();
+      window.addEventListener('hashchange', function () {
+        if (window.location.hash === hash) pickSell();
+      });
+      document.addEventListener('click', function (e) {
+        var link = e.target.closest ? e.target.closest('a[href]') : null;
+        if (link && link.hash === hash && link.pathname === window.location.pathname) pickSell();
+      });
+
+      var form = root.querySelector('form');
+      if (!form) return;
+      var email = form.querySelector('[data-pk-quote-email]');
+      var fallback = form.querySelector('[data-pk-quote-email-fallback]');
+      if (!email || !fallback) return;
+      var emailName = email.getAttribute('name');
+      function useTyped() {
+        email.setAttribute('name', emailName);
+        fallback.disabled = true;
+      }
+      /* Empty email: send the store's contact email instead, so Shopify accepts the entry. */
+      form.addEventListener('submit', function () {
+        if (email.value.trim() === '') {
+          email.removeAttribute('name');
+          fallback.disabled = false;
+        } else {
+          useTyped();
+        }
+      });
+      email.addEventListener('input', useTyped);
+      window.addEventListener('pageshow', useTyped);
+    }
+
+    function boot() {
+      document.querySelectorAll('[data-pk-quote]').forEach(setup);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+    document.addEventListener('shopify:section:load', boot);
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Request a quote form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tell us what your group needs"
+    },
+    {
+      "type": "header",
+      "content": "Fields"
+    },
+    {
+      "type": "text",
+      "id": "label_want",
+      "label": "Choice label",
+      "default": "I want to",
+      "info": "Also the field name in the email you receive."
+    },
+    {
+      "type": "text",
+      "id": "option_buy",
+      "label": "Choice 1",
+      "default": "Buy for my group"
+    },
+    {
+      "type": "text",
+      "id": "option_sell",
+      "label": "Choice 2, shows Business name",
+      "default": "Sell Pickl.d at my business"
+    },
+    {
+      "type": "text",
+      "id": "label_business",
+      "label": "Business name label",
+      "default": "Business name"
+    },
+    {
+      "type": "text",
+      "id": "label_name",
+      "label": "Name label",
+      "default": "Your name"
+    },
+    {
+      "type": "text",
+      "id": "label_phone",
+      "label": "Phone label",
+      "default": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "label_email",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "label_city",
+      "label": "City label",
+      "default": "City"
+    },
+    {
+      "type": "text",
+      "id": "label_type",
+      "label": "Dropdown label",
+      "default": "Type of group or business"
+    },
+    {
+      "type": "textarea",
+      "id": "types",
+      "label": "Dropdown options",
+      "info": "One per line.",
+      "default": "Gym\nTurf\nAcademy\nTeam or club\nEvent\nWedding or party\nOffice\nCafe or store\nChemist\nDistributor\nOther"
+    },
+    {
+      "type": "text",
+      "id": "label_shots",
+      "label": "Number of shots label",
+      "default": "How many shots"
+    },
+    {
+      "type": "text",
+      "id": "shots_hint",
+      "label": "Line under the number of shots",
+      "default": "Per order, or per month if you plan to sell"
+    },
+    {
+      "type": "text",
+      "id": "label_date",
+      "label": "Date label",
+      "default": "When do you need it"
+    },
+    {
+      "type": "text",
+      "id": "label_more",
+      "label": "Message label",
+      "default": "Anything else"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Send my request"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Message after sending",
+      "default": "Thanks. Our team will call you soon."
+    },
+    {
+      "type": "text",
+      "id": "subject",
+      "label": "Subject in the email you receive",
+      "default": "Bulk quote request",
+      "info": "Not shown on the page."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "default": "quote",
+      "info": "Links to #quote scroll here. #quote-sell also picks the second choice."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Request a quote form"
+    }
+  ]
+}
+{% endschema %}

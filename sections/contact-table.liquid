@@ -1,0 +1,138 @@
+{%- comment -%}
+  Heading and a two column HTML table of facts (label and value), so search
+  engines and AI tools can read it. Email, phone and WhatsApp values come from
+  theme settings and are linked.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-story-row">
+      {% render 'pk-head', title: s.heading, uid: section.id %}
+      <div class="pk-ctable pk-dtable">
+        <div class="pk-ctable__scroll">
+          <table aria-labelledby="title-{{ section.id }}">
+            <tbody>
+              {%- for block in section.blocks -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row">{{ block.settings.term | escape }}</th>
+                  <td>{% render 'pk-detail', kind: block.settings.kind, value: block.settings.value, link: block.settings.link %}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-dtable table { min-width: 0; table-layout: fixed; }
+  .pk-dtable tbody th {
+    width: 36%;
+    vertical-align: top;
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--pk-green);
+  }
+  .pk-dtable td { overflow-wrap: anywhere; }
+  @media (max-width: 767.98px) {
+    .pk-dtable th, .pk-dtable td { padding: 14px 16px; font-size: 16px; }
+    .pk-dtable tbody th { width: 40%; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Details table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Who we are"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "term",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "select",
+          "id": "kind",
+          "label": "Value",
+          "options": [
+            {
+              "value": "text",
+              "label": "Typed below"
+            },
+            {
+              "value": "email",
+              "label": "Email from theme settings"
+            },
+            {
+              "value": "phone",
+              "label": "Phone from theme settings"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp from theme settings"
+            },
+            {
+              "value": "company",
+              "label": "Company name from theme settings"
+            }
+          ],
+          "default": "text"
+        },
+        {
+          "type": "textarea",
+          "id": "value",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "For typed text only."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Details table"
+    }
+  ]
+}
+{% endschema %}

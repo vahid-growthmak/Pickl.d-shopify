@@ -1,0 +1,142 @@
+{%- comment -%}
+  Groups of questions in one section, so the page prints one FAQPage. Each
+  group block starts a group; the question blocks after it belong to it. A
+  group shows its heading (H2) only when one is set; without it the group is
+  named for screen readers by its label. Each question is an H3 inside a
+  button and the answer stays in the HTML when closed (pk-faq-item).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }} pk-fgroups"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %}>
+  <div class="pk-container pk-container--narrow">
+    {%- for block in section.blocks -%}
+      {%- if block.type != 'group' -%}{%- continue -%}{%- endif -%}
+      {%- assign from = forloop.index -%}
+      {%- assign g = block.settings -%}
+      <section
+        class="pk-fgroup"
+        {% if g.anchor != blank %}id="{{ g.anchor | escape }}"{% endif %}
+        {% if g.heading != blank %}aria-labelledby="title-{{ block.id }}"{% elsif g.label != blank %}aria-label="{{ g.label | escape }}"{% endif %}
+        {{ block.shopify_attributes }}
+      >
+        {%- if g.heading != blank -%}
+          <h2 class="pk-fgroup__title" id="title-{{ block.id }}">{{ g.heading | escape }}</h2>
+        {%- endif -%}
+        <div class="pk-faq pk-faq--flat">
+          {%- for item in section.blocks offset: from -%}
+            {%- if item.type == 'group' -%}{%- break -%}{%- endif -%}
+            {% render 'pk-faq-item', id: item.id, question: item.settings.question, answer: item.settings.answer, inline_links: true %}
+          {%- endfor -%}
+        </div>
+      </section>
+    {%- endfor -%}
+  </div>
+</section>
+{% render 'pk-faq-schema', blocks: section.blocks %}
+
+{% stylesheet %}
+  .pk-fgroups .pk-container { display: flex; flex-direction: column; gap: var(--sp-7); }
+  .pk-fgroup { display: flex; flex-direction: column; gap: var(--sp-4); scroll-margin-top: calc(var(--pk-header-h) + 8px); }
+  .pk-fgroup__title {
+    margin: 0;
+    font-family: var(--pk-font-display);
+    font-weight: 800;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--pk-green);
+  }
+  .pk-fgroup .pk-faq--flat { border-top: 1px solid var(--pk-rule); }
+  .pk-fgroup .pk-faqitem__inner a { color: var(--pk-green); text-decoration: underline; text-decoration-color: var(--pk-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Question groups",
+  "settings": [
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Group",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading (H2)",
+          "info": "Hidden when empty."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label for screen readers",
+          "info": "Used when there is no heading."
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Anchor"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Answer</p>"
+        },
+        {
+          "type": "checkbox",
+          "id": "in_schema",
+          "label": "Include in FAQ structured data",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Question groups",
+      "blocks": [
+        {
+          "type": "group"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

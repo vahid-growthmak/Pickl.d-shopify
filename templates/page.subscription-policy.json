@@ -1,43 +1,146 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
-      "settings": {
-        "heading": "Subscription Policy",
-        "intro": "With a Pickl.d subscription you get your chosen pack every 4 weeks at a lower price, saving 10%.",
-        "tone": "panel"
-      }
-    },
-    "policy": {
-      "type": "policy",
+    "main": {
+      "type": "legal-page",
       "blocks": {
-        "section_1": {
-          "type": "section",
+        "heading_1": {
+          "type": "heading",
           "settings": {
-            "heading": "Skip, pause, change or cancel",
-            "text": "<p>Manage your subscription from <a href=\"/account\">your account</a>.</p>"
+            "heading": "What the Monthly Plan includes",
+            "level": "h2"
           }
         },
-        "section_2": {
-          "type": "section",
+        "table_1": {
+          "type": "table",
           "settings": {
-            "heading": "Delivery and returns",
-            "text": "<p>Subscription orders follow our <a href=\"/pages/shipping-policy\">Shipping Policy</a> and our <a href=\"/pages/returns-exchanges\">Returns and Exchanges policy</a>.</p><p>Questions? Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+            "head_1": "Item",
+            "head_2": "Detail"
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Packs",
+            "value": "14 shots or 28 shots. The 7 shot pack and bulk orders are not part of the Monthly Plan"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Saving",
+            "value": "10% off every monthly order"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Price",
+            "value": "₹540 for 14 shots and ₹990 for 28 shots, including GST"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Delivery",
+            "value": "Free, since both plans come to more than ₹500"
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "How your plan runs",
+            "level": "h2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Your first order is dispatched within 24 to 48 hours of signing up. After that, a new order is placed for you every month and paid automatically with the card you signed up with.</p><p>Each order takes 4 to 7 business days to reach you within India.</p>"
+          }
+        },
+        "heading_3": {
+          "type": "heading",
+          "settings": {
+            "heading": "Changing or stopping your plan",
+            "level": "h2"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>To change your pack or stop your Monthly Plan, contact us at <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+          }
+        },
+        "heading_4": {
+          "type": "heading",
+          "settings": {
+            "heading": "Returns and refunds",
+            "level": "h2"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every Monthly Plan order follows our Returns, Refunds and Cancellation Policy, the same as any other order on our website.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Read the returns policy",
+            "link": "/pages/returns-exchanges"
+          }
+        },
+        "heading_5": {
+          "type": "heading",
+          "settings": {
+            "heading": "Questions about your plan",
+            "level": "h2"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "See the Monthly Plan",
+            "link": "/pages/monthly-plan"
           }
         }
       },
       "block_order": [
-        "section_1",
-        "section_2"
+        "heading_1",
+        "table_1",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "heading_2",
+        "text_1",
+        "heading_3",
+        "text_2",
+        "heading_4",
+        "text_3",
+        "link_1",
+        "heading_5",
+        "text_4",
+        "link_2"
       ],
       "settings": {
-        "toc_title": "On this page",
-        "numbered": false
+        "breadcrumb": "Subscription Policy",
+        "heading": "Subscription Policy for the Monthly Plan",
+        "updated": "Last updated December 2026.",
+        "intro": "<p>This policy explains how the Pickl.d Monthly Plan works when you choose to get your shots every month.</p>",
+        "schema_date": "2026-12",
+        "schema_needs_subscription": true
       }
     }
   },
   "order": [
-    "header",
-    "policy"
+    "main"
   ]
 }

@@ -1,76 +1,336 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
-      "settings": {
-        "heading": "Returns, Refunds and Cancellations",
-        "intro": "Pickl.d is a food product, so returns are very limited. They apply only in the cases below.",
-        "tone": "panel"
-      }
-    },
-    "policy": {
-      "type": "policy",
+    "main": {
+      "type": "legal-page",
       "blocks": {
-        "section_1": {
-          "type": "section",
+        "heading_1": {
+          "type": "heading",
           "settings": {
-            "heading": "When we accept a return",
-            "text": "<ul><li>A manufacturing defect.</li><li>A seal, label or pack that is broken or tampered with on arrival.</li><li>A product that was damaged or leaking in transit.</li><li>The wrong product, or an incomplete order.</li></ul>"
+            "heading": "Returns are only accepted if",
+            "level": "h2"
           }
         },
-        "section_2": {
-          "type": "section",
+        "table_1": {
+          "type": "table",
           "settings": {
-            "heading": "When we cannot accept a return",
-            "text": "<ul><li>You do not like the taste, changed your mind or ordered the wrong item.</li><li>The pack has been opened, used or partly consumed.</li><li>Damage from misuse after delivery.</li><li>Sale items, discounted items, promotional bundles and gift cards.</li><li>Products marked non returnable.</li><li>International orders.</li></ul>"
+            "head_1": "Case",
+            "head_2": "What we need from you"
           }
         },
-        "section_3": {
-          "type": "section",
+        "row_1": {
+          "type": "row",
           "settings": {
-            "heading": "How to raise a request",
-            "text": "<ul><li>Contact us within 24 hours of delivery at <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or <a href=\"tel:+919448992890\">+91 94489 92890</a>.</li><li>Share your order number, the courier tracking number and the reason.</li><li>Share clear photos. For a defect or leak, the product. For a wrong or incomplete order, the product, its label and the outer box. For a broken seal, the seal or label.</li><li>Our quality team inspects the product. Refunds are issued only after they approve the claim.</li></ul>"
+            "label": "The product has a manufacturing defect",
+            "value": "Clear image of the product defect"
           }
         },
-        "section_4": {
-          "type": "section",
+        "row_2": {
+          "type": "row",
           "settings": {
-            "heading": "Refunds",
-            "text": "<p>We refund an order when there is a verified manufacturing defect, a broken seal or leak on arrival, a wrong product when the right one is out of stock, or when we cannot fulfil your order.</p><p>Refunds go to your original payment method. Cards and net banking take 10 to 14 working days. In busy periods it can take 15 to 18 business days.</p><p>Cash on delivery orders are refunded by NEFT once you share your bank details.</p><p>If a free gift came with your order, please return it with the item.</p><p>Return shipping costs are refunded only if the mistake was ours. We may charge shipping in cases that need legal review.</p>"
+            "label": "The product packaging or label is broken, tampered with, or damaged upon delivery",
+            "value": "Clear images showing the tampering"
           }
         },
-        "section_5": {
-          "type": "section",
+        "row_3": {
+          "type": "row",
           "settings": {
-            "heading": "Cancelling an order",
-            "text": "<p>You can cancel within 12 hours of placing your order, as long as it has not been packed or shipped.</p><p>Orders that have shipped, and orders placed during a sale or special offer, cannot be cancelled.</p><p>To cancel, email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> with your order number. Your refund starts once we verify the cancellation.</p>"
+            "label": "The product was damaged or leaking during transit",
+            "value": "Product images"
           }
         },
-        "section_6": {
-          "type": "section",
+        "row_4": {
+          "type": "row",
           "settings": {
-            "heading": "Return address",
-            "text": "<p>Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020.</p>"
+            "label": "You have received the wrong product",
+            "value": "Image of the product and image of the label"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Your order is incomplete",
+            "value": "Image of the product and label"
+          }
+        },
+        "table_2": {
+          "type": "table",
+          "settings": {
+            "head_1": "",
+            "head_2": ""
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Free gift",
+            "value": "If your order included a free gift and you wish to return the item due to the above valid reasons, the free gift must also be returned."
+          }
+        },
+        "heading_2": {
+          "type": "heading",
+          "settings": {
+            "heading": "Not eligible for returns",
+            "level": "h2"
+          }
+        },
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We do not accept returns for reasons related to personal taste, flavour preference, or if the product has been opened and consumed.</p>"
+          }
+        },
+        "table_3": {
+          "type": "table",
+          "settings": {
+            "head_1": "Also not eligible",
+            "head_2": ""
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "label": "Products damaged due to misuse or mishandling after delivery",
+            "value": ""
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "label": "Buyer's remorse, such as flavour not liked, changed mind or ordered the wrong product",
+            "value": ""
+          }
+        },
+        "row_9": {
+          "type": "row",
+          "settings": {
+            "label": "Products marked non returnable on the product page",
+            "value": ""
+          }
+        },
+        "row_10": {
+          "type": "row",
+          "settings": {
+            "label": "International orders, which have no returns or replacements",
+            "value": ""
+          }
+        },
+        "row_11": {
+          "type": "row",
+          "settings": {
+            "label": "Sale items, discounted items, promotional bundles, or gift cards",
+            "value": ""
+          }
+        },
+        "heading_3": {
+          "type": "heading",
+          "settings": {
+            "heading": "Return intimation",
+            "level": "h2"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "<p>You must contact us within 24 hours of delivery, by email at <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or by phone at <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p><p>Include your order number, courier tracking number or AWB number, reason for return, and supporting images.</p>"
+          }
+        },
+        "heading_4": {
+          "type": "heading",
+          "settings": {
+            "heading": "What happens next",
+            "level": "h2"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Once approved, returns and replacements are processed free of cost if the issue is on our end, such as a defect, damage or a wrong item.</p><p>Shipping costs for returns, if applicable, are non refundable unless the mistake is from our side. Pickl.d reserves the right to apply shipping charges in cases that require legal review.</p>"
+          }
+        },
+        "table_4": {
+          "type": "table",
+          "settings": {
+            "head_1": "",
+            "head_2": ""
+          }
+        },
+        "row_12": {
+          "type": "row",
+          "settings": {
+            "label": "Return address",
+            "value": "Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020"
+          }
+        },
+        "heading_5": {
+          "type": "heading",
+          "settings": {
+            "heading": "Refund policy",
+            "level": "h2"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Refunds are processed only in the following cases.</p>"
+          }
+        },
+        "table_5": {
+          "type": "table",
+          "settings": {
+            "head_1": "Refund cases",
+            "head_2": ""
+          }
+        },
+        "row_13": {
+          "type": "row",
+          "settings": {
+            "label": "The product has a verified manufacturing defect",
+            "value": ""
+          }
+        },
+        "row_14": {
+          "type": "row",
+          "settings": {
+            "label": "The seal was broken or the product was leaking on arrival",
+            "value": ""
+          }
+        },
+        "row_15": {
+          "type": "row",
+          "settings": {
+            "label": "You received the wrong product and the correct one is out of stock",
+            "value": ""
+          }
+        },
+        "row_16": {
+          "type": "row",
+          "settings": {
+            "label": "The order cannot be fulfilled from our end",
+            "value": ""
+          }
+        },
+        "table_6": {
+          "type": "table",
+          "settings": {
+            "head_1": "How refunds work",
+            "head_2": "Detail"
+          }
+        },
+        "row_17": {
+          "type": "row",
+          "settings": {
+            "label": "Approval",
+            "value": "Refunds will only be issued after product inspection and approval by our quality team."
+          }
+        },
+        "row_18": {
+          "type": "row",
+          "settings": {
+            "label": "Where the money goes",
+            "value": "Refunds are initiated to your original payment method."
+          }
+        },
+        "row_19": {
+          "type": "row",
+          "settings": {
+            "label": "Card or net banking",
+            "value": "For credit card, debit card or net banking refunds, please allow 10 to 14 working days for the amount to reflect. During high order periods, refunds may take up to 15 to 18 business days."
+          }
+        },
+        "row_20": {
+          "type": "row",
+          "settings": {
+            "label": "Cash on delivery",
+            "value": "COD orders, if applicable, will be refunded via NEFT after bank details are provided."
+          }
+        },
+        "heading_6": {
+          "type": "heading",
+          "settings": {
+            "heading": "Cancellation policy",
+            "level": "h2"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "text": "<p>You may cancel your order within 12 hours of placing it, only if it has not been packed or dispatched. Once dispatched, the order cannot be cancelled.</p><p>Orders placed during sales or special offers cannot be cancelled.</p><p>For cancellation assistance, email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> with your order number. Refunds for cancelled orders are initiated once cancellation is verified.</p>"
+          }
+        },
+        "heading_7": {
+          "type": "heading",
+          "settings": {
+            "heading": "Need help with an order?",
+            "level": "h2"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>"
+          }
+        },
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping policy",
+            "link": "/pages/shipping-policy"
           }
         }
       },
       "block_order": [
-        "section_1",
-        "section_2",
-        "section_3",
-        "section_4",
-        "section_5",
-        "section_6"
+        "heading_1",
+        "table_1",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "table_2",
+        "row_6",
+        "heading_2",
+        "text_1",
+        "table_3",
+        "row_7",
+        "row_8",
+        "row_9",
+        "row_10",
+        "row_11",
+        "heading_3",
+        "text_2",
+        "heading_4",
+        "text_3",
+        "table_4",
+        "row_12",
+        "heading_5",
+        "text_4",
+        "table_5",
+        "row_13",
+        "row_14",
+        "row_15",
+        "row_16",
+        "table_6",
+        "row_17",
+        "row_18",
+        "row_19",
+        "row_20",
+        "heading_6",
+        "text_5",
+        "heading_7",
+        "text_6",
+        "link_1"
       ],
       "settings": {
-        "toc_title": "On this page",
-        "summary": "<ul><li>Damaged, leaking, tampered or wrong order? Tell us within 24 hours of delivery.</li><li>We cannot take returns for taste or for opened packs.</li><li>You can cancel within 12 hours if the order has not been packed or shipped.</li></ul>",
-        "numbered": false
+        "breadcrumb": "Returns, Refunds and Cancellation",
+        "heading": "Returns, Refunds and Cancellation Policy",
+        "updated": "Last updated December 2026.",
+        "intro": "<p>At Pickl.d, we ensure that every product leaving our facility meets the highest quality standards. Since our products fall under consumables, returns are extremely limited and only applicable under the conditions listed below.</p>",
+        "schema_date": "2026-12",
+        "schema_needs_subscription": false
       }
     }
   },
   "order": [
-    "header",
-    "policy"
+    "main"
   ]
 }

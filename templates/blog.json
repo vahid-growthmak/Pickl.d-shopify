@@ -1,9 +1,92 @@
 {
   "sections": {
     "main": {
-      "type": "main-blog",
+      "type": "blog-main",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image_asset": "shoot-runner-road.webp",
+            "image_alt": "Runner stretching a tight calf muscle at sunrise",
+            "tag": "Cramps",
+            "title": "How to stop a muscle cramp fast"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image_asset": "photo-pour-gherkins.webp",
+            "image_alt": "Jar of pickles in brine beside a Pickl.d bottle",
+            "tag": "Pickle juice",
+            "title": "Pickle juice benefits and what we know so far"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image_asset": "shoot-shots-table.webp",
+            "image_alt": "Glass of water and a Pickl.d bottle on a kitchen counter in the morning",
+            "tag": "After the party",
+            "title": "Is there a hangover cure? What helps the morning after"
+          }
+        },
+        "tab_all": {
+          "type": "tab",
+          "settings": {
+            "label": "All",
+            "tag": ""
+          }
+        },
+        "tab_cramps": {
+          "type": "tab",
+          "settings": {
+            "label": "Cramps and muscle recovery",
+            "tag": "Cramps and muscle recovery"
+          }
+        },
+        "tab_pickle": {
+          "type": "tab",
+          "settings": {
+            "label": "Pickle juice",
+            "tag": "Pickle juice"
+          }
+        },
+        "tab_training": {
+          "type": "tab",
+          "settings": {
+            "label": "Training and sport",
+            "tag": "Training and sport"
+          }
+        },
+        "tab_hangover": {
+          "type": "tab",
+          "settings": {
+            "label": "Hangover recovery",
+            "tag": "Hangover recovery"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "tab_all",
+        "tab_cramps",
+        "tab_pickle",
+        "tab_training",
+        "tab_hangover"
+      ],
       "settings": {
-        "heading": "Blogs"
+        "breadcrumb": "Blog",
+        "heading": "The Pickl.d Guide to Training, Cramps & Recovery",
+        "intro": "Explore simple guides on muscle cramps, pickle juice, workout recovery and staying hydrated. Get helpful tips from the team behind Pickl.d, India's pickle juice shot. New articles every month.",
+        "tabs_label": "Categories",
+        "read_label": "Read article",
+        "read_time": "min read",
+        "strip_text": "Carry Pickl.d to your next session. 7 shots for ₹350.",
+        "strip_button": "Shop now",
+        "strip_link": "/products/pickld-hydration-shot",
+        "more_label": "Load more articles"
       }
     }
   },

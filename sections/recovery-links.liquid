@@ -1,0 +1,66 @@
+{%- assign s = section.settings -%}
+<nav class="pk-section pk-section--{{ s.tone }} pk-related pk-rlinks" aria-label="{{ s.label | escape }}">
+  <div class="pk-container">
+    <ul class="pk-related__list pk-rlinks__list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>{% render 'pk-textlink', href: block.settings.link, label: block.settings.label %}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</nav>
+
+{% stylesheet %}
+  /* A row of links with no heading; the section name is read out by screen readers only. */
+  .pk-rlinks__list { justify-content: flex-start; }
+  @media (max-width: 767.98px) {
+    .pk-rlinks__list { flex-direction: column; gap: 12px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Recovery links",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Name for screen readers",
+      "default": "Find out more"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "panel", "label": "Paper" },
+        { "value": "surface", "label": "White" }
+      ],
+      "default": "surface"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link text",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recovery links"
+    }
+  ]
+}
+{% endschema %}

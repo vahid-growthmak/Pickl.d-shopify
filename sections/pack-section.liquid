@@ -22,7 +22,7 @@
           <h2 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
           {%- if s.intro != blank -%}<p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ s.intro | escape }}</p>{%- endif -%}
         </div>
-        {% render 'pk-buybox', buybox_product: s.product, id: form_id, preset_pack: s.preset_pack, preset_mode: s.preset_mode, badge_7: s.badge_7, badge_14: s.badge_14, badge_28: s.badge_28 %}
+        {% render 'pk-buybox', buybox_product: s.product, id: form_id, preset_pack: s.preset_pack, preset_mode: s.preset_mode, badge_7: s.badge_7, badge_14: s.badge_14, badge_28: s.badge_28, heading: s.buybox_heading, line_7: s.line_7, line_14: s.line_14, line_28: s.line_28, note: s.note, subscribe_label: s.subscribe_label %}
       </div>
     </div>
   </div>
@@ -128,6 +128,44 @@
       "type": "text",
       "id": "badge_28",
       "label": "Badge on the pack of 28, this page only"
+    },
+    {
+      "type": "header",
+      "content": "Buy box wording on this page"
+    },
+    {
+      "type": "text",
+      "id": "buybox_heading",
+      "label": "Heading over the pack cards",
+      "info": "Leave empty for no visible heading."
+    },
+    {
+      "type": "text",
+      "id": "line_7",
+      "label": "Small line on the pack of 7",
+      "info": "Leave empty to use the standard line worked out from the prices."
+    },
+    {
+      "type": "text",
+      "id": "line_14",
+      "label": "Small line on the pack of 14"
+    },
+    {
+      "type": "text",
+      "id": "line_28",
+      "label": "Small line on the pack of 28"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Line under the pack cards",
+      "info": "Replaces the delivery, payment, damage and Blinkit lines on this page."
+    },
+    {
+      "type": "text",
+      "id": "subscribe_label",
+      "label": "Button text when Subscribe is on",
+      "info": "[count] becomes the number of shots. Leave empty for the standard text."
     },
     {
       "type": "header",

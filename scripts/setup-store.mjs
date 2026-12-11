@@ -75,10 +75,13 @@ async function mutate(query, variables, key) {
 }
 
 const log = (what, detail) => console.log(`${APPLY ? '' : '[dry run] '}${what.padEnd(8)} ${detail}`);
+// Search title and description, plus the share title and description the theme's social-meta reads.
 const seoMetafields = (x) => [
   { namespace: 'global', key: 'title_tag', type: 'single_line_text_field', value: x.seoTitle },
   { namespace: 'global', key: 'description_tag', type: 'single_line_text_field', value: x.seoDescription },
-];
+  ...(x.ogTitle ? [{ namespace: 'custom', key: 'og_title', type: 'single_line_text_field', value: x.ogTitle }] : []),
+  ...(x.ogDescription ? [{ namespace: 'custom', key: 'og_description', type: 'single_line_text_field', value: x.ogDescription }] : []),
+].filter((m) => m.value);
 const ids = {};
 
 async function shopInfo() {
@@ -88,23 +91,43 @@ async function shopInfo() {
 }
 
 async function pages() {
-  for (const p of data.pages) {
+  const findPage = async (handle) => {
     const { pages: found } = await gql(
       'query ($q: String!) { pages(first: 5, query: $q) { nodes { id handle title templateSuffix } } }',
-      { q: `handle:'${p.handle}'` },
+      { q: `handle:'${handle}'` },
     );
-    const page = found.nodes.find((n) => n.handle === p.handle);
+    return found.nodes.find((n) => n.handle === handle);
+  };
+  for (const p of data.pages) {
+    let page = await findPage(p.handle);
+    // A page that moved to a new URL: rename it and let Shopify redirect the old URL.
+    if (!page && p.previousHandle) {
+      const old = await findPage(p.previousHandle);
+      if (old) {
+        log('rename', `/pages/${p.previousHandle} to /pages/${p.handle} (with a redirect), title "${p.title}", template "${p.templateSuffix}" and SEO`);
+        if (APPLY) {
+          await mutate(
+            'mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }',
+            { id: old.id, page: { handle: p.handle, redirectNewHandle: true, title: p.title, templateSuffix: p.templateSuffix, metafields: seoMetafields(p) } },
+            'pageUpdate',
+          );
+        }
+        ids[`/pages/${p.handle}`] = ['PAGE', old.id];
+        continue;
+      }
+    }
     if (page) {
       ids[`/pages/${p.handle}`] = ['PAGE', page.id];
       if (!UPDATE) {
         log('keep', `/pages/${p.handle} exists (template: ${page.templateSuffix || 'default'})`);
         continue;
       }
-      log('update', `/pages/${p.handle} template "${p.templateSuffix}" and SEO`);
+      const retitle = page.title !== p.title;
+      log('update', `/pages/${p.handle} template "${p.templateSuffix}"${retitle ? `, title "${p.title}"` : ''} and SEO`);
       if (APPLY) {
         await mutate(
           'mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }',
-          { id: page.id, page: { templateSuffix: p.templateSuffix, metafields: seoMetafields(p) } },
+          { id: page.id, page: { title: p.title, templateSuffix: p.templateSuffix, metafields: seoMetafields(p) } },
           'pageUpdate',
         );
       }
@@ -178,6 +201,7 @@ async function product() {
   if (PRODUCT_SEO) {
     log('update', 'product SEO title and description');
     changes.seo = { title: p.seoTitle, description: p.seoDescription };
+    changes.metafields = seoMetafields(p).filter((m) => m.namespace === 'custom');
   }
   if (PRODUCT_COPY) {
     log('update', `product title "${found.title}" to "${p.create.title}", and its description`);
@@ -198,12 +222,12 @@ async function blog() {
   const found = blogs.nodes.find((b) => b.handle === data.blog.handle);
   if (found) {
     ids[`/blogs/${data.blog.handle}`] = ['BLOG', found.id];
-    if (!UPDATE || found.title === data.blog.title) return log('keep', `/blogs/${data.blog.handle} exists`);
-    log('update', `/blogs/${data.blog.handle} title "${found.title}" to "${data.blog.title}"`);
+    if (!UPDATE) return log('keep', `/blogs/${data.blog.handle} exists`);
+    log('update', `/blogs/${data.blog.handle} title "${data.blog.title}" and SEO`);
     if (APPLY) {
       await mutate(
         'mutation ($id: ID!, $blog: BlogUpdateInput!) { blogUpdate(id: $id, blog: $blog) { blog { id } userErrors { field message } } }',
-        { id: found.id, blog: { title: data.blog.title } },
+        { id: found.id, blog: { title: data.blog.title, metafields: seoMetafields(data.blog) } },
         'blogUpdate',
       );
     }

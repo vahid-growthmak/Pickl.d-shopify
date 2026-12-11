@@ -1,98 +1,261 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
-      "blocks": {
-        "mark_1": {
-          "type": "mark",
-          "settings": {
-            "name": "FSSAI",
-            "image_asset": "mark-fssai.webp",
-            "image_alt": "FSSAI mark"
-          }
-        },
-        "mark_2": {
-          "type": "mark",
-          "settings": {
-            "name": "BRCGS",
-            "image_asset": "mark-brcgs.webp",
-            "image_alt": "BRCGS mark"
-          }
-        },
-        "mark_3": {
-          "type": "mark",
-          "settings": {
-            "name": "IFS",
-            "image_asset": "mark-ifs.webp",
-            "image_alt": "IFS mark"
-          }
-        },
-        "mark_4": {
-          "type": "mark",
-          "settings": {
-            "name": "Orthodox",
-            "image_asset": "mark-orthodox.webp",
-            "image_alt": "Orthodox mark"
-          }
-        }
-      },
-      "block_order": [
-        "mark_1",
-        "mark_2",
-        "mark_3",
-        "mark_4"
-      ],
+    "hero": {
+      "type": "facts-hero",
       "settings": {
+        "crumb_home": "Home",
+        "crumb_current": "Tested and Certified",
         "eyebrow": "Tested and certified",
-        "heading": "Tested at NFSU. Made under food safety standards.",
-        "intro": "We had Pickl.d tested so athletes do not have to guess. Here is what was checked and the certificate to prove it.",
-        "button_label": "Download the NFSU certificate",
-        "button_link": "#nfsu-test",
-        "marks_label": "Made under food safety standards",
+        "heading": "NFSU certified. Screened for substances banned in sport.",
+        "intro": "Pickl.d is listed on the official NFSU website as a certified brand. Here is what that means, what was checked, and how you can check it yourself.",
+        "button_label": "Verify on the NFSU website",
+        "button_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "secondary_label": "",
+        "secondary_link": "",
+        "image_asset": "",
+        "image_alt": "",
+        "style": "plain",
         "tone": "panel"
       }
     },
-    "nfsu": {
-      "type": "cards-grid",
+    "logos": {
+      "type": "facts-logos",
       "blocks": {
-        "card_1": {
-          "type": "card",
+        "logo_1": {
+          "type": "logo",
           "settings": {
-            "icon": "shield",
-            "title": "Who tested it",
-            "text": "NFSU, the National Forensic Sciences University, India's national university for forensic science."
+            "name": "NFSU NSTS Certified",
+            "image_asset": "badge-nfsu.webp",
+            "image_alt": ""
           }
         },
-        "card_2": {
-          "type": "card",
+        "logo_2": {
+          "type": "logo",
           "settings": {
-            "icon": "shield",
-            "title": "What was checked",
-            "text": "Substances on the WADA prohibited list, the list used in tested sport. Heavy metals too."
+            "name": "FSSAI licence 10012043000215",
+            "image_asset": "mark-fssai.webp",
+            "image_alt": ""
           }
         },
-        "card_3": {
-          "type": "card",
+        "logo_3": {
+          "type": "logo",
           "settings": {
-            "icon": "shield",
-            "title": "What was found",
-            "text": "No banned or doping substances."
+            "name": "BRCGS",
+            "image_asset": "mark-brcgs.webp",
+            "image_alt": ""
+          }
+        },
+        "logo_4": {
+          "type": "logo",
+          "settings": {
+            "name": "IFS",
+            "image_asset": "mark-ifs.webp",
+            "image_alt": ""
+          }
+        },
+        "logo_5": {
+          "type": "logo",
+          "settings": {
+            "name": "Orthodox",
+            "image_asset": "mark-orthodox.webp",
+            "image_alt": ""
           }
         }
       },
       "block_order": [
-        "card_1",
-        "card_2",
-        "card_3"
+        "logo_1",
+        "logo_2",
+        "logo_3",
+        "logo_4",
+        "logo_5"
+      ],
+      "settings": {
+        "label": "",
+        "tone": "panel"
+      }
+    },
+    "meaning": {
+      "type": "facts-points",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "",
+            "text": "NFSU is the National Forensic Sciences University. Its Centre of Excellence in Nutritional Supplements Testing for Sportsperson tests products for substances that are banned in sport."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "",
+            "text": "Brands in this program send every batch of their finished product for testing, and the certified mark is allowed only on batches that pass."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "",
+            "text": "These labs are among India's first built to test supplements for substances on the WADA banned list, and they follow the ISO/IEC 17025 standard for testing labs."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "",
+            "text": "The program was set up with India's Ministry of Youth Affairs and Sports and FSSAI."
+          }
+        },
+        "point_5": {
+          "type": "point",
+          "settings": {
+            "title": "",
+            "text": "NFSU certified means each batch is screened for banned substances. It is not a medical approval, and it does not mean Pickl.d treats any condition."
+          }
+        },
+        "source_1": {
+          "type": "source",
+          "settings": {
+            "label": "NFSU. NSTS certified program",
+            "link": "https://cnsts.nfsu.ac.in/nsts_certified"
+          }
+        },
+        "source_2": {
+          "type": "source",
+          "settings": {
+            "label": "Press Information Bureau. Ministry of Youth Affairs and Sports",
+            "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2162280"
+          }
+        },
+        "source_3": {
+          "type": "source",
+          "settings": {
+            "label": "Parliament of India. Answer on supplement testing labs",
+            "link": "https://eparlib.sansad.in/bitstream/123456789/3021519/1/AS127_vtd6Ro.pdf"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4",
+        "point_5",
+        "source_1",
+        "source_2",
+        "source_3"
+      ],
+      "settings": {
+        "eyebrow": "The certification",
+        "heading": "What does NFSU certified mean?",
+        "intro": "",
+        "link_label": "",
+        "link": "",
+        "line": "",
+        "layout": "side",
+        "align": "start",
+        "style": "list",
+        "columns": "3",
+        "tone": "surface",
+        "anchor": "nfsu-certified",
+        "schema": "webpage",
+        "schema_name": "Pickl.d testing and certification",
+        "schema_author": "",
+        "schema_date": "",
+        "schema_about": "Pickl.d Pickle Juice Recovery Shot 80 ml",
+        "schema_about_link": "/products/pickld-hydration-shot"
+      }
+    },
+    "checked": {
+      "type": "facts-points",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Who tested it",
+            "text": "The Centre of Excellence in Nutritional Supplements Testing for Sportsperson at NFSU."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "What was checked",
+            "text": "Substances on the WADA prohibited list, along with heavy metals."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "What was found",
+            "text": "No banned substances. Pickl.d is listed as certified on the NFSU website."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
       ],
       "settings": {
         "eyebrow": "The test",
         "heading": "What NFSU checked",
+        "intro": "",
+        "link_label": "",
+        "link": "",
+        "line": "On the NFSU list, find Pickl.d under Drink.",
+        "layout": "top",
         "align": "split",
+        "style": "cards",
         "columns": "3",
+        "tone": "panel",
+        "anchor": "nfsu-test",
+        "schema": "none",
+        "schema_name": "",
+        "schema_author": "",
+        "schema_date": "",
+        "schema_about": "",
+        "schema_about_link": ""
+      }
+    },
+    "verify": {
+      "type": "story-today",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "number": "1",
+            "text": "Open the certified brands page on the NFSU website."
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "number": "2",
+            "text": "Look for Pickl.d in the list of brands."
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "number": "3",
+            "text": "Check that the status next to our product says Certified."
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3"
+      ],
+      "settings": {
+        "eyebrow": "Check it yourself",
+        "heading": "How to verify Pickl.d on the NFSU website",
+        "button_label": "Open the NFSU list",
+        "button_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "line": "",
+        "link_label": "",
+        "link": "",
         "tone": "surface",
-        "show_if": "always",
-        "anchor": "nfsu-test"
+        "anchor": "verify"
       }
     },
     "athletes": {
@@ -100,10 +263,11 @@
       "settings": {
         "eyebrow": "For tested athletes",
         "heading": "Compete in tested sport?",
-        "text": "Download the certificate and show it to your coach or team doctor. You stay in charge of what you take, so always check with them first.",
-        "button_label": "Download the NFSU certificate",
-        "button_link": "#nfsu-test",
-        "tone": "dark"
+        "text": "Under anti doping rules, athletes are responsible for everything they take, even by mistake. Picking products where every batch is checked lowers that risk. Check the NFSU list before you buy, and ask your team doctor or sports dietitian if you are unsure.",
+        "button_label": "Verify on the NFSU website",
+        "button_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "tone": "dark",
+        "anchor": ""
       }
     },
     "safety": {
@@ -113,32 +277,36 @@
           "type": "mark",
           "settings": {
             "name": "FSSAI",
+            "text": "Licence 10012043000215, printed on every label.",
             "image_asset": "mark-fssai.webp",
-            "image_alt": "FSSAI mark"
+            "image_alt": ""
           }
         },
         "mark_2": {
           "type": "mark",
           "settings": {
             "name": "BRCGS",
+            "text": "A global standard for food safety.",
             "image_asset": "mark-brcgs.webp",
-            "image_alt": "BRCGS mark"
+            "image_alt": ""
           }
         },
         "mark_3": {
           "type": "mark",
           "settings": {
             "name": "IFS",
+            "text": "International Featured Standards, a food safety standard.",
             "image_asset": "mark-ifs.webp",
-            "image_alt": "IFS mark"
+            "image_alt": ""
           }
         },
         "mark_4": {
           "type": "mark",
           "settings": {
             "name": "Orthodox",
+            "text": "Orthodox certified.",
             "image_asset": "mark-orthodox.webp",
-            "image_alt": "Orthodox mark"
+            "image_alt": ""
           }
         }
       },
@@ -151,85 +319,20 @@
       "settings": {
         "eyebrow": "Food safety",
         "heading": "Made under food safety standards",
-        "tone": "panel"
+        "tone": "panel",
+        "anchor": ""
       }
     },
     "process": {
-      "type": "split-media",
+      "type": "story-strip",
       "settings": {
         "eyebrow": "Our process",
-        "heading": "Made in batches, by us",
-        "intro": "We make our brine in house from fermented vinegar, salt and water, then bottle it in batches as 80 ml shots.",
-        "image_asset": "shoot-shots-table.webp",
-        "image_alt": "Pickl.d 80 ml shots lined up on a table",
-        "reverse": true,
-        "tone": "surface"
-      }
-    },
-    "label": {
-      "type": "label-table",
-      "blocks": {
-        "row_1": {
-          "type": "row",
-          "settings": {
-            "label": "Energy",
-            "value": "0 kcal"
-          }
-        },
-        "row_2": {
-          "type": "row",
-          "settings": {
-            "label": "Protein",
-            "value": "0 g"
-          }
-        },
-        "row_3": {
-          "type": "row",
-          "settings": {
-            "label": "Total sugars",
-            "value": "0 g"
-          }
-        },
-        "row_4": {
-          "type": "row",
-          "settings": {
-            "label": "Sodium",
-            "value": "0.47 g"
-          }
-        },
-        "row_5": {
-          "type": "row",
-          "settings": {
-            "label": "Calcium",
-            "value": "Present"
-          }
-        },
-        "row_6": {
-          "type": "row",
-          "settings": {
-            "label": "Iron",
-            "value": "Present"
-          }
-        }
-      },
-      "block_order": [
-        "row_1",
-        "row_2",
-        "row_3",
-        "row_4",
-        "row_5",
-        "row_6"
-      ],
-      "settings": {
-        "heading": "What is on our label",
-        "ingredients_label": "Ingredients",
-        "ingredients": "Natural vinegar, salt, water, natural flavouring and starch.",
-        "serving": "Values per 100 g. One serving is one 80 ml bottle.",
-        "caution": "If you have high blood pressure, speak to your doctor before drinking Pickl.d.",
-        "caption": "Nutrition per 100 g",
-        "col_1": "Nutrition",
-        "col_2": "Per 100 g",
-        "tone": "panel"
+        "heading": "Made in batches, in house",
+        "text": "Our brine is made in house, and every bottle is filled at the factory in Tumkur district, Karnataka, one batch at a time. Each label carries our FSSAI licence number and full nutrition per 80 ml bottle.",
+        "link_label": "See the full label and nutrition",
+        "link": "/products/pickld-hydration-shot",
+        "tone": "surface",
+        "anchor": ""
       }
     },
     "faq": {
@@ -238,8 +341,8 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "Is Pickl.d safe for athletes who get tested?",
-            "answer": "<p>Pickl.d was tested at NFSU and checked for substances on the WADA prohibited list. No banned or doping substances were found. Show the certificate to your coach or team doctor before you use it.</p>",
+            "question": "Is Pickl.d OK for athletes who get tested?",
+            "answer": "<p>Pickl.d is NFSU NSTS certified for substances banned in sport. Check our listing on the NFSU website, and ask your team doctor or sports dietitian if you are unsure.</p>",
             "in_schema": true
           }
         },
@@ -247,7 +350,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d WADA approved?",
-            "answer": "<p>WADA does not approve products. Pickl.d was checked at NFSU against the WADA prohibited list, the list used in tested sport.</p>",
+            "answer": "<p>WADA does not approve or certify any product. It publishes the list of banned substances. Pickl.d is tested against that list by NFSU, a national university in India.</p>",
             "in_schema": true
           }
         },
@@ -255,7 +358,7 @@
           "type": "question",
           "settings": {
             "question": "Can I see the certificate?",
-            "answer": "<p>Yes. Download it from the top of this page.</p>",
+            "answer": "<p>Yes. You can check Pickl.d on the certified brands list on the NFSU website at any time, using the link on this page. It shows our certified status.</p>",
             "in_schema": true
           }
         },
@@ -263,8 +366,16 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d FSSAI licensed?",
-            "answer": "<p>Yes.</p>",
-            "in_schema": false
+            "answer": "<p>Yes. Pickl.d is made under FSSAI licence number 10012043000215 by Vishaal Natural Food Products in Karnataka. The number is printed on the label of every bottle.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How often is Pickl.d tested?",
+            "answer": "<p>Under the NFSU NSTS program, every batch of the finished product must be tested. A batch can only carry the certified mark once its test certificate is issued.</p>",
+            "in_schema": true
           }
         }
       },
@@ -272,11 +383,15 @@
         "question_1",
         "question_2",
         "question_3",
-        "question_4"
+        "question_4",
+        "question_5"
       ],
       "settings": {
+        "eyebrow": "",
         "heading": "Testing questions",
-        "tone": "surface",
+        "side": "",
+        "whatsapp_button": "",
+        "tone": "panel",
         "anchor": "faq"
       }
     },
@@ -284,22 +399,25 @@
       "type": "buy-strip",
       "settings": {
         "heading": "Ready to try it?",
-        "text": "Start with 7 shots for ₹350.",
+        "text": "Pickl.d is NFSU certified and made under FSSAI licence. Try a pack of 7 for ₹350.",
         "add_label": "Add the pack of 7",
         "add_pack": "7",
         "link_label": "See all packs",
         "link": "/products/pickld-hydration-shot",
-        "tone": "panel"
+        "tone": "surface",
+        "anchor": ""
       }
     }
   },
   "order": [
-    "header",
-    "nfsu",
+    "hero",
+    "logos",
+    "meaning",
+    "checked",
+    "verify",
     "athletes",
     "safety",
     "process",
-    "label",
     "faq",
     "try"
   ]

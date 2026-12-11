@@ -1,0 +1,306 @@
+{
+  "sections": {
+    "hero": {
+      "type": "players-hero",
+      "settings": {
+        "crumb_current": "Monthly Plan",
+        "eyebrow": "Subscribe and save 10%",
+        "heading": "Make Pickl.d a monthly habit",
+        "intro": "Pick a pack of 14 or 28 shots once, and we send it to you every month. You pay 10% less on every order and never have to remember to reorder.",
+        "button_label": "Start my Monthly Plan",
+        "button_link": "#choose",
+        "button_line": "Delivered anywhere in India.",
+        "image_asset": "shoot-hands-shots.webp",
+        "image_alt": "Pickl.d box of pickle juice shots arriving at a front door"
+      }
+    },
+    "how": {
+      "type": "cards-grid",
+      "blocks": {
+        "step_1": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "01",
+            "tag": "",
+            "title": "Pick your pack",
+            "text": "Choose 14 or 28 shots and pick Monthly Plan in the buy box.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "step_2": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "02",
+            "tag": "",
+            "title": "Pay for your first pack",
+            "text": "Pay at checkout as usual. We take care of the next order, and the one after that.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "step_3": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "03",
+            "tag": "",
+            "title": "Get it every month",
+            "text": "Your pack reaches you every month, so you always have a shot ready for your next session.",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Three simple steps",
+        "intro": "",
+        "link_label": "",
+        "link": "",
+        "banner_asset": "",
+        "banner_alt": "",
+        "align": "split",
+        "columns": "3",
+        "tone": "panel",
+        "after_trust": false,
+        "for_scope": false,
+        "show_if": "always",
+        "anchor": ""
+      }
+    },
+    "save": {
+      "type": "plan-savings",
+      "blocks": {
+        "item_1": {
+          "type": "row",
+          "settings": {
+            "label": "14 shots",
+            "cell_1": "₹600",
+            "cell_2": "₹540",
+            "cell_3": "₹60"
+          }
+        },
+        "item_2": {
+          "type": "row",
+          "settings": {
+            "label": "28 shots",
+            "cell_1": "₹1,099",
+            "cell_2": "₹990",
+            "cell_3": "₹109"
+          }
+        },
+        "item_3": {
+          "type": "note",
+          "settings": {
+            "text": "All prices include GST. The 10% comes off every monthly order."
+          }
+        },
+        "item_4": {
+          "type": "note",
+          "settings": {
+            "text": "On the 28 shots plan, you save ₹109 every month. That is ₹1,308 over a year."
+          }
+        },
+        "item_5": {
+          "type": "note",
+          "settings": {
+            "text": "Delivery is free on both plans, since each one comes to more than ₹500. The Monthly Plan starts at 14 shots."
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5"
+      ],
+      "settings": {
+        "eyebrow": "Your savings",
+        "heading": "What you pay on the Monthly Plan",
+        "col_1": "Pack",
+        "col_2": "One time",
+        "col_3": "Monthly Plan",
+        "col_4": "You save",
+        "tone": "surface",
+        "anchor": "savings"
+      }
+    },
+    "shop": {
+      "type": "pack-section",
+      "settings": {
+        "eyebrow": "Start now",
+        "heading": "Choose your pack",
+        "intro": "",
+        "image_asset": "shoot-drinking-after-workout.webp",
+        "image_alt": "",
+        "preset_pack": "14",
+        "preset_mode": "subscribe",
+        "badge_7": "",
+        "badge_14": "",
+        "badge_28": "",
+        "tone": "panel",
+        "anchor": "choose",
+        "subscribe_label": "Start my Monthly Plan with [count] shots"
+      }
+    },
+    "who": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "run",
+            "number": "",
+            "tag": "",
+            "title": "Runners in race season",
+            "text": "Training for a race over a few months? Your shots arrive every month, so race day is covered too.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "bolt",
+            "number": "",
+            "tag": "",
+            "title": "Gym regulars",
+            "text": "If you train most days, a monthly delivery means you never open an empty box before leg day.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "whistle",
+            "number": "",
+            "tag": "",
+            "title": "Weekly players",
+            "text": "Play every weekend? A smaller pack every month keeps a shot ready for each game.",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "eyebrow": "Made for regulars",
+        "heading": "Who it is for",
+        "intro": "",
+        "link_label": "",
+        "link": "",
+        "banner_asset": "",
+        "banner_alt": "",
+        "align": "split",
+        "columns": "3",
+        "tone": "surface",
+        "after_trust": false,
+        "for_scope": false,
+        "show_if": "always",
+        "anchor": ""
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How often will my Monthly Plan arrive?",
+            "answer": "<p>Once a month. Your first pack ships in 24 to 48 hours, and a new order is placed for you every month after that, with no need to reorder.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Which packs can I get on the Monthly Plan?",
+            "answer": "<p>You can pick 14 or 28 shots each month. The Monthly Plan starts at 14 shots, so if you want to try first, buy a one time pack of 7.</p>",
+            "in_schema": true
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do I pay for delivery on the Monthly Plan?",
+            "answer": "<p>No. Both Monthly Plan packs come to more than ₹500, so delivery is free on every order. That is ₹540 for 14 shots and ₹990 for 28 shots.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is the Monthly Plan available across India?",
+            "answer": "<p>Yes. The Monthly Plan works anywhere we deliver in India. Each pack leaves within 24 to 48 hours and takes 4 to 7 business days to reach you.</p>",
+            "in_schema": true
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Monthly Plan questions",
+        "side": "",
+        "whatsapp_button": "",
+        "tone": "panel",
+        "anchor": "faq"
+      }
+    },
+    "policy": {
+      "type": "line-link",
+      "settings": {
+        "label": "Read the subscription policy",
+        "link": "/pages/subscription-policy",
+        "section_label": "Read the subscription policy",
+        "style": "policy",
+        "tone": "panel"
+      }
+    },
+    "cta": {
+      "type": "cta-panel",
+      "settings": {
+        "heading": "Never run out before your next session",
+        "text": "Pick 14 or 28 shots and pay 10% less on every monthly order.",
+        "text_link_label": "",
+        "text_link": "",
+        "button_label": "Start my Monthly Plan",
+        "button_link": "#choose",
+        "add_label": "",
+        "add_pack": "14",
+        "small": "",
+        "tone": "surface",
+        "show_if": "always",
+        "anchor": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "how",
+    "save",
+    "shop",
+    "who",
+    "faq",
+    "policy",
+    "cta"
+  ]
+}

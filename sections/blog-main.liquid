@@ -1,0 +1,507 @@
+{%- comment -%}
+  Blog page (/blogs/news). Breadcrumb, H1 and intro, then:
+  - While the blog has no articles: the fixed title cards (image, tag and title
+    as H2 only; not links).
+  - Once articles exist: category tabs (Shopify blog tags), the latest article
+    shown large (page 1), a grid of cards with a product strip after the 6th
+    card, and a Load more articles button that adds the next page in place.
+  Prints WebPage and BreadcrumbList JSON-LD, plus Blog listing each post once
+  articles exist.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign cards = section.blocks | where: 'type', 'card'
+  assign tabs = section.blocks | where: 'type', 'tab'
+  assign crumb = s.breadcrumb | default: blog.title
+  assign home_url = shop.url | append: '/'
+  assign blog_full_url = shop.url | append: blog.url
+-%}
+<section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+  <div class="pk-container pk-container--narrow">
+    <div class="pk-kit-head pk-kit-head--center pk-bmain__head">
+      <nav class="pk-breadcrumb" aria-label="{{ 'products.breadcrumb' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ crumb | escape }}</span>
+      </nav>
+      <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ s.heading | default: blog.title | escape }}</h1>
+      {%- if s.intro != blank -%}<p class="framer-text framer-styles-preset-x5rafm pk-ink-muted pk-pagehead__intro">{{ s.intro | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if blog.articles_count == 0 -%}
+  {%- if cards.size > 0 -%}
+    <section class="pk-section pk-section--surface">
+      <div class="pk-container">
+        <ul class="pk-bcards">
+          {%- for block in cards -%}
+            {%- assign c = block.settings -%}
+            <li class="pk-bcard" {{ block.shopify_attributes }}>
+              {%- if c.image != blank or c.image_asset != blank -%}
+                <div class="pk-bcard__media">
+                  {% render 'pk-img', image: c.image, asset: c.image_asset, alt: c.image_alt, width: 1200, height: 800, sizes: '(max-width: 767px) 100vw, 33vw' %}
+                </div>
+              {%- endif -%}
+              <div class="pk-bcard__body">
+                {%- if c.tag != blank -%}<span class="pk-tag">{{ c.tag | escape }}</span>{%- endif -%}
+                <h2 class="pk-bcard__title">{{ c.title | escape }}</h2>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </section>
+  {%- endif -%}
+{%- else -%}
+  <section class="pk-section pk-section--surface">
+    <div class="pk-container pk-bmain">
+      {%- if tabs.size > 0 -%}
+        <nav class="pk-btabs" aria-label="{{ s.tabs_label | escape }}">
+          <ul class="pk-btabs__list">
+            {%- for block in tabs -%}
+              {%- liquid
+                assign tag = block.settings.tag | strip
+                assign active = false
+                if tag == blank
+                  assign href = blog.url
+                  if current_tags == blank
+                    assign active = true
+                  endif
+                else
+                  assign tag_handle = tag | handleize
+                  assign href = blog.url | append: '/tagged/' | append: tag_handle
+                  for current in current_tags
+                    assign current_handle = current | handleize
+                    if current_handle == tag_handle
+                      assign active = true
+                    endif
+                  endfor
+                endif
+              -%}
+              <li {{ block.shopify_attributes }}>
+                <a class="pk-btabs__link" href="{{ href }}"{% if active %} aria-current="page"{% endif %}>{{ block.settings.label | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      {%- paginate blog.articles by 10 -%}
+        {%- liquid
+          assign grid_offset = 0
+          if paginate.current_page == 1
+            assign grid_offset = 1
+          endif
+          assign grid_count = blog.articles.size | minus: grid_offset
+          assign shown = 0
+        -%}
+        {%- if blog.articles.size == 0 -%}
+          <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted pk-center">{{ 'blog.empty' | t }}</p>
+        {%- endif -%}
+
+        {%- if grid_offset == 1 -%}
+          {%- for article in blog.articles limit: 1 -%}
+            {%- liquid
+              assign words = article.content | strip_html | split: ' ' | size
+              assign minutes = words | divided_by: 200.0 | ceil
+              if minutes < 1
+                assign minutes = 1
+              endif
+              assign summary = article.excerpt | strip_html | strip
+              if summary == blank
+                assign summary = article.content | strip_html | strip
+              endif
+              assign summary = summary | truncatewords: 20, '…'
+            -%}
+            <article class="pk-bfeat" aria-labelledby="feat-{{ article.id }}">
+              {%- if article.image -%}
+                <div class="pk-bfeat__media">
+                  {% render 'pk-img', image: article.image, alt: article.image.alt, width: 1200, height: 800, sizes: '(max-width: 1023px) 100vw, 55vw', priority: true %}
+                </div>
+              {%- endif -%}
+              <div class="pk-bfeat__body">
+                {%- if article.tags.size > 0 -%}<span class="pk-tag">{{ article.tags.first | escape }}</span>{%- endif -%}
+                <h2 class="pk-bfeat__title" id="feat-{{ article.id }}"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+                {%- if summary != blank -%}<p class="pk-bfeat__text">{{ summary | escape }}</p>{%- endif -%}
+                <p class="pk-bmeta">{{ article.published_at | time_tag: format: 'date' }}<span aria-hidden="true">·</span>{{ minutes }} {{ s.read_time | escape }}</p>
+                {%- if s.read_label != blank -%}{% render 'pk-btn', href: article.url, label: s.read_label %}{%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- if grid_count > 0 -%}
+          <ul class="pk-bgrid" data-bgrid>
+            {%- for article in blog.articles offset: grid_offset -%}
+              {%- liquid
+                assign words = article.content | strip_html | split: ' ' | size
+                assign minutes = words | divided_by: 200.0 | ceil
+                if minutes < 1
+                  assign minutes = 1
+                endif
+                assign summary = article.excerpt | strip_html | strip
+                if summary == blank
+                  assign summary = article.content | strip_html | strip
+                endif
+                assign summary = summary | truncatewords: 20, '…'
+              -%}
+              <li class="pk-bpost" data-bpost>
+                {%- if article.image -%}
+                  <div class="pk-bpost__media">
+                    {% render 'pk-img', image: article.image, alt: article.image.alt, width: 600, height: 400, sizes: '(max-width: 767px) 100vw, 33vw' %}
+                  </div>
+                {%- endif -%}
+                <div class="pk-bpost__body">
+                  {%- if article.tags.size > 0 -%}<span class="pk-tag">{{ article.tags.first | escape }}</span>{%- endif -%}
+                  <h3 class="pk-bpost__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+                  {%- if summary != blank -%}<p class="pk-bpost__text">{{ summary | escape }}</p>{%- endif -%}
+                  <p class="pk-bmeta">{{ article.published_at | time_tag: format: 'date' }}<span aria-hidden="true">·</span>{{ minutes }} {{ s.read_time | escape }}</p>
+                </div>
+              </li>
+              {%- assign shown = shown | plus: 1 -%}
+              {%- if shown == 6 and paginate.current_page == 1 and s.strip_text != blank -%}
+                <li class="pk-bstrip">
+                  <p class="pk-bstrip__text">{{ s.strip_text | escape }}</p>
+                  {%- if s.strip_button != blank -%}{% render 'pk-btn', href: s.strip_link, label: s.strip_button %}{%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if paginate.next and s.more_label != blank -%}
+          <div class="pk-bmore">
+            <a class="pk-btn pk-btn--ghost" href="{{ paginate.next.url }}" data-bmore>{{ s.more_label | escape }}</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+  </section>
+{%- endif -%}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": {{ s.heading | default: blog.title | json }},
+        "url": {{ blog_full_url | json }}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": {{ 'general.home' | t | json }}, "item": {{ home_url | json }} },
+          { "@type": "ListItem", "position": 2, "name": {{ crumb | json }}, "item": {{ blog_full_url | json }} }
+        ]
+      }
+      {%- if blog.articles_count > 0 -%},
+        {
+          "@type": "Blog",
+          "name": {{ s.heading | default: blog.title | json }},
+          "url": {{ blog_full_url | json }},
+          "blogPost": [
+            {%- for article in blog.articles -%}
+              {
+                "@type": "BlogPosting",
+                "headline": {{ article.title | json }},
+                "url": {{ shop.url | append: article.url | json }},
+                "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+                "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+                "author": { "@type": "Organization", "name": {{ settings.brand_name | default: shop.name | json }} }
+              }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+          ]
+        }
+      {%- endif -%}
+    ]
+  }
+</script>
+
+{% javascript %}
+  (function () {
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('[data-bmore]');
+      if (!link) return;
+      var grid = document.querySelector('[data-bgrid]');
+      if (!grid || !window.fetch || !window.DOMParser) return;
+      event.preventDefault();
+      if (link.getAttribute('aria-busy') === 'true') return;
+      link.setAttribute('aria-busy', 'true');
+      fetch(link.href)
+        .then(function (response) { return response.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var items = doc.querySelectorAll('[data-bgrid] > [data-bpost]');
+          var first = null;
+          Array.prototype.forEach.call(items, function (item) {
+            var node = document.importNode(item, true);
+            if (!first) first = node;
+            grid.appendChild(node);
+          });
+          var next = doc.querySelector('[data-bmore]');
+          if (next) {
+            link.href = next.getAttribute('href');
+            link.removeAttribute('aria-busy');
+          } else {
+            link.parentNode.remove();
+          }
+          var focusable = first && first.querySelector('a');
+          if (focusable) focusable.focus();
+        })
+        .catch(function () {
+          window.location.href = link.href;
+        });
+    });
+  })();
+{% endjavascript %}
+
+{% stylesheet %}
+  .pk-bmain__head .pk-breadcrumb { margin-bottom: var(--sp-2); }
+  .pk-bmain { display: flex; flex-direction: column; gap: var(--sp-7); }
+
+  .pk-bcards,
+  .pk-bgrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+  .pk-bcard,
+  .pk-bpost {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--pk-surface);
+    border: 1px solid var(--pk-rule);
+  }
+  .pk-bcard__media,
+  .pk-bpost__media,
+  .pk-bfeat__media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--pk-green-soft); }
+  .pk-bcard__media img,
+  .pk-bpost__media img,
+  .pk-bfeat__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pk-bcard__body,
+  .pk-bpost__body { display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 26px; flex: 1; }
+  .pk-bcard__title,
+  .pk-bpost__title,
+  .pk-bfeat__title {
+    margin: 0;
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.25;
+    color: var(--pk-green);
+    overflow-wrap: anywhere;
+  }
+  .pk-bpost__title a,
+  .pk-bfeat__title a { color: inherit; text-decoration: none; }
+  .pk-bpost__title a::after { content: ""; position: absolute; inset: 0; }
+  .pk-bpost:hover { border-color: var(--pk-green); }
+  .pk-bpost__title a:focus-visible { outline: none; }
+  .pk-bpost:focus-within { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
+  .pk-bpost__text,
+  .pk-bfeat__text { margin: 0; font-family: var(--pk-font-body); font-size: 16px; line-height: 1.5; color: var(--pk-muted); }
+  .pk-bmeta { margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--pk-font-body); font-size: 14px; color: var(--pk-muted); }
+
+  .pk-bfeat {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: stretch;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--pk-paper);
+    border: 1px solid var(--pk-rule);
+  }
+  .pk-bfeat__media { aspect-ratio: auto; min-height: 100%; }
+  .pk-bfeat__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding: var(--sp-7); }
+  .pk-bfeat__title { font-size: clamp(26px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -0.015em; }
+  .pk-bfeat__title a:hover { text-decoration: underline; text-decoration-color: var(--pk-lime); text-decoration-thickness: 3px; }
+  .pk-bfeat .pk-bmeta { margin: 0; }
+
+  .pk-btabs__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pk-btabs__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 18px;
+    border-radius: 100px;
+    border: 1px solid var(--pk-rule);
+    background: var(--pk-surface);
+    color: var(--pk-green);
+    font-family: var(--pk-font-body);
+    font-size: 15px;
+    text-decoration: none;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .pk-btabs__link:hover { border-color: var(--pk-green); background: var(--pk-green-soft); }
+  .pk-btabs__link[aria-current="page"] { background: var(--pk-green); border-color: var(--pk-green); color: var(--pk-cream); }
+  .pk-btabs__link:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 2px; }
+
+  .pk-bstrip {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    padding: var(--sp-6) var(--sp-7);
+    border-radius: var(--radius-lg);
+    background: var(--pk-green);
+  }
+  .pk-bstrip__text {
+    margin: 0;
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.25;
+    color: var(--pk-cream);
+  }
+  .pk-bmore { display: flex; justify-content: center; }
+
+  @media (max-width: 1023.98px) {
+    .pk-bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pk-bfeat { grid-template-columns: 1fr; }
+    .pk-bfeat__media { aspect-ratio: 3 / 2; }
+    .pk-bfeat__body { padding: var(--sp-6); }
+  }
+  @media (max-width: 767.98px) {
+    .pk-bcards,
+    .pk-bgrid { grid-template-columns: 1fr; }
+    .pk-bstrip { padding: var(--sp-6); }
+    .pk-bstrip .pk-btn { width: 100%; justify-content: center; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Blog page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "breadcrumb",
+      "label": "Breadcrumb, current page",
+      "info": "The blog title is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (H1)",
+      "info": "The blog title is used when empty."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "header",
+      "content": "Once articles go live"
+    },
+    {
+      "type": "text",
+      "id": "tabs_label",
+      "label": "Label for the category tabs (screen readers)",
+      "default": "Categories"
+    },
+    {
+      "type": "text",
+      "id": "read_label",
+      "label": "Featured article button",
+      "default": "Read article"
+    },
+    {
+      "type": "text",
+      "id": "read_time",
+      "label": "Read time, after the minutes",
+      "default": "min read"
+    },
+    {
+      "type": "textarea",
+      "id": "strip_text",
+      "label": "Product strip text",
+      "info": "Shown after the 6th card on the first page."
+    },
+    {
+      "type": "text",
+      "id": "strip_button",
+      "label": "Product strip button"
+    },
+    {
+      "type": "url",
+      "id": "strip_link",
+      "label": "Product strip link"
+    },
+    {
+      "type": "text",
+      "id": "more_label",
+      "label": "Load more button",
+      "default": "Load more articles"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card until posting starts",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shown only while the blog has no articles. Cards are not links."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "1200 by 800, landscape."
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (H2)",
+          "default": "Title"
+        }
+      ]
+    },
+    {
+      "type": "tab",
+      "name": "Category tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "All"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Blog tag",
+          "info": "Empty links to all articles."
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

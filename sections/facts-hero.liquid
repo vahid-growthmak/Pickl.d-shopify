@@ -1,0 +1,207 @@
+{%- comment -%}
+  Page hero with a visible breadcrumb (Home / current page) above the H1.
+  "photo" uses the photo hero layout (pk-mhero); "plain" uses the centred page
+  header layout (pk-pagehead) for heroes without a photo.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign has_image = false
+  if s.image != blank or s.image_asset != blank
+    assign has_image = true
+  endif
+-%}
+{%- capture crumb -%}
+  {%- if s.crumb_current != blank -%}
+    <nav class="pk-breadcrumb pk-facts-crumb" aria-label="{{ 'products.breadcrumb' | t }}">
+      <a href="{{ routes.root_url }}">{{ s.crumb_home | escape }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ s.crumb_current | escape }}</span>
+    </nav>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if s.style == 'plain' -%}
+  <section class="pk-section pk-pagehead pk-section--{{ s.tone }} pk-facts-hero pk-facts-hero--plain" aria-labelledby="pk-h1">
+    <div class="pk-container pk-container--narrow">
+      <div class="pk-kit-head pk-kit-head--center">
+        {{ crumb }}
+        {%- if s.eyebrow != blank -%}<p class="pk-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ s.heading | default: page.title | escape }}</h1>
+        {%- if s.intro != blank -%}<p class="framer-text framer-styles-preset-x5rafm pk-ink-muted pk-pagehead__intro">{{ s.intro | escape }}</p>{%- endif -%}
+        {%- if s.button_label != blank or s.secondary_label != blank -%}
+          <div class="pk-facts-hero__actions">
+            {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
+            {%- if s.secondary_label != blank -%}{% render 'pk-textlink', href: s.secondary_link, label: s.secondary_label %}{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- else -%}
+  <section class="pk-mhero pk-facts-hero" aria-labelledby="pk-h1">
+    <div class="pk-mhero__inner{% unless has_image %} pk-facts-hero__inner--solo{% endunless %}">
+      <div class="pk-mhero__copy">
+        {{ crumb }}
+        {%- if s.eyebrow != blank -%}<p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | default: page.title | escape }}</h1>
+        {%- if s.intro != blank -%}<p class="pk-mhero__intro">{{ s.intro | escape }}</p>{%- endif -%}
+        {%- if s.button_label != blank or s.secondary_label != blank -%}
+          <div class="pk-mhero__actions">
+            {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
+            {%- if s.secondary_label != blank -%}<a href="{{ s.secondary_link }}" class="pk-textlink">{{ s.secondary_label | escape }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if has_image -%}
+        <div class="pk-mhero__media">
+          <div class="pk-mhero__frame">
+            {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: true %}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .pk-facts-crumb { margin: 0; }
+  .pk-mhero .pk-facts-crumb,
+  .pk-mhero .pk-facts-crumb a { color: rgb(228 242 201 / 82%); }
+  .pk-mhero .pk-facts-crumb [aria-current] { color: var(--pk-cream); }
+  .pk-facts-hero__inner--solo { grid-template-columns: minmax(0, 1fr); max-width: var(--container-narrow); }
+  .pk-facts-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 22px;
+    margin-top: 8px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero with breadcrumb",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Breadcrumb"
+    },
+    {
+      "type": "text",
+      "id": "crumb_home",
+      "label": "First link",
+      "default": "Home"
+    },
+    {
+      "type": "text",
+      "id": "crumb_current",
+      "label": "Current page",
+      "info": "The breadcrumb is hidden when empty."
+    },
+    {
+      "type": "header",
+      "content": "Copy"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (H1)",
+      "info": "The page title is used when empty."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "info": "Links to other websites open in a new tab."
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Second link label"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Second link"
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        {
+          "value": "photo",
+          "label": "Green with photo"
+        },
+        {
+          "value": "plain",
+          "label": "Centred, no photo"
+        }
+      ],
+      "default": "photo"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "info": "Centred style only.",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "panel"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero with breadcrumb"
+    }
+  ]
+}
+{% endschema %}

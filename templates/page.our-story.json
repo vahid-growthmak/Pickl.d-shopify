@@ -1,15 +1,16 @@
 {
   "sections": {
     "hero": {
-      "type": "moment-hero",
+      "type": "story-v2-hero",
       "settings": {
+        "breadcrumb": "Our Story",
         "eyebrow": "Our story",
         "heading": "The story behind Pickl.d",
-        "intro": "Two brothers, a family that grows gherkins and one simple idea. Make a pickle brine you can carry and drink.",
-        "image_asset": "shoot-pocket-bag.webp",
-        "image_alt": "Pickl.d 80 ml shot in a jeans pocket next to a Pickl.d bag",
-        "style": "default",
-        "overlap": false
+        "intro": "Pickl.d started with a simple question. Why was it so hard to find a drink without sugar, chemicals and big claims?",
+        "button_label": "Shop now",
+        "button_link": "/products/pickld-hydration-shot",
+        "image_asset": "founders-story.webp",
+        "image_alt": "Skanda and Pranav, the brothers who started Pickl.d"
       }
     },
     "family": {
@@ -17,59 +18,73 @@
       "settings": {
         "eyebrow": "Where we come from",
         "heading": "A family that grows gherkins",
-        "lead": "Our family has grown and exported gherkins for decades.",
-        "tone": "surface"
-      }
-    },
-    "founders": {
-      "type": "story-founders",
-      "settings": {
-        "heading": "Meet the founders",
-        "tone": "panel"
+        "lead": "Long before Pickl.d, our family was growing gherkins and sending them to buyers abroad, and has done so for decades. Brothers Skanda and Pranav took that know how and turned the salty pickle water into a shot you can drink.",
+        "text": "",
+        "image_asset": "",
+        "image_alt": "",
+        "tone": "surface",
+        "anchor": ""
       }
     },
     "why": {
       "type": "story-text",
       "settings": {
         "eyebrow": "Why Pickl.d",
-        "heading": "Why India needed its own",
-        "text": "<p>Pickle juice shots are sold abroad. In India they were only available through costly resellers.</p><p>At the same time, most drinks on the shelf were full of sugar or caffeine. Brothers Skanda and Pranav wanted something simple that people could rely on instead.</p><p>So they made Pickl.d. A pickle juice recovery shot, made for India.</p>",
-        "tone": "panel"
+        "heading": "Why we started Pickl.d",
+        "lead": "",
+        "text": "<p>Everything on the shelf was full of sugar, caffeine or big promises, and none of it felt real. So the brothers made the drink they wanted for themselves. Small, salty and honest, with nothing it does not need.</p><p>Our goal is to help people move away from drinks full of sugar and caffeine.</p>",
+        "image_asset": "",
+        "image_alt": "",
+        "tone": "panel",
+        "anchor": ""
       }
     },
-    "make": {
+    "made": {
       "type": "story-steps",
       "blocks": {
         "step_1": {
           "type": "step",
           "settings": {
             "icon": "heart",
-            "title": "Made by us",
-            "text": "We make our brine in house and bottle it in batches."
+            "year": "",
+            "title": "The gherkins",
+            "text": "It starts with a family that knows gherkins and pickling inside out."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "icon": "bottle",
-            "title": "Five simple ingredients",
-            "text": "Natural vinegar, salt, water, natural flavouring and starch."
+            "icon": "drop",
+            "year": "",
+            "title": "The brine",
+            "text": "The brine is made in house from natural vinegar, salt and water. Natural flavouring and starch complete the recipe."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "icon": "nosugar",
-            "title": "Nothing you do not need",
-            "text": "Zero sugar. Zero calories. No caffeine."
+            "icon": "bottle",
+            "year": "",
+            "title": "The shot",
+            "text": "It is bottled batch by batch at our factory in Tumkur, Karnataka, as an 80 ml shot."
           }
         },
         "step_4": {
           "type": "step",
           "settings": {
             "icon": "shield",
-            "title": "Tested",
-            "text": "Checked at NFSU for substances banned in sport and for heavy metals."
+            "year": "",
+            "title": "The test",
+            "text": "Pickl.d is screened at NFSU for substances banned in sport."
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "icon": "run",
+            "year": "",
+            "title": "The people",
+            "text": "Most Pickl.d buyers are athletes, and none of them are paid to talk about it."
           }
         }
       },
@@ -77,38 +92,40 @@
         "step_1",
         "step_2",
         "step_3",
-        "step_4"
+        "step_4",
+        "step_5"
       ],
       "settings": {
-        "eyebrow": "What we make",
-        "heading": "One shot, made with care",
-        "link_label": "See the test certificate",
+        "eyebrow": "How it is made",
+        "heading": "From our family to your kit bag",
+        "link_label": "See how Pickl.d is tested",
         "link": "/pages/tested-and-certified",
-        "tone": "surface"
+        "tone": "surface",
+        "anchor": ""
       }
     },
     "today": {
-      "type": "story-today",
+      "type": "story-v2-today",
       "blocks": {
         "fact_1": {
           "type": "fact",
           "settings": {
             "number": "01",
-            "text": "Sold at 35 gyms and centres in Bengaluru."
+            "text": "On our website, with delivery across India."
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
             "number": "02",
-            "text": "On Blinkit in Bengaluru and on Amazon across India."
+            "text": "On Amazon across India, and on Blinkit for quick delivery in Bengaluru."
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
             "number": "03",
-            "text": "On our website with packs of 14 and 28 that you will not find anywhere else."
+            "text": "At 35 gyms and centres in Bengaluru, where members can pick it up."
           }
         }
       },
@@ -122,61 +139,64 @@
         "heading": "Where Pickl.d is today",
         "button_label": "Shop on our website",
         "button_link": "/products/pickld-hydration-shot",
-        "line": "Run a gym, a team or a store?",
-        "link_label": "Contact us",
-        "link": "/pages/contact",
-        "tone": "panel"
+        "button_2_label": "Partner with us",
+        "button_2_link": "/pages/for-your-players#sell",
+        "tone": "panel",
+        "anchor": ""
       }
     },
-    "athletes": {
+    "drinkers": {
       "type": "proof-band",
       "blocks": {
-        "athlete_1": {
-          "type": "athlete",
+        "review_1": {
+          "type": "review",
           "settings": {
-            "name": "Nisha Millet",
-            "role": "Olympic swimmer and Arjuna Awardee",
-            "quote": "I love sipping on Pickl.d during my long swim workouts or after running sessions.",
-            "image_asset": "athlete-nisha-millet.webp",
-            "image_alt": "Nisha Millet, Olympic swimmer and Arjuna Awardee, with Pickl.d"
+            "name": "Sunil S. State level sprinter, Karnataka",
+            "context": "",
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training."
           }
         },
-        "athlete_2": {
-          "type": "athlete",
+        "review_2": {
+          "type": "review",
           "settings": {
-            "name": "Wanitha Ashok",
-            "role": "Fit India Movement Ambassador",
-            "quote": "I appreciated how transparent they are about the ingredients.",
-            "image_asset": "athlete-wanitha-ashok.webp",
-            "image_alt": "Wanitha Ashok, Fit India Movement Ambassador, who drinks Pickl.d"
+            "name": "Sachin and Deval",
+            "context": "",
+            "quote": "We drink this before every session now."
           }
         },
-        "athlete_3": {
-          "type": "athlete",
+        "review_3": {
+          "type": "review",
           "settings": {
-            "name": "Sunil S",
-            "role": "State level sprinter, Karnataka",
-            "quote": "It has a unique taste.",
-            "image_asset": "athlete-sunil-s.webp",
-            "image_alt": "Sunil S, state level sprinter from Karnataka, drinking Pickl.d"
+            "name": "Manjunath, 29. Switched from energy drinks",
+            "context": "",
+            "quote": "I'm never switching back now."
           }
         }
       },
       "block_order": [
-        "athlete_1",
-        "athlete_2",
-        "athlete_3"
+        "review_1",
+        "review_2",
+        "review_3"
       ],
       "settings": {
         "eyebrow": "Carried by athletes",
         "heading": "Who drinks Pickl.d",
+        "intro": "",
+        "nfsu_title": "",
+        "nfsu_text": "",
+        "nfsu_link_label": "",
+        "nfsu_link": "",
+        "link_label": "Read all reviews",
+        "link": "/products/pickld-hydration-shot#reviews",
+        "link_whatsapp": false,
         "review_label": "",
-        "separator": "comma",
-        "layout": "stacked"
+        "separator": "dot",
+        "layout": "stacked",
+        "anchor": ""
       }
     },
-    "company": {
-      "type": "company-details",
+    "who": {
+      "type": "contact-table",
       "blocks": {
         "row_1": {
           "type": "row",
@@ -189,8 +209,9 @@
         "row_2": {
           "type": "row",
           "settings": {
-            "term": "Company",
-            "kind": "company"
+            "term": "Product",
+            "kind": "text",
+            "value": "80 ml pickle juice recovery shot"
           }
         },
         "row_3": {
@@ -198,21 +219,21 @@
           "settings": {
             "term": "Founders",
             "kind": "text",
-            "value": "Skanda and Pranav"
+            "value": "Skanda and Pranav, brothers"
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "term": "Based in",
+            "term": "Company",
             "kind": "text",
-            "value": "Bengaluru, India"
+            "value": "Vishaal Natural Food Products LLP"
           }
         },
         "row_5": {
           "type": "row",
           "settings": {
-            "term": "Address",
+            "term": "Office",
             "kind": "text",
             "value": "147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020"
           }
@@ -220,15 +241,33 @@
         "row_6": {
           "type": "row",
           "settings": {
-            "term": "Email",
-            "kind": "email"
+            "term": "Made by",
+            "kind": "text",
+            "value": "Vishaal Natural Food Products (I) Pvt. Ltd., Tumkur Dist, Karnataka"
           }
         },
         "row_7": {
           "type": "row",
           "settings": {
+            "term": "FSSAI licence",
+            "kind": "text",
+            "value": "10012043000215"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "term": "Email",
+            "kind": "email",
+            "value": ""
+          }
+        },
+        "row_9": {
+          "type": "row",
+          "settings": {
             "term": "Phone",
-            "kind": "phone"
+            "kind": "phone",
+            "value": ""
           }
         }
       },
@@ -239,36 +278,76 @@
         "row_4",
         "row_5",
         "row_6",
-        "row_7"
+        "row_7",
+        "row_8",
+        "row_9"
       ],
       "settings": {
         "heading": "Who we are",
-        "tone": "surface"
+        "tone": "surface",
+        "anchor": ""
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Who founded Pickl.d?",
+            "answer": "<p>Pickl.d was started by brothers Skanda and Pranav. Their family has farmed gherkins for decades, and the company office today is in Seshadripuram, Bengaluru, Karnataka.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Where is Pickl.d made?",
+            "answer": "<p>Pickl.d is made by Vishaal Natural Food Products in Tumkur district, Karnataka. The brine is made in house and bottled in batches under FSSAI licence 10012043000215.</p>",
+            "in_schema": true
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "About Pickl.d",
+        "side": "",
+        "whatsapp_button": "",
+        "tone": "panel",
+        "anchor": "faq"
       }
     },
     "try": {
       "type": "cta-panel",
       "settings": {
         "heading": "Try what we make",
-        "text": "Start with 7 shots for ₹350.",
-        "tone": "panel",
-        "show_if": "always",
-        "text_link_label": "See all packs",
-        "text_link": "/products/pickld-hydration-shot",
+        "text": "Taste what two brothers built. Start with a pack of 7 shots for ₹350.",
+        "text_link_label": "",
+        "text_link": "",
+        "button_label": "",
+        "button_link": "",
         "add_label": "Add the pack of 7",
-        "add_pack": "7"
+        "add_pack": "7",
+        "small": "",
+        "tone": "surface",
+        "show_if": "always",
+        "anchor": ""
       }
     }
   },
   "order": [
     "hero",
     "family",
-    "founders",
     "why",
-    "make",
+    "made",
     "today",
-    "athletes",
-    "company",
+    "drinkers",
+    "who",
+    "faq",
     "try"
   ]
 }

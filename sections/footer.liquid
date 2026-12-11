@@ -11,7 +11,7 @@
             <img src="{{ 'pickld-logo.webp' | asset_url }}" alt="{{ settings.brand_name | escape }}" width="144" height="54" loading="lazy">
           {%- endif -%}
         </a>
-        <p class="pk-foot__sentence">{{ settings.brand_sentence | escape }}</p>
+        <p class="pk-foot__sentence">{{ s.top_line | default: settings.brand_sentence | escape }}</p>
 
         {%- form 'customer', class: 'pk-foot__form', id: 'footer-newsletter' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
@@ -62,7 +62,7 @@
     </div>
 
     <div class="pk-foot__bottom">
-      <p class="pk-foot__legal">© {{ 'now' | date: '%Y' }} {{ s.legal_line | escape }}{% if s.fssai != blank %} FSSAI licence number {{ s.fssai | escape }}.{% endif %}</p>
+      <p class="pk-foot__legal">© {{ 'now' | date: '%Y' }} {{ s.legal_line | escape }}{% if s.fssai != blank %} FSSAI licence {{ s.fssai | escape }}.{% endif %}</p>
       <p class="pk-foot__contact">
         <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>. <a href="tel:{{ settings.phone | remove: ' ' }}">{{ settings.phone }}</a>
       </p>
@@ -82,6 +82,12 @@
 {
   "name": "Footer",
   "settings": [
+    {
+      "type": "textarea",
+      "id": "top_line",
+      "label": "Top line",
+      "info": "Shown under the logo. The brand sentence is used when empty."
+    },
     {
       "type": "text",
       "id": "newsletter_label",

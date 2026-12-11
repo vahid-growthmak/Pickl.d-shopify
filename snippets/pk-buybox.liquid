@@ -13,6 +13,12 @@
   @param {string} [badge_7] - Badge on the pack of 7, for this page only
   @param {string} [badge_14] - Badge on the pack of 14, for this page only
   @param {string} [badge_28] - Badge on the pack of 28, for this page only
+  @param {string} [heading] - Visible heading over the pack cards
+  @param {string} [line_7] - Small line on the pack of 7, for this page only
+  @param {string} [line_14] - Small line on the pack of 14, for this page only
+  @param {string} [line_28] - Small line on the pack of 28, for this page only
+  @param {string} [note] - Line under the pack cards, for this page only. It replaces the delivery, payment, damage and Blinkit lines
+  @param {string} [subscribe_label] - Button text when Subscribe is on; [count] becomes the number of shots
 {%- enddoc -%}
 {%- liquid
   assign buy_product = buybox_product | default: settings.main_product
@@ -44,6 +50,31 @@
   if current == nil
     assign current = buy_product.selected_or_first_available_variant
   endif
+
+  # The subscription is offered only on the packs in Theme settings (14 and 28 shots).
+  assign sub_packs = settings.subscription_packs | remove: ' ' | split: ','
+  assign mode = 'once'
+  if preset_mode == 'subscribe' and plan
+    assign mode = 'subscribe'
+  endif
+  if mode == 'subscribe' and sub_packs.size > 0
+    capture shots_key
+      render 'pk-shots', variant: current
+    endcapture
+    assign shots_key = shots_key | strip
+    unless sub_packs contains shots_key
+      for variant in buy_product.variants
+        capture shots_key
+          render 'pk-shots', variant: variant
+        endcapture
+        assign shots_key = shots_key | strip
+        if sub_packs contains shots_key and variant.available
+          assign current = variant
+          break
+        endif
+      endfor
+    endunless
+  endif
   capture current_shots
     render 'pk-shots', variant: current
   endcapture
@@ -63,10 +94,6 @@
         break
       endif
     endfor
-  endif
-  assign mode = 'once'
-  if preset_mode == 'subscribe' and plan
-    assign mode = 'subscribe'
   endif
 -%}
 {%- if buy_product == blank -%}
@@ -89,7 +116,11 @@
     {%- endif -%}
 
     <div class="pk-packs" role="radiogroup" aria-labelledby="{{ id }}-packs" data-pk-packs>
-      <span id="{{ id }}-packs" class="pk-sr-only">{{ 'products.choose_pack' | t }}</span>
+      {%- if heading != blank -%}
+        <h2 id="{{ id }}-packs" class="pk-bb__heading">{{ heading | escape }}</h2>
+      {%- else -%}
+        <span id="{{ id }}-packs" class="pk-sr-only">{{ 'products.choose_pack' | t }}</span>
+      {%- endif -%}
       {%- for variant in buy_product.variants -%}
         {%- liquid
           capture shots
@@ -113,8 +144,21 @@
           if variant.id == current.id
             assign is_current = true
           endif
+          assign shots_key = shots | append: ''
+          assign eligible = true
+          if sub_packs.size > 0
+            unless sub_packs contains shots_key
+              assign eligible = false
+            endunless
+          endif
+          assign card_disabled = false
+          if variant.available == false
+            assign card_disabled = true
+          elsif mode == 'subscribe' and eligible == false
+            assign card_disabled = true
+          endif
           assign sub = nil
-          if plan
+          if plan and eligible
             for allocation in variant.selling_plan_allocations
               if allocation.selling_plan.id == plan.id
                 assign sub = allocation
@@ -130,7 +174,8 @@
           class="pk-pack"
           data-pack="{{ shots }}"
           data-variant-id="{{ variant.id }}"
-          {% unless variant.available %}disabled{% endunless %}
+          data-pk-sub="{{ eligible }}"
+          {% if card_disabled %}disabled{% endif %}
         >
           <span class="pk-pack__dot" aria-hidden="true"></span>
           <span class="pk-pack__head">
@@ -155,8 +200,21 @@
               {%- render 'pk-money', cents: variant.price -%}
             {%- endif -%}
           </span>
+          {%- liquid
+            assign line_override = ''
+            case shots
+              when 7
+                assign line_override = line_7
+              when 14
+                assign line_override = line_14
+              when 28
+                assign line_override = line_28
+            endcase
+          -%}
           <span class="pk-pack__meta">
-            {%- if sub -%}
+            {%- if line_override != blank -%}
+              {{ line_override | escape }}
+            {%- elsif sub -%}
               <span data-pk-show="once">{% render 'pk-pack-line', variant: variant, shots: shots %}</span>
               <span data-pk-show="subscribe">{% render 'pk-pack-line', variant: variant, shots: shots, price: sub.price, was: variant.price %}</span>
             {%- else -%}
@@ -180,14 +238,19 @@
     </div>
 
     {%- comment -%} Order from the product page doc: pack cards, delivery line, Add to cart, payment and damage lines. {%- endcomment -%}
-    <ul class="pk-bb__lines">
-      <li>{% render 'pk-icon', name: 'truck', size: 18 %}<span>{{ settings.delivery_line | escape }}</span></li>
-    </ul>
+    {%- if note != blank -%}
+      <p class="pk-bb__note">{{ note | escape }}</p>
+    {%- else -%}
+      <ul class="pk-bb__lines">
+        <li>{% render 'pk-icon', name: 'truck', size: 18 %}<span>{{ settings.delivery_line | escape }}</span></li>
+      </ul>
+    {%- endif -%}
 
     <button
       type="submit"
       class="pk-btn pk-btn--primary pk-btn--block pk-bb__add"
       data-pk-main-add
+      {% if subscribe_label != blank %}data-pk-sub-label="{{ subscribe_label | escape }}"{% endif %}
       {% unless current.available %}disabled{% endunless %}
     >
       <span data-pk-add-label>
@@ -195,6 +258,8 @@
           {{ 'products.sold_out' | t }}
         {%- elsif current_shots == 0 -%}
           {{ 'products.add_to_cart_for' | t: price: current_price }}
+        {%- elsif mode == 'subscribe' and subscribe_label != blank -%}
+          {{ subscribe_label | replace: '[count]', current_shots | escape }}
         {%- elsif mode == 'subscribe' -%}
           {{ 'products.pack.subscribe' | t: count: current_shots, price: current_sub_price }}
         {%- else -%}
@@ -205,6 +270,7 @@
     </button>
     <p class="pk-bb__error" role="alert" data-pk-error hidden></p>
 
+    {%- if note == blank -%}
     <ul class="pk-bb__lines">
       <li>{% render 'pk-icon', name: 'card', size: 18 %}<span>{{ settings.payment_line | escape }}</span></li>
       <li>{% render 'pk-icon', name: 'heart', size: 18 %}<span>{{ settings.damage_line | escape }}</span></li>
@@ -214,6 +280,7 @@
         {{- settings.blinkit_line | escape -}}
         {%- render 'pk-icon', name: 'arrow-right', size: 16 -%}
       </a>
+    {%- endif -%}
     {%- endif -%}
   {%- endform -%}
 {%- endif -%}

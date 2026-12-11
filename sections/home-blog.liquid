@@ -1,0 +1,175 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, link_label: s.link_label, link_url: s.link %}
+    <ul class="pk-hblog">
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings -%}
+        <li class="pk-hblog__card{% if c.link != blank %} is-link{% endif %}" {{ block.shopify_attributes }}>
+          {%- if c.image != blank or c.image_asset != blank -%}
+            <div class="pk-hblog__media">
+              {% render 'pk-img', image: c.image, asset: c.image_asset, alt: c.image_alt, width: 600, height: 400, sizes: '(max-width: 767px) 100vw, 33vw' %}
+            </div>
+          {%- endif -%}
+          <div class="pk-hblog__body">
+            {%- if c.tag != blank -%}<span class="pk-tag">{{ c.tag | escape }}</span>{%- endif -%}
+            <h3 class="pk-hblog__title">
+              {%- if c.link != blank -%}
+                <a href="{{ c.link }}">{{ c.title | escape }}</a>
+              {%- else -%}
+                {{- c.title | escape -}}
+              {%- endif -%}
+            </h3>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-hblog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+  .pk-hblog__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--pk-surface);
+    border: 1px solid var(--pk-rule);
+    color: var(--pk-green);
+  }
+  .pk-hblog__media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--pk-green-soft); }
+  .pk-hblog__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pk-hblog__body { display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 26px; }
+  .pk-hblog__title {
+    margin: 0;
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.25;
+    color: var(--pk-green);
+    overflow-wrap: anywhere;
+  }
+  .pk-hblog__title a { color: inherit; text-decoration: none; }
+  .pk-hblog__title a::after { content: ""; position: absolute; inset: 0; }
+  .pk-hblog__card.is-link:hover { border-color: var(--pk-green); }
+  .pk-hblog__title a:focus-visible { outline: none; }
+  .pk-hblog__card.is-link:focus-within { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
+  @media (max-width: 767.98px) {
+    .pk-hblog { grid-template-columns: 1fr; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Blog cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Section link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Section link"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "panel", "label": "Paper" },
+        { "value": "surface", "label": "White" }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Leave empty until the article is published. The card is not clickable without a link."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Blog cards",
+      "blocks": [
+        { "type": "card" },
+        { "type": "card" },
+        { "type": "card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

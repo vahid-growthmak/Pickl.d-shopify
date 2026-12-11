@@ -1,13 +1,13 @@
 {
   "product": {
     "handle": "pickld-hydration-shot",
-    "seoTitle": "Buy Pickle Juice Shots Online in India from ₹350 by Pickl.d",
-    "seoDescription": "Buy the Pickl.d pickle juice shot. 80 ml for cramp, muscle and hangover recovery. Zero sugar and no caffeine. Packs from ₹350. Ships in 24 to 48 hours.",
+    "seoTitle": "Pickl.d Pickle Juice Shots 80ml – Pack of 7, 14 & 28",
+    "seoDescription": "Buy Pickl.d pickle juice shots in packs of 7, 14 or 28. Each 80ml shot contains 0 calories and 0.47g sodium. Get convenient recovery support with shipping in 24–48 hours.",
     "create": {
       "title": "Pickl.d Pickle Juice Recovery Shot 80 ml",
       "vendor": "Pickl.d",
       "productType": "Recovery shot",
-      "descriptionHtml": "<p>A fermented recovery shot inspired by pickle brine, for cramp, muscle and hangover recovery. Zero sugar. No caffeine.</p>",
+      "descriptionHtml": "<p>A salty, tangy 80 ml pickle juice shot for cramp, muscle and hangover recovery. Made in Karnataka from natural vinegar, salt, water, natural flavouring and starch.</p><table><tbody><tr><th>Brand</th><td>Pickl.d</td></tr><tr><th>Product</th><td>Pickle juice recovery shot</td></tr><tr><th>Size</th><td>One 80 ml bottle</td></tr><tr><th>Packs</th><td>7, 14 or 28 shots</td></tr><tr><th>Manufactured by</th><td>Vishaal Natural Food Products (I) Pvt. Ltd., Sy. No. 261/1, G. Nagenahalli, Kasaba Hobli, Kortegere Taluk, Tumkur Dist, India</td></tr><tr><th>Country of origin</th><td>India</td></tr><tr><th>FSSAI licence</th><td>10012043000215</td></tr><tr><th>Barcode</th><td>0 746935 566920</td></tr><tr><th>Customer care</th><td>+91 94489 92890. info@pickld.co.in</td></tr></tbody></table>",
       "option": "Pack",
       "variants": [
         {
@@ -32,115 +32,143 @@
         "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_6.png",
         "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_7.png"
       ]
-    }
+    },
+    "ogTitle": "Pickl.d Pickle Juice Shots 80ml – Pack of 7, 14 & 28",
+    "ogDescription": "Salty, tangy and ready to drink. Order 7, 14 or 28 shots online."
   },
   "home": {
-    "seoTitle": "Pickle Juice Recovery Shot 80 ml with Zero Sugar by Pickl.d",
-    "seoDescription": "Pickl.d is an 80 ml pickle juice shot for cramp, muscle and hangover recovery. Zero sugar and no caffeine. NFSU tested. Ships across India."
+    "seoTitle": "Buy Pickle Juice Recovery Shots in India from ₹350. Pickl.d",
+    "seoDescription": "Cramps after a run or tired after a late night? Try Pickl.d pickle juice recovery shots. Zero sugar, no caffeine, NFSU certified. Get 7 shots for just ₹350.",
+    "ogTitle": "A tiny fermented pickle juice shot that does big things to your body",
+    "ogDescription": "An 80 ml pickle juice shot with zero sugar and no caffeine, made in India and certified by NFSU."
   },
   "pages": [
     {
       "handle": "cramp-recovery",
       "title": "Cramp and Muscle Recovery",
       "templateSuffix": "cramp-recovery",
-      "seoTitle": "Pickle Juice for Cramps and Muscle Recovery by Pickl.d",
-      "seoDescription": "Pickl.d is an 80 ml pickle juice shot for cramp and muscle recovery. Zero sugar, no caffeine and NFSU tested for athletes. Packs from ₹350."
+      "seoTitle": "Pickle Juice for Cramps & Muscle Recovery – Pickl.d Shot",
+      "seoDescription": "Calf cramp late in a run or tight legs after leg day? Carry Pickl.d, the pocket size pickle juice shot with zero sugar. Get 28 shots at about ₹39 each.",
+      "ogTitle": "Pickle juice for cramps, in a shot that fits your pocket",
+      "ogDescription": "Carried by runners, gym goers and players across India."
     },
     {
       "handle": "hangover-recovery",
       "title": "Hangover Recovery",
       "templateSuffix": "hangover-recovery",
-      "seoTitle": "Hangover Drink in an 80 ml Shot with Zero Sugar by Pickl.d",
-      "seoDescription": "A hangover drink inspired by pickle brine. One 80 ml shot with zero sugar and no caffeine. Have it before bed or the next morning."
+      "seoTitle": "Hangover Drink to Keep at Home – Pickl.d 80ml Recovery Shot",
+      "seoDescription": "Big night ahead? Keep Pickl.d at home and have one 80ml shot before bed or the next morning. No sugar, no caffeine. Grab the party pack of 7 for ₹350.",
+      "ogTitle": "Big night? Better morning.",
+      "ogDescription": "The hangover drink to keep at home. For adults of legal drinking age."
     },
     {
       "handle": "why-pickle-juice",
       "title": "Why Pickle Juice",
       "templateSuffix": "why-pickle-juice",
-      "seoTitle": "What Is Pickle Juice and Why Do Athletes Drink It? Pickl.d",
-      "seoDescription": "Pickle juice is the salty, sour brine pickles sit in. See how Pickl.d turns it into an 80 ml shot with zero sugar, and when athletes carry it."
+      "seoTitle": "What Is Pickle Juice & Why Do Athletes Drink It? – Pickl.d",
+      "seoDescription": "Pickle juice is the salty, sour liquid left in a jar of pickles. See what is in it, how it tastes and why runners and players carry it. Read our 2 minute guide.",
+      "ogTitle": "Pickle juice, explained in 2 minutes",
+      "ogDescription": "What it is, how Pickl.d makes it, and why athletes carry it."
     },
     {
-      "handle": "subscribe",
-      "title": "Subscribe and Save",
-      "templateSuffix": "subscribe",
-      "seoTitle": "Subscribe and Save on Pickl.d Pickle Juice Shots",
-      "seoDescription": "Get Pickl.d pickle juice shots every 4 weeks and save. Skip, pause or cancel any time from your account. Free delivery above ₹500."
+      "handle": "for-your-players",
+      "title": "For Your Players",
+      "templateSuffix": "for-your-players",
+      "previousHandle": "for-our-players",
+      "seoTitle": "Bulk Pickle Juice Shots for Gyms, Turfs & Teams – Pickl.d",
+      "seoDescription": "Buying for your players or members? Tell us how many Pickl.d shots you need, 20, 30 or more, and get a custom quote for your gym, turf, academy or team.",
+      "ogTitle": "Pickl.d for your players and members",
+      "ogDescription": "Tell us how many shots you need and get a custom quote."
     },
     {
-      "handle": "for-our-players",
-      "title": "For our players",
-      "templateSuffix": "for-our-players",
-      "seoTitle": "For Our Players. Athletes Who Carry Pickl.d",
-      "seoDescription": "Meet the athletes who carry Pickl.d, the 80 ml pickle juice recovery shot. Zero sugar, no caffeine and NFSU tested for substances banned in sport."
+      "handle": "monthly-plan",
+      "title": "Monthly Plan",
+      "templateSuffix": "monthly-plan",
+      "previousHandle": "subscribe",
+      "seoTitle": "Pickl.d Monthly Plan – Subscribe & Save 10% Every Month",
+      "seoDescription": "Never run out of Pickl.d. Choose 14 or 28 pickle juice shots, get them delivered every month and save 10% on every order with the Pickl.d Monthly Plan.",
+      "ogTitle": "Make Pickl.d a monthly habit",
+      "ogDescription": "Pick a pack, get it every month and save 10%."
     },
     {
       "handle": "tested-and-certified",
       "title": "Tested and Certified",
       "templateSuffix": "tested-and-certified",
-      "seoTitle": "Pickl.d Is NFSU Tested for Substances Banned in Sport",
-      "seoDescription": "See the NFSU test for Pickl.d. Checked for substances on the WADA prohibited list and for heavy metals. FSSAI licensed. Download the certificate."
+      "seoTitle": "NFSU Certified & Batch Tested – Pickl.d Pickle Juice Shot",
+      "seoDescription": "Compete in tested sport? Pickl.d is NFSU certified for substances banned in sport. See what was checked, what it means and how to verify our listing.",
+      "ogTitle": "NFSU certified for athletes who get tested.",
+      "ogDescription": "What NFSU checked in Pickl.d, and how to verify it yourself."
     },
     {
       "handle": "our-story",
       "title": "Our Story",
       "templateSuffix": "our-story",
-      "seoTitle": "The Story Behind Pickl.d, From a Gherkin Growing Family",
-      "seoDescription": "Pickl.d was started by brothers Skanda and Pranav, from a family that has grown and exported gherkins for decades. Here is why they made it."
+      "seoTitle": "Our Story – The Family Behind Pickl.d Pickle Juice Shots",
+      "seoDescription": "Pickl.d comes from a family that has grown gherkins for decades. Meet brothers Skanda and Pranav and see how pickle brine became an 80ml shot made in Karnataka.",
+      "ogTitle": "The story behind Pickl.d",
+      "ogDescription": "Two brothers, a gherkin farming family and one 80 ml shot."
     },
     {
       "handle": "faqs",
       "title": "FAQs",
       "templateSuffix": "faqs",
-      "seoTitle": "Pickle Juice Questions and Answers from Pickl.d",
-      "seoDescription": "Answers on taste, ingredients, sodium, testing, hangovers, delivery and returns for Pickl.d, the 80 ml pickle juice shot with zero sugar."
+      "seoTitle": "Pickl.d FAQs – Orders, Delivery, Returns & More",
+      "seoDescription": "Answers on paying, tracking, delivery, international shipping, returns and refunds for Pickl.d orders, plus links to every product question.",
+      "ogTitle": "Pickl.d FAQs",
+      "ogDescription": "Orders, delivery, returns and more, answered in plain words."
     },
     {
       "handle": "contact",
       "title": "Contact",
       "templateSuffix": "contact",
-      "seoTitle": "Contact Pickl.d. WhatsApp, Email, Phone and Address",
-      "seoDescription": "Contact Pickl.d by WhatsApp, email at info@pickld.co.in or phone. Vishaal Natural Food Products LLP, Seshadripuram, Bengaluru."
+      "seoTitle": "Contact Pickl.d – Email, Phone & Office in Bengaluru",
+      "seoDescription": "Questions about an order, a return or a bulk quote? Email info@pickld.co.in, call +91 94489 92890 or send us a message. We are based in Bengaluru.",
+      "ogTitle": "Contact Pickl.d",
+      "ogDescription": "Email, phone and office details for Pickl.d in Bengaluru."
     },
     {
       "handle": "shipping-policy",
       "title": "Shipping Policy",
       "templateSuffix": "shipping-policy",
-      "seoTitle": "Shipping Policy. Delivery Times and Charges. Pickl.d",
-      "seoDescription": "Pickl.d ships in 24 to 48 hours. Delivery takes 4 to 7 business days in India and 7 to 14 business days abroad. Free delivery above ₹500."
+      "seoTitle": "Shipping Policy – Pickl.d Delivery Across India & Abroad",
+      "seoDescription": "See how Pickl.d ships. Orders leave in 24 to 48 hours, reach you in 4 to 7 business days across India, and ship free above ₹500."
     },
     {
       "handle": "returns-exchanges",
-      "title": "Returns and Exchanges",
+      "title": "Returns, Refunds and Cancellation",
       "templateSuffix": "returns-exchanges",
-      "seoTitle": "Returns, Refunds and Cancellations Policy. Pickl.d",
-      "seoDescription": "When you can return Pickl.d, how to cancel an order and how long refunds take. Tell us within 24 hours of delivery if an order arrives damaged."
+      "seoTitle": "Returns, Refunds & Cancellation Policy – Pickl.d",
+      "seoDescription": "Got a damaged, tampered or wrong Pickl.d order? Tell us within 24 hours of delivery. See what we accept, how refunds work and how to cancel an order."
     },
     {
       "handle": "subscription-policy",
       "title": "Subscription Policy",
       "templateSuffix": "subscription-policy",
-      "seoTitle": "Subscription Policy. Pickl.d Subscribe and Save",
-      "seoDescription": "How the Pickl.d subscription works. Delivery every 4 weeks, how you are charged and how to skip, pause or cancel from your account."
+      "seoTitle": "Subscription Policy – Pickl.d Monthly Plan Terms",
+      "seoDescription": "How the Pickl.d Monthly Plan works. 14 or 28 shots every month, 10% off every order, free delivery, and how to change or stop your plan."
     },
     {
       "handle": "privacy-policy",
       "title": "Privacy Policy",
       "templateSuffix": "privacy-policy",
-      "seoTitle": "Privacy Policy. Pickl.d",
-      "seoDescription": "How Pickl.d collects, uses and shares your information when you visit our website or place an order."
+      "seoTitle": "Privacy Policy – Pickl.d",
+      "seoDescription": "How Pickl.d collects, uses and protects your personal information when you visit our website, place an order or contact us."
     },
     {
       "handle": "terms-of-service",
       "title": "Terms of Service",
       "templateSuffix": "terms-of-service",
-      "seoTitle": "Terms of Service. Pickl.d",
-      "seoDescription": "The terms for using pickld.co.in and buying Pickl.d, the 80 ml pickle juice shot by Vishaal Natural Food Products LLP."
+      "seoTitle": "Terms of Service – Pickl.d",
+      "seoDescription": "The terms for using the Pickl.d website and buying our pickle juice shots, run by Vishaal Natural Food Products LLP in Bengaluru."
     }
   ],
   "blog": {
     "handle": "news",
-    "title": "Blogs"
+    "title": "Blog",
+    "seoTitle": "Pickl.d Blog – Cramps, Pickle Juice & Recovery Guides",
+    "seoDescription": "Simple, research based guides on muscle cramps, pickle juice, sports recovery and the morning after, from Pickl.d, the pickle juice shot made in India.",
+    "ogTitle": "The Pickl.d Guide to Training, Cramps & Recovery",
+    "ogDescription": "Guides on muscle cramps, pickle juice, workout recovery and staying hydrated."
   },
   "menus": [
     {
@@ -164,12 +192,8 @@
           "path": "/pages/why-pickle-juice"
         },
         {
-          "title": "For our players",
-          "path": "/pages/for-our-players"
-        },
-        {
-          "title": "Blogs",
-          "path": "/blogs/news"
+          "title": "For Your Players",
+          "path": "/pages/for-your-players"
         },
         {
           "title": "Our Story",
@@ -186,25 +210,25 @@
           "path": "/products/pickld-hydration-shot"
         },
         {
-          "title": "Subscribe and Save",
-          "path": "/pages/subscribe"
+          "title": "Monthly Plan",
+          "path": "/pages/monthly-plan"
         },
         {
-          "title": "Where to Buy",
-          "path": "/pages/where-to-buy"
+          "title": "For Your Players",
+          "path": "/pages/for-your-players"
         }
       ]
     },
     {
       "handle": "pickld-footer-learn",
-      "title": "Pickl.d footer: Learn",
+      "title": "Pickl.d footer: About",
       "items": [
         {
           "title": "Why Pickle Juice",
           "path": "/pages/why-pickle-juice"
         },
         {
-          "title": "Blogs",
+          "title": "Blog",
           "path": "/blogs/news"
         },
         {
@@ -226,8 +250,8 @@
           "path": "/pages/faqs"
         },
         {
-          "title": "For our players",
-          "path": "/pages/for-our-players"
+          "title": "Partner with Us",
+          "path": "/pages/for-your-players#sell"
         },
         {
           "title": "Contact",
@@ -246,6 +270,10 @@
         {
           "title": "Returns and Exchanges",
           "path": "/pages/returns-exchanges"
+        },
+        {
+          "title": "Subscription Policy",
+          "path": "/pages/subscription-policy"
         },
         {
           "title": "Privacy Policy",

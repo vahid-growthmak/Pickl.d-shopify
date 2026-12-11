@@ -1,0 +1,173 @@
+{%- comment -%}
+  Tested and certified: badge, eyebrow, H2, text, two links and the
+  certification marks. A link with "://" opens in a new tab (pk-textlink).
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign has_badge = false -%}
+{%- if s.image != blank or s.image_asset != blank -%}{%- assign has_badge = true -%}{%- endif -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-tested{% unless has_badge %} pk-pdpx-tested--nobadge{% endunless %}">
+      {%- if has_badge -%}
+        <div class="pk-tested__badge">
+          {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 494, height: 700, sizes: '220px' %}
+        </div>
+      {%- endif -%}
+      <div class="pk-tested__copy">
+        {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.text, uid: section.id %}
+        {%- if s.link_1_label != blank or s.link_2_label != blank -%}
+          <p class="pk-pdpx-links">
+            {%- if s.link_1_label != blank -%}{% render 'pk-textlink', href: s.link_1, label: s.link_1_label %}{%- endif -%}
+            {%- if s.link_2_label != blank -%}{% render 'pk-textlink', href: s.link_2, label: s.link_2_label %}{%- endif -%}
+          </p>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="pk-logos pk-certs">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>
+                {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 144, height: 144, sizes: '72px' %}
+                <span>{{ block.settings.name | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-pdpx-links { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); margin: 0; }
+  .pk-pdpx-tested--nobadge { grid-template-columns: minmax(0, 1fr); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Tested and certified",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tested and certified"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Links",
+      "info": "A full web address (with https://) opens in a new tab."
+    },
+    {
+      "type": "text",
+      "id": "link_1_label",
+      "label": "Link 1 label"
+    },
+    {
+      "type": "url",
+      "id": "link_1",
+      "label": "Link 1"
+    },
+    {
+      "type": "text",
+      "id": "link_2_label",
+      "label": "Link 2 label"
+    },
+    {
+      "type": "url",
+      "id": "link_2",
+      "label": "Link 2"
+    },
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder. Hidden when both are empty."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        },
+        {
+          "value": "dark",
+          "label": "Dark green"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mark",
+      "name": "Mark",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Mark"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme image, used until one is picked",
+          "info": "File name in the theme assets folder."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Alt text",
+          "info": "Leave empty when the name says the same."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tested and certified"
+    }
+  ]
+}
+{% endschema %}

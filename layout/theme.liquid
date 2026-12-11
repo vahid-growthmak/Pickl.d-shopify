@@ -4,7 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="{{ settings.color_green }}">
-    <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%} Blog doc: tag pages point back to the blog; the empty blog stays out of search until its first article. {%- endcomment -%}
+    {%- if request.page_type == 'blog' and current_tags -%}
+      <link rel="canonical" href="{{ shop.url }}{{ blog.url }}">
+    {%- else -%}
+      <link rel="canonical" href="{{ canonical_url }}">
+    {%- endif -%}
+    {%- if request.page_type == 'blog' and blog.articles_count == 0 -%}
+      <meta name="robots" content="noindex, follow">
+    {%- endif -%}
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">

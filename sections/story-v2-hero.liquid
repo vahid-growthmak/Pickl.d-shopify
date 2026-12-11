@@ -1,0 +1,103 @@
+{%- comment -%}
+  Our Story hero: breadcrumb, eyebrow, H1, intro and one button beside a photo.
+  Same markup as the photo hero (moment-hero), with the breadcrumb the content
+  documents put at the top of every hero.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pk-mhero pk-sv2hero" aria-labelledby="pk-h1">
+  <div class="pk-mhero__inner">
+    <div class="pk-mhero__copy">
+      <nav class="pk-breadcrumb pk-sv2hero__crumbs" aria-label="{{ 'products.breadcrumb' | t }}">
+        <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ s.breadcrumb | default: page.title | escape }}</span>
+      </nav>
+      {%- if s.eyebrow != blank -%}<p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | default: page.title | escape }}</h1>
+      {%- if s.intro != blank -%}<p class="pk-mhero__intro">{{ s.intro | escape }}</p>{%- endif -%}
+      {%- if s.button_label != blank -%}
+        <div class="pk-mhero__actions">{% render 'pk-btn', href: s.button_link, label: s.button_label %}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if s.image != blank or s.image_asset != blank -%}
+      <div class="pk-mhero__media">
+        <div class="pk-mhero__frame">
+          {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: true %}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-sv2hero .pk-breadcrumb,
+  .pk-sv2hero .pk-breadcrumb a { color: rgb(228 242 201 / 80%); }
+  .pk-sv2hero .pk-breadcrumb a:hover { color: var(--pk-cream); }
+  .pk-sv2hero .pk-breadcrumb a:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 2px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Story hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "breadcrumb",
+      "label": "Breadcrumb, current page",
+      "info": "The page title is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (H1)",
+      "info": "The page title is used when empty."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Story hero"
+    }
+  ]
+}
+{% endschema %}

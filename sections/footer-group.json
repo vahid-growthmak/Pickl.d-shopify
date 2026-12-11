@@ -10,15 +10,15 @@
           "settings": {
             "heading": "Shop",
             "menu": "pickld-footer-shop",
-            "menu_fallback": "Shop | /products/pickld-hydration-shot\nSubscribe and Save | /pages/subscribe\nWhere to Buy | /pages/where-to-buy"
+            "menu_fallback": "Shop | /products/pickld-hydration-shot\nMonthly Plan | /pages/monthly-plan\nFor Your Players | /pages/for-your-players"
           }
         },
         "column_2": {
           "type": "column",
           "settings": {
-            "heading": "Learn",
+            "heading": "About",
             "menu": "pickld-footer-learn",
-            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nBlogs | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/tested-and-certified"
+            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nBlog | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/tested-and-certified"
           }
         },
         "column_3": {
@@ -26,7 +26,7 @@
           "settings": {
             "heading": "Help",
             "menu": "pickld-footer-help",
-            "menu_fallback": "FAQs | /pages/faqs\nFor our players | /pages/for-our-players\nContact | /pages/contact"
+            "menu_fallback": "FAQs | /pages/faqs\nPartner with Us | /pages/for-your-players#sell\nContact | /pages/contact"
           }
         },
         "column_4": {
@@ -34,7 +34,7 @@
           "settings": {
             "heading": "Policies",
             "menu": "pickld-footer-policies",
-            "menu_fallback": "Shipping Policy | /pages/shipping-policy\nReturns and Exchanges | /pages/returns-exchanges\nPrivacy Policy | /pages/privacy-policy\nTerms of Service | /pages/terms-of-service"
+            "menu_fallback": "Shipping Policy | /pages/shipping-policy\nReturns and Exchanges | /pages/returns-exchanges\nSubscription Policy | /pages/subscription-policy\nPrivacy Policy | /pages/privacy-policy\nTerms of Service | /pages/terms-of-service"
           }
         }
       },
@@ -45,10 +45,12 @@
         "column_4"
       ],
       "settings": {
+        "top_line": "If you've scrolled this far, you clearly care about what goes into your body. So do we.",
         "newsletter_label": "Get training tips and restock reminders",
         "newsletter_button": "Sign up",
         "whatsapp_opt_in": "Or get them on WhatsApp",
-        "legal_line": "Vishaal Natural Food Products LLP. 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020."
+        "legal_line": "Vishaal Natural Food Products LLP. 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020.",
+        "fssai": "10012043000215"
       }
     }
   },

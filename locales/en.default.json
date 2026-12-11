@@ -69,8 +69,8 @@
         "other": "Add {{ count }} shots to cart for {{ price }}"
       },
       "subscribe": {
-        "one": "Subscribe to {{ count }} shot every 4 weeks",
-        "other": "Subscribe to {{ count }} shots every 4 weeks"
+        "one": "Subscribe to {{ count }} shot every month",
+        "other": "Subscribe to {{ count }} shots every month"
       },
       "sticky": {
         "one": "{{ count }} shot for {{ price }}",

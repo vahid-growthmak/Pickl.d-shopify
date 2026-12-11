@@ -1,0 +1,473 @@
+{
+  "sections": {
+    "hero": {
+      "type": "players-hero",
+      "blocks": {
+        "chip_1": {
+          "type": "chip",
+          "settings": {
+            "text": "NFSU certified"
+          }
+        },
+        "chip_2": {
+          "type": "chip",
+          "settings": {
+            "text": "Zero sugar"
+          }
+        },
+        "chip_3": {
+          "type": "chip",
+          "settings": {
+            "text": "No caffeine"
+          }
+        },
+        "chip_4": {
+          "type": "chip",
+          "settings": {
+            "text": "80 ml shots"
+          }
+        }
+      },
+      "block_order": [
+        "chip_1",
+        "chip_2",
+        "chip_3",
+        "chip_4"
+      ],
+      "settings": {
+        "crumb_current": "For Your Players",
+        "eyebrow": "Bulk orders",
+        "heading": "Pickl.d for your players and members",
+        "intro": "Buying for a gym, turf, academy or team? Tell us how many shots you need, whether it is 20, 30 or more, and we will send you a custom quote.",
+        "button_label": "Request a quote",
+        "button_link": "#quote",
+        "button_line": "",
+        "image_asset": "shoot-players-sharing.webp",
+        "image_alt": "Pickl.d box with players at a football turf"
+      }
+    },
+    "who": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "bolt",
+            "number": "",
+            "tag": "",
+            "title": "Gyms",
+            "text": "Give your members a shot before or after a hard session.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "whistle",
+            "number": "",
+            "tag": "",
+            "title": "Turfs",
+            "text": "Keep shots ready for every game on your ground.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "user",
+            "number": "",
+            "tag": "",
+            "title": "Academies and coaches",
+            "text": "One shot for every player at training.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "run",
+            "number": "",
+            "tag": "",
+            "title": "Teams and running clubs",
+            "text": "Pack the kit bag for match day or the long run.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_5": {
+          "type": "card",
+          "settings": {
+            "icon": "clock",
+            "number": "",
+            "tag": "",
+            "title": "Events and runs",
+            "text": "Keep a box ready at the start or the finish line.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_6": {
+          "type": "card",
+          "settings": {
+            "icon": "sunrise",
+            "number": "",
+            "tag": "",
+            "title": "Weddings and parties",
+            "text": "Order for your guests for the morning after.",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4",
+        "card_5",
+        "card_6"
+      ],
+      "settings": {
+        "eyebrow": "Made for groups",
+        "heading": "Who buys Pickl.d for their players?",
+        "intro": "",
+        "link_label": "",
+        "link": "",
+        "banner_asset": "",
+        "banner_alt": "",
+        "align": "split",
+        "columns": "3",
+        "tone": "surface",
+        "after_trust": false,
+        "for_scope": false,
+        "show_if": "always",
+        "anchor": ""
+      }
+    },
+    "how": {
+      "type": "cards-grid",
+      "blocks": {
+        "step_1": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "01",
+            "tag": "",
+            "title": "Tell us what you need",
+            "text": "Fill in the form with the number of shots, your city and your date.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "step_2": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "02",
+            "tag": "",
+            "title": "Get your quote",
+            "text": "Our team calls or messages you with a price for your order.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "step_3": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "number": "03",
+            "tag": "",
+            "title": "Confirm and we ship",
+            "text": "Once you say yes, we pack your order and send it to you.",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "How bulk ordering works",
+        "intro": "",
+        "link_label": "",
+        "link": "",
+        "banner_asset": "",
+        "banner_alt": "",
+        "align": "split",
+        "columns": "3",
+        "tone": "panel",
+        "after_trust": false,
+        "for_scope": false,
+        "show_if": "always",
+        "anchor": ""
+      }
+    },
+    "trust": {
+      "type": "players-points",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "shield",
+            "title": "NFSU certified",
+            "text": "Listed on the official NFSU website"
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "card",
+            "title": "FSSAI licence",
+            "text": "10012043000215"
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "nosugar",
+            "title": "Zero sugar and zero calories",
+            "text": "0 g sugar and 0 kcal in each bottle"
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "icon": "nocaffeine",
+            "title": "No caffeine",
+            "text": "Fine before training or at night"
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "settings": {
+        "eyebrow": "Checked and certified",
+        "heading": "Screened for banned substances",
+        "text": "Pickl.d is NFSU certified, which means it is screened for substances banned in sport.",
+        "caution": "Each bottle has 0.47 g of sodium. Players with high blood pressure should ask a doctor first.",
+        "link_label": "See how we are tested",
+        "link": "/pages/tested-and-certified",
+        "button_label": "",
+        "button_link": "",
+        "align": "split",
+        "columns": "4",
+        "tone": "surface",
+        "anchor": ""
+      }
+    },
+    "proof": {
+      "type": "proof-band",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "name": "Shivpratap",
+            "context": "20",
+            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat."
+          }
+        }
+      },
+      "block_order": [
+        "review_1"
+      ],
+      "settings": {
+        "eyebrow": "Already in gyms",
+        "heading": "Gyms in Bengaluru already stock it",
+        "intro": "Pickl.d is at 35 gyms and centres across Bengaluru today.",
+        "nfsu_title": "",
+        "nfsu_text": "",
+        "nfsu_link_label": "",
+        "nfsu_link": "",
+        "link_label": "",
+        "link": "",
+        "link_whatsapp": false,
+        "review_label": "",
+        "separator": "comma",
+        "layout": "stacked",
+        "anchor": ""
+      }
+    },
+    "quote": {
+      "type": "players-quote",
+      "settings": {
+        "eyebrow": "Request a quote",
+        "heading": "Tell us what your group needs",
+        "label_want": "I want to",
+        "option_buy": "Buy for my group",
+        "option_sell": "Sell Pickl.d at my business",
+        "label_business": "Business name",
+        "label_name": "Your name",
+        "label_phone": "Phone number",
+        "label_email": "Email",
+        "label_city": "City",
+        "label_type": "Type of group or business",
+        "types": "Gym\nTurf\nAcademy\nTeam or club\nEvent\nWedding or party\nOffice\nCafe or store\nChemist\nDistributor\nOther",
+        "label_shots": "How many shots",
+        "shots_hint": "Per order, or per month if you plan to sell",
+        "label_date": "When do you need it",
+        "label_more": "Anything else",
+        "button": "Send my request",
+        "success": "Thanks. Our team will call you soon.",
+        "subject": "Bulk quote request, For Your Players page",
+        "tone": "panel",
+        "anchor": "quote"
+      }
+    },
+    "sell": {
+      "type": "players-points",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "icon": "shield",
+            "title": "Tested by NFSU",
+            "text": "Pickl.d is NFSU certified for substances banned in sport, so coaches and athletes can trust what they buy from you."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "icon": "package",
+            "title": "Simple to stock",
+            "text": "One 80 ml shot with nothing to mix, packed in boxes of 7."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "icon": "user",
+            "title": "Word of mouth",
+            "text": "Our growth so far has come from word of mouth, not paid influencers."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "eyebrow": "Sell Pickl.d",
+        "heading": "Want to sell Pickl.d at your business?",
+        "text": "If your members or customers train hard, we would like to work with you. Pickl.d is already stocked by 35 gyms and centres around Bengaluru, and we would like to hear from turfs, cafes, health stores, chemists and distributors too.",
+        "caution": "",
+        "link_label": "",
+        "link": "",
+        "button_label": "Apply to sell Pickl.d",
+        "button_link": "#quote-sell",
+        "align": "split",
+        "columns": "3",
+        "tone": "surface",
+        "anchor": "sell"
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How many shots can I order in bulk?",
+            "answer": "<p>Any number that suits your group, from 20 or 30 shots for a small squad to bigger orders for events. Just add the number in the form.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "How is the bulk price decided?",
+            "answer": "<p>It depends on how many shots you need and where they are going. Send the form and our team will share a custom price for your order.</p>",
+            "in_schema": true
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How long does a bulk order take?",
+            "answer": "<p>Once you confirm your quote, we pack and ship your order. Tell us your date in the form, and for events, send your request at least 10 days before.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I get a monthly supply for my gym?",
+            "answer": "<p>Yes. Mention it in the form and our team will plan a regular supply for your gym, turf or academy, with a custom price for each month.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "I want to sell Pickl.d at my store. What do I do?",
+            "answer": "<p>Pick Sell Pickl.d at my business in the form and add your business details. Our team will call you and share partner prices for your type of business.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I order for a wedding or party?",
+            "answer": "<p>Yes. Tell us how many guests are coming and your date, and we will put together a custom order of Pickl.d shots for the morning after.</p>",
+            "in_schema": true
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Bulk order questions",
+        "side": "",
+        "whatsapp_button": "",
+        "tone": "panel",
+        "anchor": "faq"
+      }
+    },
+    "cta": {
+      "type": "cta-panel",
+      "settings": {
+        "heading": "Ready to order for your group?",
+        "text": "",
+        "text_link_label": "",
+        "text_link": "",
+        "button_label": "Request a quote",
+        "button_link": "#quote",
+        "add_label": "",
+        "add_pack": "7",
+        "small": "",
+        "tone": "panel",
+        "show_if": "always",
+        "anchor": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "who",
+    "how",
+    "trust",
+    "proof",
+    "quote",
+    "sell",
+    "faq",
+    "cta"
+  ]
+}

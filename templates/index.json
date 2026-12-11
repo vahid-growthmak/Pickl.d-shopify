@@ -44,7 +44,7 @@
           "settings": {
             "name": "FSSAI",
             "image_asset": "mark-fssai.webp",
-            "image_alt": "FSSAI mark"
+            "image_alt": ""
           }
         },
         "cert_2": {
@@ -52,7 +52,7 @@
           "settings": {
             "name": "BRCGS",
             "image_asset": "mark-brcgs.webp",
-            "image_alt": "BRCGS mark"
+            "image_alt": ""
           }
         },
         "cert_3": {
@@ -60,7 +60,7 @@
           "settings": {
             "name": "IFS",
             "image_asset": "mark-ifs.webp",
-            "image_alt": "IFS mark"
+            "image_alt": ""
           }
         },
         "cert_4": {
@@ -68,7 +68,7 @@
           "settings": {
             "name": "Orthodox",
             "image_asset": "mark-orthodox.webp",
-            "image_alt": "Orthodox Union mark"
+            "image_alt": ""
           }
         }
       },
@@ -84,67 +84,80 @@
         "cert_4"
       ],
       "settings": {
-        "eyebrow": "Fermented recovery shot in 80 ml",
+        "eyebrow": "",
         "heading": "The pickle juice recovery shot",
         "intro": "Pickl.d is an 80 ml shot inspired by pickle brine, for cramp, muscle and hangover recovery. Zero sugar. Zero calories. No caffeine. Nothing to mix.",
+        "line_cramp": "",
+        "line_gym": "",
+        "line_match": "",
+        "doors_label": "Choose your moment",
         "button_label": "Shop now from ₹350",
         "button_link": "#shop",
+        "secondary_label": "",
+        "secondary_link": "",
         "button_line": "About ₹39 a shot in the pack of 28",
         "image_asset": "shoot-drinking-after-training.webp",
-        "image_alt": "Athlete drinking a Pickl.d recovery shot after training",
-        "style": "default",
-        "overlap": true,
-        "doors_label": "Choose your moment",
-        "card_title": "NFSU tested",
+        "image_alt": "Athlete drinking a Pickl.d pickle juice shot after training",
+        "card_title": "NFSU certified",
         "card_line": "Checked for substances banned in sport",
-        "certs_label": "Certifications"
+        "certs_label": "Certifications",
+        "overlap": true,
+        "style": "default"
       }
     },
-    "trust": {
-      "type": "trust-strip",
+    "features": {
+      "type": "home-features",
       "blocks": {
-        "item_1": {
-          "type": "item",
+        "tile_1": {
+          "type": "tile",
+          "settings": {
+            "icon": "drop",
+            "bold": "15x more electrolytes than water",
+            "small": "In one 80 ml shot"
+          }
+        },
+        "tile_2": {
+          "type": "tile",
+          "settings": {
+            "icon": "bottle",
+            "bold": "100% organic formula",
+            "small": "Made from natural ingredients"
+          }
+        },
+        "tile_3": {
+          "type": "tile",
           "settings": {
             "icon": "nosugar",
-            "bold": "Zero sugar and zero calories",
-            "small": "0 g sugar and 0 kcal on the label"
+            "bold": "0 calories, 0 sugar",
+            "small": "Check it on our label"
           }
         },
-        "item_2": {
-          "type": "item",
+        "tile_4": {
+          "type": "tile",
           "settings": {
-            "icon": "nocaffeine",
-            "bold": "No caffeine",
-            "small": "Take it any time of day"
+            "icon": "heart",
+            "bold": "Reduces bloating and supports gut health",
+            "small": "Made with fermented vinegar"
           }
         },
-        "item_3": {
-          "type": "item",
+        "tile_5": {
+          "type": "tile",
           "settings": {
-            "icon": "shield",
-            "bold": "NFSU tested",
-            "small": "Checked for substances banned in sport",
-            "link": "/pages/tested-and-certified"
-          }
-        },
-        "item_4": {
-          "type": "item",
-          "settings": {
-            "icon": "truck",
-            "bold": "Ships in 24 to 48 hours",
-            "small": "Free delivery above ₹500"
+            "icon": "sunrise",
+            "bold": "Quick recovery from hangovers",
+            "small": "For the morning after a big night"
           }
         }
       },
       "block_order": [
-        "item_1",
-        "item_2",
-        "item_3",
-        "item_4"
+        "tile_1",
+        "tile_2",
+        "tile_3",
+        "tile_4",
+        "tile_5"
       ],
       "settings": {
-        "label": "Why people trust Pickl.d",
+        "label": "",
         "overlap": true
       }
     },
@@ -154,45 +167,45 @@
         "tile_1": {
           "type": "tile",
           "settings": {
-            "title": "Training and races",
-            "line": "Long runs, rides and race day. Have one before or after your session.",
-            "link_label": "Pickle juice for runners",
+            "title": "Pickle juice for runners",
+            "line": "Carry one on long runs, rides and race day. It fits in your pocket and is ready whenever you need it.",
+            "link_label": "",
             "link": "/pages/cramp-recovery?for=cramp",
-            "image_asset": "shoot-runner-road.webp",
-            "image_alt": "Runner on a long road run"
+            "image_asset": "shoot-runners-drinking.webp",
+            "image_alt": ""
           }
         },
         "tile_2": {
           "type": "tile",
           "settings": {
-            "title": "Gym",
-            "line": "Before or after a heavy session. Muscle recovery with zero sugar and no caffeine.",
-            "link_label": "Post workout recovery drink",
+            "title": "Muscle recovery for the gym",
+            "line": "Have one before or after a heavy session, and keep a few in your gym bag.",
+            "link_label": "",
             "link": "/pages/cramp-recovery?for=gym",
             "image_asset": "shoot-drinking-after-workout.webp",
-            "image_alt": "Gym goer holding a Pickl.d shot after a strength session"
+            "image_alt": ""
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
-            "title": "Match day",
-            "line": "Football, cricket and badminton. Keep one in your kit bag.",
-            "link_label": "Pickle juice for sports",
+            "title": "Pickle juice for sports",
+            "line": "Keep one in your kit bag for cricket, football or badminton.",
+            "link_label": "",
             "link": "/pages/cramp-recovery?for=match",
-            "image_asset": "shoot-players-sharing.webp",
-            "image_alt": "Two players resting by a wall and sharing a Pickl.d shot"
+            "image_asset": "shoot-kit-bag.webp",
+            "image_alt": ""
           }
         },
         "tile_4": {
           "type": "tile",
           "settings": {
-            "title": "After the party",
-            "line": "Weddings, weekends and New Year. Have one before bed or the next morning. For adults of legal drinking age.",
-            "link_label": "Hangover drink",
+            "title": "Hangover drink",
+            "line": "Party hard and recover harder. Have one before you sleep or first thing the next morning.",
+            "link_label": "",
             "link": "/pages/hangover-recovery",
-            "image_asset": "shoot-woman-drinking.webp",
-            "image_alt": "Person starting the next morning with a Pickl.d shot"
+            "image_asset": "shoot-shots-raised.webp",
+            "image_alt": ""
           }
         }
       },
@@ -204,223 +217,211 @@
       ],
       "settings": {
         "eyebrow": "Shop by moment",
-        "heading": "When people reach for pickle juice",
-        "intro": "Pick the moment that sounds like your week. Each one opens a page made for it.",
+        "heading": "Where Pickl.d fits into your life",
+        "intro": "Pick the moment that sounds most like your week, and we will show you how Pickl.d fits into it.",
         "tone": "panel",
-        "after_trust": true
+        "after_trust": true,
+        "anchor": ""
       }
     },
-    "whatis": {
-      "type": "answer",
+    "answer": {
+      "type": "home-answer",
       "blocks": {
         "step_1": {
           "type": "step",
           "settings": {
-            "number": "01",
-            "title": "Fermented vinegar brine",
-            "text": "Inspired by traditional pickle brine."
+            "number": "1",
+            "title": "Made batch by batch",
+            "text": "We make Pickl.d batch by batch at our factory in Karnataka."
           }
         },
         "step_2": {
           "type": "step",
           "settings": {
-            "number": "02",
+            "number": "2",
             "title": "80 ml and ready to drink",
-            "text": "No powder. No shaker. No water needed."
+            "text": "There is no powder to mix and no shaker to carry. You just open the bottle and drink."
           }
         },
         "step_3": {
           "type": "step",
           "settings": {
-            "number": "03",
+            "number": "3",
             "title": "Take it when it counts",
-            "text": "Before or after a workout or a match, and after a night out."
-          }
-        },
-        "fact_1": {
-          "type": "fact",
-          "settings": {
-            "term": "What it is",
-            "value": "Fermented recovery shot inspired by pickle brine"
-          }
-        },
-        "fact_2": {
-          "type": "fact",
-          "settings": {
-            "term": "Serving",
-            "value": "One 80 ml bottle, ready to drink"
-          }
-        },
-        "fact_3": {
-          "type": "fact",
-          "settings": {
-            "term": "Per 100 g",
-            "value": "0 kcal. 0 g sugar. 0.47 g sodium"
-          }
-        },
-        "fact_4": {
-          "type": "fact",
-          "settings": {
-            "term": "Caffeine",
-            "value": "None"
-          }
-        },
-        "fact_5": {
-          "type": "fact",
-          "settings": {
-            "term": "Ingredients",
-            "value": "Natural vinegar, salt, water, natural flavouring and starch"
-          }
-        },
-        "fact_6": {
-          "type": "fact",
-          "settings": {
-            "term": "Tested",
-            "value": "NFSU, for substances banned in sport and for heavy metals"
-          }
-        },
-        "fact_7": {
-          "type": "fact",
-          "settings": {
-            "term": "Packs",
-            "value": "7, 14 or 28 shots from ₹350 to ₹1,099"
-          }
-        },
-        "fact_8": {
-          "type": "fact",
-          "settings": {
-            "term": "Shipping",
-            "value": "Ships in 24 to 48 hours across India"
-          }
-        },
-        "fact_9": {
-          "type": "fact",
-          "settings": {
-            "term": "Also on",
-            "value": "Blinkit in Bengaluru and Amazon"
-          }
-        },
-        "fact_10": {
-          "type": "fact",
-          "settings": {
-            "term": "Made by",
-            "value": "Vishaal Natural Food Products LLP, Bengaluru"
+            "text": "Have it before or after a workout or a match, or after a party."
           }
         }
       },
       "block_order": [
         "step_1",
         "step_2",
-        "step_3",
-        "fact_1",
-        "fact_2",
-        "fact_3",
-        "fact_4",
-        "fact_5",
-        "fact_6",
-        "fact_7",
-        "fact_8",
-        "fact_9",
-        "fact_10"
+        "step_3"
       ],
       "settings": {
         "eyebrow": "The short answer",
         "heading": "What is a pickle juice recovery shot?",
-        "answer": "A pickle juice recovery shot is a small serving of salty, sour brine that you drink in one go. Pickl.d is inspired by traditional pickle brine. We make it from fermented vinegar, salt and water and bottle it as an 80 ml shot with zero sugar, zero calories and no caffeine.",
+        "answer": "A pickle juice recovery shot is a small bottle of salty, sour pickle water that you drink in one go. Pickl.d takes its idea from the salty water that pickles are kept in. We make it from natural vinegar, salt and water, with natural flavouring and starch, and pack it in an 80 ml bottle.",
         "note_title": "Honest taste note",
         "note_text": "It tastes tangy and salty. Most people say it is like pani puri water or jaljeera. Most people drink it as one quick shot.",
-        "link_label": "Why do athletes drink pickle juice",
-        "link": "/pages/why-pickle-juice",
-        "fact_title": "Pickl.d at a glance",
-        "style": "default",
-        "tone": "surface"
+        "tone": "surface",
+        "anchor": ""
       }
     },
-    "shop": {
-      "type": "pack-section",
+    "glance": {
+      "type": "home-glance",
       "blocks": {
-        "badge_1": {
-          "type": "badge",
+        "row_1": {
+          "type": "row",
           "settings": {
-            "text": "Subscription only on our website"
+            "label": "What it is",
+            "value": "A pickle juice recovery shot"
           }
         },
-        "badge_2": {
-          "type": "badge",
+        "row_2": {
+          "type": "row",
           "settings": {
-            "text": "Lowest price per shot"
+            "label": "Serving",
+            "value": "One 80 ml bottle, ready to drink"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "In each bottle",
+            "value": "0 kcal, 0 g sugar and 0.47 g sodium"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Caffeine",
+            "value": "None"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Tested",
+            "value": "NFSU certified"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Packs",
+            "value": "7, 14 or 28 shots, from ₹350 to ₹1,099"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "label": "Shipping",
+            "value": "Ships in 24 to 48 hours and reaches you in 4 to 7 business days"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "label": "Also on",
+            "value": "Amazon across India and Blinkit in Bengaluru"
           }
         }
       },
       "block_order": [
-        "badge_1",
-        "badge_2"
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8"
       ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "caption": "",
+        "tone": "surface",
+        "joined": true,
+        "anchor": ""
+      }
+    },
+    "shop": {
+      "type": "pack-section",
       "settings": {
         "eyebrow": "Pickle juice shots",
         "heading": "Start with 7. Save with 28.",
+        "intro": "New to Pickl.d? Start with the pack of 7 and see how you like it. If you train most days, the pack of 28 gives you the lowest price for each shot.",
         "image_asset": "product-box-of-7-tall.webp",
-        "image_alt": "Pickl.d 80 ml recovery shot next to a box of 7",
+        "image_alt": "Pickl.d 80 ml pickle juice shot next to a box of 7",
         "preset_pack": "default",
         "preset_mode": "once",
+        "badge_7": "Try it",
+        "badge_14": "Free delivery",
+        "badge_28": "Best value",
         "tone": "panel",
-        "anchor": "shop"
+        "anchor": "shop",
+        "line_7": "₹50 a shot, and just ₹150 away from free delivery",
+        "line_14": "About ₹43 a shot, so you save ₹100",
+        "line_28": "About ₹39 a shot, so you save ₹301",
+        "note": "All prices include GST. Need it today in Bengaluru? You can also find us on Blinkit."
       }
     },
-    "proof": {
-      "type": "proof-band",
+    "athletes": {
+      "type": "home-athletes",
       "blocks": {
         "athlete_1": {
           "type": "athlete",
           "settings": {
+            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
             "name": "Nisha Millet",
             "role": "Olympic swimmer and Arjuna Awardee",
-            "quote": "I love sipping on Pickl.d during my long swim workouts or after running sessions.",
             "image_asset": "athlete-nisha-millet.webp",
-            "image_alt": "Nisha Millet, Olympic swimmer and Arjuna Awardee, with Pickl.d"
+            "image_alt": ""
           }
         },
         "athlete_2": {
           "type": "athlete",
           "settings": {
+            "quote": "I appreciated how transparent they are about the ingredients.",
             "name": "Wanitha Ashok",
             "role": "Fit India Movement Ambassador",
-            "quote": "I appreciated how transparent they are about the ingredients.",
             "image_asset": "athlete-wanitha-ashok.webp",
-            "image_alt": "Wanitha Ashok, Fit India Movement Ambassador, who drinks Pickl.d"
+            "image_alt": ""
           }
         },
         "athlete_3": {
           "type": "athlete",
           "settings": {
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
             "name": "Sunil S",
             "role": "State level sprinter, Karnataka",
-            "quote": "It has a unique taste.",
             "image_asset": "athlete-sunil-s.webp",
-            "image_alt": "Sunil S, state level sprinter from Karnataka, drinking Pickl.d"
+            "image_alt": ""
           }
         },
         "review_1": {
           "type": "review",
           "settings": {
-            "name": "Priyal Kabra, 23",
-            "context": "Training for a half marathon",
-            "quote": "This is the only thing that has given me actual relief."
+            "quote": "We drink this before every session now.",
+            "name": "Sachin and Deval",
+            "context": ""
           }
         },
         "review_2": {
           "type": "review",
           "settings": {
+            "quote": "I'm never switching back now.",
             "name": "Manjunath, 29",
-            "context": "Switched from energy drinks",
-            "quote": "I'm never switching back now."
+            "context": "Switched from energy drinks"
           }
         },
         "review_3": {
           "type": "review",
           "settings": {
+            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
             "name": "Shivpratap, 20",
-            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier."
+            "context": ""
           }
         }
       },
@@ -434,17 +435,14 @@
       ],
       "settings": {
         "eyebrow": "Pickle juice for athletes",
-        "heading": "Carried by athletes. Tested at NFSU.",
-        "nfsu_title": "Safe for tested athletes",
-        "nfsu_text": "NFSU checked Pickl.d for substances on the WADA prohibited list and for heavy metals.",
-        "nfsu_link_label": "See the certificate",
-        "nfsu_link": "/pages/tested-and-certified",
-        "link_label": "Read all reviews",
-        "link": "/products/pickld-hydration-shot#reviews",
-        "review_label": "",
-        "separator": "dot",
-        "layout": "split",
-        "anchor": "proof"
+        "heading": "Carried by athletes. Certified by NFSU.",
+        "intro": "About 70% of the people who buy Pickl.d are athletes, and here is what some of them say.",
+        "callout_title": "Tested at NFSU",
+        "callout_text": "Pickl.d is tested at the National Forensic Sciences University for substances banned in sport, along with a heavy metal analysis.",
+        "callout_link_label": "Check our listing on the NFSU website",
+        "callout_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
+        "anchor": "athletes"
       }
     },
     "compare": {
@@ -454,9 +452,10 @@
           "type": "row",
           "settings": {
             "label": "Sugar",
-            "cell_1": "Zero",
-            "cell_2": "Often added",
-            "cell_3": "Varies by brand"
+            "cell_1": "0 g in every bottle",
+            "cell_2": "Often a lot of sugar",
+            "cell_3": "Some have added sugar",
+            "cell_4": ""
           }
         },
         "row_2": {
@@ -464,26 +463,29 @@
           "settings": {
             "label": "Caffeine",
             "cell_1": "None",
-            "cell_2": "Usually yes",
-            "cell_3": "Usually none"
+            "cell_2": "Yes",
+            "cell_3": "Usually none",
+            "cell_4": ""
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "label": "Prep",
-            "cell_1": "None, 80 ml ready to drink",
-            "cell_2": "None",
-            "cell_3": "Mix with water"
+            "label": "How you take it",
+            "cell_1": "Open the 80 ml bottle and drink",
+            "cell_2": "Open the can and drink",
+            "cell_3": "Mix the powder with water first",
+            "cell_4": ""
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "label": "Made for",
-            "cell_1": "The cramp and recovery moment",
-            "cell_2": "An energy lift",
-            "cell_3": "Everyday hydration"
+            "label": "Best for",
+            "cell_1": "Cramp, muscle and hangover recovery",
+            "cell_2": "A quick energy boost",
+            "cell_3": "Everyday hydration",
+            "cell_4": ""
           }
         }
       },
@@ -496,35 +498,65 @@
       "settings": {
         "eyebrow": "Why a pickle juice shot",
         "heading": "Pickle juice vs energy drinks and electrolyte powders",
-        "caption": "Pickl.d shot compared with many energy drinks and many electrolyte powders",
+        "caption": "Pickle juice vs energy drinks and electrolyte powders",
         "col_1": "Pickl.d shot",
         "col_2": "Many energy drinks",
         "col_3": "Many electrolyte powders",
-        "note": "This compares typical product types, not brands. Check each label. Carry Pickl.d along with your usual drink.",
+        "col_4": "",
+        "note": "This compares types of drinks, not brands.",
         "narrow": true,
         "tone": "surface"
       }
     },
-    "story": {
-      "type": "duo-cards",
+    "story_players": {
+      "type": "home-duo",
       "blocks": {
-        "card_1": {
+        "story": {
           "type": "card",
           "settings": {
             "eyebrow": "Our story",
-            "heading": "From a family that grows gherkins",
-            "text": "Pickl.d was started by brothers Skanda and Pranav. Their family has grown and exported gherkins for decades. In India, imported pickle juice was only sold through costly resellers. So they made their own, as an 80 ml recovery shot.",
+            "heading": "Two brothers built what they could not find",
+            "text": "Brothers Skanda and Pranav were tired of drinks that were full of sugar, chemicals and big claims. So they built a natural shot that does its job without harming your body.",
+            "mission": "We want people to stop depending on drinks full of sugar and caffeine, and pick a natural drink that actually works.",
+            "list": "",
+            "button_label": "",
+            "button_link": "",
             "link_label": "Read our story",
             "link": "/pages/our-story",
-            "dark": true
+            "small_text": "",
+            "small_link_label": "",
+            "small_link": "",
+            "dark": true,
+            "anchor": ""
+          }
+        },
+        "players": {
+          "type": "card",
+          "settings": {
+            "eyebrow": "For gyms, turfs and teams",
+            "heading": "Already at 35 gyms and centres in Bengaluru",
+            "text": "Gym owners, turf owners and coaches can order Pickl.d in bulk for their players and members. Tell us how many shots you need and we will send a custom quote.",
+            "mission": "",
+            "list": "Gyms\nTurfs\nAcademies\nTeams and clubs\nEvents and runs",
+            "button_label": "Request a bulk quote",
+            "button_link": "/pages/for-your-players",
+            "link_label": "",
+            "link": "",
+            "small_text": "Want to sell Pickl.d at your gym or store?",
+            "small_link_label": "Partner with us",
+            "small_link": "/pages/for-your-players#sell",
+            "dark": false,
+            "anchor": ""
           }
         }
       },
       "block_order": [
-        "card_1"
+        "story",
+        "players"
       ],
       "settings": {
-        "tone": "panel"
+        "tone": "panel",
+        "anchor": ""
       }
     },
     "faq": {
@@ -533,48 +565,32 @@
         "question_1": {
           "type": "question",
           "settings": {
-            "question": "What is pickle juice?",
-            "answer": "<p>Pickle juice is the salty, sour brine that pickles sit in. Pickl.d is inspired by that brine. We make it from fermented vinegar, salt and water and bottle it as an 80 ml shot with zero sugar, zero calories and no caffeine.</p>",
+            "question": "Is there a pickle juice brand made in India?",
+            "answer": "<p>Yes. Pickl.d is a pickle juice shot made in Karnataka and delivered across India. It is NFSU certified and made under FSSAI licence number 10012043000215.</p>",
             "in_schema": true
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "What does pickle juice taste like?",
-            "answer": "<p>Tangy and salty. Most people say it tastes like pani puri water or jaljeera. Most people drink it as one quick shot.</p>",
+            "question": "Where can I buy pickle juice in India?",
+            "answer": "<p>You can buy Pickl.d on our website and Amazon across India, on Blinkit in Bengaluru for quick delivery, and at gyms and centres across Bengaluru.</p>",
             "in_schema": true
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Is Pickl.d safe for athletes who get tested?",
-            "answer": "<p>Pickl.d was tested at NFSU, the National Forensic Sciences University. It was checked for substances on the WADA prohibited list and for heavy metals. You can see the certificate on our Tested and Certified page.</p>",
+            "question": "Who is Pickl.d for?",
+            "answer": "<p>Runners, gym goers and players carry it for cramp and muscle recovery. Adults of legal drinking age keep a pack at home for the morning after a party.</p>",
             "in_schema": true
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "When should I drink pickle juice?",
-            "answer": "<p>Have one before or after a workout or a match. After a night out, have one before bed or the next morning.</p>",
-            "in_schema": true
-          }
-        },
-        "question_5": {
-          "type": "question",
-          "settings": {
-            "question": "Who should check with a doctor first?",
-            "answer": "<p>If you have high blood pressure, speak to your doctor before drinking Pickl.d. It has 0.47 g of sodium in every 100 g.</p>",
-            "in_schema": true
-          }
-        },
-        "question_6": {
-          "type": "question",
-          "settings": {
-            "question": "Where can I buy pickle juice in India?",
-            "answer": "<p>Right here on our website. Orders ship in 24 to 48 hours and reach you in 4 to 7 business days. Packs of 14 and 28 are only here. You can also find Pickl.d on Blinkit in Bengaluru and on Amazon.</p>",
+            "question": "Is Pickl.d an energy drink?",
+            "answer": "<p>No. Pickl.d is a salty 80 ml recovery shot, not an energy drink. It has no caffeine, so you can have it before training or late at night.</p>",
             "in_schema": true
           }
         }
@@ -583,42 +599,96 @@
         "question_1",
         "question_2",
         "question_3",
-        "question_4",
-        "question_5",
-        "question_6"
+        "question_4"
       ],
       "settings": {
         "eyebrow": "Questions",
         "heading": "Pickle juice questions, answered",
-        "side": "Short and direct answers. More by moment on the product page.",
+        "side": "",
+        "whatsapp_button": "Still have a question? Chat with us on WhatsApp",
         "tone": "surface",
-        "anchor": "faq",
-        "whatsapp_button": "Still have a question? WhatsApp us"
+        "anchor": "faq"
+      }
+    },
+    "blog": {
+      "type": "home-blog",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "tag": "Cramps",
+            "title": "How to stop a muscle cramp fast",
+            "link": "",
+            "image_asset": "shoot-runner-road.webp",
+            "image_alt": "Runner stretching a tight calf muscle at sunrise"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "tag": "Pickle juice",
+            "title": "Pickle juice benefits and what we know so far",
+            "link": "",
+            "image_asset": "photo-pour-gherkins.webp",
+            "image_alt": "Jar of pickles in brine beside a Pickl.d bottle"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "tag": "After the party",
+            "title": "Is there a hangover cure? What helps the morning after",
+            "link": "",
+            "image_asset": "shoot-woman-drinking.webp",
+            "image_alt": "Glass of water and a Pickl.d bottle on a kitchen counter in the morning"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "eyebrow": "From the blog",
+        "heading": "Simple answers to common questions",
+        "intro": "",
+        "link_label": "Visit the blog",
+        "link": "/blogs/news",
+        "tone": "panel",
+        "anchor": ""
       }
     },
     "final": {
       "type": "cta-panel",
       "settings": {
-        "heading": "Keep one in your kit bag",
-        "text": "Start with 7 shots for ₹350. Save with 28 at about ₹39 a shot.",
-        "small": "Free delivery above ₹500. Ships in 24 to 48 hours.",
+        "heading": "Recover faster. Break free from the junk.",
+        "text": "Your first pack of 7 shots costs ₹350, and you can move up to 14 or 28 once you know you like it.",
+        "text_link_label": "",
+        "text_link": "",
+        "button_label": "",
+        "button_link": "",
+        "add_label": "Add the pack of 7",
+        "add_pack": "7",
+        "small": "Pay securely online at checkout.",
         "tone": "panel",
         "show_if": "always",
-        "add_label": "Add the pack of 7",
-        "add_pack": "7"
+        "anchor": ""
       }
     }
   },
   "order": [
     "hero",
-    "trust",
+    "features",
     "moments",
-    "whatis",
+    "answer",
+    "glance",
     "shop",
-    "proof",
+    "athletes",
     "compare",
-    "story",
+    "story_players",
     "faq",
+    "blog",
     "final"
   ]
 }

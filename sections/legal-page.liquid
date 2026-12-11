@@ -1,0 +1,343 @@
+{%- comment -%}
+  Policy and legal page: breadcrumb, H1, last updated line and intro, then the
+  body as blocks in the order the content document gives them. Row blocks belong
+  to the table block above them: a table with column headings renders as a
+  table, a table without them as label and value pairs.
+  Optionally prints WebPage structured data (name from the H1, dateModified
+  from the date setting). BreadcrumbList comes from snippets/structured-data.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign title = s.heading | default: page.title
+  assign crumb = s.breadcrumb | default: title
+
+  assign schema_live = true
+  if s.schema_needs_subscription and settings.subscription_live == false
+    assign schema_live = false
+  endif
+-%}
+<div class="pk-legal">
+  <section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+    <div class="pk-container pk-container--narrow">
+      <div class="pk-legal__col pk-kit-head pk-legal__head">
+        <nav class="pk-breadcrumb" aria-label="{{ 'products.breadcrumb' | t }}">
+          <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ crumb | escape }}</span>
+        </nav>
+        <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">
+          {{- title | escape -}}
+        </h1>
+        {%- if s.updated != blank -%}
+          <p class="pk-legal__updated">{{ s.updated | escape }}</p>
+        {%- endif -%}
+        {%- if s.intro != blank -%}
+          <div class="pk-copy pk-legal__intro">{{ s.intro }}</div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="pk-section pk-section--surface">
+      <div class="pk-container pk-container--narrow">
+        <div class="pk-legal__col pk-legal__body">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'heading' -%}
+                {%- assign anchor = block.settings.heading | handleize -%}
+                {%- if block.settings.level == 'h3' -%}
+                  <h3 id="{{ anchor }}" class="pk-legal__h pk-legal__h--3" {{ block.shopify_attributes }}>
+                    {{- block.settings.heading | escape -}}
+                  </h3>
+                {%- else -%}
+                  <h2 id="{{ anchor }}" class="pk-legal__h" {{ block.shopify_attributes }}>
+                    {{- block.settings.heading | escape -}}
+                  </h2>
+                {%- endif -%}
+
+              {%- when 'text' -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="pk-copy" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+                {%- endif -%}
+
+              {%- when 'table' -%}
+                {%- liquid
+                  assign from = forloop.index
+                  assign head_1 = block.settings.head_1
+                  assign head_2 = block.settings.head_2
+                -%}
+                {%- if head_1 == blank and head_2 == blank -%}
+                  <dl class="pk-kv pk-legal__kv" {{ block.shopify_attributes }}>
+                    {%- for row in section.blocks offset: from -%}
+                      {%- if row.type != 'row' -%}{%- break -%}{%- endif -%}
+                      <div {{ row.shopify_attributes }}>
+                        <dt>{{ row.settings.label | escape }}</dt>
+                        <dd>{{ row.settings.value }}</dd>
+                      </div>
+                    {%- endfor -%}
+                  </dl>
+                {%- else -%}
+                  <div class="pk-ctable pk-legal__table{% if head_2 == blank %} pk-legal__table--one{% endif %}" {{ block.shopify_attributes }}>
+                    <div class="pk-legal__frame">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th scope="col">{{ head_1 | escape }}</th>
+                            {%- if head_2 != blank -%}
+                              <th scope="col">{{ head_2 | escape }}</th>
+                            {%- endif -%}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {%- for row in section.blocks offset: from -%}
+                            {%- if row.type != 'row' -%}{%- break -%}{%- endif -%}
+                            <tr {{ row.shopify_attributes }}>
+                              {%- if head_2 != blank -%}
+                                <th scope="row">{{ row.settings.label | escape }}</th>
+                                <td>{{ row.settings.value }}</td>
+                              {%- else -%}
+                                <td>{{ row.settings.label | escape }}</td>
+                              {%- endif -%}
+                            </tr>
+                          {%- endfor -%}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                {%- endif -%}
+
+              {%- when 'link' -%}
+                {%- if block.settings.label != blank -%}
+                  <p class="pk-legal__link" {{ block.shopify_attributes }}>
+                    {%- render 'pk-textlink', href: block.settings.link, label: block.settings.label -%}
+                  </p>
+                {%- endif -%}
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{%- if s.schema_date != blank and schema_live and page -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": {{ title | json }},
+      "url": {{ shop.url | append: page.url | json }},
+      "dateModified": {{ s.schema_date | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .pk-legal__col { width: 100%; max-width: 760px; }
+  .pk-legal__head { gap: var(--sp-4); }
+  .pk-legal__head .pk-breadcrumb { margin-bottom: var(--sp-2); }
+  .pk-legal__updated {
+    margin: 0;
+    font-family: var(--pk-font-body);
+    font-size: 15px;
+    color: var(--pk-muted);
+  }
+  .pk-legal__intro { max-width: 62ch; }
+
+  .pk-legal__body { display: flex; flex-direction: column; gap: var(--sp-4); }
+  .pk-legal__h {
+    margin: 0;
+    font-family: var(--pk-font-display);
+    font-weight: 800;
+    font-size: clamp(22px, 2.2vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--pk-green);
+    scroll-margin-top: calc(var(--pk-header-h) + 16px);
+  }
+  .pk-legal__h--3 { font-size: clamp(19px, 1.8vw, 22px); font-weight: 700; }
+  .pk-legal__body > .pk-legal__h:not(:first-child) { margin-top: var(--sp-6); }
+  .pk-legal__body > .pk-legal__h--3:not(:first-child) { margin-top: var(--sp-3); }
+
+  .pk-legal .pk-copy a,
+  .pk-legal .pk-kv a,
+  .pk-legal__table a {
+    color: var(--pk-green);
+    text-decoration: underline;
+    text-decoration-color: var(--pk-lime);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+  .pk-legal a[href^="tel:"] { white-space: nowrap; }
+
+  .pk-legal__frame {
+    overflow-x: auto;
+    border: 1px solid var(--pk-rule);
+    border-radius: var(--radius);
+    background: var(--pk-surface);
+  }
+  .pk-legal__table table { min-width: 0; }
+  .pk-legal__table th,
+  .pk-legal__table td { overflow-wrap: anywhere; vertical-align: top; }
+  .pk-legal__table tbody th { width: 38%; font-weight: 600; color: var(--pk-green); }
+  .pk-legal__kv dd { overflow-wrap: anywhere; }
+  .pk-legal__link { margin: 0; }
+
+  @media (max-width: 559.98px) {
+    .pk-legal__table th,
+    .pk-legal__table td { padding: 14px 14px; font-size: 16px; }
+    .pk-legal__table tbody th { width: 42%; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Legal page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Title"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb",
+      "label": "Breadcrumb, current page",
+      "info": "The heading is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (H1)",
+      "info": "The page title is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "updated",
+      "label": "Last updated line"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "header",
+      "content": "Structured data"
+    },
+    {
+      "type": "text",
+      "id": "schema_date",
+      "label": "Date modified",
+      "info": "ISO date of the last updated line, for example 2026-12. Prints WebPage structured data. Leave empty to print none."
+    },
+    {
+      "type": "checkbox",
+      "id": "schema_needs_subscription",
+      "label": "Print structured data only when subscriptions are live",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "level",
+          "label": "Level",
+          "options": [
+            {
+              "value": "h2",
+              "label": "H2"
+            },
+            {
+              "value": "h3",
+              "label": "H3"
+            }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "name": "Table",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "The rows below this block make up the table. Leave both headings empty to show the rows as label and value pairs. Leave column 2 empty for a one column table."
+        },
+        {
+          "type": "text",
+          "id": "head_1",
+          "label": "Column 1 heading"
+        },
+        {
+          "type": "text",
+          "id": "head_2",
+          "label": "Column 2 heading"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Row of the table above",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "value",
+          "label": "Value"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Legal page"
+    }
+  ]
+}
+{% endschema %}

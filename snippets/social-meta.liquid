@@ -1,7 +1,12 @@
 {%- doc -%}
-  Open Graph and Twitter tags. The share image is, in order: the page's
-  custom.share_image metafield, the resource image, the template's hero photo,
-  then the theme setting.
+  Open Graph and Twitter tags.
+  Title and description: the content docs give share text that differs from the
+  search title, so pages, the product and the blog read custom.og_title and
+  custom.og_description metafields (set by scripts/setup-store.mjs), and the
+  home page reads the theme settings. Otherwise the page title and description.
+  Image: the page's custom.share_image metafield, an article's own image, then
+  the page's hero photo cropped to 1200 by 630 (og-*.jpg in assets), then the
+  theme setting, then the home share image.
 {%- enddoc -%}
 {%- liquid
   assign og_type = 'website'
@@ -11,47 +16,69 @@
     assign og_type = 'product'
   endif
 
-  assign share_asset = ''
-  case template.suffix
-    when 'cramp-recovery'
-      assign share_asset = 'shoot-runners-drinking.webp'
-    when 'hangover-recovery'
-      assign share_asset = 'shoot-woman-drinking.webp'
-    when 'why-pickle-juice'
-      assign share_asset = 'shoot-handing-shot.webp'
-    when 'kits'
-      assign share_asset = 'shoot-shots-raised.webp'
-    when 'our-story'
-      assign share_asset = 'shoot-pocket-bag.webp'
-    when 'for-our-players'
-      assign share_asset = 'shoot-player-jersey.webp'
-    else
-      assign share_asset = 'shoot-drinking-after-training.webp'
+  assign og_title = page_title
+  assign og_description = page_description
+  assign og_source = nil
+  case request.page_type
+    when 'index'
+      if settings.home_og_title != blank
+        assign og_title = settings.home_og_title
+      endif
+      if settings.home_og_description != blank
+        assign og_description = settings.home_og_description
+      endif
+    when 'page'
+      assign og_source = page
+    when 'product'
+      assign og_source = product
+    when 'blog'
+      assign og_source = blog
   endcase
-  # Home doc: hero photo with the line The pickle juice recovery shot, 1200 by 630.
-  if request.page_type == 'index'
-    assign share_asset = 'og-home.jpg'
+  if og_source
+    assign custom_title = og_source.metafields.custom.og_title.value
+    assign custom_description = og_source.metafields.custom.og_description.value
+    if custom_title != blank
+      assign og_title = custom_title
+    endif
+    if custom_description != blank
+      assign og_description = custom_description
+    endif
   endif
 
-  assign share_image = page.metafields.custom.share_image.value | default: page_image | default: settings.share_image
+  assign share_asset = 'og-home.jpg'
+  case request.page_type
+    when 'product'
+      assign share_asset = 'og-product.jpg'
+    when 'blog', 'article'
+      assign share_asset = 'og-blog.jpg'
+    when 'page'
+      case template.suffix
+        when 'cramp-recovery', 'hangover-recovery', 'why-pickle-juice', 'for-your-players', 'monthly-plan', 'our-story'
+          assign share_asset = 'og-' | append: template.suffix | append: '.jpg'
+      endcase
+  endcase
+
+  assign share_image = page.metafields.custom.share_image.value
+  if share_image == blank and request.page_type == 'article'
+    assign share_image = article.image
+  endif
 -%}
 <meta property="og:site_name" content="{{ shop.name | escape }}">
 <meta property="og:url" content="{{ canonical_url }}">
-<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:title" content="{{ og_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">
-{%- if page_description -%}
-  <meta property="og:description" content="{{ page_description | escape }}">
-  <meta name="twitter:description" content="{{ page_description | escape }}">
+{%- if og_description != blank -%}
+  <meta property="og:description" content="{{ og_description | escape }}">
+  <meta name="twitter:description" content="{{ og_description | escape }}">
 {%- endif -%}
 {%- if share_image != blank -%}
-  <meta property="og:image" content="https:{{ share_image | image_url: width: 1200 }}">
-  <meta property="og:image:width" content="1200">
+  <meta property="og:image" content="https:{{ share_image | image_url: width: 1200, height: 630, crop: 'center' }}">
+{%- elsif settings.share_image != blank and share_asset == 'og-home.jpg' and request.page_type != 'index' -%}
+  <meta property="og:image" content="https:{{ settings.share_image | image_url: width: 1200, height: 630, crop: 'center' }}">
 {%- else -%}
   <meta property="og:image" content="https:{{ share_asset | asset_url }}">
-  {%- if share_asset == 'og-home.jpg' -%}
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-  {%- endif -%}
 {%- endif -%}
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:title" content="{{ og_title | escape }}">

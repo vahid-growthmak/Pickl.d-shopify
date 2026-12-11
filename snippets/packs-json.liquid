@@ -46,8 +46,16 @@
           capture sticky_line
             render 'pk-pack-line', variant: variant, shots: shots, mode: 'sticky'
           endcapture
+          assign sub_packs = settings.subscription_packs | remove: ' ' | split: ','
+          assign shots_key = shots | append: ''
+          assign eligible = true
+          if sub_packs.size > 0
+            unless sub_packs contains shots_key
+              assign eligible = false
+            endunless
+          endif
           assign sub_cents = variant.price
-          if plan
+          if plan and eligible
             for allocation in variant.selling_plan_allocations
               if allocation.selling_plan.id == plan.id
                 assign sub_cents = allocation.price
@@ -78,6 +86,7 @@
           "id": {{ variant.id }},
           "shots": {{ shots }},
           "available": {{ variant.available }},
+          "sub": {{ eligible }},
           "once": {{ once | json }},
           "subscribe": {{ sub | json }},
           "line1": {{ line1 | json }},

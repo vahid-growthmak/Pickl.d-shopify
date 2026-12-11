@@ -1,11 +1,72 @@
 {
   "sections": {
-    "header": {
-      "type": "page-header",
+    "hero": {
+      "type": "contact-pagehead",
       "settings": {
+        "breadcrumb": "Contact",
         "heading": "Contact Pickl.d",
-        "intro": "Questions about an order, the product or bulk supply? We are happy to help.",
+        "intro": "Questions about an order, a return or Pickl.d itself? Write to us, call us, or send a message below.",
         "tone": "panel"
+      }
+    },
+    "ways": {
+      "type": "contact-ways",
+      "blocks": {
+        "way_email": {
+          "type": "way",
+          "settings": {
+            "icon": "mail",
+            "title": "Email",
+            "detail": "info@pickld.co.in",
+            "button_label": "Email us",
+            "action": "email",
+            "link": ""
+          }
+        },
+        "way_phone": {
+          "type": "way",
+          "settings": {
+            "icon": "phone",
+            "title": "Phone",
+            "detail": "+91 94489 92890",
+            "button_label": "Call us",
+            "action": "phone",
+            "link": ""
+          }
+        },
+        "way_whatsapp": {
+          "type": "way",
+          "settings": {
+            "icon": "whatsapp",
+            "title": "WhatsApp",
+            "detail": "+91 94489 92890",
+            "button_label": "Chat on WhatsApp",
+            "action": "link",
+            "link": "https://wa.me/919448992890"
+          }
+        },
+        "way_office": {
+          "type": "way",
+          "settings": {
+            "icon": "pin",
+            "title": "Office",
+            "detail": "Vishaal Natural Food Products LLP, 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020",
+            "button_label": "Get directions",
+            "action": "link",
+            "link": "https://www.google.com/maps/search/?api=1&query=147%2C+2nd+Floor%2C+Above+Vasavi+Glass+and+Plywood%2C+1st+Main+Road%2C+Seshadripuram%2C+Bangalore+560020"
+          }
+        }
+      },
+      "block_order": [
+        "way_email",
+        "way_phone",
+        "way_whatsapp",
+        "way_office"
+      ],
+      "settings": {
+        "label": "Ways to reach us",
+        "columns": "4",
+        "tone": "surface"
       }
     },
     "quick": {
@@ -14,65 +75,120 @@
         "card_1": {
           "type": "card",
           "settings": {
-            "title": "Questions about Pickl.d",
-            "link": "/pages/faqs",
-            "link_label": "Read the FAQs"
+            "tag": "",
+            "title": "Track my order",
+            "line": "Your tracking details are sent once your order is dispatched.",
+            "link": "/pages/shipping-policy",
+            "link_label": "Shipping policy"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
-            "title": "Damaged or wrong order",
+            "tag": "",
+            "title": "Damaged or wrong item",
+            "line": "Tell us within 24 hours of delivery, with photos.",
             "link": "/pages/returns-exchanges",
-            "link_label": "See returns and refunds"
+            "link_label": "Returns policy"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "tag": "",
+            "title": "Bulk order or selling Pickl.d",
+            "line": "Request a quote or apply to sell at your business.",
+            "link": "/pages/for-your-players",
+            "link_label": "For Your Players page"
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "tag": "",
+            "title": "Common questions",
+            "line": "Answers on payment, delivery and refunds.",
+            "link": "/pages/faqs",
+            "link_label": "FAQs page"
           }
         }
       },
       "block_order": [
         "card_1",
-        "card_2"
+        "card_2",
+        "card_3",
+        "card_4"
       ],
       "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "link_label": "",
+        "link": "",
+        "card_link": "",
         "nav_label": "Quick help",
-        "columns": "3",
+        "columns": "4",
         "style": "contact",
-        "tone": "surface"
+        "tone": "panel"
       }
     },
-    "contact": {
-      "type": "contact",
+    "message": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Send us a message",
+        "name_label": "Name",
+        "email_label": "Email",
+        "phone_label": "Phone number",
+        "topic_label": "Topic",
+        "topic_options": "Order help\nReturns or refunds\nMonthly Plan\nBulk order or selling\nSomething else",
+        "message_label": "Message",
+        "button": "Send message",
+        "success": "Thanks for writing to us. Our team will get back to you soon.",
+        "tone": "surface",
+        "anchor": "message"
+      }
+    },
+    "company": {
+      "type": "contact-table",
       "blocks": {
         "row_1": {
           "type": "row",
           "settings": {
-            "icon": "whatsapp",
-            "term": "WhatsApp",
-            "kind": "whatsapp"
+            "term": "Legal name",
+            "kind": "text",
+            "value": "Vishaal Natural Food Products LLP"
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "icon": "mail",
-            "term": "Email",
-            "kind": "email"
+            "term": "Brand",
+            "kind": "text",
+            "value": "Pickl.d"
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "icon": "phone",
-            "term": "Phone",
-            "kind": "phone"
+            "term": "Website",
+            "kind": "text",
+            "value": "pickld.co.in",
+            "link": "/"
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "icon": "pin",
-            "term": "Address",
+            "term": "Made by",
             "kind": "text",
-            "value": "Vishaal Natural Food Products LLP. 147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram, Bangalore 560020."
+            "value": "Vishaal Natural Food Products (I) Pvt. Ltd., Tumkur Dist, Karnataka"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "term": "FSSAI licence",
+            "kind": "text",
+            "value": "10012043000215"
           }
         }
       },
@@ -80,19 +196,21 @@
         "row_1",
         "row_2",
         "row_3",
-        "row_4"
+        "row_4",
+        "row_5"
       ],
       "settings": {
-        "reach_heading": "Reach us",
-        "form_heading": "Send us a message",
-        "thanks": "Thanks. We have your message.",
-        "tone": "panel"
+        "heading": "Company details",
+        "tone": "panel",
+        "anchor": ""
       }
     }
   },
   "order": [
-    "header",
+    "hero",
+    "ways",
     "quick",
-    "contact"
+    "message",
+    "company"
   ]
 }

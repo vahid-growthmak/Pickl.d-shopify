@@ -1,9 +1,21 @@
 {
   "sections": {
     "main": {
-      "type": "main-article",
+      "type": "blog-article",
       "settings": {
-        "show_author": false
+        "blog_crumb": "Blog",
+        "byline": "Written by the Pickl.d team",
+        "published_label": "Published",
+        "updated_label": "Last updated",
+        "read_time": "min read",
+        "contents_label": "Contents",
+        "facts_heading": "Key facts",
+        "fits_heading": "Where Pickl.d fits",
+        "faq_heading": "FAQs",
+        "sources_heading": "Sources",
+        "related_heading": "Related articles",
+        "button_label": "Shop the pack of 7",
+        "button_link": "/products/pickld-hydration-shot"
       }
     }
   },

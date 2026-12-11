@@ -1,21 +1,29 @@
 {
   "sections": {
     "hero": {
-      "type": "moment-hero",
+      "type": "recovery-hero",
       "settings": {
+        "crumb_home": "Home",
+        "crumb_current": "Cramp and Muscle Recovery",
         "eyebrow": "Cramp recovery",
         "heading": "Pickle juice for cramps and muscle recovery",
-        "intro": "An 80 ml shot inspired by pickle brine. Carry it for the cramp moment on runs, in the gym and on match day. Zero sugar. No caffeine. Nothing to mix.",
+        "intro": "Pickl.d is a pickle juice shot for cramp and muscle recovery that you can carry anywhere. Take it on runs, to the gym and on match day. It has zero sugar and no caffeine.",
+        "line_cramp": "Pickl.d is pickle juice for runners, in an 80 ml bottle that fits in your pocket or race belt. Have one before or after a long run or on race day.",
+        "line_gym": "Pickl.d is a small muscle recovery shot for the gym. Have one before or after a heavy session, with no powder to mix and no caffeine.",
+        "line_match": "Pickl.d is pickle juice for sports, made to sit in your kit bag. Have one before or after cricket, football or badminton.",
         "button_label": "Shop now from ₹350",
         "button_link": "#shop",
-        "button_line": "About ₹39 a shot in the pack of 28",
+        "button_line": "28 shots at about ₹39 each",
+        "line_position": "beside",
         "image_asset": "shoot-runners-drinking.webp",
         "image_alt": "Runner holding a Pickl.d pickle juice shot during a long run",
-        "style": "default",
-        "overlap": true,
-        "line_cramp": "An 80 ml shot for long runs, rides and race day. Zero sugar. No caffeine. Fits in your pocket.",
-        "line_gym": "An 80 ml shot for before or after a heavy session. Zero sugar. No caffeine. Nothing to mix.",
-        "line_match": "An 80 ml shot for your kit bag. Zero sugar. No caffeine. Tested at NFSU for substances banned in sport."
+        "image_cramp_asset": "",
+        "image_cramp_alt": "",
+        "image_gym_asset": "shoot-drinking-after-workout.webp",
+        "image_gym_alt": "",
+        "image_match_asset": "shoot-player-jersey.webp",
+        "image_match_alt": "",
+        "overlap": true
       }
     },
     "trust": {
@@ -26,7 +34,7 @@
           "settings": {
             "icon": "nosugar",
             "bold": "Zero sugar and zero calories",
-            "small": "0 g sugar and 0 kcal on the label"
+            "small": ""
           }
         },
         "item_2": {
@@ -34,15 +42,15 @@
           "settings": {
             "icon": "nocaffeine",
             "bold": "No caffeine",
-            "small": "Take it any time of day"
+            "small": ""
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
             "icon": "shield",
-            "bold": "NFSU tested",
-            "small": "Checked for substances banned in sport",
+            "bold": "NFSU certified",
+            "small": "",
             "link": "/pages/tested-and-certified"
           }
         },
@@ -51,7 +59,7 @@
           "settings": {
             "icon": "truck",
             "bold": "Ships in 24 to 48 hours",
-            "small": "Free delivery above ₹500"
+            "small": ""
           }
         }
       },
@@ -89,12 +97,20 @@
             "icon": "bolt",
             "text": "The cramp that hits during or after a hard workout."
           }
+        },
+        "line_4": {
+          "type": "line",
+          "settings": {
+            "icon": "sunrise",
+            "text": "Cramps are more common when you exercise in hot weather."
+          }
         }
       },
       "block_order": [
         "line_1",
         "line_2",
-        "line_3"
+        "line_3",
+        "line_4"
       ],
       "settings": {
         "eyebrow": "In plain words",
@@ -103,7 +119,7 @@
         "card_1_text": "A muscle cramp is a sudden, tight pull in a muscle that you cannot control. It often hits the calf, the back of the thigh or the foot.",
         "card_2_title": "Muscle recovery",
         "card_2_text": "Muscle recovery is the time your body needs after hard training, so you can train well again. Rest, food, water and sleep all play a part.",
-        "note": "Cramps that keep coming back, or come at night, can have a medical cause. Please speak to a doctor.",
+        "note": "",
         "tone": "panel",
         "after_trust": true
       }
@@ -115,21 +131,21 @@
           "type": "line",
           "settings": {
             "icon": "bag",
-            "text": "80 ml. Fits in a pocket or a kit bag"
+            "text": "80 ml, so it fits in a pocket or a kit bag"
           }
         },
         "line_2": {
           "type": "line",
           "settings": {
             "icon": "bottle",
-            "text": "Nothing to mix. No shaker, no water needed"
+            "text": "Nothing to mix, so no shaker and no water needed"
           }
         },
         "line_3": {
           "type": "line",
           "settings": {
             "icon": "nosugar",
-            "text": "0 kcal. 0 g sugar. 0.47 g sodium per 100 g"
+            "text": "Each bottle has 0 kcal, 0 g sugar and 0.47 g sodium"
           }
         }
       },
@@ -139,13 +155,51 @@
         "line_3"
       ],
       "settings": {
-        "eyebrow": "The fix athletes carry",
+        "eyebrow": "What athletes carry",
         "heading": "Where pickle juice fits in for cramps",
-        "text": "<p>Most people who buy Pickl.d are athletes. They carry it for the cramp moment, and nobody wants to carry a jar of pickles to a race.</p><p>Pickl.d puts it in one 80 ml shot. It is made from fermented vinegar, salt and water. It has zero sugar, zero calories and no caffeine. Open it and drink it in one go.</p>",
+        "intro": "",
+        "text": "<p>Athletes have carried pickle juice for cramps for years. The hard part was always carrying it, because nobody wants to take a jar of pickles to a race or a match.</p><p>Pickl.d puts it in one 80 ml bottle made with vinegar, salt and water, plus natural flavouring and starch, so you can drink it in one go wherever you are.</p>",
         "image_asset": "shoot-players-sharing.webp",
         "image_alt": "Pickl.d pickle juice shot next to running shoes",
         "reverse": true,
         "tone": "surface"
+      }
+    },
+    "research": {
+      "type": "recovery-split",
+      "blocks": {
+        "source_1": {
+          "type": "link",
+          "settings": {
+            "label": "Miller and others, 2010. Medicine and Science in Sports and Exercise",
+            "link": "https://pubmed.ncbi.nlm.nih.gov/19997012/",
+            "new_tab": true,
+            "cite": true,
+            "cite_type": "ScholarlyArticle",
+            "cite_name": ""
+          }
+        }
+      },
+      "block_order": [
+        "source_1"
+      ],
+      "settings": {
+        "eyebrow": "The research",
+        "heading": "What does research say about pickle juice for cramps?",
+        "text": "<p>In a 2010 study published in Medicine and Science in Sports and Exercise, researchers set off a cramp in a small foot muscle. When people drank about 74 ml of pickle juice, the cramp eased faster than when they drank water or nothing at all.</p><p>The cramp eased too quickly for the salt to reach the blood. The researchers think the strong salty, sour taste sends a quick signal from the mouth and throat that tells the cramping muscle to relax.</p>",
+        "fact": "74 ml in the study. 80 ml in every Pickl.d shot.",
+        "fact_icon": "bottle",
+        "line": "",
+        "note": "This study tested pickle juice in general, not Pickl.d itself.",
+        "link_style": "source",
+        "image_asset": "",
+        "image_alt": "",
+        "tone": "panel",
+        "schema_webpage": true,
+        "schema_name": "Pickle juice for cramps and muscle recovery",
+        "schema_about": "Muscle cramp",
+        "schema_mentions": "Pickl.d Pickle Juice Recovery Shot 80 ml",
+        "schema_mentions_link": "/products/pickld-hydration-shot"
       }
     },
     "use": {
@@ -156,7 +210,7 @@
           "settings": {
             "icon": "run",
             "title": "Training and races",
-            "text": "Have one before or after a long run, ride or race. Keep one in your pocket for race day."
+            "text": "Runners and cyclists take one before a long session, or keep one in a pocket for race day when the last few kilometres feel the hardest."
           }
         },
         "card_2": {
@@ -164,7 +218,7 @@
           "settings": {
             "icon": "heart",
             "title": "Gym",
-            "text": "Have one before or after a heavy session. A post workout recovery drink with zero sugar and no caffeine."
+            "text": "Gym goers have one before leg day or a heavy lifting session. There is no caffeine and no shaker to wash afterwards."
           }
         },
         "card_3": {
@@ -172,7 +226,7 @@
           "settings": {
             "icon": "bag",
             "title": "Match day",
-            "text": "Football, cricket, badminton. Keep one in your kit bag and have it before or after the game."
+            "text": "Cricket, football and badminton players keep one in the kit bag for the break, or for the end of a long game."
           }
         }
       },
@@ -184,25 +238,53 @@
       "settings": {
         "eyebrow": "When to take it",
         "heading": "How runners, gym goers and players use pickle juice",
+        "intro": "",
         "align": "split",
         "columns": "3",
-        "tone": "panel",
+        "tone": "surface",
         "for_scope": true,
         "show_if": "always"
       }
     },
-    "nfsu": {
-      "type": "nfsu-badge",
+    "tested": {
+      "type": "recovery-split",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "See the certificate",
+            "link": "/pages/tested-and-certified",
+            "new_tab": false,
+            "cite": false
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Verify on the NFSU website",
+            "link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+            "new_tab": true,
+            "cite": false
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2"
+      ],
       "settings": {
         "eyebrow": "Tested at NFSU",
-        "heading": "Safe for athletes who get tested",
-        "intro": "Pickl.d was tested at NFSU, the National Forensic Sciences University. It was checked for substances on the WADA prohibited list and for heavy metals.",
-        "link_label": "See the certificate",
-        "link": "/pages/tested-and-certified",
+        "heading": "Made for athletes who get tested",
+        "text": "<p>Pickl.d was tested at NFSU, the National Forensic Sciences University. It was checked for substances on the WADA list of banned substances and for heavy metals, and no banned substances were found.</p>",
+        "fact": "",
+        "line": "",
+        "note": "",
+        "link_style": "links",
         "image_asset": "badge-nfsu.webp",
-        "image_alt": "NFSU certified badge for Pickl.d",
-        "style": "badge",
-        "tone": "surface"
+        "image_alt": "",
+        "image_style": "badge",
+        "tone": "panel",
+        "schema_webpage": false
       }
     },
     "athletes": {
@@ -213,9 +295,9 @@
           "settings": {
             "name": "Nisha Millet",
             "role": "Olympic swimmer and Arjuna Awardee",
-            "quote": "I love sipping on Pickl.d during my long swim workouts or after running sessions.",
+            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
             "image_asset": "athlete-nisha-millet.webp",
-            "image_alt": "Nisha Millet, Olympic swimmer and Arjuna Awardee, with Pickl.d"
+            "image_alt": ""
           }
         },
         "athlete_2": {
@@ -223,109 +305,72 @@
           "settings": {
             "name": "Sunil S",
             "role": "State level sprinter, Karnataka",
-            "quote": "It has a unique taste.",
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
             "image_asset": "athlete-sunil-s.webp",
-            "image_alt": "Sunil S, state level sprinter from Karnataka, drinking Pickl.d"
-          }
-        },
-        "athlete_3": {
-          "type": "athlete",
-          "settings": {
-            "name": "Wanitha Ashok",
-            "role": "Fit India Movement Ambassador",
-            "quote": "I appreciated how transparent they are about the ingredients.",
-            "image_asset": "athlete-wanitha-ashok.webp",
-            "image_alt": "Wanitha Ashok, Fit India Movement Ambassador, who drinks Pickl.d"
+            "image_alt": ""
           }
         },
         "review_1": {
           "type": "review",
           "settings": {
-            "name": "Priyal Kabra, 23",
-            "context": "training for a half marathon",
-            "quote": "This is the only thing that has given me actual relief."
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "name": "Shivpratap, 20",
-            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier."
+            "name": "Sachin and Deval",
+            "context": "",
+            "quote": "We drink this before every session now."
           }
         }
       },
       "block_order": [
         "athlete_1",
         "athlete_2",
-        "athlete_3",
-        "review_1",
-        "review_2"
+        "review_1"
       ],
       "settings": {
         "eyebrow": "Real athletes",
         "heading": "Carried by people who train hard",
+        "intro": "",
+        "nfsu_title": "",
+        "nfsu_text": "",
+        "nfsu_link_label": "",
+        "link_label": "",
         "review_label": "",
-        "separator": "comma",
-        "layout": "split",
+        "separator": "dot",
+        "layout": "stacked",
         "anchor": "athletes"
       }
     },
-    "compare": {
-      "type": "compare-table",
+    "drink": {
+      "type": "cards-grid",
       "blocks": {
-        "row_1": {
-          "type": "row",
+        "card_1": {
+          "type": "card",
           "settings": {
-            "label": "Sugar",
-            "cell_1": "Zero",
-            "cell_2": "Often added",
-            "cell_3": "Varies by brand"
+            "icon": "drop",
+            "title": "Your drink",
+            "text": "Sip it through the session, the way you always do."
           }
         },
-        "row_2": {
-          "type": "row",
+        "card_2": {
+          "type": "card",
           "settings": {
-            "label": "Prep",
-            "cell_1": "None",
-            "cell_2": "None",
-            "cell_3": "Mix with water"
-          }
-        },
-        "row_3": {
-          "type": "row",
-          "settings": {
-            "label": "Size",
-            "cell_1": "One 80 ml shot",
-            "cell_2": "A full bottle",
-            "cell_3": "A sachet plus water"
-          }
-        },
-        "row_4": {
-          "type": "row",
-          "settings": {
-            "label": "Made for",
-            "cell_1": "The cramp moment",
-            "cell_2": "Drinking through a session",
-            "cell_3": "Everyday hydration"
+            "icon": "bottle",
+            "title": "Pickl.d",
+            "text": "One 80 ml shot before or after the toughest part of your session."
           }
         }
       },
       "block_order": [
-        "row_1",
-        "row_2",
-        "row_3",
-        "row_4"
+        "card_1",
+        "card_2"
       ],
       "settings": {
-        "eyebrow": "Already carry something?",
+        "eyebrow": "Already carry a drink?",
         "heading": "Pickle juice or a sports drink for cramps?",
-        "caption": "Pickl.d shot compared with many sports drinks and many electrolyte powders",
-        "col_1": "Pickl.d shot",
-        "col_2": "Many sports drinks",
-        "col_3": "Many electrolyte powders",
-        "note": "This compares typical product types, not brands. Check each label. Carry Pickl.d along with your usual drink.",
-        "narrow": true,
-        "tone": "surface"
+        "intro": "You do not have to choose. Keep sipping your usual water or electrolyte drink through the session, and carry one Pickl.d shot for the hard part.",
+        "align": "split",
+        "columns": "2",
+        "tone": "surface",
+        "for_scope": false,
+        "show_if": "always"
       }
     },
     "shop": {
@@ -333,14 +378,27 @@
       "settings": {
         "eyebrow": "Pickle juice shots for cramps",
         "heading": "One for every session",
-        "intro": "Training 4 times a week? The pack of 28 lasts about 7 weeks at one shot a session.",
-        "image_asset": "shoot-hands-shots.webp",
-        "image_alt": "Hands holding four Pickl.d 80 ml recovery shots",
+        "intro": "Racing or training a few times a week? Pick the pack of 28 so you always have one ready for the next session.",
+        "image_asset": "shoot-kit-bag.webp",
+        "image_alt": "",
         "preset_pack": "28",
         "preset_mode": "once",
+        "badge_7": "Try it",
+        "badge_14": "Free delivery",
+        "badge_28": "Race season",
         "tone": "panel",
-        "anchor": "shop",
-        "badge_28": "Race season"
+        "anchor": "shop"
+      }
+    },
+    "players": {
+      "type": "dark-cta",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Training a team or running a gym?",
+        "text": "Coaches, gym owners and turf owners can order for the whole group. Tell us the number and we will share a custom quote.",
+        "button_label": "Request a bulk quote",
+        "button_link": "/pages/for-your-players",
+        "tone": "dark"
       }
     },
     "faq": {
@@ -350,64 +408,56 @@
           "type": "question",
           "settings": {
             "question": "Is pickle juice good for cramps?",
-            "answer": "<p>Pickl.d is a cramp recovery shot. Most people who buy it are athletes, and they carry it for the cramp moment. It is one 80 ml shot with zero sugar and no caffeine. For cramps that keep coming back, speak to a doctor.</p>",
+            "answer": "<p>Many athletes carry pickle juice for cramps, and about 70% of Pickl.d buyers are athletes. It is salty on purpose, with zero sugar and no caffeine.</p>",
             "in_schema": true
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "How much pickle juice should I drink for cramps?",
-            "answer": "<p>One serving is one 80 ml bottle.</p>",
-            "in_schema": false
+            "question": "When should I take pickle juice for cramps?",
+            "answer": "<p>Have one before or after your run, ride, workout or match. Keep it with you for the hardest part of your session, so it is ready when you need it.</p>",
+            "in_schema": true
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "When should I take pickle juice for cramps?",
-            "answer": "<p>Have one before or after your run, ride, workout or match.</p>",
+            "question": "Is pickle juice good for leg cramps at night?",
+            "answer": "<p>Cramps that keep waking you up at night can have a medical cause, so please speak to a doctor about them. Pickl.d is a recovery shot for training.</p>",
             "in_schema": true
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "Is pickle juice good for leg cramps at night?",
-            "answer": "<p>Cramps at night can have a medical cause. Please speak to a doctor about cramps that keep waking you up.</p>",
+            "question": "Is pickle juice good for cricket players?",
+            "answer": "<p>Cricket means long hours in the field. Keep one Pickl.d shot in your kit bag and have it before or after play. It has zero sugar and is NFSU certified.</p>",
             "in_schema": true
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "Is Pickl.d safe for athletes who get tested?",
-            "answer": "<p>Pickl.d was tested at NFSU. It was checked for substances on the WADA prohibited list and for heavy metals. You can see the certificate on our <a href=\"/pages/tested-and-certified\">Tested and Certified page</a>.</p>",
+            "question": "Can I carry pickle juice on a long run?",
+            "answer": "<p>Yes. The 80 ml bottle fits in a pocket or a race belt, with nothing to mix. Have one before or after the run, and keep your usual water too.</p>",
             "in_schema": true
           }
         },
         "question_6": {
           "type": "question",
           "settings": {
-            "question": "Does it have sugar or caffeine?",
-            "answer": "<p>No. The label shows 0 g sugar and 0 kcal, and Pickl.d has no caffeine.</p>",
+            "question": "Can my team or academy order Pickl.d?",
+            "answer": "<p>Yes. Coaches and team managers can send a bulk enquiry on our For Your Players page, with the number of shots they need. We reply with a custom quote.</p>",
             "in_schema": true
           }
         },
         "question_7": {
           "type": "question",
           "settings": {
-            "question": "Who should check with a doctor first?",
-            "answer": "<p>If you have high blood pressure, speak to your doctor before drinking Pickl.d. It has 0.47 g of sodium in every 100 g.</p>",
-            "in_schema": true
-          }
-        },
-        "question_8": {
-          "type": "question",
-          "settings": {
-            "question": "Can my team or academy order in bulk?",
-            "answer": "<p>Yes. Send us a bulk enquiry on our <a href=\"/pages/contact\">Contact page</a>.</p>",
-            "in_schema": true
+            "question": "How many Pickl.d shots can I have in a day?",
+            "answer": "<p>One shot around training is enough for most people. On long, hot training or match days, have up to 3, spread through the day, as you sweat out more salt.</p>",
+            "in_schema": false
           }
         }
       },
@@ -418,30 +468,33 @@
         "question_4",
         "question_5",
         "question_6",
-        "question_7",
-        "question_8"
+        "question_7"
       ],
       "settings": {
         "eyebrow": "Questions",
         "heading": "Pickle juice for cramps questions",
-        "tone": "panel",
+        "side": "",
+        "whatsapp_button": "",
+        "tone": "surface",
         "anchor": "faq"
       }
     },
     "final": {
       "type": "cta-panel",
       "settings": {
-        "heading": "Keep one in your kit bag",
-        "text": "28 shots for ₹1,099. That is about ₹39 a shot.",
-        "small": "Free delivery above ₹500. Ships in 24 to 48 hours.",
-        "tone": "panel",
-        "show_if": "always",
+        "heading": "Ready for your next session?",
+        "text": "28 shots for ₹1,099, which works out to about ₹39 a shot.",
+        "text_link_label": "",
+        "button_label": "",
         "add_label": "Add the pack of 28",
-        "add_pack": "28"
+        "add_pack": "28",
+        "small": "Free delivery on this pack.",
+        "tone": "panel",
+        "show_if": "always"
       }
     },
     "related": {
-      "type": "related-links",
+      "type": "recovery-links",
       "blocks": {
         "link_1": {
           "type": "link",
@@ -463,8 +516,7 @@
         "link_2"
       ],
       "settings": {
-        "heading": "Find out more",
-        "style": "default",
+        "label": "Find out more",
         "tone": "surface"
       }
     }
@@ -474,11 +526,13 @@
     "trust",
     "explain",
     "fit",
+    "research",
     "use",
-    "nfsu",
+    "tested",
     "athletes",
-    "compare",
+    "drink",
     "shop",
+    "players",
     "faq",
     "final",
     "related"

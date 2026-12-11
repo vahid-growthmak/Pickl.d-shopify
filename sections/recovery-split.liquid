@@ -1,0 +1,479 @@
+{%- liquid
+  assign s = section.settings
+  assign points = section.blocks | where: 'type', 'point'
+  assign links = section.blocks | where: 'type', 'link'
+  assign has_image = false
+  if s.image != blank or s.image_asset != blank
+    assign has_image = true
+  endif
+  assign dark = false
+  if s.tone == 'dark'
+    assign dark = true
+  endif
+
+  assign arrangement = 'solo'
+  if has_image
+    assign arrangement = 'photo'
+    if s.image_style == 'badge'
+      assign arrangement = 'badge'
+    endif
+  endif
+-%}
+{%- capture body -%}
+  {%- if s.text != blank -%}<div class="pk-copy{% if dark %} pk-copy--dark{% endif %}">{{ s.text }}</div>{%- endif -%}
+  {%- if s.fact != blank -%}
+    <p class="pk-rsplit__fact">
+      <span class="pk-rsplit__facticon">{% render 'pk-icon', name: s.fact_icon, size: 20 %}</span>
+      <span>{{ s.fact | escape }}</span>
+    </p>
+  {%- endif -%}
+  {%- if s.line != blank -%}<p class="pk-rsplit__line">{{ s.line | escape }}</p>{%- endif -%}
+  {%- if points.size > 0 -%}
+    <ul class="pk-rsplit__points">
+      {%- for block in points -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != 'none' -%}
+            <span class="pk-kcard__icon">{% render 'pk-icon', name: block.settings.icon, size: 22 %}</span>
+          {%- endif -%}
+          <div class="pk-rsplit__point">
+            <h3 class="pk-kcard__title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.text != blank -%}<p class="pk-kcard__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+  {%- if s.note != blank -%}<p class="pk-rsplit__note">{{ s.note | escape }}</p>{%- endif -%}
+  {%- if links.size > 0 -%}
+    <ul class="pk-rsplit__links{% if s.link_style == 'source' %} pk-rsplit__links--source{% endif %}">
+      {%- for block in links -%}
+        {%- assign l = block.settings -%}
+        <li {{ block.shopify_attributes }}>
+          <a
+            class="pk-arrowlink{% if dark %} pk-arrowlink--dark{% endif %}"
+            href="{{ l.link }}"
+            {% if l.new_tab or l.link contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
+          >
+            {{- l.label | escape -}}
+            {%- render 'pk-icon', name: 'arrow-right', size: 16 -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {%- case arrangement -%}
+      {%- when 'badge' -%}
+        <div class="pk-nfsu pk-rsplit pk-rsplit--badge">
+          <div class="pk-nfsu__badge">
+            {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 494, height: 700, sizes: '180px' %}
+          </div>
+          <div class="pk-nfsu__copy pk-rsplit__copy">
+            {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id, dark: dark %}
+            {{ body }}
+          </div>
+        </div>
+      {%- when 'photo' -%}
+        <div class="pk-split{% if s.reverse %} pk-split--reverse{% endif %} pk-rsplit">
+          <div class="pk-split__copy pk-rsplit__copy">
+            {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id, dark: dark %}
+            {{ body }}
+          </div>
+          <div class="pk-split__media">
+            {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
+          </div>
+        </div>
+      {%- else -%}
+        <div class="pk-rsplit pk-rsplit--solo">
+          {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id, dark: dark %}
+          <div class="pk-rsplit__copy">{{ body }}</div>
+        </div>
+    {%- endcase -%}
+  </div>
+</section>
+
+{%- if s.schema_webpage -%}
+  {%- liquid
+    assign cite_count = 0
+    for block in links
+      if block.settings.cite and block.settings.link != blank
+        assign cite_count = cite_count | plus: 1
+      endif
+    endfor
+    assign mention_url = s.schema_mentions_link
+    if mention_url != blank
+      unless mention_url contains '://'
+        assign mention_url = shop.url | append: mention_url
+      endunless
+    endif
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": {{ s.schema_name | default: page.title | json }},
+      "url": {{ canonical_url | json }}
+      {%- if s.schema_about != blank -%},
+        "about": { "@type": "Thing", "name": {{ s.schema_about | json }} }
+      {%- endif -%}
+      {%- if s.schema_mentions != blank -%},
+        "mentions": {
+          "@type": "Product",
+          "name": {{ s.schema_mentions | json }}
+          {%- if mention_url != blank -%},"url": {{ mention_url | json }}{%- endif -%}
+        }
+      {%- endif -%}
+      {%- if cite_count > 0 -%},
+        "citation": [
+          {%- assign printed = 0 -%}
+          {%- for block in links -%}
+            {%- unless block.settings.cite and block.settings.link != blank -%}{%- continue -%}{%- endunless -%}
+            {%- if printed > 0 -%},{%- endif -%}
+            {
+              "@type": {{ block.settings.cite_type | json }},
+              "name": {{ block.settings.cite_name | default: block.settings.label | json }},
+              "url": {{ block.settings.link | json }}
+            }
+            {%- assign printed = printed | plus: 1 -%}
+          {%- endfor -%}
+        ]
+      {%- endif -%}
+    }
+  </script>
+{%- endif -%}
+
+{% stylesheet %}
+  .pk-rsplit__copy { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
+  .pk-rsplit__copy .pk-kit-head { margin: 0; }
+
+  /* No photo: heading on the left, copy on the right. */
+  .pk-rsplit--solo {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: var(--sp-6) var(--sp-8);
+    align-items: start;
+  }
+  .pk-rsplit--solo > .pk-kit-head { margin: 0; }
+
+  /* A short fact in a pill. */
+  .pk-rsplit__fact {
+    align-self: flex-start;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px 10px 10px;
+    border-radius: 100px;
+    background: var(--pk-green-soft);
+    color: var(--pk-green);
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .pk-rsplit__facticon {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--pk-lime);
+    color: var(--pk-lime-ink);
+  }
+
+  /* One line that carries the point of the section. */
+  .pk-rsplit__line {
+    margin: 0;
+    padding-left: 16px;
+    border-left: 3px solid var(--pk-lime);
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--pk-green);
+  }
+  .pk-section--dark .pk-rsplit__line { color: var(--pk-cream); }
+
+  .pk-rsplit__points { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .pk-rsplit__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: var(--pk-surface);
+    border: 1px solid var(--pk-rule);
+  }
+  .pk-section--surface .pk-rsplit__points li { background: var(--pk-paper); }
+  .pk-rsplit__points .pk-kcard__icon { flex: none; }
+  .pk-rsplit__point { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+
+  .pk-rsplit__note {
+    margin: 0;
+    font-family: var(--pk-font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--pk-muted);
+  }
+  .pk-section--dark .pk-rsplit__note { color: rgb(228 242 201 / 75%); }
+
+  .pk-rsplit__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 32px; }
+  /* Sources: one per line, smaller, under a rule. */
+  .pk-rsplit__links--source {
+    flex-direction: column;
+    gap: 10px;
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--pk-rule);
+  }
+  .pk-rsplit__links--source .pk-arrowlink { font-size: 15px; }
+
+  @media (max-width: 1023.98px) {
+    .pk-rsplit--solo { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767.98px) {
+    .pk-rsplit__points li { padding: 16px; gap: 14px; }
+    .pk-rsplit__links { flex-direction: column; gap: 12px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Recovery copy and sources",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (H2)",
+      "default": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "fact",
+      "label": "Fact chip"
+    },
+    {
+      "type": "select",
+      "id": "fact_icon",
+      "label": "Fact chip icon",
+      "options": [
+        { "value": "bottle", "label": "Bottle" },
+        { "value": "drop", "label": "Drop" },
+        { "value": "shield", "label": "Shield" },
+        { "value": "bolt", "label": "Bolt" }
+      ],
+      "default": "bottle"
+    },
+    {
+      "type": "textarea",
+      "id": "line",
+      "label": "Highlighted line"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Small note"
+    },
+    {
+      "type": "select",
+      "id": "link_style",
+      "label": "Links",
+      "options": [
+        { "value": "links", "label": "Links in a row" },
+        { "value": "source", "label": "Sources, one per line" }
+      ],
+      "default": "links"
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme image, used until one is picked",
+      "info": "File name in the theme assets folder. Leave both empty for a section without a photo."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "image_style",
+      "label": "Image style",
+      "options": [
+        { "value": "photo", "label": "Photo beside the copy" },
+        { "value": "badge", "label": "Small badge in a card" }
+      ],
+      "default": "photo"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Photo on the left",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "panel", "label": "Paper" },
+        { "value": "surface", "label": "White" },
+        { "value": "dark", "label": "Green" }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor"
+    },
+    {
+      "type": "header",
+      "content": "WebPage structured data",
+      "info": "Turn on in one section per page. Links marked as citations are added to it."
+    },
+    {
+      "type": "checkbox",
+      "id": "schema_webpage",
+      "label": "Print WebPage structured data",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "schema_name",
+      "label": "Page name"
+    },
+    {
+      "type": "text",
+      "id": "schema_about",
+      "label": "About"
+    },
+    {
+      "type": "text",
+      "id": "schema_mentions",
+      "label": "Mentions, product name"
+    },
+    {
+      "type": "url",
+      "id": "schema_mentions_link",
+      "label": "Mentions, product link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "bottle", "label": "Bottle" },
+            { "value": "nosugar", "label": "No sugar" },
+            { "value": "nocaffeine", "label": "No caffeine" },
+            { "value": "bag", "label": "Bag" },
+            { "value": "run", "label": "Run" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "package", "label": "Package" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (H3)",
+          "default": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link or source",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link text",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Open in a new tab",
+          "info": "Links to other sites always open in a new tab.",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "cite",
+          "label": "Add as a citation in the WebPage structured data",
+          "default": false
+        },
+        {
+          "type": "select",
+          "id": "cite_type",
+          "label": "Citation type",
+          "options": [
+            { "value": "ScholarlyArticle", "label": "Scholarly article" },
+            { "value": "MedicalWebPage", "label": "Medical web page" },
+            { "value": "WebPage", "label": "Web page" }
+          ],
+          "default": "ScholarlyArticle"
+        },
+        {
+          "type": "text",
+          "id": "cite_name",
+          "label": "Citation name",
+          "info": "Defaults to the link text."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recovery copy and sources"
+    }
+  ]
+}
+{% endschema %}

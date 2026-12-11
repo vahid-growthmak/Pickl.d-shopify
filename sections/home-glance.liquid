@@ -1,0 +1,131 @@
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }} pk-hglance{% if s.joined %} pk-hglance--joined{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %}{% if s.heading != blank %} aria-labelledby="title-{{ section.id }}"{% endif %}>
+  <div class="pk-container pk-container--narrow">
+    {%- if s.heading != blank -%}
+      {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+    {%- endif -%}
+    <div class="pk-hglance__card">
+      <table class="pk-hglance__table">
+        {%- if s.caption != blank -%}<caption class="pk-sr-only">{{ s.caption | escape }}</caption>{%- endif -%}
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">{{ block.settings.label | escape }}</th>
+              <td>{{ block.settings.value | escape }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-hglance--joined { padding-top: 0; }
+  .pk-hglance__card {
+    padding: 12px 32px;
+    border-radius: var(--radius-lg);
+    background: var(--pk-green);
+    color: var(--pk-cream);
+  }
+  .pk-hglance__table { width: 100%; border-collapse: collapse; }
+  .pk-hglance__table th,
+  .pk-hglance__table td {
+    padding: 15px 0;
+    text-align: left;
+    vertical-align: top;
+    font-family: var(--pk-font-body);
+    font-size: 17px;
+    line-height: 1.4;
+    border-bottom: 1px solid rgb(228 242 201 / 16%);
+  }
+  .pk-hglance__table tr:last-child > * { border-bottom: 0; }
+  .pk-hglance__table th { width: 34%; padding-right: 24px; font-weight: 400; color: rgb(228 242 201 / 72%); }
+  .pk-hglance__table td { color: #fff; }
+  @media (max-width: 767.98px) {
+    .pk-hglance__card { padding: 8px 22px; }
+    .pk-hglance__table tr { display: flex; flex-direction: column; gap: 4px; padding: 13px 0; border-bottom: 1px solid rgb(228 242 201 / 16%); }
+    .pk-hglance__table tr:last-child { border-bottom: 0; }
+    .pk-hglance__table th,
+    .pk-hglance__table td { width: auto; padding: 0; border-bottom: 0; font-size: 16px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "At a glance table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Leave empty to show the table only."
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Table caption (read by screen readers)"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        { "value": "panel", "label": "Paper" },
+        { "value": "surface", "label": "White" }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "checkbox",
+      "id": "joined",
+      "label": "Join to the section above",
+      "info": "Removes the top padding when the section above has the same background.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Label"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "At a glance table",
+      "blocks": [
+        { "type": "row" },
+        { "type": "row" },
+        { "type": "row" }
+      ]
+    }
+  ]
+}
+{% endschema %}

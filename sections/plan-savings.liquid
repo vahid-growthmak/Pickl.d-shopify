@@ -1,0 +1,179 @@
+{%- comment -%}
+  Monthly Plan savings table: four columns typed in the editor, one block per
+  row, then one block per note under the table. The third column (the plan
+  price) is highlighted. Figures are typed, not read from the product, so they
+  match the content document word for word.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign rows = section.blocks | where: 'type', 'row'
+  assign notes = section.blocks | where: 'type', 'note'
+  assign title_id = 'title-' | append: section.id
+-%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="{{ title_id }}">
+  <div class="pk-container pk-container--narrow">
+    {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+    <div class="pk-lrn-table">
+      <div class="pk-ctable">
+        <div class="pk-ctable__scroll" tabindex="0" role="region" aria-labelledby="{{ title_id }}">
+          <table>
+            <caption class="pk-sr-only">{{ s.heading | escape }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ s.col_1 | escape }}</th>
+                <th scope="col">{{ s.col_2 | escape }}</th>
+                <th scope="col" class="is-us">{{ s.col_3 | escape }}</th>
+                <th scope="col">{{ s.col_4 | escape }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in rows -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row">{{ block.settings.label | escape }}</th>
+                  <td>{{ block.settings.cell_1 | escape }}</td>
+                  <td class="is-us">{{ block.settings.cell_2 | escape }}</td>
+                  <td>{{ block.settings.cell_3 | escape }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        {%- if notes.size > 0 -%}
+          <ul class="pk-plansave__notes">
+            {%- for block in notes -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pk-plansave__notes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    font-family: var(--pk-font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--pk-muted);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Plan savings table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading",
+      "info": "Also the table caption for screen readers."
+    },
+    {
+      "type": "text",
+      "id": "col_1",
+      "label": "Column 1",
+      "default": "Pack"
+    },
+    {
+      "type": "text",
+      "id": "col_2",
+      "label": "Column 2",
+      "default": "One time"
+    },
+    {
+      "type": "text",
+      "id": "col_3",
+      "label": "Column 3, highlighted",
+      "default": "Monthly Plan"
+    },
+    {
+      "type": "text",
+      "id": "col_4",
+      "label": "Column 4",
+      "default": "You save"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "surface"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Column 1",
+          "default": "14 shots"
+        },
+        {
+          "type": "text",
+          "id": "cell_1",
+          "label": "Column 2"
+        },
+        {
+          "type": "text",
+          "id": "cell_2",
+          "label": "Column 3"
+        },
+        {
+          "type": "text",
+          "id": "cell_3",
+          "label": "Column 4"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "name": "Note under the table",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Note"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Plan savings table"
+    }
+  ]
+}
+{% endschema %}

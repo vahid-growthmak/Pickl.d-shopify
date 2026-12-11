@@ -1,0 +1,131 @@
+{%- comment -%}
+  Numbered facts with heading and up to two buttons (the second as a ghost
+  button). Same layout as story-today, which has room for one button only.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    <div class="pk-story-today pk-sv2today">
+      <div class="pk-story-today__head">
+        {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
+      </div>
+      <ol class="pk-story-facts">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <span class="pk-story-facts__n" aria-hidden="true">{{ block.settings.number | escape }}</span>
+            <p>{{ block.settings.text | escape }}</p>
+          </li>
+        {%- endfor -%}
+      </ol>
+      {%- if s.button_label != blank or s.button_2_label != blank -%}
+        <div class="pk-sv2today__actions">
+          {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
+          {%- if s.button_2_label != blank -%}{% render 'pk-btn', href: s.button_2_link, label: s.button_2_label, variant: 'ghost' %}{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Buttons follow the facts in the HTML (the document's order, and the order on
+     small screens) but sit under the heading on wide screens. */
+  .pk-story-today.pk-sv2today { grid-template-rows: auto 1fr; row-gap: var(--sp-6); }
+  .pk-sv2today > .pk-story-facts { grid-column: 2; grid-row: 1 / span 2; }
+  .pk-sv2today > .pk-sv2today__actions { grid-column: 1; grid-row: 2; align-self: start; }
+  .pk-sv2today__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
+  @media (max-width: 1023.98px) {
+    .pk-story-today.pk-sv2today { grid-template-rows: none; }
+    .pk-sv2today > .pk-story-facts,
+    .pk-sv2today > .pk-sv2today__actions { grid-column: auto; grid-row: auto; }
+  }
+  @media (max-width: 767.98px) {
+    .pk-sv2today__actions .pk-btn { width: 100%; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Facts with two buttons",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button 1 label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Button 2 label"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "select",
+      "id": "tone",
+      "label": "Background",
+      "options": [
+        {
+          "value": "panel",
+          "label": "Paper"
+        },
+        {
+          "value": "surface",
+          "label": "White"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Anchor",
+      "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Fact"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Facts with two buttons"
+    }
+  ]
+}
+{% endschema %}

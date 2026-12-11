@@ -53,10 +53,10 @@ Without the script, do this by hand: create each page below, pick its template i
 | `/pages/cramp-recovery` | `cramp-recovery` | no |
 | `/pages/hangover-recovery` | `hangover-recovery` | no |
 | `/pages/why-pickle-juice` | `why-pickle-juice` | no |
-| `/pages/subscribe` | `subscribe` | no |
+| `/pages/monthly-plan` (redirect from `/pages/subscribe`) | `monthly-plan` | no |
 | `/pages/tested-and-certified` | `tested-and-certified` | no |
 | `/pages/subscription-policy` | `subscription-policy` | no |
-| `/pages/for-our-players` | `for-our-players` | no |
+| `/pages/for-your-players` | `for-your-players` | no |
 | `/pages/our-story` | `our-story` | yes, change its template |
 | `/pages/faqs` | `faqs` | yes, change its template |
 | `/pages/contact` | `contact` | yes, change its template |
@@ -75,7 +75,7 @@ Menus the theme reads: `pickld-main`, `pickld-footer-shop`, `pickld-footer-learn
 - **Subscriptions:** the store runs on Easy Subscriptions (ECA Subscriptions), because Indian stores can't use Shopify Payments and most subscription apps aren't offered in India. Easy Subscriptions charges through the store's Razorpay account with UPI AutoPay or card mandates. To set it up on a store:
   1. Ask Razorpay to turn on Subscriptions and UPI AutoPay for the account.
   2. Install the app, then enter the Razorpay API keys under its Settings > Payment Gateways.
-  3. In the app, create one plan under Subscription Plan: "One-time + Subscription", all three packs, delivery and billing every 4 weeks (Delivery interval Week, count 4), 10% off. The site copy says "every 4 weeks", as the content docs do.
+  3. In the app, create one plan under Subscription Plan: "One-time + Subscription", the 14 and 28 shot packs only, delivery and billing every 1 month, 10% off (the 28 shot plan price in the final docs is ₹990). Theme settings > Packs with the subscription limits the Subscribe option to 14 and 28 shots.
   4. Add the subscription portal in the theme editor under Checkout and customer accounts > Apps > Add to accounts. It needs Shopify's new customer accounts.
   5. Don't add the app's "Easy Subscription Widget" block to the product page. The buy box has its own One time / Subscribe switch, which reads the plan and shows its prices.
 
@@ -89,6 +89,12 @@ Menus the theme reads: `pickld-main`, `pickld-footer-shop`, `pickld-footer-learn
 ## Prices written in copy
 
 The buy box, cart, pack cards and price tables use live prices. These sentences are plain text and need an edit if prices change: ₹350, ₹1,099 and ₹39 a shot in the home, cramp, hangover, why, tested and our story templates, and ₹500 free delivery in the header, product, FAQs, subscribe and shipping pages.
+
+## Final content docs (December 2026)
+
+The site follows the final page documents in `Pickl.d Website Content/` (the `_Final.docx` files). Each page template matches its document section by section; new sections carry the page prefix (home-, pdp-, recovery-, facts-, players-, plan-, story-v2-, faqs-, contact-, blog-, legal-). Page titles, search titles, meta descriptions and share text (custom.og_title, custom.og_description metafields) come from `scripts/store-data.json`; run `node --env-file=.env scripts/setup-store.mjs --apply --update --product-seo --product-copy` after a deploy. Share images are the page hero photos cropped to 1200 by 630 (`assets/og-*.jpg`). The home page title and description are set by hand in Online Store > Preferences; its share text is in Theme settings > Brand.
+
+Set in the Shopify admin: URL redirects for the old blog posts (to the Cramp, Hangover and Why pages), `/pages/partner-with-us` to `/pages/for-your-players#sell`, `/pages/where-to-buy` to `/`, and `/collections/kits` to `/pages/for-your-players`; the store contact email (info@pickld.co.in) so contact and quote forms arrive there; the policy texts in Settings > Policies.
 
 ## Not built, because the Next.js site has no page for them
 

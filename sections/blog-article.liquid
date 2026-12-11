@@ -1,0 +1,419 @@
+{%- comment -%}
+  Blog article, in the order of the Blog content document's article template:
+  breadcrumb (Home, Blog, category), category tag, H1, byline (team, published,
+  last updated, read time), short answer box (the article excerpt), hero image,
+  contents (links to each H2 of the body), body, key facts table, where Pickl.d
+  fits, FAQs, sources, related articles (same category) and a closing button.
+  The category is the article's first tag. The parts after the body come from
+  article metafields and are hidden when empty:
+  - custom.key_facts (multi line text): one row per line, "Label | Value"
+  - custom.pickld_fits (rich text or multi line text)
+  - custom.faqs (JSON): [{"question": "...", "answer": "..."}]
+  - custom.sources (multi line text): one source per line, "Title | https://..."
+  Prints BreadcrumbList and, when there are questions, FAQPage JSON-LD.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign home_url = shop.url | append: '/'
+  assign blog_full_url = shop.url | append: blog.url
+  assign category = article.tags.first
+  if category != blank
+    assign category_handle = category | handleize
+    assign category_url = blog.url | append: '/tagged/' | append: category_handle
+  endif
+
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200.0 | ceil
+  if minutes < 1
+    assign minutes = 1
+  endif
+
+  comment
+    Give every H2 of the body an id and collect them for the contents list.
+  endcomment
+  assign body = ''
+  assign toc = ''
+  assign seen = '|'
+  assign parts = article.content | split: '<h2'
+  for part in parts
+    if forloop.first
+      assign body = part
+      continue
+    endif
+    assign head_html = part | split: '</h2>' | first
+    assign open_attrs = head_html | split: '>' | first
+    assign head_text = head_html | remove_first: open_attrs | remove_first: '>' | strip_html | strip
+    if open_attrs contains 'id="'
+      assign head_id = open_attrs | split: 'id="' | last | split: '"' | first
+      assign body = body | append: '<h2' | append: part
+    else
+      assign head_id = head_text | handleize
+      if head_id == blank
+        assign head_id = 'section-' | append: forloop.index
+      endif
+      assign key = '|' | append: head_id | append: '|'
+      if seen contains key
+        assign head_id = head_id | append: '-' | append: forloop.index
+      endif
+      assign body = body | append: '<h2 id="' | append: head_id | append: '"' | append: part
+    endif
+    assign seen = seen | append: head_id | append: '|'
+    if head_text != blank
+      assign toc = toc | append: '<li><a href="#' | append: head_id | append: '">' | append: head_text | append: '</a></li>'
+    endif
+  endfor
+
+  assign facts_raw = article.metafields.custom.key_facts.value
+  assign fits = article.metafields.custom.pickld_fits
+  assign faqs = article.metafields.custom.faqs.value
+  assign sources_raw = article.metafields.custom.sources.value
+-%}
+<article class="pk-barticle">
+  <section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
+    <div class="pk-container pk-container--narrow">
+      <div class="pk-barticle__head">
+        <nav class="pk-breadcrumb" aria-label="{{ 'products.breadcrumb' | t }}">
+          <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+          <span aria-hidden="true">/</span>
+          <a href="{{ blog.url }}">{{ s.blog_crumb | default: blog.title | escape }}</a>
+          {%- if category != blank -%}
+            <span aria-hidden="true">/</span>
+            <a href="{{ category_url }}">{{ category | escape }}</a>
+          {%- endif -%}
+        </nav>
+        {%- if category != blank -%}<span class="pk-tag">{{ category | escape }}</span>{%- endif -%}
+        <h1 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-pagehead__title" id="pk-h1">{{ article.title | escape }}</h1>
+        <p class="pk-barticle__byline">
+          {%- if s.byline != blank -%}<span>{{ s.byline | escape }}</span>{%- endif -%}
+          <span>{{ s.published_label | escape }} {{ article.published_at | time_tag: format: 'date' }}</span>
+          <span>{{ s.updated_label | escape }} {{ article.updated_at | time_tag: format: 'date' }}</span>
+          <span>{{ minutes }} {{ s.read_time | escape }}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pk-section pk-section--surface pk-barticle__main">
+    <div class="pk-container pk-container--narrow pk-barticle__col">
+      {%- if article.excerpt != blank -%}
+        <div class="pk-barticle__answer pk-copy">{{ article.excerpt }}</div>
+      {%- endif -%}
+
+      {%- if article.image -%}
+        <div class="pk-barticle__media">
+          {% render 'pk-img', image: article.image, alt: article.image.alt, width: 1200, height: 800, sizes: '(max-width: 809px) 100vw, 800px', priority: true %}
+        </div>
+      {%- endif -%}
+
+      {%- if toc != blank -%}
+        <nav class="pk-barticle__toc" aria-labelledby="toc-{{ section.id }}">
+          <p class="pk-eyebrow" id="toc-{{ section.id }}">{{ s.contents_label | escape }}</p>
+          <ol>{{ toc }}</ol>
+        </nav>
+      {%- endif -%}
+
+      <div class="pk-copy pk-rte pk-barticle__body">{{ body }}</div>
+
+      {%- if facts_raw != blank -%}
+        {%- assign fact_lines = facts_raw | newline_to_br | split: '<br />' -%}
+        <section class="pk-barticle__part" aria-labelledby="facts-{{ section.id }}">
+          <h2 class="pk-barticle__h2" id="facts-{{ section.id }}">{{ s.facts_heading | escape }}</h2>
+          <div class="pk-ctable pk-barticle__facts">
+            <div class="pk-ctable__scroll">
+              <table aria-labelledby="facts-{{ section.id }}">
+                <tbody>
+                  {%- for line in fact_lines -%}
+                    {%- assign row = line | strip -%}
+                    {%- if row == blank -%}{%- continue -%}{%- endif -%}
+                    {%- if row contains '|' -%}
+                      {%- assign label = row | split: '|' | first | strip -%}
+                      {%- assign value = row | remove_first: label | remove_first: '|' | strip -%}
+                      <tr><th scope="row">{{ label | escape }}</th><td>{{ value | escape }}</td></tr>
+                    {%- else -%}
+                      <tr><td colspan="2">{{ row | escape }}</td></tr>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      {%- endif -%}
+
+      {%- if fits != blank -%}
+        <section class="pk-barticle__part pk-barticle__fits" aria-labelledby="fits-{{ section.id }}">
+          <h2 class="pk-barticle__h2" id="fits-{{ section.id }}">{{ s.fits_heading | escape }}</h2>
+          <div class="pk-copy">
+            {%- if fits.type == 'rich_text_field' -%}
+              {{ fits | metafield_tag }}
+            {%- else -%}
+              <p>{{ fits.value | escape | newline_to_br }}</p>
+            {%- endif -%}
+          </div>
+        </section>
+      {%- endif -%}
+
+      {%- if faqs != blank and faqs.size > 0 -%}
+        <section class="pk-barticle__part" aria-labelledby="faqs-{{ section.id }}">
+          <h2 class="pk-barticle__h2" id="faqs-{{ section.id }}">{{ s.faq_heading | escape }}</h2>
+          <div class="pk-faq pk-faq--flat pk-barticle__faq">
+            {%- for item in faqs -%}
+              {%- if item.question == blank or item.answer == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign faq_id = section.id | append: '-' | append: forloop.index -%}
+              {%- assign faq_answer = item.answer | escape | prepend: '<p>' | append: '</p>' -%}
+              {% render 'pk-faq-item', id: faq_id, question: item.question, answer: faq_answer %}
+            {%- endfor -%}
+          </div>
+        </section>
+      {%- endif -%}
+
+      {%- if sources_raw != blank -%}
+        {%- assign source_lines = sources_raw | newline_to_br | split: '<br />' -%}
+        <section class="pk-barticle__part" aria-labelledby="sources-{{ section.id }}">
+          <h2 class="pk-barticle__h2" id="sources-{{ section.id }}">{{ s.sources_heading | escape }}</h2>
+          <ol class="pk-barticle__sources">
+            {%- for line in source_lines -%}
+              {%- assign row = line | strip -%}
+              {%- if row == blank -%}{%- continue -%}{%- endif -%}
+              {%- if row contains '|' -%}
+                {%- assign source_title = row | split: '|' | first | strip -%}
+                {%- assign source_url = row | remove_first: source_title | remove_first: '|' | strip -%}
+                <li><a href="{{ source_url | escape }}" target="_blank" rel="noopener">{{ source_title | escape }}</a></li>
+              {%- elsif row contains '://' -%}
+                <li><a href="{{ row | escape }}" target="_blank" rel="noopener">{{ row | escape }}</a></li>
+              {%- else -%}
+                <li>{{ row | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+        </section>
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- liquid
+    assign related_count = 0
+    if category != blank
+      for other in blog.articles
+        if other.id != article.id and other.tags contains category
+          assign related_count = related_count | plus: 1
+        endif
+      endfor
+    endif
+  -%}
+  {%- if related_count > 0 -%}
+    <section class="pk-section pk-section--panel" aria-labelledby="related-{{ section.id }}">
+      <div class="pk-container">
+        <h2 class="pk-barticle__h2 pk-barticle__related-title" id="related-{{ section.id }}">{{ s.related_heading | escape }}</h2>
+        <ul class="pk-barticle__related">
+          {%- assign listed = 0 -%}
+          {%- for other in blog.articles -%}
+            {%- if other.id == article.id -%}{%- continue -%}{%- endif -%}
+            {%- unless other.tags contains category -%}{%- continue -%}{%- endunless -%}
+            <li class="pk-barticle__card">
+              {%- if other.image -%}
+                <div class="pk-barticle__cardmedia">
+                  {% render 'pk-img', image: other.image, alt: other.image.alt, width: 600, height: 400, sizes: '(max-width: 767px) 100vw, 33vw' %}
+                </div>
+              {%- endif -%}
+              <div class="pk-barticle__cardbody">
+                <span class="pk-tag">{{ category | escape }}</span>
+                <h3 class="pk-barticle__cardtitle"><a href="{{ other.url }}">{{ other.title | escape }}</a></h3>
+              </div>
+            </li>
+            {%- assign listed = listed | plus: 1 -%}
+            {%- if listed == 3 -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- if s.button_label != blank -%}
+    <section class="pk-section pk-section--surface pk-barticle__end">
+      <div class="pk-container pk-center">{% render 'pk-btn', href: s.button_link, label: s.button_label %}</div>
+    </section>
+  {%- endif -%}
+</article>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": {{ 'general.home' | t | json }}, "item": {{ home_url | json }} },
+      { "@type": "ListItem", "position": 2, "name": {{ s.blog_crumb | default: blog.title | json }}, "item": {{ blog_full_url | json }} },
+      {%- if category != blank -%}
+        { "@type": "ListItem", "position": 3, "name": {{ category | json }}, "item": {{ shop.url | append: category_url | json }} }
+      {%- else -%}
+        { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ shop.url | append: article.url | json }} }
+      {%- endif -%}
+    ]
+  }
+</script>
+{%- if faqs != blank and faqs.size > 0 -%}
+  {%- capture faq_entries -%}
+    {%- assign faq_count = 0 -%}
+    {%- for item in faqs -%}
+      {%- if item.question == blank or item.answer == blank -%}{%- continue -%}{%- endif -%}
+      {%- if faq_count > 0 -%},{%- endif -%}
+      { "@type": "Question", "name": {{ item.question | strip | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | strip | json }} } }
+      {%- assign faq_count = faq_count | plus: 1 -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if faq_entries != blank -%}
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{{ faq_entries }}] }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .pk-barticle__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
+  .pk-barticle__byline { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-family: var(--pk-font-body); font-size: 15px; color: var(--pk-muted); }
+  .pk-barticle__byline > span + span::before { content: "·"; margin-inline: 8px; }
+  .pk-barticle__col { display: flex; flex-direction: column; gap: var(--sp-6); }
+  .pk-barticle__answer {
+    padding: var(--sp-5) var(--sp-6);
+    border-radius: var(--radius);
+    background: var(--pk-green-soft);
+    border-left: 4px solid var(--pk-lime);
+    font-size: calc(var(--fs-body) + 1px);
+  }
+  .pk-barticle__media { border-radius: var(--radius-lg); overflow: hidden; background: var(--pk-green-soft); aspect-ratio: 3 / 2; }
+  .pk-barticle__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pk-barticle__toc { padding: var(--sp-5) var(--sp-6); border: 1px solid var(--pk-rule); border-radius: var(--radius); }
+  .pk-barticle__toc .pk-eyebrow { margin: 0 0 var(--sp-3); }
+  .pk-barticle__toc ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-family: var(--pk-font-body); font-size: 16px; }
+  .pk-barticle__toc a { color: var(--pk-green); text-decoration: underline; text-decoration-color: var(--pk-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .pk-barticle__body h2,
+  .pk-barticle__part { scroll-margin-top: calc(var(--pk-header-h) + 16px); }
+  .pk-barticle__part { display: flex; flex-direction: column; gap: var(--sp-4); }
+  .pk-barticle__h2 {
+    margin: 0;
+    font-family: var(--pk-font-display);
+    font-weight: 800;
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--pk-green);
+  }
+  .pk-barticle__facts table { min-width: 0; }
+  .pk-barticle__facts tbody th { width: 45%; font-family: var(--pk-font-display); font-weight: 700; color: var(--pk-green); }
+  .pk-barticle__fits { padding: var(--sp-5) var(--sp-6); border-radius: var(--radius); background: var(--pk-paper); border: 1px solid var(--pk-rule); }
+  .pk-barticle__faq { border-top: 1px solid var(--pk-rule); }
+  .pk-barticle__sources { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-family: var(--pk-font-body); font-size: 16px; line-height: 1.5; color: var(--pk-green); overflow-wrap: anywhere; }
+  .pk-barticle__sources a { color: var(--pk-green); text-decoration: underline; text-decoration-color: var(--pk-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .pk-barticle__related-title { margin-bottom: var(--sp-6); }
+  .pk-barticle__related { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .pk-barticle__card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--pk-surface); border: 1px solid var(--pk-rule); }
+  .pk-barticle__card:hover { border-color: var(--pk-green); }
+  .pk-barticle__card:focus-within { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
+  .pk-barticle__cardmedia { aspect-ratio: 3 / 2; overflow: hidden; background: var(--pk-green-soft); }
+  .pk-barticle__cardmedia img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pk-barticle__cardbody { display: flex; flex-direction: column; gap: 12px; padding: 22px 22px 26px; }
+  .pk-barticle__cardtitle { margin: 0; font-family: var(--pk-font-display); font-weight: 700; font-size: 20px; line-height: 1.25; color: var(--pk-green); overflow-wrap: anywhere; }
+  .pk-barticle__cardtitle a { color: inherit; text-decoration: none; }
+  .pk-barticle__cardtitle a::after { content: ""; position: absolute; inset: 0; }
+  .pk-barticle__cardtitle a:focus-visible { outline: none; }
+  @media (max-width: 1023.98px) {
+    .pk-barticle__related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767.98px) {
+    .pk-barticle__related { grid-template-columns: 1fr; }
+    .pk-barticle__end .pk-btn { width: 100%; justify-content: center; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    {
+      "type": "text",
+      "id": "blog_crumb",
+      "label": "Breadcrumb, blog",
+      "info": "The blog title is used when empty."
+    },
+    {
+      "type": "text",
+      "id": "byline",
+      "label": "Byline",
+      "default": "Written by the Pickl.d team"
+    },
+    {
+      "type": "text",
+      "id": "published_label",
+      "label": "Before the published date",
+      "default": "Published"
+    },
+    {
+      "type": "text",
+      "id": "updated_label",
+      "label": "Before the last updated date",
+      "default": "Last updated"
+    },
+    {
+      "type": "text",
+      "id": "read_time",
+      "label": "Read time, after the minutes",
+      "default": "min read"
+    },
+    {
+      "type": "text",
+      "id": "contents_label",
+      "label": "Contents label",
+      "default": "Contents"
+    },
+    {
+      "type": "header",
+      "content": "Parts from article metafields"
+    },
+    {
+      "type": "text",
+      "id": "facts_heading",
+      "label": "Key facts heading",
+      "default": "Key facts"
+    },
+    {
+      "type": "text",
+      "id": "fits_heading",
+      "label": "Where Pickl.d fits heading",
+      "default": "Where Pickl.d fits"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQs heading",
+      "default": "FAQs"
+    },
+    {
+      "type": "text",
+      "id": "sources_heading",
+      "label": "Sources heading",
+      "default": "Sources"
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "Related articles heading",
+      "default": "Related articles"
+    },
+    {
+      "type": "header",
+      "content": "Closing button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Label",
+      "default": "Shop the pack of 7"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}
