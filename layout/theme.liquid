@@ -20,13 +20,20 @@
       <link rel="icon" type="image/png" href="{{ 'favicon.png' | asset_url }}">
     {%- endif -%}
 
+    {%- comment -%} Home doc: the title tag and meta description come from theme settings when set. {%- endcomment -%}
+    {%- assign meta_title = page_title -%}
+    {%- assign meta_description = page_description -%}
+    {%- if request.page_type == 'index' -%}
+      {%- if settings.home_seo_title != blank -%}{%- assign meta_title = settings.home_seo_title -%}{%- endif -%}
+      {%- if settings.home_seo_description != blank -%}{%- assign meta_description = settings.home_seo_description -%}{%- endif -%}
+    {%- endif -%}
     <title>
-      {{- page_title -}}
+      {{- meta_title -}}
       {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
       {%- if current_page > 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
     </title>
-    {%- if page_description -%}
-      <meta name="description" content="{{ page_description | escape }}">
+    {%- if meta_description != blank -%}
+      <meta name="description" content="{{ meta_description | escape }}">
     {%- endif -%}
 
     {% render 'social-meta' %}

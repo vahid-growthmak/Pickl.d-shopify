@@ -28,6 +28,18 @@
       },
       {
         "type": "text",
+        "id": "home_seo_title",
+        "label": "Home page title tag",
+        "info": "Shown in search results and the browser tab. Leave empty to use the title from Online Store > Preferences."
+      },
+      {
+        "type": "textarea",
+        "id": "home_seo_description",
+        "label": "Home page meta description",
+        "info": "Shown under the title in search results. Leave empty to use the description from Online Store > Preferences."
+      },
+      {
+        "type": "text",
         "id": "home_og_title",
         "label": "Home page share title",
         "info": "og:title for the home page. The page title is used when empty."
