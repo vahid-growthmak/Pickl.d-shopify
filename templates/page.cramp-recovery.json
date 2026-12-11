@@ -231,6 +231,7 @@
         "fact_icon": "bottle",
         "line": "",
         "note": "This study tested pickle juice in general, not Pickl.d itself.",
+        "links_label": "Sources",
         "link_style": "source",
         "image_asset": "",
         "image_alt": "",
