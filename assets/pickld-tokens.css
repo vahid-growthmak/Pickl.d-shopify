@@ -12,8 +12,10 @@
  *                   scroll rule, and the single commercial badge that matters
  *                   ("Most popular"). Nothing else gets to use it.
  *
- * Colours were sampled from the product photography in /Website Assets:
- * deep bottle green #1C4310, brine highlight #8FD44C.
+ * Colours are the Pickl.d brand guide palette: deep green #006B33, brand
+ * green #487E3C, olive #8DB600, lime #B0F701, butter #FFF7A0, and the
+ * guide's cream #FBF0E3 for type on green. Paper is a light tint of that
+ * cream. Theme settings > Colors override every value here.
  */
 
 /*
@@ -43,21 +45,25 @@
 
 body {
   /* ---- 60%: ground ------------------------------------------------ */
-  --pk-paper: #f8faf4;        /* page default */
+  --pk-paper: #fdf8f1;        /* page default: light tint of brand cream */
   --pk-surface: #ffffff;      /* cards and raised panels */
 
   /* ---- 30%: green -------------------------------------------------- */
-  --pk-green: #1c4310;        /* dark surfaces + primary ink */
-  --pk-green-deep: #122d0a;   /* deepest, for the announcement bar */
-  --pk-green-soft: #e9f0e1;   /* low-intensity tint: badges, fills, rules */
-  --pk-cream: #e4f2c9;        /* type on dark green */
-  --pk-rule: #dde6d3;         /* hairlines */
+  --pk-green: #006b33;        /* brand deep green: dark surfaces + primary ink */
+  --pk-green-deep: #00552a;   /* deepest, for the announcement bar */
+  --pk-green-soft: #eaf2e4;   /* low-intensity tint: badges, fills, rules */
+  --pk-green-mid: #487e3c;    /* brand green */
+  --pk-olive: #8db600;        /* decoration only: too light for text */
+  --pk-butter: #fff7a0;       /* brand butter: highlight fills */
+  --pk-shadow: #00331a;       /* shadow tint, darker than any surface */
+  --pk-cream: #fbf0e3;        /* brand cream: type on dark green */
+  --pk-rule: #e7e3d6;         /* hairlines */
   --pk-muted: #5c6b53;        /* secondary ink, eyebrows */
 
   /* ---- 10%: accent -------------------------------------------------- */
-  --pk-lime: #8fd44c;
-  --pk-lime-ink: #122d0a;
-  --pk-lime-hover: #7cc63a;
+  --pk-lime: #b0f701;
+  --pk-lime-ink: #00401f;
+  --pk-lime-hover: #a0e600;
 
   /* The 4px spacing scale lives on :root — see the note above the block. */
 
@@ -262,23 +268,32 @@ body {
 }
 
 /*
- * Display face.
+ * Faces, per the brand guide (see pickld-fonts.css).
  *
- * The system's two display presets asked for Boldonse; they now resolve to
- * Manrope, which is narrower and lighter, so it wants a heavier weight and
- * tighter tracking to hold the same presence. Sizes are set in pickld.css.
+ * Section headings use Gulfs Display once its file is uploaded
+ * (snippets/heading-font sets --pk-font-heading); until then Poppins Bold.
+ * Small bold UI text (chips, card titles, prices) stays on --pk-font-display,
+ * Poppins Bold, because Gulfs is a display face and blurs at small sizes.
+ * Gulfs has one weight, so its @font-face covers 100-900 and is never faux-bolded.
+ * Sizes are set in pickld.css.
  */
 body {
-  --pk-font-display: "Manrope", "Manrope Fallback", system-ui, sans-serif;
-  --pk-font-label: "Bayon", "Bayon Placeholder", sans-serif;
-  --pk-font-body: "Cabin Condensed", "Cabin Condensed Placeholder", sans-serif;
+  --pk-font-display: "Poppins", "Poppins Fallback", system-ui, sans-serif;
+  --pk-font-display-weight: 700;
+  /* Section headings: Gulfs Display when uploaded (snippets/heading-font), else the display face. */
+  --pk-font-heading: var(--pk-font-display);
+  /* Added to every heading's negative tracking; Gulfs is already tight, so it cancels it. */
+  --pk-heading-track: 0em;
+  --pk-font-label: "Montserrat", "Montserrat Fallback", sans-serif;
+  --pk-font-label-weight: 700;
+  --pk-font-body: "Poppins", "Poppins Fallback", sans-serif;
 }
 
 .framer-styles-preset-1r422lg,
 .framer-styles-preset-v72n15 {
-  --framer-font-family: var(--pk-font-display) !important;
-  --framer-font-weight: 800 !important;
-  --framer-letter-spacing: -0.03em !important;
+  --framer-font-family: var(--pk-font-heading) !important;
+  --framer-font-weight: var(--pk-font-display-weight) !important;
+  --framer-letter-spacing: calc(-0.03em + var(--pk-heading-track)) !important;
   /*
    * Both display presets hard-code `--framer-text-alignment: center` on the
    * heading element itself, which beat the `left` the section wrappers set on

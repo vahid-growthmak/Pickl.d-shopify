@@ -2,9 +2,9 @@
 {%- assign menu = s.menu -%}
 {%- capture logo -%}
   {%- if settings.logo != blank -%}
-    {{ settings.logo | image_url: width: 520 | image_tag: width: 130, height: 48, alt: settings.brand_name, loading: 'eager', widths: '130,260,390,520', sizes: '130px' }}
+    {{ settings.logo | image_url: width: 520 | image_tag: width: 130, height: 39, alt: settings.brand_name, loading: 'eager', widths: '130,260,390,520', sizes: '130px' }}
   {%- else -%}
-    <img src="{{ 'pickld-logo.webp' | asset_url }}" alt="{{ settings.brand_name | escape }}" width="130" height="48" loading="eager">
+    <img src="{{ 'pickld-logo.webp' | asset_url }}" alt="{{ settings.brand_name | escape }}" width="130" height="39" loading="eager">
   {%- endif -%}
 {%- endcapture -%}
 {%- capture account_url -%}{%- if customer -%}{{ routes.account_url }}{%- elsif shop.customer_accounts_enabled -%}{{ routes.account_login_url }}{%- else -%}{{ routes.account_url }}{%- endif -%}{%- endcapture -%}

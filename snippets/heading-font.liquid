@@ -1,0 +1,25 @@
+{%- doc -%}
+  Gulfs Display for headings, per the brand guide. The font is licensed, so it
+  is not a theme asset: it is uploaded to Content > Files and named in
+  Theme settings > Typography. Served from the store's own domain, so no CORS.
+  One weight in the file, declared 100 to 900 so headings never get faux bold.
+  With no file set, headings stay on Poppins Bold (pickld-tokens.css). Only
+  section headings switch; small bold text stays on Poppins.
+{%- enddoc -%}
+{%- if settings.heading_font_file != blank -%}
+  {%- assign heading_font_url = settings.heading_font_file | strip | file_url -%}
+  {{ heading_font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {% style %}
+    @font-face {
+      font-family: "Gulfs Display";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("{{ heading_font_url }}") format("woff2");
+    }
+    body {
+      --pk-font-heading: "Gulfs Display", "Poppins", "Poppins Fallback", system-ui, sans-serif;
+      --pk-heading-track: 0.03em;
+    }
+  {% endstyle %}
+{%- endif -%}

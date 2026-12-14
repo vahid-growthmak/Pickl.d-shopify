@@ -82,7 +82,7 @@
         "type": "color",
         "id": "color_paper",
         "label": "Paper",
-        "default": "#f8faf4"
+        "default": "#fdf8f1"
       },
       {
         "type": "color",
@@ -97,32 +97,32 @@
       {
         "type": "color",
         "id": "color_green",
-        "label": "Green",
-        "default": "#1c4310"
+        "label": "Deep green (brand #006B33): headings, text, dark bands",
+        "default": "#006b33"
       },
       {
         "type": "color",
         "id": "color_green_deep",
-        "label": "Deep green",
-        "default": "#122d0a"
+        "label": "Darkest green: announcement bar",
+        "default": "#00552a"
       },
       {
         "type": "color",
         "id": "color_green_soft",
         "label": "Soft green",
-        "default": "#e9f0e1"
+        "default": "#eaf2e4"
       },
       {
         "type": "color",
         "id": "color_cream",
-        "label": "Cream (type on green)",
-        "default": "#e4f2c9"
+        "label": "Cream (brand #FBF0E3): type on green",
+        "default": "#fbf0e3"
       },
       {
         "type": "color",
         "id": "color_rule",
         "label": "Hairlines",
-        "default": "#dde6d3"
+        "default": "#e7e3d6"
       },
       {
         "type": "color",
@@ -137,20 +137,58 @@
       {
         "type": "color",
         "id": "color_lime",
-        "label": "Lime",
-        "default": "#8fd44c"
+        "label": "Lime (brand #B0F701)",
+        "default": "#b0f701"
       },
       {
         "type": "color",
         "id": "color_lime_ink",
         "label": "Ink on lime",
-        "default": "#122d0a"
+        "default": "#00401f"
       },
       {
         "type": "color",
         "id": "color_lime_hover",
         "label": "Lime hover",
-        "default": "#7cc63a"
+        "default": "#a0e600"
+      },
+      {
+        "type": "header",
+        "content": "Brand guide colours"
+      },
+      {
+        "type": "color",
+        "id": "color_green_mid",
+        "label": "Brand green (#487E3C)",
+        "default": "#487e3c"
+      },
+      {
+        "type": "color",
+        "id": "color_olive",
+        "label": "Olive (#8DB600)",
+        "info": "Decoration only. Too light for text.",
+        "default": "#8db600"
+      },
+      {
+        "type": "color",
+        "id": "color_butter",
+        "label": "Butter (#FFF7A0)",
+        "default": "#fff7a0"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Body text is Poppins and labels are Montserrat, as the brand guide sets. Headings use Gulfs Display once its file is uploaded; until then they use Poppins Bold."
+      },
+      {
+        "type": "text",
+        "id": "heading_font_file",
+        "label": "Gulfs Display file name",
+        "info": "Upload the licensed web font (.woff2) to Content > Files, then enter its file name here, for example GulfsDisplay-Normal.woff2. Leave empty to use Poppins Bold."
       }
     ]
   },

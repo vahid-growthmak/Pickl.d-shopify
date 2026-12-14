@@ -148,11 +148,11 @@
   .pk-legal__body { display: flex; flex-direction: column; gap: var(--sp-4); }
   .pk-legal__h {
     margin: 0;
-    font-family: var(--pk-font-display);
+    font-family: var(--pk-font-heading);
     font-weight: 800;
     font-size: clamp(22px, 2.2vw, 28px);
     line-height: 1.2;
-    letter-spacing: -0.01em;
+    letter-spacing: calc(-0.01em + var(--pk-heading-track));
     color: var(--pk-green);
     scroll-margin-top: calc(var(--pk-header-h) + 16px);
   }

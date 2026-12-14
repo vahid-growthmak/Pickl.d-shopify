@@ -96,6 +96,14 @@ The site follows the final page documents in `Pickl.d Website Content/` (the `_F
 
 Set in the Shopify admin: URL redirects for the old blog posts (to the Cramp, Hangover and Why pages), `/pages/partner-with-us` to `/pages/for-your-players#quote-sell`, `/pages/where-to-buy` to `/`, and `/collections/kits` to `/pages/for-your-players`; the store contact email (info@pickld.co.in) so contact and quote forms arrive there; the policy texts in Settings > Policies.
 
+## Brand guide (pickl.d_brand_guide.pdf)
+
+- **Colours.** Theme settings > Colors: deep green #006B33 (headings, text, dark bands), cream #FBF0E3 (type on green), lime #B0F701 (buttons and accents), plus brand green #487E3C, olive #8DB600 and butter #FFF7A0. The page ground is a light tint of the cream (#FDF8F1). Lime is too light to read on white, so on light backgrounds the step numbers use brand green; olive is for decoration only.
+- **Fonts.** Poppins for body text, Montserrat (bold, capitals) for labels, buttons and the menu, both self hosted (`assets/poppins-*.woff2`, `assets/montserrat-*.woff2`, SIL Open Font License). `pickld-fonts.css` scales them with `size-adjust` so the existing font sizes keep their look.
+- **Headings: Gulfs Display.** A paid font (Cahya Sofyan, sold on MyFonts), so it is not in this public repo. Once the client confirms a web licence, upload `GulfsDisplay-Normal.woff2` to Content > Files and enter that file name in Theme settings > Typography. Only section headings switch to it (`--pk-font-heading`); small bold text stays on Poppins. Until then headings use Poppins Bold.
+- **Logo.** `pickld-logo.webp` is the official green wordmark; `pickld-logo-light.webp` is the official wordmark in cream for the footer. The favicon is the logo's "p" in cream on deep green.
+- **Menu fit.** Montserrat capitals are wide: the links step down below 1440px, and from 1200 to 1299px the header "Shop now" button is hidden (Shop is the first link).
+
 ## Not built, because the Next.js site has no page for them
 
 - `/pages/where-to-buy`. The setup script leaves it out of the menus until the page exists. The built-in footer link still includes it.

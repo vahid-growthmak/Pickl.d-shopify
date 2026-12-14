@@ -16,8 +16,10 @@
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
     {%- else -%}
       <link rel="icon" type="image/png" href="{{ 'favicon.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'favicon.png' | asset_url }}">
     {%- endif -%}
 
     {%- comment -%} Home doc: the title tag and meta description come from theme settings when set. {%- endcomment -%}
@@ -38,7 +40,8 @@
 
     {% render 'social-meta' %}
 
-    {{ 'manrope-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'poppins-400-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {{ 'poppins-700-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
     {{ 'pickld-fonts.css' | asset_url | stylesheet_tag: preload: true }}
     {{ 'pickld-type.css' | asset_url | stylesheet_tag }}
     {{ 'pickld-tokens.css' | asset_url | stylesheet_tag }}
@@ -47,6 +50,7 @@
     {{ 'pickld-pages.css' | asset_url | stylesheet_tag }}
     {{ 'pickld-shopify.css' | asset_url | stylesheet_tag }}
     {% render 'design-tokens' %}
+    {% render 'heading-font' %}
 
     <script>
       (function (root) {

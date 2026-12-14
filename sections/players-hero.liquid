@@ -43,7 +43,7 @@
 
 {% stylesheet %}
   .pk-crumbhero .pk-breadcrumb,
-  .pk-crumbhero .pk-breadcrumb a { color: rgb(228 242 201 / 80%); }
+  .pk-crumbhero .pk-breadcrumb a { color: color-mix(in srgb, var(--pk-cream) 80%, transparent); }
   .pk-crumbhero .pk-breadcrumb a:hover { color: var(--pk-cream); }
   .pk-crumbhero__crumbs { margin-bottom: calc(var(--sp-2) * -1); }
   .pk-crumbhero__chips {
@@ -57,7 +57,7 @@
   .pk-crumbhero__chips li {
     padding: 6px 14px;
     border-radius: 100px;
-    border: 1px solid rgb(228 242 201 / 32%);
+    border: 1px solid color-mix(in srgb, var(--pk-cream) 32%, transparent);
     background: rgb(255 255 255 / 6%);
     color: var(--pk-cream);
     font-family: var(--pk-font-display);

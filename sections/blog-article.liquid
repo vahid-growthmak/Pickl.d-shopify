@@ -291,11 +291,11 @@
   .pk-barticle__part { display: flex; flex-direction: column; gap: var(--sp-4); }
   .pk-barticle__h2 {
     margin: 0;
-    font-family: var(--pk-font-display);
+    font-family: var(--pk-font-heading);
     font-weight: 800;
     font-size: clamp(24px, 2.4vw, 30px);
     line-height: 1.2;
-    letter-spacing: -0.01em;
+    letter-spacing: calc(-0.01em + var(--pk-heading-track));
     color: var(--pk-green);
   }
   .pk-barticle__facts table { min-width: 0; }

@@ -6,9 +6,9 @@
       <div class="pk-foot__brand">
         <a href="{{ routes.root_url }}" class="pk-foot__logo" aria-label="{{ 'header.home' | t: brand: settings.brand_name }}">
           {%- if settings.logo != blank -%}
-            {{ settings.logo | image_url: width: 520 | image_tag: width: 144, height: 54, alt: settings.brand_name, loading: 'lazy', widths: '144,288,432', sizes: '144px' }}
+            {{ settings.logo | image_url: width: 520 | image_tag: width: 144, height: 44, alt: settings.brand_name, loading: 'lazy', widths: '144,288,432', sizes: '144px' }}
           {%- else -%}
-            <img src="{{ 'pickld-logo.webp' | asset_url }}" alt="{{ settings.brand_name | escape }}" width="144" height="54" loading="lazy">
+            <img src="{{ 'pickld-logo-light.webp' | asset_url }}" class="is-light" alt="{{ settings.brand_name | escape }}" width="144" height="44" loading="lazy">
           {%- endif -%}
         </a>
         <p class="pk-foot__sentence">{{ s.top_line | default: settings.brand_sentence | escape }}</p>

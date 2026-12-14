@@ -132,6 +132,7 @@ object { max-width: 100%; }
 
 .pk-eyebrow {
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: var(--fs-eyebrow);
   line-height: 1.2em;
   letter-spacing: 0.08em;
@@ -144,6 +145,7 @@ object { max-width: 100%; }
 
 .pk-btn {
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: var(--fs-btn);
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -164,7 +166,7 @@ object { max-width: 100%; }
   background: var(--pickld-lime);
   color: var(--pickld-lime-ink);
 }
-.pk-btn--primary:hover { background: #7cc63a; }
+.pk-btn--primary:hover { background: var(--pk-lime-hover); }
 .pk-btn--ghost {
   background: transparent;
   color: var(--pickld-green);
@@ -174,10 +176,10 @@ object { max-width: 100%; }
 .pk-section--dark .pk-btn--ghost,
 .pk-ctapanel .pk-btn--ghost {
   color: var(--pickld-cream);
-  border-color: rgb(228 242 201 / 35%);
+  border-color: color-mix(in srgb, var(--pk-cream) 35%, transparent);
 }
 .pk-section--dark .pk-btn--ghost:hover,
-.pk-ctapanel .pk-btn--ghost:hover { background: rgb(228 242 201 / 10%); }
+.pk-ctapanel .pk-btn--ghost:hover { background: color-mix(in srgb, var(--pk-cream) 10%, transparent); }
 .pk-btn--block { width: 100%; }
 
 /*
@@ -248,6 +250,7 @@ object { max-width: 100%; }
   gap: var(--sp-2);
   min-height: 44px;
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 16px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -361,6 +364,7 @@ object { max-width: 100%; }
 }
 .pk-pack__name {
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 22px;
   line-height: 1.2;
   color: var(--pickld-green);
@@ -373,6 +377,7 @@ object { max-width: 100%; }
 .pk-pack > .pk-pack__meta { grid-column: 2; grid-row: 2; }
 .pk-pack__amount {
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 22px;
   line-height: 1.2;
   color: var(--pickld-green);
@@ -399,6 +404,7 @@ object { max-width: 100%; }
 .pk-badge {
   display: inline-block;
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 14px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -409,8 +415,8 @@ object { max-width: 100%; }
 }
 /*
  * Inline next to a heading, the badge should read as a tag, not a button.
- * 13px is the floor for these: they are set in Bayon caps, whose cap height at
- * 13px matches a 14px lowercase face, so they clear the 14px readability
+ * 13px is the floor for these: they are set in label caps (Montserrat), whose
+ * cap height at 13px matches a 14px lowercase face, so they clear the 14px readability
  * minimum optically. Nothing that carries information — captions, dates,
  * notes, prices — is allowed below a true 14px.
  */
@@ -661,6 +667,7 @@ object { max-width: 100%; }
   background: rgb(255 255 255 / 92%);
   color: var(--pickld-green);
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 14px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1042,9 +1049,11 @@ object { max-width: 100%; }
 .pk-navlink {
   position: relative;
   font-family: var(--pk-font-label);
+  /* Montserrat caps run wide: semibold and no extra tracking keep six links on one row. */
+  font-weight: 600;
   font-size: 18px;
   line-height: 1.2em;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--pk-green);
   text-decoration: none;
@@ -1159,6 +1168,7 @@ object { max-width: 100%; }
   min-height: 56px;
   padding: var(--sp-2) 0;
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 24px;
   line-height: 1.2;
   letter-spacing: 0.02em;
@@ -1204,7 +1214,7 @@ object { max-width: 100%; }
   z-index: 1;
   border: 0;
   padding: 0;
-  background: rgb(18 45 10 / 45%);
+  background: color-mix(in srgb, var(--pk-shadow) 45%, transparent);
   opacity: 0;
   visibility: hidden;
   transition: opacity 220ms ease, visibility 0s linear 220ms;
@@ -1384,19 +1394,19 @@ object { max-width: 100%; }
 .pk-display-xl {
   font-size: var(--fs-display-xl) !important;
   line-height: 1.04em !important;
-  letter-spacing: -0.035em !important;
+  letter-spacing: calc(-0.035em + var(--pk-heading-track)) !important;
   font-weight: 800 !important;
   text-wrap: balance;
 }
 .pk-display {
   font-size: var(--fs-display) !important;
   line-height: 1.08em !important;
-  letter-spacing: -0.03em !important;
+  letter-spacing: calc(-0.03em + var(--pk-heading-track)) !important;
   font-weight: 800 !important;
 }
 @media (max-width: 767.98px) {
-  .pk-display-xl { line-height: 1.08em !important; letter-spacing: -0.028em !important; }
-  .pk-display { line-height: 1.14em !important; letter-spacing: -0.02em !important; }
+  .pk-display-xl { line-height: 1.08em !important; letter-spacing: calc(-0.028em + var(--pk-heading-track)) !important; }
+  .pk-display { line-height: 1.14em !important; letter-spacing: calc(-0.02em + var(--pk-heading-track)) !important; }
 }
 
 /*
@@ -1443,6 +1453,7 @@ object { max-width: 100%; }
   background: var(--pickld-lime);
   color: var(--pickld-lime-ink);
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 16px;
   padding: 12px 20px;
   border-radius: 0 0 8px;
@@ -1511,9 +1522,10 @@ object { max-width: 100%; }
   will-change: transform;
 }
 .pk-loader__mark {
-  font-family: var(--pk-font-display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  /* The wordmark: Poppins Bold at -65 tracking, as the brand guide sets the logo. */
+  font-family: var(--pk-font-body);
+  font-weight: 700;
+  letter-spacing: -0.065em;
   font-size: clamp(38px, 8vw, 76px);
   line-height: 1;
   color: var(--pickld-cream);
@@ -1525,7 +1537,7 @@ object { max-width: 100%; }
 .pk-loader__rule {
   width: min(240px, 44vw);
   height: 2px;
-  background: rgb(228 242 201 / 18%);
+  background: color-mix(in srgb, var(--pk-cream) 18%, transparent);
   overflow: hidden;
   border-radius: 2px;
 }
@@ -1569,7 +1581,7 @@ html[data-motion="off"] .pk-progress { display: none; }
 .pk-header[data-condensed="true"] {
   /* Lifts from the page ground to the raised-panel white, then casts. */
   background: var(--pk-surface);
-  box-shadow: inset 0 -1px 0 var(--pk-rule), 0 10px 30px rgb(18 45 10 / 12%);
+  box-shadow: inset 0 -1px 0 var(--pk-rule), 0 10px 30px color-mix(in srgb, var(--pk-shadow) 12%, transparent);
 }
 .pk-header[data-condensed="true"] .pk-announce {
   margin-top: -40px;
@@ -1667,7 +1679,7 @@ html[data-motion="off"] .pk-progress { display: none; }
 }
 .pk-btn--primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgb(143 212 76 / 34%);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--pk-lime) 34%, transparent);
 }
 .pk-btn--primary:active { transform: translateY(0); }
 .pk-btn svg { transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }

@@ -1,67 +1,121 @@
-/* Fonts. Bayon (labels), Cabin Condensed (body), Manrope (display). Self hosted as theme assets. */
-@font-face { font-family: "Bayon Placeholder"; src: local("Arial"); ascent-override: 135.67%; descent-override: 65.12%; line-gap-override: 0.00%; size-adjust: 89.98% }
-@font-face { font-family: "Cabin Condensed Placeholder"; src: local("Arial"); ascent-override: 116.02%; descent-override: 30.06%; line-gap-override: 0.00%; size-adjust: 83.18% }
+/*
+ * Fonts, from the Pickl.d brand guide:
+ *   Poppins     body text (and the logo, which is an image)
+ *   Montserrat  labels, buttons, navigation, eyebrows ("any other texts")
+ *   Gulfs Display  headings. A licensed font, so it is not in this theme:
+ *               upload it to Content > Files and name the file in
+ *               Theme settings > Typography. Until then headings use Poppins.
+ * Poppins and Montserrat are SIL Open Font License fonts, self hosted here.
+ *
+ * size-adjust scales each face so the existing font-size values keep their
+ * look: Poppins at 90% has the x-height the old condensed body face had at
+ * 100%, and Montserrat at 82% keeps labels to the old label widths. The
+ * Fallback faces are Arial tuned to the same box, so text does not jump when
+ * the web font arrives. Fallback numbers = font metric x the same 0.90 / 0.82.
+ */
 @font-face {
-  font-family: 'Bayon';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(bayon-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Poppins Fallback";
+  src: local("Arial");
+  size-adjust: 99.59%;
+  ascent-override: 94.5%;
+  descent-override: 31.5%;
+  line-gap-override: 9%;
 }
 @font-face {
-  font-family: 'Cabin Condensed';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(cabin-condensed-400-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-family: "Montserrat Fallback";
+  src: local("Arial");
+  size-adjust: 88.55%;
+  ascent-override: 79.4%;
+  descent-override: 20.6%;
+  line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Cabin Condensed';
+  font-family: "Montserrat";
   font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(cabin-condensed-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Cabin Condensed';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(cabin-condensed-700-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Cabin Condensed';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(cabin-condensed-700-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Manrope";
-  src: url(manrope-latin-ext.woff2) format("woff2");
   font-weight: 500 800;
-  font-style: normal;
   font-display: swap;
+  size-adjust: 82%;
+  src: url(montserrat-500-800-latin-ext.woff2) format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Manrope";
-  src: url(manrope-latin.woff2) format("woff2");
-  font-weight: 500 800;
+  font-family: "Montserrat";
   font-style: normal;
+  font-weight: 500 800;
   font-display: swap;
+  size-adjust: 82%;
+  src: url(montserrat-500-800-latin.woff2) format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Manrope Fallback";
-  src: local("Arial");
-  ascent-override: 103.31%;
-  descent-override: 29.07%;
-  line-gap-override: 0%;
-  size-adjust: 103.19%;
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-400-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-400-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-500-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-500-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-600-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-600-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-700-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url(poppins-700-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

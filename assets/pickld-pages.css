@@ -59,6 +59,7 @@
   text-align: left;
   padding: 0 0 10px;
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 18px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -102,11 +103,11 @@
 .pk-storystrip .pk-eyebrow { color: var(--pk-lime); }
 .pk-storystrip__title {
   margin: 6px 0 0;
-  font-family: var(--pk-font-display);
+  font-family: var(--pk-font-heading);
   font-weight: 800;
   font-size: clamp(30px, 3.6vw, 48px);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: calc(-0.02em + var(--pk-heading-track));
   color: var(--pk-cream);
   text-wrap: balance;
 }
@@ -426,7 +427,7 @@
 }
 .pk-section--surface .pk-story-step__icon { box-shadow: 0 0 0 6px var(--pk-surface); }
 .pk-story-step__body { display: flex; flex-direction: column; gap: 6px; }
-.pk-story-step__year { margin: 0; font-family: var(--pk-font-label); font-size: 15px; letter-spacing: 0.05em; color: var(--pk-muted); }
+.pk-story-step__year { margin: 0; font-family: var(--pk-font-label); font-weight: var(--pk-font-label-weight); font-size: 15px; letter-spacing: 0.05em; color: var(--pk-muted); }
 .pk-story-step__title { margin: 0; font-family: var(--pk-font-display); font-weight: 800; font-size: 19px; line-height: 1.25; color: var(--pk-green); }
 .pk-story-step__text { margin: 0; font-family: var(--pk-font-body); font-size: 16px; line-height: 1.5; color: var(--pk-muted); }
 @media (max-width: 1023.98px) {
@@ -505,11 +506,11 @@
 }
 .pk-faqgroup__title {
   margin: 0;
-  font-family: var(--pk-font-display);
+  font-family: var(--pk-font-heading);
   font-weight: 800;
   font-size: clamp(24px, 2.4vw, 32px);
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: calc(-0.015em + var(--pk-heading-track));
   color: var(--pk-green);
 }
 .pk-faqgroup__list { min-width: 0; display: flex; flex-direction: column; gap: var(--sp-5); }
@@ -551,11 +552,11 @@
 .pk-contact__title,
 .pk-acct__title {
   margin: 0;
-  font-family: var(--pk-font-display);
+  font-family: var(--pk-font-heading);
   font-weight: 800;
   font-size: clamp(26px, 2.8vw, 38px);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: calc(-0.02em + var(--pk-heading-track));
   color: var(--pk-green);
 }
 .pk-reach { margin: 0; display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--pk-rule); }
@@ -698,7 +699,7 @@
   line-height: 1.45;
   color: #fff;
 }
-.pk-kits-facts li + li { border-top: 1px solid rgb(228 242 201 / 16%); }
+.pk-kits-facts li + li { border-top: 1px solid color-mix(in srgb, var(--pk-cream) 16%, transparent); }
 .pk-kits-facts li:first-child { padding-top: 0; }
 .pk-kits-facts li:last-child { padding-bottom: 0; }
 .pk-kits-facts__icon {
@@ -707,7 +708,7 @@
   border-radius: 12px;
   display: grid;
   place-items: center;
-  background: rgb(143 212 76 / 16%);
+  background: color-mix(in srgb, var(--pk-lime) 16%, transparent);
   color: var(--pk-lime);
 }
 
@@ -734,6 +735,7 @@
   background: var(--pk-green);
   color: var(--pk-lime);
   font-family: var(--pk-font-label);
+  font-weight: var(--pk-font-label-weight);
   font-size: 14px;
   letter-spacing: 0.05em;
   line-height: 1;
@@ -820,7 +822,7 @@
   max-width: 52ch;
   padding: 20px 22px;
   border-radius: var(--radius);
-  border: 1px solid rgb(228 242 201 / 18%);
+  border: 1px solid color-mix(in srgb, var(--pk-cream) 18%, transparent);
   background: rgb(255 255 255 / 5%);
   font-family: var(--pk-font-body);
   font-size: 17px;
@@ -882,7 +884,7 @@
   margin: 0;
   font-family: var(--pk-font-label);
   font-size: 15px;
-  font-weight: 400;
+  font-weight: var(--pk-font-label-weight);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--pk-lime);
@@ -1011,11 +1013,11 @@
 .pk-lrn-strip__copy { display: flex; flex-direction: column; gap: 6px; }
 .pk-lrn-strip__copy h2 {
   margin: 0;
-  font-family: var(--pk-font-display);
+  font-family: var(--pk-font-heading);
   font-weight: 800;
   font-size: clamp(26px, 2.6vw, 36px);
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em + var(--pk-heading-track));
   color: var(--pk-green);
 }
 .pk-lrn-strip__copy p { margin: 0; font-family: var(--pk-font-body); font-size: calc(var(--fs-body) + 1px); color: var(--pk-muted); }

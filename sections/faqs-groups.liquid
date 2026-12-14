@@ -38,11 +38,11 @@
   .pk-fgroup { display: flex; flex-direction: column; gap: var(--sp-4); scroll-margin-top: calc(var(--pk-header-h) + 8px); }
   .pk-fgroup__title {
     margin: 0;
-    font-family: var(--pk-font-display);
+    font-family: var(--pk-font-heading);
     font-weight: 800;
     font-size: clamp(24px, 2.4vw, 32px);
     line-height: 1.15;
-    letter-spacing: -0.015em;
+    letter-spacing: calc(-0.015em + var(--pk-heading-track));
     color: var(--pk-green);
   }
   .pk-fgroup .pk-faq--flat { border-top: 1px solid var(--pk-rule); }
