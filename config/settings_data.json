@@ -1,5 +1,18 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
+    "home_seo_title": "Buy Pickle Juice Recovery Shots in India from ₹350. Pickl.d",
+    "home_seo_description": "Cramps after a run or tired after a late night? Try Pickl.d pickle juice recovery shots. Zero sugar, no caffeine, NFSU certified. Get 7 shots for just ₹350.",
+    "home_og_title": "A tiny fermented pickle juice shot that does big things to your body",
+    "home_og_description": "An 80 ml pickle juice shot with zero sugar and no caffeine, made in India and certified by NFSU.",
     "brand_name": "Pickl.d",
     "legal_name": "Vishaal Natural Food Products LLP",
     "brand_sentence": "Pickl.d is an 80 ml fermented recovery shot inspired by pickle brine, from Bengaluru, India. Zero sugar. Zero calories. No caffeine.",
@@ -14,6 +27,11 @@
     "color_lime": "#b0f701",
     "color_lime_ink": "#00401f",
     "color_lime_hover": "#a0e600",
+    "color_green_mid": "#487e3c",
+    "color_olive": "#8db600",
+    "color_butter": "#fff7a0",
+    "heading_font_file": "GulfsDisplay-Normal.woff2",
+    "main_product": "pickld-hydration-shot",
     "default_pack": "14",
     "free_delivery_threshold": 500,
     "pack_7_badge": "Try it",
@@ -30,12 +48,6 @@
     "switch_subscribe": "Subscribe and save 10%",
     "subscribe_line": "Delivered every month. Available on 14 and 28 shots.",
     "subscription_packs": "14, 28",
-    "founders": "Skanda, Pranav",
-    "product_gtin": "0746935566920",
-    "home_seo_title": "Buy Pickle Juice Recovery Shots in India from ₹350. Pickl.d",
-    "home_seo_description": "Cramps after a run or tired after a late night? Try Pickl.d pickle juice recovery shots. Zero sugar, no caffeine, NFSU certified. Get 7 shots for just ₹350.",
-    "home_og_title": "A tiny fermented pickle juice shot that does big things to your body",
-    "home_og_description": "An 80 ml pickle juice shot with zero sugar and no caffeine, made in India and certified by NFSU.",
     "email": "info@pickld.co.in",
     "phone": "+91 94489 92890",
     "address_street": "147, 2nd Floor, Above Vasavi Glass and Plywood, 1st Main Road, Seshadripuram",
@@ -48,10 +60,15 @@
     "instagram_url": "https://www.instagram.com/getpickl.d/",
     "facebook_url": "https://www.facebook.com/profile.php?id=61581184564013",
     "show_loader": true,
-    "main_product": "pickld-hydration-shot",
-    "color_green_mid": "#487e3c",
-    "color_olive": "#8db600",
-    "color_butter": "#fff7a0"
+    "founders": "Skanda, Pranav",
+    "product_gtin": "0746935566920",
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {}
+      }
+    },
+    "content_for_index": []
   },
   "presets": {
     "Default": {
