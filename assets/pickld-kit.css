@@ -473,6 +473,83 @@
   .pk-mhero__card { right: 16px; max-width: none; }
 }
 
+/* Photo layout "Background": the photo (or carousel) fills the hero edge to
+   edge behind the text, fading into the green on the text side. */
+.pk-mhero--bg { padding-bottom: var(--sp-8); }
+.pk-mhero--bg::before { display: none; }
+.pk-mhero--bg .pk-mhero__inner {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: end;
+  pointer-events: none;
+}
+.pk-mhero--bg .pk-mhero__copy,
+.pk-mhero--bg .pk-mhero__card { pointer-events: auto; }
+.pk-mhero--bg .pk-mhero__copy { gap: var(--sp-4); }
+.pk-mhero--bg .pk-mhero__media {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+}
+.pk-mhero--bg .pk-mhero__frame {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+.pk-mhero--bg .pk-mhero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--pk-green) 0%, color-mix(in srgb, var(--pk-green) 60%, transparent) 18%, color-mix(in srgb, var(--pk-green) 0%, transparent) 46%),
+    linear-gradient(0deg, color-mix(in srgb, var(--pk-shadow) 45%, transparent) 0%, color-mix(in srgb, var(--pk-shadow) 0%, transparent) 30%);
+}
+.pk-mhero--bg .pk-mhero__slide img { object-position: 50% 30%; }
+.pk-mhero--bg .pk-mhero__dots {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 20px;
+  height: 40px;
+  margin: 0;
+  padding: 0 14px 0 4px;
+  transform: translateX(-50%);
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--pk-shadow) 45%, transparent);
+}
+.pk-mhero--bg .pk-mhero__pause { border: 0; }
+.pk-mhero--bg .pk-mhero__chip {
+  position: static;
+  align-self: flex-start;
+  box-shadow: none;
+}
+.pk-mhero--bg .pk-mhero__card {
+  position: static;
+  justify-self: end;
+  margin-bottom: 4px;
+}
+.pk-mhero--bg .pk-mhero__certs { padding-top: var(--sp-4); }
+@media (max-width: 1023.98px) {
+  /* Phones and tablets: the photo sits across the top and fades into the green;
+     the heading starts on its faded lower edge. */
+  .pk-mhero--bg { --pk-mhero-photo: min(80vw, 440px); padding-top: calc(var(--pk-header-h) + var(--pk-mhero-photo) - 120px); }
+  .pk-mhero--bg .pk-mhero__inner { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .pk-mhero--bg .pk-mhero__media { width: 100%; bottom: auto; height: calc(var(--pk-header-h) + var(--pk-mhero-photo)); }
+  .pk-mhero--bg .pk-mhero__frame::after {
+    background: linear-gradient(0deg, var(--pk-green) 0%, color-mix(in srgb, var(--pk-green) 70%, transparent) 16%, color-mix(in srgb, var(--pk-green) 0%, transparent) 48%);
+  }
+  .pk-mhero--bg .pk-mhero__dots { left: auto; right: 12px; top: calc(var(--pk-header-h) + 12px); bottom: auto; transform: none; }
+  .pk-mhero--bg .pk-mhero__card { justify-self: stretch; margin: 0; max-width: none; }
+  .pk-mhero--bg .pk-mhero__slide img { object-position: 50% var(--pk-focus-y, 10%); }
+}
+
 /* ================================================================== */
 /* A3. Trust strip                                                    */
 /* ================================================================== */

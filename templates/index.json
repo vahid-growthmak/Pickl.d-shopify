@@ -57,35 +57,40 @@
           "type": "slide",
           "settings": {
             "image_asset": "shoot-drinking-after-training.webp",
-            "image_alt": "Athlete drinking a Pickl.d pickle juice shot after training"
+            "image_alt": "Athlete drinking a Pickl.d pickle juice shot after training",
+            "focus_y": 10
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
             "image_asset": "shoot-player-jersey.webp",
-            "image_alt": "Player in a match jersey drinking a Pickl.d shot"
+            "image_alt": "Player in a match jersey drinking a Pickl.d shot",
+            "focus_y": 45
           }
         },
         "slide_3": {
           "type": "slide",
           "settings": {
             "image_asset": "shoot-woman-drinking.webp",
-            "image_alt": "Woman drinking a Pickl.d pickle juice shot"
+            "image_alt": "Woman drinking a Pickl.d pickle juice shot",
+            "focus_y": 25
           }
         },
         "slide_4": {
           "type": "slide",
           "settings": {
             "image_asset": "shoot-runners-drinking.webp",
-            "image_alt": "Two runners drinking Pickl.d shots after a run"
+            "image_alt": "Two runners drinking Pickl.d shots after a run",
+            "focus_y": 20
           }
         },
         "slide_5": {
           "type": "slide",
           "settings": {
             "image_asset": "shoot-handing-shot.webp",
-            "image_alt": "A Pickl.d shot handed from one person to another"
+            "image_alt": "A Pickl.d shot handed from one person to another",
+            "focus_y": 45
           }
         }
       },
@@ -123,7 +128,8 @@
         "certs_label": "Certifications",
         "overlap": false,
         "style": "default",
-        "carousel_label": "Pickl.d photos"
+        "carousel_label": "Pickl.d photos",
+        "media_layout": "background"
       }
     },
     "features": {

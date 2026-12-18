@@ -5,10 +5,78 @@
   assign certs = section.blocks | where: 'type', 'cert'
   assign slides = section.blocks | where: 'type', 'slide'
 -%}
+{%- liquid
+  assign bg = false
+  if s.media_layout == 'background'
+    assign bg = true
+  endif
+-%}
+{%- capture chip_html -%}
+  {%- if chips.size > 0 -%}
+    <p class="pk-mhero__chip">
+      {%- for block in chips -%}<span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>{%- endfor -%}
+    </p>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture card_html -%}
+  {%- if s.card_title != blank -%}
+    <div class="pk-mhero__card">
+      <span class="pk-mhero__cardicon">{% render 'pk-icon', name: 'shield', size: 22 %}</span>
+      <span>
+        <strong>{{ s.card_title | escape }}</strong>
+        <span>{{ s.card_line | escape }}</span>
+      </span>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+{%- liquid
+  if bg
+    assign img_sizes = '(max-width: 1023px) 100vw, 56vw'
+  else
+    assign img_sizes = '(max-width: 1023px) 100vw, 46vw'
+  endif
+-%}
+{%- capture media_html -%}
+  <div class="pk-mhero__media{% if slides.size > 1 %} pk-mhero__media--carousel{% endif %}"
+    {%- if slides.size > 1 %} data-pk-carousel role="region" aria-roledescription="carousel" aria-label="{{ s.carousel_label | default: 'Photos' | escape }}"{% endif %}>
+    <div class="pk-mhero__frame">
+      {%- if slides.size > 0 -%}
+        {%- for block in slides -%}
+          <div
+            class="pk-mhero__slide{% if forloop.first %} is-active{% endif %}"
+            style="--pk-focus-y: {{ block.settings.focus_y | default: 10 }}%;"
+            data-pk-slide
+            {%- if slides.size > 1 %} role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 900, height: 1000, sizes: img_sizes, priority: forloop.first %}
+          </div>
+        {%- endfor -%}
+      {%- else -%}
+        {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: img_sizes, priority: true %}
+      {%- endif -%}
+      {%- unless bg -%}{{ chip_html }}{%- endunless -%}
+    </div>
+    {%- if slides.size > 1 -%}
+      <div class="pk-mhero__dots">
+        <button type="button" class="pk-mhero__pause" data-pk-carousel-pause aria-label="Pause photos">
+          <svg class="pk-mhero__icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor"/></svg>
+          <svg class="pk-mhero__icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5v9a.5.5 0 0 0 .77.42l7-4.5a.5.5 0 0 0 0-.84l-7-4.5A.5.5 0 0 0 3 1.5Z" fill="currentColor"/></svg>
+        </button>
+        {%- for block in slides -%}
+          <button type="button" class="pk-mhero__dot" data-pk-dot="{{ forloop.index0 }}" aria-label="Show photo {{ forloop.index }} of {{ slides.size }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- unless bg -%}{{ card_html }}{%- endunless -%}
+  </div>
+{%- endcapture -%}
 {%- if s.style == 'kits' -%}<div class="pk-kits-hero">{%- endif -%}
-<section class="pk-mhero{% if s.overlap %} pk-mhero--overlap{% endif %}" aria-labelledby="pk-h1">
+<section class="pk-mhero{% if s.overlap %} pk-mhero--overlap{% endif %}{% if bg %} pk-mhero--bg{% endif %}" aria-labelledby="pk-h1">
+  {%- if bg -%}{{ media_html }}{%- endif -%}
   <div class="pk-mhero__inner">
     <div class="pk-mhero__copy">
+      {%- if bg -%}{{ chip_html }}{%- endif -%}
       {%- if s.eyebrow != blank -%}<p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
       <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | escape }}</h1>
       {%- if s.intro != blank -%}
@@ -65,51 +133,8 @@
         </ul>
       {%- endif -%}
     </div>
-
-    <div class="pk-mhero__media{% if slides.size > 1 %} pk-mhero__media--carousel{% endif %}"
-      {%- if slides.size > 1 %} data-pk-carousel role="region" aria-roledescription="carousel" aria-label="{{ s.carousel_label | default: 'Photos' | escape }}"{% endif %}>
-      <div class="pk-mhero__frame">
-        {%- if slides.size > 0 -%}
-          {%- for block in slides -%}
-            <div
-              class="pk-mhero__slide{% if forloop.first %} is-active{% endif %}"
-              data-pk-slide
-              {%- if slides.size > 1 %} role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}{% endif %}
-              {{ block.shopify_attributes }}
-            >
-              {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 900, height: 1000, sizes: '(max-width: 1023px) 100vw, 46vw', priority: forloop.first %}
-            </div>
-          {%- endfor -%}
-        {%- else -%}
-          {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: true %}
-        {%- endif -%}
-        {%- if chips.size > 0 -%}
-          <p class="pk-mhero__chip">
-            {%- for block in chips -%}<span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>{%- endfor -%}
-          </p>
-        {%- endif -%}
-      </div>
-      {%- if slides.size > 1 -%}
-        <div class="pk-mhero__dots">
-          <button type="button" class="pk-mhero__pause" data-pk-carousel-pause aria-label="Pause photos">
-            <svg class="pk-mhero__icon-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor"/></svg>
-            <svg class="pk-mhero__icon-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5v9a.5.5 0 0 0 .77.42l7-4.5a.5.5 0 0 0 0-.84l-7-4.5A.5.5 0 0 0 3 1.5Z" fill="currentColor"/></svg>
-          </button>
-          {%- for block in slides -%}
-            <button type="button" class="pk-mhero__dot" data-pk-dot="{{ forloop.index0 }}" aria-label="Show photo {{ forloop.index }} of {{ slides.size }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
-      {%- if s.card_title != blank -%}
-        <div class="pk-mhero__card">
-          <span class="pk-mhero__cardicon">{% render 'pk-icon', name: 'shield', size: 22 %}</span>
-          <span>
-            <strong>{{ s.card_title | escape }}</strong>
-            <span>{{ s.card_line | escape }}</span>
-          </span>
-        </div>
-      {%- endif -%}
-    </div>
+    {%- unless bg -%}{{ media_html }}{%- endunless -%}
+    {%- if bg -%}{{ card_html }}{%- endif -%}
   </div>
 </section>
 {%- if s.style == 'kits' -%}</div>{%- endif -%}
@@ -194,6 +219,16 @@
     {
       "type": "paragraph",
       "content": "Add Photo slide blocks to turn the photo into a carousel. The image below is used when there are no slides."
+    },
+    {
+      "type": "select",
+      "id": "media_layout",
+      "label": "Photo layout",
+      "options": [
+        { "value": "card", "label": "Card beside the text" },
+        { "value": "background", "label": "Background behind the hero" }
+      ],
+      "default": "card"
     },
     {
       "type": "text",
@@ -410,6 +445,17 @@
           "type": "text",
           "id": "image_alt",
           "label": "Alt text"
+        },
+        {
+          "type": "range",
+          "id": "focus_y",
+          "label": "Phone crop: show from the top (0) to the bottom (100)",
+          "info": "Used with the Background layout on phones and tablets, where the photo is cropped to a short band.",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 10
         }
       ]
     },
