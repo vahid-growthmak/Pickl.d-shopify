@@ -351,6 +351,59 @@
   box-shadow: 0 30px 60px rgb(0 0 0 / 22%);
 }
 .pk-mhero__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Photo carousel: slides cross-fade inside the frame; dots sit under it. */
+.pk-mhero__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+.pk-mhero__slide.is-active { opacity: 1; }
+.pk-mhero__slide:only-of-type { position: static; opacity: 1; height: 100%; }
+.pk-mhero__media--carousel .pk-mhero__frame { touch-action: pan-y; }
+.pk-mhero__dots {
+  height: 32px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.pk-mhero__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: color-mix(in srgb, var(--pk-cream) 45%, transparent);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+.pk-mhero__dot:hover { background: var(--pk-cream); }
+.pk-mhero__dot[aria-current="true"] { width: 28px; background: var(--pk-lime); }
+/* A bigger tap target than the visible dot. */
+.pk-mhero__dot { position: relative; }
+.pk-mhero__dot::after { content: ""; position: absolute; inset: -11px -4px; }
+.pk-mhero__pause {
+  width: 32px;
+  height: 32px;
+  margin-right: 6px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--pk-cream) 35%, transparent);
+  border-radius: 100px;
+  background: transparent;
+  color: var(--pk-cream);
+  cursor: pointer;
+}
+.pk-mhero__pause:hover { border-color: var(--pk-cream); }
+.pk-mhero__dot:focus-visible,
+.pk-mhero__pause:focus-visible { outline: 2px solid var(--pk-lime); outline-offset: 3px; }
+.pk-mhero__icon-play,
+.pk-mhero__pause.is-paused .pk-mhero__icon-pause { display: none; }
+.pk-mhero__pause.is-paused .pk-mhero__icon-play { display: block; }
+/* The card keeps its place on the photo above the dots row (32px + 16px). */
+.pk-mhero__media--carousel .pk-mhero__card { bottom: calc(36px + 48px); }
+@media (prefers-reduced-motion: reduce) {
+  .pk-mhero__slide, .pk-mhero__dot { transition: none; }
+}
 .pk-mhero__chip {
   position: absolute;
   top: 18px;
@@ -409,6 +462,7 @@
   .pk-mhero__inner { grid-template-columns: 1fr; gap: var(--sp-7); }
   .pk-mhero__frame { aspect-ratio: 4 / 3; }
   .pk-mhero__card { left: 16px; bottom: 16px; }
+  .pk-mhero__media--carousel .pk-mhero__card { bottom: calc(16px + 48px); }
 }
 @media (max-width: 767.98px) {
   .pk-mhero { padding-bottom: var(--sp-8); }

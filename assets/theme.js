@@ -546,8 +546,73 @@
     });
   }
 
+  /* Hero photo carousel: cross-fades every 5 s, pauses on hover, focus or the
+     pause button, never runs on its own for reduced motion, swipes on touch. */
+  function initCarousels(root) {
+    $$('[data-pk-carousel]', root).forEach(function (el) {
+      var slides = $$('[data-pk-slide]', el);
+      var dots = $$('[data-pk-dot]', el);
+      var pause = $('[data-pk-carousel-pause]', el);
+      if (slides.length < 2 || el.pkCarousel) return;
+      var index = 0;
+      var timer = null;
+      var paused = reduce;
+      var held = false;
+
+      var show = function (n) {
+        index = (n + slides.length) % slides.length;
+        slides.forEach(function (slide, k) {
+          slide.classList.toggle('is-active', k === index);
+          slide.setAttribute('aria-hidden', k === index ? 'false' : 'true');
+        });
+        dots.forEach(function (dot, k) {
+          if (k === index) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      };
+      var stop = function () { clearInterval(timer); timer = null; };
+      var start = function () {
+        stop();
+        if (!paused && !held && !document.hidden) timer = setInterval(function () { show(index + 1); }, 5000);
+      };
+      var setPaused = function (next) {
+        paused = next;
+        if (pause) {
+          pause.classList.toggle('is-paused', paused);
+          pause.setAttribute('aria-label', paused ? 'Play photos' : 'Pause photos');
+        }
+        start();
+      };
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () { show(Number(dot.getAttribute('data-pk-dot'))); start(); });
+      });
+      if (pause) pause.addEventListener('click', function () { setPaused(!paused); });
+      el.addEventListener('mouseenter', function () { held = true; stop(); });
+      el.addEventListener('mouseleave', function () { held = false; start(); });
+      el.addEventListener('focusin', function () { held = true; stop(); });
+      el.addEventListener('focusout', function (e) { if (!el.contains(e.relatedTarget)) { held = false; start(); } });
+      document.addEventListener('visibilitychange', start);
+
+      var frame = $('.pk-mhero__frame', el);
+      var x0 = null;
+      frame.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x0 = e.clientX; });
+      frame.addEventListener('pointerup', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0;
+        x0 = null;
+        if (Math.abs(dx) > 40) { show(index + (dx < 0 ? 1 : -1)); start(); }
+      });
+      frame.addEventListener('pointercancel', function () { x0 = null; });
+
+      el.pkCarousel = { show: function (slide) { var k = slides.indexOf(slide); if (k > -1) { show(k); setPaused(true); } } };
+      setPaused(paused);
+    });
+  }
+
   initHeader();
   initCart();
+  initCarousels();
   initBuyBoxes();
   initFaq();
   initGallery();
@@ -560,6 +625,12 @@
     document.addEventListener('shopify:section:load', function (e) {
       if ($('[data-pk-buybox]', e.target)) initBuyBoxes();
       if ($('.pk-gallery', e.target)) initGallery();
+      initCarousels(e.target);
+    });
+    /* Selecting a photo slide in the editor brings it into view and holds it. */
+    document.addEventListener('shopify:block:select', function (e) {
+      var carousel = e.target.closest && e.target.closest('[data-pk-carousel]');
+      if (carousel && carousel.pkCarousel) carousel.pkCarousel.show(e.target);
     });
   }
 })();
