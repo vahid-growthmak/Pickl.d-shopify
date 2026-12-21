@@ -56,9 +56,9 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "image_asset": "shoot-drinking-after-training.webp",
-            "image_alt": "Athlete drinking a Pickl.d pickle juice shot after training",
-            "focus_y": 10
+            "image_asset": "home-banner-1.webp",
+            "image_alt": "Pickl.d pickle juice shots beside the 7-shot pack",
+            "focus_y": 50
           }
         },
         "slide_2": {
