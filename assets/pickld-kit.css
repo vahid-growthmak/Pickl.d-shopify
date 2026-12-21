@@ -535,9 +535,6 @@
 .pk-mhero__maincert {
   position: relative;
   grid-column: 1 / -1;
-  justify-self: start;
-  width: fit-content;
-  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -573,6 +570,8 @@
 }
 .pk-mhero__maincert:has(.pk-mhero__maincertbadge) { padding-left: 92px; }
 .pk-mhero__certs:has(.pk-mhero__maincert) { border-top: 0; }
+/* NFSU tile and the four marks share one compact width. */
+.pk-mhero--bg .pk-mhero__certs { max-width: 440px; gap: 8px; }
 .pk-mhero__maincertbadge {
   position: absolute;
   left: 18px;
@@ -611,8 +610,9 @@
   color: var(--pk-cream);
 }
 @media (min-width: 560px) {
-  .pk-mhero--bg .pk-mhero__cert { flex-direction: row; gap: 10px; padding: 10px 12px; }
-  .pk-mhero--bg .pk-mhero__cert img { width: 36px; height: 36px; }
+  .pk-mhero--bg .pk-mhero__cert { gap: 4px; padding: 8px 4px 9px; }
+  .pk-mhero--bg .pk-mhero__cert img { width: 38px; height: 38px; }
+  .pk-mhero--bg .pk-mhero__cert span { font-size: 13px; }
 }
 @media (max-width: 559.98px) {
   .pk-mhero__maincert { gap: 12px; padding: 10px 16px 10px 14px; min-height: 68px; }

@@ -92,6 +92,14 @@
             "image_alt": "A Pickl.d shot handed from one person to another",
             "focus_y": 45
           }
+        },
+        "slide_6": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-2.webp",
+            "image_alt": "Pickl.d pickle juice shots around the 7-shot pack on stone",
+            "focus_y": 50
+          }
         }
       },
       "block_order": [
@@ -100,6 +108,7 @@
         "slide_3",
         "slide_4",
         "slide_5",
+        "slide_6",
         "chip_1",
         "chip_2",
         "chip_3",
