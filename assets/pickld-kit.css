@@ -484,8 +484,7 @@
   align-items: end;
   pointer-events: none;
 }
-.pk-mhero--bg .pk-mhero__copy,
-.pk-mhero--bg .pk-mhero__card { pointer-events: auto; }
+.pk-mhero--bg .pk-mhero__copy { pointer-events: auto; }
 .pk-mhero--bg .pk-mhero__copy { gap: var(--sp-4); }
 .pk-mhero--bg .pk-mhero__media {
   position: absolute;
@@ -530,10 +529,43 @@
   align-self: flex-start;
   box-shadow: none;
 }
-.pk-mhero--bg .pk-mhero__card {
-  position: static;
-  justify-self: end;
-  margin-bottom: 4px;
+/* NFSU line beside the button: a lime shield and two lines, no card. */
+.pk-mhero__trust {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 22px;
+  border-left: 1px solid color-mix(in srgb, var(--pk-cream) 22%, transparent);
+  color: var(--pk-cream);
+}
+.pk-mhero__trusticon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--pk-lime);
+  background: color-mix(in srgb, var(--pk-lime) 12%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pk-lime) 55%, transparent);
+}
+.pk-mhero__trusttext { display: flex; flex-direction: column; gap: 2px; }
+.pk-mhero__trusttext strong {
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.pk-mhero__trusttext span {
+  font-family: var(--pk-font-body);
+  font-size: 14px;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--pk-cream) 88%, transparent);
+}
+@media (max-width: 767.98px) {
+  /* The button fills the row, so the NFSU line drops under it without the divider. */
+  .pk-mhero__trust { padding-left: 0; border-left: 0; }
 }
 .pk-mhero--bg .pk-mhero__certs { padding-top: var(--sp-4); }
 @media (max-width: 1023.98px) {
@@ -546,7 +578,6 @@
     background: linear-gradient(0deg, var(--pk-green) 0%, color-mix(in srgb, var(--pk-green) 70%, transparent) 16%, color-mix(in srgb, var(--pk-green) 0%, transparent) 48%);
   }
   .pk-mhero--bg .pk-mhero__dots { left: auto; right: 12px; top: calc(var(--pk-header-h) + 12px); bottom: auto; transform: none; }
-  .pk-mhero--bg .pk-mhero__card { justify-self: stretch; margin: 0; max-width: none; }
   .pk-mhero--bg .pk-mhero__slide img { object-position: 50% var(--pk-focus-y, 10%); }
 }
 

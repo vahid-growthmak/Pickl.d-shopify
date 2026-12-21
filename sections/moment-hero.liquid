@@ -29,6 +29,17 @@
     </div>
   {%- endif -%}
 {%- endcapture -%}
+{%- capture trust_html -%}
+  {%- if s.card_title != blank -%}
+    <p class="pk-mhero__trust">
+      <span class="pk-mhero__trusticon">{% render 'pk-icon', name: 'shield', size: 22 %}</span>
+      <span class="pk-mhero__trusttext">
+        <strong>{{ s.card_title | escape }}</strong>
+        {%- if s.card_line != blank -%}<span>{{ s.card_line | escape }}</span>{%- endif -%}
+      </span>
+    </p>
+  {%- endif -%}
+{%- endcapture -%}
 {%- liquid
   if bg
     assign img_sizes = '(max-width: 1023px) 100vw, 56vw'
@@ -119,6 +130,7 @@
           {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
           {%- if s.secondary_label != blank -%}<a href="{{ s.secondary_link }}" class="pk-textlink">{{ s.secondary_label | escape }}</a>{%- endif -%}
           {%- if s.button_line != blank -%}<p class="pk-mhero__line">{{ s.button_line | escape }}</p>{%- endif -%}
+          {%- if bg -%}{{ trust_html }}{%- endif -%}
         </div>
       {%- endif -%}
 
@@ -134,7 +146,6 @@
       {%- endif -%}
     </div>
     {%- unless bg -%}{{ media_html }}{%- endunless -%}
-    {%- if bg -%}{{ card_html }}{%- endif -%}
   </div>
 </section>
 {%- if s.style == 'kits' -%}</div>{%- endif -%}
