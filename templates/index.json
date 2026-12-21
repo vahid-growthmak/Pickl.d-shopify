@@ -97,8 +97,9 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-2.webp",
-            "image_alt": "Pickl.d pickle juice shots around the 7-shot pack on stone",
-            "focus_y": 50
+            "image_alt": "Pickl.d pickle juice shots beside the 7-shot pack on stone",
+            "focus_y": 50,
+            "focus_x": 95
           }
         }
       },

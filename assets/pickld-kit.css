@@ -510,7 +510,7 @@
     linear-gradient(90deg, var(--pk-green) 0%, color-mix(in srgb, var(--pk-green) 60%, transparent) 18%, color-mix(in srgb, var(--pk-green) 0%, transparent) 46%),
     linear-gradient(0deg, color-mix(in srgb, var(--pk-shadow) 45%, transparent) 0%, color-mix(in srgb, var(--pk-shadow) 0%, transparent) 30%);
 }
-.pk-mhero--bg .pk-mhero__slide img { object-position: 50% 30%; }
+.pk-mhero--bg .pk-mhero__slide img { object-position: var(--pk-focus-x, 50%) 30%; }
 .pk-mhero--bg .pk-mhero__dots {
   position: absolute;
   z-index: 2;
@@ -639,7 +639,7 @@
     background: linear-gradient(0deg, var(--pk-green) 0%, color-mix(in srgb, var(--pk-green) 70%, transparent) 16%, color-mix(in srgb, var(--pk-green) 0%, transparent) 48%);
   }
   .pk-mhero--bg .pk-mhero__dots { left: auto; right: 12px; top: calc(var(--pk-header-h) + 12px); bottom: auto; transform: none; }
-  .pk-mhero--bg .pk-mhero__slide img { object-position: 50% var(--pk-focus-y, 10%); }
+  .pk-mhero--bg .pk-mhero__slide img { object-position: var(--pk-focus-x, 50%) var(--pk-focus-y, 10%); }
 }
 
 /* ================================================================== */

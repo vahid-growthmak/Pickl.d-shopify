@@ -61,7 +61,7 @@
         {%- for block in slides -%}
           <div
             class="pk-mhero__slide{% if forloop.first %} is-active{% endif %}"
-            style="--pk-focus-y: {{ block.settings.focus_y | default: 10 }}%;"
+            style="--pk-focus-x: {{ block.settings.focus_x | default: 50 }}%; --pk-focus-y: {{ block.settings.focus_y | default: 10 }}%;"
             data-pk-slide
             {%- if slides.size > 1 %} role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}{% endif %}
             {{ block.shopify_attributes }}
@@ -485,6 +485,17 @@
           "type": "text",
           "id": "image_alt",
           "label": "Alt text"
+        },
+        {
+          "type": "range",
+          "id": "focus_x",
+          "label": "Crop: show from the left (0) to the right (100)",
+          "info": "Used with the Background layout when the photo is wider than the space it fills.",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 50
         },
         {
           "type": "range",
