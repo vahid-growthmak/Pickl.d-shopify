@@ -524,6 +524,21 @@
   background: color-mix(in srgb, var(--pk-shadow) 45%, transparent);
 }
 .pk-mhero--bg .pk-mhero__pause { border: 0; }
+/* The eyebrow takes the white pill look the spec chip used. */
+.pk-mhero--bg .pk-mhero__eyebrow {
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 18px;
+  border-radius: 100px;
+  background: var(--pk-surface);
+  color: var(--pk-green);
+  font-family: var(--pk-font-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .pk-mhero--bg .pk-mhero__chip {
   position: static;
   align-self: flex-start;
