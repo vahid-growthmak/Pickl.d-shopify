@@ -571,12 +571,12 @@
 .pk-mhero__maincert:has(.pk-mhero__maincertbadge) { padding-left: 92px; }
 .pk-mhero__certs:has(.pk-mhero__maincert) { border-top: 0; }
 /* NFSU tile and the four marks share one compact width. */
-.pk-mhero--bg .pk-mhero__certs { max-width: 440px; gap: 8px; }
+.pk-mhero--bg .pk-mhero__certs { max-width: 440px; gap: 16px 8px; }
 @media (min-width: 1024px) {
-  /* Lines up with the heading's first line ("The pickle juice"), which renders
-     6.55 times the heading size (clamp(40px, 5.2vw, 76px)). Re-measure if the
+  /* Lines up with the heading's first line ("The Pickle Juice"), which renders
+     6.75 times the heading size (clamp(40px, 5.2vw, 76px)). Re-measure if the
      heading wording changes. */
-  .pk-mhero--bg .pk-mhero__certs { max-width: calc(6.55 * clamp(40px, 5.2vw, 76px)); }
+  .pk-mhero--bg .pk-mhero__certs { max-width: calc(6.75 * clamp(40px, 5.2vw, 76px)); }
 }
 .pk-mhero__maincertbadge {
   position: absolute;

@@ -99,7 +99,7 @@
             "image_asset": "home-banner-2.webp",
             "image_alt": "Pickl.d pickle juice shots beside the 7-shot pack on stone",
             "focus_y": 50,
-            "focus_x": 95
+            "focus_x": 100
           }
         }
       },
@@ -119,8 +119,8 @@
         "cert_4"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "The pickle juice recovery shot",
+        "eyebrow": "India's First",
+        "heading": "The Pickle Juice Recovery Shot",
         "intro": "Pickl.d is an 80 ml shot inspired by pickle brine, for cramp, muscle and hangover recovery. Zero sugar. Zero calories. No caffeine. Nothing to mix.",
         "line_cramp": "",
         "line_gym": "",
