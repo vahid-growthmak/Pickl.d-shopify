@@ -29,15 +29,21 @@
     </div>
   {%- endif -%}
 {%- endcapture -%}
-{%- capture trust_html -%}
+{%- capture main_cert_html -%}
   {%- if s.card_title != blank -%}
-    <p class="pk-mhero__trust">
-      <span class="pk-mhero__trusticon">{% render 'pk-icon', name: 'shield', size: 22 %}</span>
-      <span class="pk-mhero__trusttext">
+    <li class="pk-mhero__maincert">
+      {%- if s.card_image != blank or s.card_image_asset != blank -%}
+        <span class="pk-mhero__maincertbadge">
+          {%- render 'pk-img', image: s.card_image, asset: s.card_image_asset, alt: s.card_image_alt, width: 237, height: 360, sizes: '80px' -%}
+        </span>
+      {%- else -%}
+        <span class="pk-mhero__maincerticon">{% render 'pk-icon', name: 'shield', size: 26 %}</span>
+      {%- endif -%}
+      <span class="pk-mhero__maincerttext">
         <strong>{{ s.card_title | escape }}</strong>
         {%- if s.card_line != blank -%}<span>{{ s.card_line | escape }}</span>{%- endif -%}
       </span>
-    </p>
+    </li>
   {%- endif -%}
 {%- endcapture -%}
 {%- liquid
@@ -130,12 +136,18 @@
           {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
           {%- if s.secondary_label != blank -%}<a href="{{ s.secondary_link }}" class="pk-textlink">{{ s.secondary_label | escape }}</a>{%- endif -%}
           {%- if s.button_line != blank -%}<p class="pk-mhero__line">{{ s.button_line | escape }}</p>{%- endif -%}
-          {%- if bg -%}{{ trust_html }}{%- endif -%}
         </div>
       {%- endif -%}
 
-      {%- if certs.size > 0 -%}
+      {%- liquid
+        assign show_main_cert = false
+        if bg and s.card_title != blank
+          assign show_main_cert = true
+        endif
+      -%}
+      {%- if certs.size > 0 or show_main_cert -%}
         <ul class="pk-mhero__certs" aria-label="{{ s.certs_label | escape }}">
+          {%- if show_main_cert -%}{{ main_cert_html }}{%- endif -%}
           {%- for block in certs -%}
             <li class="pk-mhero__cert" {{ block.shopify_attributes }}>
               {% render 'pk-img', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.image_alt, width: 80, height: 80, sizes: '80px' %}
@@ -272,6 +284,23 @@
       "type": "text",
       "id": "card_line",
       "label": "Card line"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "Certification badge",
+      "info": "Shown in the highlighted certification tile (Background layout)."
+    },
+    {
+      "type": "text",
+      "id": "card_image_asset",
+      "label": "Theme badge image, used until one is picked",
+      "info": "File name in the theme assets folder."
+    },
+    {
+      "type": "text",
+      "id": "card_image_alt",
+      "label": "Badge alt text"
     },
     {
       "type": "header",

@@ -129,7 +129,9 @@
         "overlap": false,
         "style": "default",
         "carousel_label": "Pickl.d photos",
-        "media_layout": "background"
+        "media_layout": "background",
+        "card_image_asset": "badge-nfsu-hero.webp",
+        "card_image_alt": "NFSU-NSTS certified badge"
       }
     },
     "features": {

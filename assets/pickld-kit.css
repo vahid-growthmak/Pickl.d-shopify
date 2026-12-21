@@ -529,43 +529,70 @@
   align-self: flex-start;
   box-shadow: none;
 }
-/* NFSU line beside the button: a lime shield and two lines, no card. */
-.pk-mhero__trust {
-  margin: 0;
+/* NFSU, the main certification: a lime-edged tile across the whole row,
+   above the other marks, with the real badge standing up out of it. The
+   other marks turn compact (logo beside name) on wide screens. */
+.pk-mhero__maincert {
+  position: relative;
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-left: 22px;
-  border-left: 1px solid color-mix(in srgb, var(--pk-cream) 22%, transparent);
+  gap: 16px;
+  min-height: 84px;
+  margin-top: 22px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--pk-green-deep);
+  border: 2px solid var(--pk-lime);
   color: var(--pk-cream);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--pk-lime) 16%, transparent), 0 16px 32px color-mix(in srgb, var(--pk-shadow) 35%, transparent);
 }
-.pk-mhero__trusticon {
+.pk-mhero__maincert:has(.pk-mhero__maincertbadge) { padding-left: 108px; }
+.pk-mhero__certs:has(.pk-mhero__maincert) { border-top: 0; }
+.pk-mhero__maincertbadge {
+  position: absolute;
+  left: 20px;
+  bottom: 8px;
+  width: 74px;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / 35%));
+}
+.pk-mhero__maincertbadge img { display: block; width: 100%; height: auto; }
+.pk-mhero__maincerticon {
   flex: none;
-  width: 46px;
-  height: 46px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--pk-lime);
-  background: color-mix(in srgb, var(--pk-lime) 12%, transparent);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pk-lime) 55%, transparent);
+  background: var(--pk-lime);
+  color: var(--pk-green-deep);
 }
-.pk-mhero__trusttext { display: flex; flex-direction: column; gap: 2px; }
-.pk-mhero__trusttext strong {
+.pk-mhero__maincerttext { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pk-mhero__maincerttext strong {
   font-family: var(--pk-font-display);
   font-weight: 700;
-  font-size: 16px;
-  line-height: 1.2;
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--pk-lime);
 }
-.pk-mhero__trusttext span {
+.pk-mhero__maincerttext span {
   font-family: var(--pk-font-body);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.35;
-  color: color-mix(in srgb, var(--pk-cream) 88%, transparent);
+  color: var(--pk-cream);
 }
-@media (max-width: 767.98px) {
-  /* The button fills the row, so the NFSU line drops under it without the divider. */
-  .pk-mhero__trust { padding-left: 0; border-left: 0; }
+@media (min-width: 560px) {
+  .pk-mhero--bg .pk-mhero__cert { flex-direction: row; gap: 10px; padding: 10px 12px; }
+  .pk-mhero--bg .pk-mhero__cert img { width: 36px; height: 36px; }
+}
+@media (max-width: 559.98px) {
+  .pk-mhero__maincert { gap: 12px; padding: 12px 14px; min-height: 76px; }
+  .pk-mhero__maincert:has(.pk-mhero__maincertbadge) { padding-left: 92px; }
+  .pk-mhero__maincertbadge { left: 14px; width: 64px; }
+  .pk-mhero__maincerticon { width: 44px; height: 44px; }
+  .pk-mhero__maincerttext strong { font-size: 18px; }
+  .pk-mhero__maincerttext span { font-size: 14px; }
 }
 .pk-mhero--bg .pk-mhero__certs { padding-top: var(--sp-4); }
 @media (max-width: 1023.98px) {
