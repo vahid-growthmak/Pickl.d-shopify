@@ -51,7 +51,7 @@
             "icon": "shield",
             "bold": "NFSU certified",
             "small": "",
-            "link": "/pages/tested-and-certified"
+            "link": "/pages/nfsu-certification"
           }
         },
         "item_4": {
@@ -294,7 +294,7 @@
           "type": "link",
           "settings": {
             "label": "See the certificate",
-            "link": "/pages/tested-and-certified",
+            "link": "/pages/nfsu-certification",
             "new_tab": false,
             "cite": false
           }

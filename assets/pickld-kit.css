@@ -543,9 +543,30 @@
   padding: 12px 20px;
   border-radius: var(--radius-sm);
   background: var(--pk-green-deep);
-  border: 2px solid var(--pk-lime);
+  border: 2px solid #fff;
   color: var(--pk-cream);
-  box-shadow: 0 0 0 5px color-mix(in srgb, var(--pk-lime) 16%, transparent), 0 16px 32px color-mix(in srgb, var(--pk-shadow) 35%, transparent);
+  box-shadow: 0 0 0 5px rgb(255 255 255 / 14%), 0 16px 32px color-mix(in srgb, var(--pk-shadow) 35%, transparent);
+}
+/* A soft shine sweeps across the tile every few seconds. */
+.pk-mhero__maincert::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 16%) 50%, transparent 60%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: pk-maincert-shine 5s ease-in-out 1.2s infinite;
+}
+.pk-mhero__maincerttext { position: relative; }
+@keyframes pk-maincert-shine {
+  0% { background-position: 130% 0; }
+  35%, 100% { background-position: -30% 0; }
+}
+@keyframes pk-maincert-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 .pk-mhero__maincert:has(.pk-mhero__maincertbadge) { padding-left: 108px; }
 .pk-mhero__certs:has(.pk-mhero__maincert) { border-top: 0; }
@@ -555,6 +576,10 @@
   bottom: 8px;
   width: 74px;
   filter: drop-shadow(0 8px 14px rgb(0 0 0 / 35%));
+  animation: pk-maincert-float 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-mhero__maincert::before, .pk-mhero__maincertbadge { animation: none; }
 }
 .pk-mhero__maincertbadge img { display: block; width: 100%; height: auto; }
 .pk-mhero__maincerticon {

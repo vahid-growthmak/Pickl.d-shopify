@@ -18,7 +18,7 @@
           "settings": {
             "heading": "About",
             "menu": "pickld-footer-learn",
-            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nBlog | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/tested-and-certified"
+            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nBlog | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/nfsu-certification"
           }
         },
         "column_3": {
