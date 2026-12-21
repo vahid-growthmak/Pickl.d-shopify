@@ -3,24 +3,6 @@
     "hero": {
       "type": "moment-hero",
       "blocks": {
-        "chip_1": {
-          "type": "chip",
-          "settings": {
-            "text": "80 ml"
-          }
-        },
-        "chip_2": {
-          "type": "chip",
-          "settings": {
-            "text": "0 g sugar"
-          }
-        },
-        "chip_3": {
-          "type": "chip",
-          "settings": {
-            "text": "0 kcal"
-          }
-        },
         "cert_1": {
           "type": "cert",
           "settings": {
@@ -110,9 +92,6 @@
         "slide_4",
         "slide_5",
         "slide_6",
-        "chip_1",
-        "chip_2",
-        "chip_3",
         "cert_1",
         "cert_2",
         "cert_3",
