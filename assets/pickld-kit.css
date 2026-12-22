@@ -168,14 +168,15 @@
   font-weight: 700;
   font-size: 16px;
   color: var(--pk-green);
-  text-decoration: none;
-  background-image: linear-gradient(var(--pk-lime), var(--pk-lime));
-  background-size: 100% 2px;
-  background-repeat: no-repeat;
-  background-position: 0 calc(100% - 9px);
-  transition: background-size 240ms ease, color 200ms ease;
+  /* A real underline, so a label that wraps is underlined line by line
+     (a drawn line at a fixed height crossed out the second line). */
+  text-decoration: underline;
+  text-decoration-color: var(--pk-lime);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-thickness 240ms ease, color 200ms ease;
 }
-.pk-arrowlink:hover { background-size: 100% 4px; }
+.pk-arrowlink:hover { text-decoration-thickness: 4px; }
 .pk-arrowlink:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
 .pk-arrowlink--dark { color: var(--pk-lime); }
 
@@ -787,6 +788,8 @@ a.pk-trust__item:hover strong { text-decoration: underline; text-underline-offse
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    /* Snap to the padding edge, not the screen edge, so the first card keeps its margin. */
+    scroll-padding-inline: var(--section-x);
     margin: 0 calc(var(--section-x) * -1);
     padding: 4px var(--section-x) 12px;
     scrollbar-width: none;

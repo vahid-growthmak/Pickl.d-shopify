@@ -72,6 +72,8 @@
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      /* Snap inside the card's padding so the first tile does not touch its edge. */
+      scroll-padding-inline: 16px;
       scrollbar-width: none;
       padding: 16px;
       gap: 14px;
