@@ -120,7 +120,8 @@
         "carousel_label": "Pickl.d photos",
         "media_layout": "background",
         "card_image_asset": "badge-nfsu-hero.webp",
-        "card_image_alt": "NFSU-NSTS certified badge"
+        "card_image_alt": "NFSU-NSTS certified badge",
+        "eyebrow_image_asset": "badge-indias-first.webp"
       }
     },
     "features": {

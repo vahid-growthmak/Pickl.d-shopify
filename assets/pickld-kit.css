@@ -524,6 +524,9 @@
   background: color-mix(in srgb, var(--pk-shadow) 45%, transparent);
 }
 .pk-mhero--bg .pk-mhero__pause { border: 0; }
+/* Eyebrow as a badge image (India's First). */
+.pk-mhero__eyebrowlogo { margin: 0 0 -4px -6px; align-self: flex-start; line-height: 0; }
+.pk-mhero__eyebrowlogo img { display: block; width: clamp(170px, 15vw, 230px); height: auto; }
 /* The eyebrow takes the white pill look the spec chip used. */
 .pk-mhero--bg .pk-mhero__eyebrow {
   align-self: flex-start;

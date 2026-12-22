@@ -94,7 +94,13 @@
   <div class="pk-mhero__inner">
     <div class="pk-mhero__copy">
       {%- if bg -%}{{ chip_html }}{%- endif -%}
-      {%- if s.eyebrow != blank -%}<p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.eyebrow_image != blank or s.eyebrow_image_asset != blank -%}
+        <p class="pk-mhero__eyebrowlogo">
+          {%- render 'pk-img', image: s.eyebrow_image, asset: s.eyebrow_image_asset, alt: s.eyebrow, width: 480, height: 214, sizes: '240px', priority: true -%}
+        </p>
+      {%- elsif s.eyebrow != blank -%}
+        <p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
       <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | escape }}</h1>
       {%- if s.intro != blank -%}
         <p class="pk-mhero__intro">
@@ -169,7 +175,20 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow"
+      "label": "Eyebrow",
+      "info": "Also the alt text when an eyebrow badge is used."
+    },
+    {
+      "type": "image_picker",
+      "id": "eyebrow_image",
+      "label": "Eyebrow badge",
+      "info": "Shown in place of the eyebrow text."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow_image_asset",
+      "label": "Theme eyebrow badge, used until one is picked",
+      "info": "File name in the theme assets folder. Leave empty to show the eyebrow as text."
     },
     {
       "type": "text",
