@@ -60,7 +60,7 @@
       {%- if slides.size > 0 -%}
         {%- for block in slides -%}
           <div
-            class="pk-mhero__slide{% if forloop.first %} is-active{% endif %}"
+            class="pk-mhero__slide{% if forloop.first %} is-active{% endif %}{% if block.settings.below_header %} pk-mhero__slide--below{% endif %}"
             style="--pk-focus-x: {{ block.settings.focus_x | default: 50 }}%; --pk-focus-y: {{ block.settings.focus_y | default: 10 }}%;"
             data-pk-slide
             {%- if slides.size > 1 %} role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}{% endif %}
@@ -526,6 +526,13 @@
           "step": 5,
           "unit": "%",
           "default": 10
+        },
+        {
+          "type": "checkbox",
+          "id": "below_header",
+          "label": "Start the image below the header",
+          "info": "For banners with logos or text at the top, so the header doesn't cover them. Background layout only.",
+          "default": false
         }
       ]
     },

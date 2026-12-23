@@ -83,6 +83,25 @@
             "focus_y": 50,
             "focus_x": 100
           }
+        },
+        "slide_7": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-team-1.webp",
+            "image_alt": "Churchill Brothers SC Goa players holding Pickl.d Hydro Shots on the pitch",
+            "focus_x": 100,
+            "focus_y": 50,
+            "below_header": true
+          }
+        },
+        "slide_8": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-team-2.webp",
+            "image_alt": "Pickl.d Hydro Shots and Churchill Brothers SC Goa logos above a club football and four Pickl.d shots",
+            "focus_y": 50,
+            "below_header": true
+          }
         }
       },
       "block_order": [
@@ -92,6 +111,8 @@
         "slide_4",
         "slide_5",
         "slide_6",
+        "slide_7",
+        "slide_8",
         "cert_1",
         "cert_2",
         "cert_3",
