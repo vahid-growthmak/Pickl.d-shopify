@@ -532,18 +532,56 @@
 .pk-mhero__eyebrowlogo img { display: block; width: clamp(130px, 11vw, 170px); height: auto; }
 /* The eyebrow takes the white pill look the spec chip used. */
 .pk-mhero--bg .pk-mhero__eyebrow {
+  position: relative;
+  overflow: hidden;
   align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  padding: 8px 18px;
+  padding: 5px 18px 5px 5px;
+  border: 1.5px solid color-mix(in srgb, var(--pk-lime) 75%, transparent);
   border-radius: 100px;
-  background: var(--pk-surface);
-  color: var(--pk-green);
+  background: color-mix(in srgb, var(--pk-shadow) 45%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--pk-lime) 10%, transparent),
+    0 0 26px color-mix(in srgb, var(--pk-lime) 22%, transparent);
+  color: var(--pk-cream);
   font-family: var(--pk-font-display);
   font-weight: 700;
-  font-size: 15px;
-  line-height: 1.2;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+/* A light sweep, offset from the NFSU tile's shine so they don't flash together. */
+.pk-mhero--bg .pk-mhero__eyebrow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--pk-lime) 28%, transparent) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 130% 0;
+  animation: pk-maincert-shine 5s ease-in-out 3.7s infinite;
+}
+.pk-mhero__eyebrowmark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pk-lime);
+  color: var(--pk-lime-ink);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pk-lime) 55%, transparent);
+}
+.pk-mhero__eyebrowtext { position: relative; padding-top: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .pk-mhero--bg .pk-mhero__eyebrow::before { animation: none; }
 }
 .pk-mhero--bg .pk-mhero__chip {
   position: static;

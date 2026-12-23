@@ -102,6 +102,16 @@
             "focus_y": 50,
             "below_header": true
           }
+        },
+        "slide_9": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-nfsu.webp",
+            "image_alt": "Pickl.d Hydro Shot in a lab beside the National Forensic Sciences University crest and the NFSU-NSTS certified badge",
+            "focus_x": 100,
+            "focus_y": 50,
+            "below_header": true
+          }
         }
       },
       "block_order": [
@@ -113,6 +123,7 @@
         "slide_6",
         "slide_7",
         "slide_8",
+        "slide_9",
         "cert_1",
         "cert_2",
         "cert_3",
@@ -141,8 +152,7 @@
         "carousel_label": "Pickl.d photos",
         "media_layout": "background",
         "card_image_asset": "badge-nfsu-hero.webp",
-        "card_image_alt": "NFSU-NSTS certified badge",
-        "eyebrow_image_asset": "badge-indias-first.webp"
+        "card_image_alt": "NFSU-NSTS certified badge"
       }
     },
     "features": {
