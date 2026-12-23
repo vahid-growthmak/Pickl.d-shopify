@@ -112,6 +112,26 @@
             "focus_y": 50,
             "below_header": true
           }
+        },
+        "slide_10": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-offer.webp",
+            "image_alt": "10% offer: a man drinking a Pickl.d shot beside a Pickl.d pack, a shot and a calendar of ticked days",
+            "focus_x": 85,
+            "focus_y": 50,
+            "below_header": true
+          }
+        },
+        "slide_11": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-nfsu-cert.webp",
+            "image_alt": "Pickl.d Hydro Shot beside its framed NFSU-NSTS certification from the National Forensic Sciences University",
+            "focus_x": 100,
+            "focus_y": 50,
+            "below_header": true
+          }
         }
       },
       "block_order": [
@@ -124,6 +144,8 @@
         "slide_7",
         "slide_8",
         "slide_9",
+        "slide_10",
+        "slide_11",
         "cert_1",
         "cert_2",
         "cert_3",
