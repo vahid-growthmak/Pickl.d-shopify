@@ -46,6 +46,43 @@
     </li>
   {%- endif -%}
 {%- endcapture -%}
+{%- comment -%}
+  Slide text: a slide with its own heading shows its own message while it is
+  on screen. Slides without one show the main text (the page's h1). Slides
+  that share a heading share one message, so it stays put between them.
+{%- endcomment -%}
+{%- liquid
+  assign first_key = 'default'
+  assign first_slide = slides | first
+  if first_slide and first_slide.settings.heading != blank
+    assign first_key = first_slide.settings.heading | handleize
+  endif
+-%}
+{%- capture slide_msgs_html -%}
+  {%- assign seen = '|' -%}
+  {%- for block in slides -%}
+    {%- if block.settings.heading != blank -%}
+      {%- assign key = block.settings.heading | handleize -%}
+      {%- assign probe = '|' | append: key | append: '|' -%}
+      {%- unless seen contains probe -%}
+        {%- assign seen = seen | append: key | append: '|' -%}
+        <div class="pk-mhero__msg{% if key == first_key %} is-active{% endif %}" data-pk-msg="{{ key }}"{% unless key == first_key %} aria-hidden="true" inert{% endunless %}>
+          {%- if block.settings.eyebrow != blank -%}
+            <p class="pk-eyebrow pk-mhero__eyebrow">
+              {%- if bg -%}<span class="pk-mhero__eyebrowmark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z" fill="currentColor"/></svg></span>{%- endif -%}
+              <span class="pk-mhero__eyebrowtext">{{ block.settings.eyebrow | escape }}</span>
+            </p>
+          {%- endif -%}
+          <h2 class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title pk-mhero__title--slide">{{ block.settings.heading | escape }}</h2>
+          {%- if block.settings.text != blank -%}<p class="pk-mhero__intro">{{ block.settings.text | escape }}</p>{%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <div class="pk-mhero__actions">{% render 'pk-btn', href: block.settings.button_link, label: block.settings.button_label %}</div>
+          {%- endif -%}
+        </div>
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 {%- liquid
   if bg
     assign img_sizes = '(max-width: 1023px) 100vw, 56vw'
@@ -63,6 +100,7 @@
             class="pk-mhero__slide{% if forloop.first %} is-active{% endif %}{% if block.settings.below_header %} pk-mhero__slide--below{% endif %}"
             style="--pk-focus-x: {{ block.settings.focus_x | default: 50 }}%; --pk-focus-y: {{ block.settings.focus_y | default: 10 }}%;"
             data-pk-slide
+            data-pk-msg-key="{% if block.settings.heading != blank %}{{ block.settings.heading | handleize }}{% else %}default{% endif %}"
             {%- if slides.size > 1 %} role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ slides.size }}"{% unless forloop.first %} aria-hidden="true"{% endunless %}{% endif %}
             {{ block.shopify_attributes }}
           >
@@ -94,6 +132,7 @@
   <div class="pk-mhero__inner">
     <div class="pk-mhero__copy">
       {%- if bg -%}{{ chip_html }}{%- endif -%}
+      {%- capture default_msg_html -%}
       {%- if s.eyebrow_image != blank or s.eyebrow_image_asset != blank -%}
         <p class="pk-mhero__eyebrowlogo">
           {%- render 'pk-img', image: s.eyebrow_image, asset: s.eyebrow_image_asset, alt: s.eyebrow, width: 480, height: 214, sizes: '240px', priority: true -%}
@@ -146,6 +185,16 @@
           {%- if s.secondary_label != blank -%}<a href="{{ s.secondary_link }}" class="pk-textlink">{{ s.secondary_label | escape }}</a>{%- endif -%}
           {%- if s.button_line != blank -%}<p class="pk-mhero__line">{{ s.button_line | escape }}</p>{%- endif -%}
         </div>
+      {%- endif -%}
+
+      {%- endcapture -%}
+      {%- if slide_msgs_html != blank -%}
+        <div class="pk-mhero__msgs">
+          <div class="pk-mhero__msg{% if first_key == 'default' %} is-active{% endif %}" data-pk-msg="default"{% unless first_key == 'default' %} aria-hidden="true" inert{% endunless %}>{{ default_msg_html }}</div>
+          {{- slide_msgs_html -}}
+        </div>
+      {%- else -%}
+        {{- default_msg_html -}}
       {%- endif -%}
 
       {%- liquid
@@ -529,6 +578,39 @@
           "step": 5,
           "unit": "%",
           "default": 10
+        },
+        {
+          "type": "header",
+          "content": "Slide text"
+        },
+        {
+          "type": "paragraph",
+          "content": "Leave the heading empty to show the hero's main text (the page's h1) with this slide. Slides with the same heading share one message."
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
         },
         {
           "type": "checkbox",

@@ -3,38 +3,6 @@
     "hero": {
       "type": "moment-hero",
       "blocks": {
-        "cert_1": {
-          "type": "cert",
-          "settings": {
-            "name": "FSSAI",
-            "image_asset": "mark-fssai.webp",
-            "image_alt": ""
-          }
-        },
-        "cert_2": {
-          "type": "cert",
-          "settings": {
-            "name": "BRCGS",
-            "image_asset": "mark-brcgs.webp",
-            "image_alt": ""
-          }
-        },
-        "cert_3": {
-          "type": "cert",
-          "settings": {
-            "name": "IFS",
-            "image_asset": "mark-ifs.webp",
-            "image_alt": ""
-          }
-        },
-        "cert_4": {
-          "type": "cert",
-          "settings": {
-            "name": "Orthodox",
-            "image_asset": "mark-orthodox.webp",
-            "image_alt": ""
-          }
-        },
         "slide_1": {
           "type": "slide",
           "settings": {
@@ -91,7 +59,12 @@
             "image_alt": "Churchill Brothers SC Goa players holding Pickl.d Hydro Shots on the pitch",
             "focus_x": 100,
             "focus_y": 50,
-            "below_header": true
+            "below_header": true,
+            "eyebrow": "Milestone achieved",
+            "heading": "A Partnership Built for Champions.",
+            "text": "Proud to partner with Churchill Brothers. Bringing Pickl.d closer to the sporting community and celebrating the passion, dedication, and spirit of the game.",
+            "button_label": "Discover our journey",
+            "button_link": "/pages/our-story"
           }
         },
         "slide_8": {
@@ -100,7 +73,12 @@
             "image_asset": "home-banner-team-2.webp",
             "image_alt": "Pickl.d Hydro Shots and Churchill Brothers SC Goa logos above a club football and four Pickl.d shots",
             "focus_y": 50,
-            "below_header": true
+            "below_header": true,
+            "eyebrow": "Milestone achieved",
+            "heading": "A Partnership Built for Champions.",
+            "text": "Proud to partner with Churchill Brothers. Bringing Pickl.d closer to the sporting community and celebrating the passion, dedication, and spirit of the game.",
+            "button_label": "Discover our journey",
+            "button_link": "/pages/our-story"
           }
         },
         "slide_9": {
@@ -110,17 +88,12 @@
             "image_alt": "Pickl.d Hydro Shot in a lab beside the National Forensic Sciences University crest and the NFSU-NSTS certified badge",
             "focus_x": 100,
             "focus_y": 50,
-            "below_header": true
-          }
-        },
-        "slide_10": {
-          "type": "slide",
-          "settings": {
-            "image_asset": "home-banner-offer.webp",
-            "image_alt": "10% offer: a man drinking a Pickl.d shot beside a Pickl.d pack, a shot and a calendar of ticked days",
-            "focus_x": 85,
-            "focus_y": 50,
-            "below_header": true
+            "below_header": true,
+            "eyebrow": "Officially certified",
+            "heading": "Certified for Confidence. Made for Sport.",
+            "text": "Pickl.d carries NFSU certification, with checks for substances banned in sport. Because what goes into your recovery matters as much as your performance.",
+            "button_label": "Know our certification",
+            "button_link": "/pages/nfsu-certification"
           }
         },
         "slide_11": {
@@ -130,7 +103,74 @@
             "image_alt": "Pickl.d Hydro Shot beside its framed NFSU-NSTS certification from the National Forensic Sciences University",
             "focus_x": 100,
             "focus_y": 50,
-            "below_header": true
+            "below_header": true,
+            "eyebrow": "Officially certified",
+            "heading": "Certified for Confidence. Made for Sport.",
+            "text": "Pickl.d carries NFSU certification, with checks for substances banned in sport. Because what goes into your recovery matters as much as your performance.",
+            "button_label": "Know our certification",
+            "button_link": "/pages/nfsu-certification"
+          }
+        },
+        "slide_10": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-offer.webp",
+            "image_alt": "10% offer: a man drinking a Pickl.d shot beside a Pickl.d pack, a shot and a calendar of ticked days",
+            "focus_x": 85,
+            "focus_y": 50,
+            "below_header": true,
+            "eyebrow": "Exclusive subscription benefit",
+            "heading": "Subscribe Monthly. Enjoy 10% Off Every Time.",
+            "text": "Subscribe to Pickl.d monthly and enjoy an exclusive 10% discount on your regular orders. Stay stocked, save more, and cancel your subscription anytime.",
+            "button_label": "Explore subscription",
+            "button_link": "/products/pickld-hydration-shot"
+          }
+        },
+        "slide_12": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-events.webp",
+            "image_alt": "Runners in a night race under a Pickl.d-green finish arch, with a swimmer, cyclist, cricketer and footballer above",
+            "focus_x": 55,
+            "focus_y": 50,
+            "below_header": true,
+            "eyebrow": "Something exciting is coming",
+            "heading": "Catch Us Where the Action Happens!",
+            "text": "From sporting events to exciting community experiences, we're taking Pickl.d beyond the bottle. Watch this space and discover where we're heading next!",
+            "button_label": "Stay tuned",
+            "button_link": "https://www.instagram.com/getpickl.d/"
+          }
+        },
+        "cert_1": {
+          "type": "cert",
+          "settings": {
+            "name": "FSSAI",
+            "image_asset": "mark-fssai.webp",
+            "image_alt": ""
+          }
+        },
+        "cert_2": {
+          "type": "cert",
+          "settings": {
+            "name": "BRCGS",
+            "image_asset": "mark-brcgs.webp",
+            "image_alt": ""
+          }
+        },
+        "cert_3": {
+          "type": "cert",
+          "settings": {
+            "name": "IFS",
+            "image_asset": "mark-ifs.webp",
+            "image_alt": ""
+          }
+        },
+        "cert_4": {
+          "type": "cert",
+          "settings": {
+            "name": "Orthodox",
+            "image_asset": "mark-orthodox.webp",
+            "image_alt": ""
           }
         }
       },
@@ -144,8 +184,9 @@
         "slide_7",
         "slide_8",
         "slide_9",
-        "slide_10",
         "slide_11",
+        "slide_10",
+        "slide_12",
         "cert_1",
         "cert_2",
         "cert_3",

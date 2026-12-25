@@ -583,6 +583,39 @@
 @media (prefers-reduced-motion: reduce) {
   .pk-mhero--bg .pk-mhero__eyebrow::before { animation: none; }
 }
+/* Slide text: every message sits in the same cell, so the hero keeps the
+   height of the tallest one and nothing jumps as the slides change. */
+.pk-mhero__msgs { display: grid; }
+.pk-mhero__msg {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+}
+.pk-mhero__msg.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s, visibility 0s;
+}
+.pk-mhero__msg > * { margin: 0; }
+/* Slide headlines are longer than the h1: a step smaller, and no wider than it. */
+.pk-mhero__title.pk-mhero__title--slide { font-size: clamp(34px, 3.9vw, 58px) !important; line-height: 1.06 !important; }
+@media (min-width: 1024px) {
+  .pk-mhero--bg .pk-mhero__title--slide { max-width: calc(6.75 * clamp(40px, 5.2vw, 76px)); }
+}
+@media (min-width: 1024px) {
+  .pk-mhero__msg { align-self: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-mhero__msg, .pk-mhero__msg.is-active { transition: none; transform: none; }
+}
 .pk-mhero--bg .pk-mhero__chip {
   position: static;
   align-self: flex-start;

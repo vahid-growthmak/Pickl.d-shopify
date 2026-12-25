@@ -558,9 +558,23 @@
       var timer = null;
       var paused = reduce;
       var held = false;
+      /* Slide text lives beside the photos, in the same hero. */
+      var hero = el.closest('.pk-mhero');
+      var msgWrap = hero ? $('.pk-mhero__msgs', hero) : null;
+      var msgs = msgWrap ? $$('[data-pk-msg]', msgWrap) : [];
 
       var show = function (n) {
         index = (n + slides.length) % slides.length;
+        if (msgs.length) {
+          var key = slides[index].getAttribute('data-pk-msg-key') || 'default';
+          msgs.forEach(function (msg) {
+            var on = msg.getAttribute('data-pk-msg') === key;
+            msg.classList.toggle('is-active', on);
+            msg.setAttribute('aria-hidden', on ? 'false' : 'true');
+            if (on) msg.removeAttribute('inert');
+            else msg.setAttribute('inert', '');
+          });
+        }
         slides.forEach(function (slide, k) {
           slide.classList.toggle('is-active', k === index);
           slide.setAttribute('aria-hidden', k === index ? 'false' : 'true');
@@ -592,6 +606,13 @@
       el.addEventListener('mouseleave', function () { held = false; start(); });
       el.addEventListener('focusin', function () { held = true; stop(); });
       el.addEventListener('focusout', function (e) { if (!el.contains(e.relatedTarget)) { held = false; start(); } });
+      /* Hold the slide while someone reads or tabs through its text. */
+      if (msgWrap) {
+        msgWrap.addEventListener('mouseenter', function () { held = true; stop(); });
+        msgWrap.addEventListener('mouseleave', function () { held = false; start(); });
+        msgWrap.addEventListener('focusin', function () { held = true; stop(); });
+        msgWrap.addEventListener('focusout', function (e) { if (!msgWrap.contains(e.relatedTarget)) { held = false; start(); } });
+      }
       document.addEventListener('visibilitychange', start);
 
       var frame = $('.pk-mhero__frame', el);
