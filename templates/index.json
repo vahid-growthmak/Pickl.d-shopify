@@ -7,7 +7,7 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-1.webp",
-            "image_alt": "Pickl.d pickle juice shots and the 7-shot pack with sports gear beside a court",
+            "image_alt": "Pickl.d pickle juice shots and the 7 shot pack with sports gear beside a court",
             "focus_y": 50
           }
         },
@@ -15,7 +15,7 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-2.webp",
-            "image_alt": "Pickl.d pickle juice shots beside the 7-shot pack on stone",
+            "image_alt": "Pickl.d pickle juice shots beside the 7 shot pack on stone",
             "focus_y": 50,
             "focus_x": 100
           }
@@ -30,7 +30,7 @@
             "below_header": true,
             "eyebrow": "Milestone achieved",
             "heading": "A Partnership Built for Champions.",
-            "text": "Proud to partner with Churchill Brothers. Bringing Pickl.d closer to the sporting community and celebrating the passion, dedication, and spirit of the game.",
+            "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, bringing our pickle juice shot closer to the sporting community and the spirit of the game.",
             "button_label": "Discover our journey",
             "button_link": "/pages/our-story"
           }
@@ -39,12 +39,12 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-team-2.webp",
-            "image_alt": "Pickl.d Hydro Shots and Churchill Brothers SC Goa logos above a club football and four Pickl.d shots",
+            "image_alt": "Pickl.d Hydro Shots and Churchill Brothers SC Goa logos above a football and four Pickl.d shots",
             "focus_y": 50,
             "below_header": true,
             "eyebrow": "Milestone achieved",
             "heading": "A Partnership Built for Champions.",
-            "text": "Proud to partner with Churchill Brothers. Bringing Pickl.d closer to the sporting community and celebrating the passion, dedication, and spirit of the game.",
+            "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, bringing our pickle juice shot closer to the sporting community and the spirit of the game.",
             "button_label": "Discover our journey",
             "button_link": "/pages/our-story"
           }
@@ -53,13 +53,13 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-nfsu.webp",
-            "image_alt": "Pickl.d Hydro Shot in a lab beside the National Forensic Sciences University crest and the NFSU-NSTS certified badge",
+            "image_alt": "Pickl.d Hydro Shot in a lab beside the NFSU crest and the NFSU NSTS certified badge",
             "focus_x": 100,
             "focus_y": 50,
             "below_header": true,
             "eyebrow": "Officially certified",
             "heading": "Certified for Confidence. Made for Sport.",
-            "text": "Pickl.d carries NFSU certification, with checks for substances banned in sport. Because what goes into your recovery matters as much as your performance.",
+            "text": "Pickl.d is NFSU certified, with checks for substances banned in sport. What goes into your recovery matters as much as your performance.",
             "button_label": "Know our certification",
             "button_link": "/pages/nfsu-certification"
           }
@@ -68,13 +68,13 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-nfsu-cert.webp",
-            "image_alt": "Pickl.d Hydro Shot beside its framed NFSU-NSTS certification from the National Forensic Sciences University",
+            "image_alt": "Pickl.d Hydro Shot beside its framed NFSU NSTS certificate",
             "focus_x": 100,
             "focus_y": 50,
             "below_header": true,
             "eyebrow": "Officially certified",
             "heading": "Certified for Confidence. Made for Sport.",
-            "text": "Pickl.d carries NFSU certification, with checks for substances banned in sport. Because what goes into your recovery matters as much as your performance.",
+            "text": "Pickl.d is NFSU certified, with checks for substances banned in sport. What goes into your recovery matters as much as your performance.",
             "button_label": "Know our certification",
             "button_link": "/pages/nfsu-certification"
           }
@@ -83,13 +83,13 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-offer.webp",
-            "image_alt": "10% offer: a man drinking a Pickl.d shot beside a Pickl.d pack, a shot and a calendar of ticked days",
+            "image_alt": "A man drinking a Pickl.d shot beside a pack and a calendar of ticked days",
             "focus_x": 85,
             "focus_y": 50,
             "below_header": true,
             "eyebrow": "Exclusive subscription benefit",
             "heading": "Subscribe Monthly. Enjoy 10% Off Every Time.",
-            "text": "Subscribe to Pickl.d monthly and enjoy an exclusive 10% discount on your regular orders. Stay stocked, save more, and cancel your subscription anytime.",
+            "text": "Join the Pickl.d Monthly Plan and get 10% off every order of 14 or 28 shots. Stay stocked, save more, and change or stop your plan whenever you need.",
             "button_label": "Explore subscription",
             "button_link": "/products/pickld-hydration-shot"
           }
@@ -98,7 +98,7 @@
           "type": "slide",
           "settings": {
             "image_asset": "home-banner-events.webp",
-            "image_alt": "Runners in a night race under a Pickl.d-green finish arch, with a swimmer, cyclist, cricketer and footballer above",
+            "image_alt": "Runners in a night race under a Pickl.d green finish arch",
             "focus_x": 55,
             "focus_y": 50,
             "below_header": true,
@@ -114,7 +114,7 @@
           "settings": {
             "name": "FSSAI",
             "image_asset": "mark-fssai.webp",
-            "image_alt": ""
+            "image_alt": "FSSAI mark"
           }
         },
         "cert_2": {
@@ -122,7 +122,7 @@
           "settings": {
             "name": "BRCGS",
             "image_asset": "mark-brcgs.webp",
-            "image_alt": ""
+            "image_alt": "BRCGS mark"
           }
         },
         "cert_3": {
@@ -130,7 +130,7 @@
           "settings": {
             "name": "IFS",
             "image_asset": "mark-ifs.webp",
-            "image_alt": ""
+            "image_alt": "IFS mark"
           }
         },
         "cert_4": {
@@ -138,7 +138,7 @@
           "settings": {
             "name": "Orthodox",
             "image_asset": "mark-orthodox.webp",
-            "image_alt": ""
+            "image_alt": "Orthodox mark"
           }
         }
       },
@@ -157,8 +157,8 @@
         "cert_4"
       ],
       "settings": {
-        "eyebrow": "India's First",
-        "heading": "The Pickle Juice Recovery Shot",
+        "eyebrow": "India's first fermented pickle juice shot",
+        "heading": "The pickle juice recovery shot",
         "intro": "Pickl.d is an 80 ml shot inspired by pickle brine, for cramp, muscle and hangover recovery. Zero sugar. Zero calories. No caffeine. Nothing to mix.",
         "line_cramp": "",
         "line_gym": "",
@@ -168,10 +168,10 @@
         "button_link": "#shop",
         "secondary_label": "",
         "secondary_link": "",
-        "button_line": "",
+        "button_line": "About ₹39 a shot in the pack of 28",
         "image_asset": "shoot-drinking-after-training.webp",
         "image_alt": "Athlete drinking a Pickl.d pickle juice shot after training",
-        "card_title": "NFSU Certified",
+        "card_title": "NFSU certified",
         "card_line": "Checked for substances banned in sport",
         "certs_label": "Certifications",
         "overlap": false,
@@ -179,7 +179,7 @@
         "carousel_label": "Pickl.d photos",
         "media_layout": "background",
         "card_image_asset": "badge-nfsu-hero.webp",
-        "card_image_alt": "NFSU-NSTS certified badge"
+        "card_image_alt": "NFSU NSTS certified badge"
       }
     },
     "features": {
@@ -214,7 +214,7 @@
           "settings": {
             "icon": "heart",
             "bold": "Reduces bloating and supports gut health",
-            "small": "Made with fermented vinegar"
+            "small": "Made with naturally fermented vinegar"
           }
         },
         "tile_5": {
@@ -249,7 +249,7 @@
             "link_label": "",
             "link": "/pages/cramp-recovery?for=cramp",
             "image_asset": "shoot-runners-drinking.webp",
-            "image_alt": ""
+            "image_alt": "Two runners drinking Pickl.d shots"
           }
         },
         "tile_2": {
@@ -260,18 +260,18 @@
             "link_label": "",
             "link": "/pages/cramp-recovery?for=gym",
             "image_asset": "shoot-drinking-after-workout.webp",
-            "image_alt": ""
+            "image_alt": "Gym goer drinking a Pickl.d shot after a workout"
           }
         },
         "tile_3": {
           "type": "tile",
           "settings": {
             "title": "Pickle juice for sports",
-            "line": "Keep one in your kit bag for cricket, football or badminton.",
+            "line": "Used by cricket and football teams such as Punjab Kings and FC Goa. Keep one in your kit bag for match day.",
             "link_label": "",
             "link": "/pages/cramp-recovery?for=match",
             "image_asset": "shoot-kit-bag.webp",
-            "image_alt": ""
+            "image_alt": "Pickl.d shot going into a kit bag"
           }
         },
         "tile_4": {
@@ -282,7 +282,7 @@
             "link_label": "",
             "link": "/pages/hangover-recovery",
             "image_asset": "shoot-shots-raised.webp",
-            "image_alt": ""
+            "image_alt": "Friends raising Pickl.d shots"
           }
         }
       },
@@ -294,8 +294,8 @@
       ],
       "settings": {
         "eyebrow": "Shop by moment",
-        "heading": "Where Pickl.d fits into your life",
-        "intro": "Pick the moment that sounds most like your week, and we will show you how Pickl.d fits into it.",
+        "heading": "When to drink a pickle juice recovery shot",
+        "intro": "Pickl.d fits four moments, from the last kilometres of a long run to the morning after a party.",
         "tone": "panel",
         "after_trust": true,
         "anchor": ""
@@ -316,8 +316,8 @@
           "type": "step",
           "settings": {
             "number": "2",
-            "title": "80 ml and ready to drink",
-            "text": "There is no powder to mix and no shaker to carry. You just open the bottle and drink."
+            "title": "80 ml, with no fridge needed",
+            "text": "There is no powder to mix, and the bottle does not need a fridge, so it can stay in your kit bag until you need it."
           }
         },
         "step_3": {
@@ -332,7 +332,7 @@
           "type": "row",
           "settings": {
             "label": "What it is",
-            "value": "A pickle juice recovery shot"
+            "value": "A pickle juice recovery shot and a natural electrolyte drink"
           }
         },
         "row_2": {
@@ -346,7 +346,7 @@
           "type": "row",
           "settings": {
             "label": "In each bottle",
-            "value": "0 kcal, 0 g sugar and 0.47 g sodium"
+            "value": "0 kcal, 0 g sugar and 0.47 g sodium, from natural electrolytes in salt"
           }
         },
         "row_4": {
@@ -360,7 +360,7 @@
           "type": "row",
           "settings": {
             "label": "Tested",
-            "value": "NFSU certified"
+            "value": "NFSU certified, batch 0350, certificate dated 25 August 2026"
           }
         },
         "row_6": {
@@ -383,6 +383,46 @@
             "label": "Also on",
             "value": "Amazon across India and Blinkit in Bengaluru"
           }
+        },
+        "row_9": {
+          "type": "row",
+          "settings": {
+            "label": "How many a day",
+            "value": "One shot around training. 3 to 4 a day at most"
+          }
+        },
+        "row_10": {
+          "type": "row",
+          "settings": {
+            "label": "Ingredients",
+            "value": "Natural vinegar, salt, water, natural flavouring and starch. No added colours"
+          }
+        },
+        "row_11": {
+          "type": "row",
+          "settings": {
+            "label": "Storage",
+            "value": "Shelf stable, so no fridge is needed"
+          }
+        },
+        "row_12": {
+          "type": "row",
+          "settings": {
+            "label": "Official recovery partner of",
+            "value": "Churchill Brothers SC Goa and Rush Sports"
+          }
+        },
+        "study_1": {
+          "type": "research",
+          "settings": {
+            "tag": "Research",
+            "source": "Medicine and Science in Sports and Exercise, 2010",
+            "finding": "In a lab test, cramps followed by a small drink of pickle juice ended about 49 seconds sooner than cramps followed by water. The study used plain pickle juice, not Pickl.d.",
+            "link_label": "Read the study",
+            "link_url": "https://pubmed.ncbi.nlm.nih.gov/19997012/",
+            "image_asset": "research-pubmed.webp",
+            "image_alt": "Medicine and Science in Sports and Exercise, 2010, source page"
+          }
         }
       },
       "block_order": [
@@ -392,20 +432,30 @@
         "row_1",
         "row_2",
         "row_3",
+        "row_9",
+        "row_10",
         "row_4",
+        "row_11",
         "row_5",
+        "row_12",
         "row_6",
         "row_7",
-        "row_8"
+        "row_8",
+        "study_1"
       ],
       "settings": {
         "eyebrow": "The short answer",
         "heading": "What is a pickle juice recovery shot?",
-        "answer": "A pickle juice recovery shot is a small bottle of salty, sour pickle water that you drink in one go. Pickl.d takes its idea from the salty water that pickles are kept in. We make it from natural vinegar, salt and water, with natural flavouring and starch, and pack it in an 80 ml bottle.",
+        "answer": "A pickle juice recovery shot is a small bottle of salty, sour pickle water that you drink in one go. Pickl.d takes its idea from the salty water that pickles are kept in. We make it with naturally fermented vinegar, salt and water, plus natural flavouring and starch, and pack it in an 80 ml bottle.",
         "note_title": "Honest taste note",
         "note_text": "It tastes tangy and salty. Most people say it is like pani puri water or jaljeera. Most people drink it as one quick shot.",
         "tone": "surface",
-        "anchor": ""
+        "anchor": "",
+        "image_asset": "ingredient-icons.webp",
+        "image_alt": "Salt, water and natural vinegar, the three main ingredients",
+        "table_caption": "Pickl.d at a glance",
+        "research_link_label": "See all the research",
+        "research_link": "/pages/why-pickle-juice"
       }
     },
     "shop": {
@@ -439,7 +489,7 @@
             "name": "Nisha Millet",
             "role": "Olympic swimmer and Arjuna Awardee",
             "image_asset": "athlete-nisha-millet.webp",
-            "image_alt": ""
+            "image_alt": "Nisha Millet"
           }
         },
         "athlete_2": {
@@ -449,7 +499,7 @@
             "name": "Wanitha Ashok",
             "role": "Fit India Movement Ambassador",
             "image_asset": "athlete-wanitha-ashok.webp",
-            "image_alt": ""
+            "image_alt": "Wanitha Ashok"
           }
         },
         "athlete_3": {
@@ -459,7 +509,7 @@
             "name": "Sunil S",
             "role": "State level sprinter, Karnataka",
             "image_asset": "athlete-sunil-s.webp",
-            "image_alt": ""
+            "image_alt": "Sunil S"
           }
         },
         "review_1": {
@@ -500,7 +550,7 @@
         "heading": "Carried by athletes. Certified by NFSU.",
         "intro": "About 70% of the people who buy Pickl.d are athletes, and here is what some of them say.",
         "callout_title": "Tested at NFSU",
-        "callout_text": "Pickl.d is tested at the National Forensic Sciences University for substances banned in sport, along with a heavy metal analysis.",
+        "callout_text": "The National Forensic Sciences University tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350.",
         "callout_link_label": "Check our listing on the NFSU website",
         "callout_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
         "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
@@ -567,7 +617,8 @@
         "col_4": "",
         "note": "This compares types of drinks, not brands.",
         "narrow": true,
-        "tone": "surface"
+        "tone": "surface",
+        "intro": "Looking for a zero sugar electrolyte drink? See how one Pickl.d shot compares with energy drinks and electrolyte powders."
       }
     },
     "story_players": {
@@ -578,8 +629,8 @@
           "settings": {
             "eyebrow": "Our story",
             "heading": "Two brothers built what they could not find",
-            "text": "Brothers Skanda and Pranav were tired of drinks that were full of sugar, chemicals and big claims. So they built a natural shot that does its job without harming your body.",
-            "mission": "We want people to stop depending on drinks full of sugar and caffeine, and pick a natural drink that actually works.",
+            "text": "Brothers Skanda and Pranav were tired of drinks that were full of sugar, chemicals and big claims. So they made a pickle juice shot with zero sugar, zero calories and no caffeine.",
+            "mission": "We want people to stop depending on sugary, caffeinated drinks, and reach for a shot made from vinegar, salt and water instead.",
             "list": "",
             "button_label": "",
             "button_link": "",
@@ -608,7 +659,9 @@
             "small_link_label": "Partner with us",
             "small_link": "/pages/for-your-players#quote-sell",
             "dark": false,
-            "anchor": ""
+            "anchor": "",
+            "extra_link_label": "See the gyms and clubs that stock Pickl.d",
+            "extra_link": "/pages/teams-and-partners#where"
           }
         }
       },
@@ -655,13 +708,22 @@
             "answer": "<p>No. Pickl.d is a salty 80 ml recovery shot, not an energy drink. It has no caffeine, so you can have it before training or late at night.</p>",
             "in_schema": true
           }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Is Pickl.d a natural electrolyte drink?",
+            "answer": "<p>Yes. It gives you natural electrolytes, sodium from salt, along with naturally fermented vinegar and water. Each 80 ml shot has 0.47 g of sodium, zero sugar and no caffeine.</p>",
+            "in_schema": true
+          }
         }
       },
       "block_order": [
         "question_1",
         "question_2",
         "question_3",
-        "question_4"
+        "question_4",
+        "question_5"
       ],
       "settings": {
         "eyebrow": "Questions",
@@ -679,7 +741,7 @@
           "type": "card",
           "settings": {
             "tag": "Cramps",
-            "title": "How to stop a muscle cramp fast",
+            "title": "How to stop leg cramps fast",
             "link": "",
             "image_asset": "shoot-runner-road.webp",
             "image_alt": "Runner stretching a tight calf muscle at sunrise"
@@ -737,6 +799,141 @@
         "show_if": "always",
         "anchor": ""
       }
+    },
+    "partners": {
+      "type": "partners",
+      "blocks": {
+        "partner_1": {
+          "type": "partner",
+          "settings": {
+            "image_asset": "logo-churchill-brothers-sc-goa.webp",
+            "image_alt": "Churchill Brothers SC Goa logo",
+            "label": "Football club, Goa",
+            "name": "Churchill Brothers SC Goa",
+            "text": "Founded in 1988, the Goa club named Pickl.d its official recovery partner for the season.",
+            "link_label": "More on this partnership",
+            "link": "/pages/teams-and-partners#partners"
+          }
+        },
+        "partner_2": {
+          "type": "partner",
+          "settings": {
+            "image_asset": "logo-rush-sports.webp",
+            "image_alt": "Rush Sports logo",
+            "label": "Sports centres, Bengaluru",
+            "name": "Rush Sports",
+            "text": "Rush Sports runs 20 Rush Arena centres for football, box cricket and pickleball. Every one of them stocks Pickl.d.",
+            "link_label": "More on this partnership",
+            "link": "/pages/teams-and-partners#partners"
+          }
+        },
+        "team_1": {
+          "type": "team",
+          "settings": {
+            "name": "Punjab Kings",
+            "image_asset": "logo-punjab-kings.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_2": {
+          "type": "team",
+          "settings": {
+            "name": "Mysore Warriors",
+            "image_asset": "logo-mysore-warriors.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_3": {
+          "type": "team",
+          "settings": {
+            "name": "Hubli Tigers",
+            "image_asset": "logo-hubli-tigers.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_4": {
+          "type": "team",
+          "settings": {
+            "name": "Gaur Gorakhpur Lions",
+            "image_asset": "logo-gaur-gorakhpur-lions.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_5": {
+          "type": "team",
+          "settings": {
+            "name": "NECO Master Blaster",
+            "image_asset": "logo-neco-master-blaster.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_6": {
+          "type": "team",
+          "settings": {
+            "name": "Nagpur Heroz",
+            "image_asset": "logo-nagpur-heroz.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_7": {
+          "type": "team",
+          "settings": {
+            "name": "SoBo Mumbai Falcons",
+            "image_asset": "logo-sobo-mumbai-falcons.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_8": {
+          "type": "team",
+          "settings": {
+            "name": "Triumph Knights Mumbai North East",
+            "image_asset": "logo-triumph-knights.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_9": {
+          "type": "team",
+          "settings": {
+            "name": "FC Goa",
+            "image_asset": "logo-fc-goa.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_10": {
+          "type": "team",
+          "settings": {
+            "name": "Federazione Cricket Italiana",
+            "image_asset": "logo-federazione-cricket-italiana.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        }
+      },
+      "block_order": [
+        "partner_1",
+        "partner_2",
+        "team_1",
+        "team_2",
+        "team_3",
+        "team_4",
+        "team_5",
+        "team_6",
+        "team_7",
+        "team_8",
+        "team_9",
+        "team_10"
+      ],
+      "settings": {
+        "eyebrow": "Official recovery partners",
+        "heading": "The recovery partner of Churchill Brothers SC Goa and Rush Sports",
+        "intro": "A football club in Goa and a chain of sports centres in Bengaluru both chose Pickl.d as their official recovery partner.",
+        "align": "center",
+        "tone": "dark",
+        "card_action": "link",
+        "teams_label": "Also used by these teams",
+        "button_label": "See all teams and partners",
+        "button_link": "/pages/teams-and-partners",
+        "anchor": "partners"
+      }
     }
   },
   "order": [
@@ -744,6 +941,7 @@
     "features",
     "moments",
     "answer",
+    "partners",
     "shop",
     "athletes",
     "compare",

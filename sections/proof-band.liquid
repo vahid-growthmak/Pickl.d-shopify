@@ -17,20 +17,27 @@
         {%- if s.nfsu_title != blank or s.nfsu_text != blank -%}
           <div class="pk-callout pk-callout--dark">
             <span class="pk-callout__icon">{% render 'pk-icon', name: 'shield', size: 24 %}</span>
-            <div>
+            <div class="pk-callout__body">
               {%- if s.nfsu_title != blank -%}<p class="pk-callout__title">{{ s.nfsu_title | escape }}</p>{%- endif -%}
-              <p class="pk-callout__text">
-                {{ s.nfsu_text | escape }}
-                {%- if s.nfsu_link_label != blank %} <a href="{{ s.nfsu_link }}" class="pk-callout__link">{{ s.nfsu_link_label | escape }} →</a>{% endif -%}
-              </p>
+              {%- if s.nfsu_text != blank -%}<p class="pk-callout__text">{{ s.nfsu_text | escape }}</p>{%- endif -%}
+              {%- if s.nfsu_link_label != blank -%}
+                <p class="pk-callout__more">{% render 'pk-textlink', href: s.nfsu_link, label: s.nfsu_link_label, dark: true %}</p>
+              {%- endif -%}
             </div>
           </div>
         {%- endif -%}
       </div>
     {%- endif -%}
 
+    {%- liquid
+      assign wall = false
+      if athletes.size == 1 and reviews.size > 0
+        assign wall = true
+      endif
+    -%}
+    {%- if wall -%}<div class="pk-proofwall">{%- endif -%}
     {%- if athletes.size > 0 -%}
-      <ul class="pk-athletes2{% if athletes.size == 2 %} pk-athletes2--2{% endif %}">
+      <ul class="pk-athletes2{% if athletes.size == 1 %} pk-athletes2--solo{% elsif athletes.size == 2 %} pk-athletes2--2{% endif %}">
         {%- for block in athletes -%}
           <li>{% render 'pk-athlete', block: block, sep: sep %}</li>
         {%- endfor -%}
@@ -52,6 +59,9 @@
         {%- endfor -%}
       </ul>
     {%- endif -%}
+    {%- if wall -%}</div>{%- endif -%}
+
+    {% render 'pk-logo-strip', blocks: section.blocks, line: s.logos_line, link_label: s.logos_link_label, link_url: s.logos_link, team_url: s.logos_team_link, dark: true %}
 
     {%- if s.link_label != blank -%}
       {%- liquid
@@ -132,6 +142,35 @@
       "id": "link_whatsapp",
       "label": "Open WhatsApp instead",
       "default": false
+    },
+    {
+      "type": "header",
+      "content": "Logos"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add Partner and Team blocks to show their logos in a panel under the quotes."
+    },
+    {
+      "type": "text",
+      "id": "logos_line",
+      "label": "Line under the logos"
+    },
+    {
+      "type": "text",
+      "id": "logos_link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "logos_link",
+      "label": "Link"
+    },
+    {
+      "type": "url",
+      "id": "logos_team_link",
+      "label": "Link for team logos",
+      "info": "Used by team logos that have no link of their own."
     },
     {
       "type": "header",
@@ -240,6 +279,62 @@
           "type": "textarea",
           "id": "quote",
           "label": "Quote"
+        }
+      ]
+    },
+    {
+      "type": "partner",
+      "name": "Partner logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Partner"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Logo file in assets",
+          "info": "Used when no logo is picked, e.g. logo-rush-sports.webp"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "team",
+      "name": "Team logo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Team"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Logo file in assets",
+          "info": "Used when no logo is picked, e.g. logo-fc-goa.webp"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
         }
       ]
     }

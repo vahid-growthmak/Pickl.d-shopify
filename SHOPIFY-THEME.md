@@ -54,10 +54,12 @@ Without the script, do this by hand: create each page below, pick its template i
 | `/pages/hangover-recovery` | `hangover-recovery` | no |
 | `/pages/why-pickle-juice` | `why-pickle-juice` | no |
 | `/pages/monthly-plan` (redirect from `/pages/subscribe`) | `monthly-plan` | no |
-| `/pages/tested-and-certified` | `tested-and-certified` | no |
+| `/pages/nfsu-certification` (redirect from `/pages/tested-and-certified`) | `tested-and-certified` | yes |
 | `/pages/subscription-policy` | `subscription-policy` | no |
 | `/pages/for-your-players` | `for-your-players` | no |
 | `/pages/our-story` | `our-story` | yes, change its template |
+| `/pages/teams-and-partners` | `teams-and-partners` | no |
+| `/pages/events` | `events` | no |
 | `/pages/faqs` | `faqs` | yes, change its template |
 | `/pages/contact` | `contact` | yes, change its template |
 | `/pages/shipping-policy` | `shipping-policy` | yes, change its template |
@@ -95,6 +97,32 @@ The buy box, cart, pack cards and price tables use live prices. These sentences 
 The site follows the final page documents in `Pickl.d Website Content/` (the `_Final.docx` files). Each page template matches its document section by section; new sections carry the page prefix (home-, pdp-, recovery-, facts-, players-, plan-, story-v2-, faqs-, contact-, blog-, legal-). Page titles, search titles, meta descriptions and share text (custom.og_title, custom.og_description metafields) come from `scripts/store-data.json`; run `node --env-file=.env scripts/setup-store.mjs --apply --update --product-seo --product-copy` after a deploy. Share images are the page hero photos cropped to 1200 by 630 (`assets/og-*.jpg`). The home page title and description are set by hand in Online Store > Preferences; its share text is in Theme settings > Brand.
 
 Set in the Shopify admin: URL redirects for the old blog posts (to the Cramp, Hangover and Why pages), `/pages/partner-with-us` to `/pages/for-your-players#quote-sell`, `/pages/where-to-buy` to `/`, and `/collections/kits` to `/pages/for-your-players`; the store contact email (info@pickld.co.in) so contact and quote forms arrive there; the policy texts in Settings > Policies.
+
+## Teams, partners and events (December 2026 site review)
+
+Content and sections from the reviewed site build. Two new pages need creating in the admin (or with the setup script's `--apply`): **Teams and Partners** (`/pages/teams-and-partners`, template `teams-and-partners`) and **Events** (`/pages/events`, template `events`). Add both to the `pickld-footer-learn` menu (footer column "About"); until that menu exists the footer shows the same six links built in.
+
+New sections:
+
+| Section | Used on | What it does |
+| --- | --- | --- |
+| Partner band | Footer group | Partner logos and a row of team logos (scrolls when there are five or more) with a link to Teams and Partners. Checkboxes choose which page types show it |
+| Partners | Home, Teams and Partners | One card per official partner, with team logos under them |
+| Team grid | Teams and Partners | Every team's logo, name, sport and league |
+| Places list | Teams and Partners | Gyms and clubs. A City block starts a new group; Place blocks before the first city are listed first |
+| Events list | Events | One Event block per event. Write the date as YYYY-MM-DD; the card hides itself the day after. With no upcoming events it shows the empty text and the Instagram button |
+
+New blocks and settings in existing sections:
+
+- **Study** blocks (screenshot, source, what it found, link) show research cards in Short answer (home), Cards, Recovery copy and sources, Points and sources, and Points with heading. In Recovery copy and sources, a study's "Cite in structured data" adds it to the page's JSON-LD citations.
+- **Athlete** block in Reviews (product page): a photo card with quote, name and role. With one athlete and some reviews, here and in Athletes and reviews, the athlete card sits beside the reviews.
+- **Partner** and **Team** logo blocks in Athletes and reviews, with a line and links under them. **Partner logo** blocks and a "partners line" in the product buy box, under the review quote.
+- **Logo** block in Facts with two buttons (Our Story "Today"): logos under the fact before it. The section now also has a third button.
+- Photo hero: "Breadcrumb" shows Home / page over the slides (Events page).
+- Table: "Highlight a column" marks the first column as Pickl.d.
+- Points and sources: with the heading left blank, the section shows without one and with less space (the Why page byline).
+
+Logos and study screenshots are theme files (`assets/logo-*.webp`, `assets/research-*.webp`), named in each block's file setting ("Theme logo file", "Logo file in assets" or "Theme screenshot file"). Picking an image in the block overrides the file. Event photos have no theme file; pick them in the block.
 
 ## Brand guide (pickl.d_brand_guide.pdf)
 

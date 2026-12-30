@@ -3,7 +3,9 @@
     "home": "Home",
     "continue_shopping": "Continue shopping",
     "accessibility": {
-      "skip": "Skip to content"
+      "skip": "Skip to content",
+      "new_window": "(opens in a new tab)",
+      "logo": "{{ name }} logo"
     },
     "meta": {
       "tags": "Tagged \"{{ tags }}\"",
@@ -202,5 +204,9 @@
     "expires": "Expires on {{ date }}",
     "shop": "Shop now",
     "code": "Gift card code"
+  },
+  "events": {
+    "when": "When",
+    "where": "Where"
   }
 }

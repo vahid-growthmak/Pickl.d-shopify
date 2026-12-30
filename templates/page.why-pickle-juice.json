@@ -52,7 +52,7 @@
             "number": "",
             "tag": "",
             "title": "Is it the same as gherkin juice?",
-            "text": "Mostly, yes. Gherkins are small cucumbers grown for pickling, and gherkin juice is the liquid they are kept in.",
+            "text": "Mostly, yes. Gherkins are small cucumbers grown for pickling, and gherkin juice is the liquid they are kept in. So gherkin juice benefits are the same as pickle juice benefits.",
             "link_label": "",
             "link": ""
           }
@@ -102,8 +102,8 @@
             "icon": "none",
             "number": "01",
             "tag": "",
-            "title": "Fermented vinegar",
-            "text": "We start with fermented vinegar, which gives pickle juice its sour taste.",
+            "title": "Naturally fermented vinegar",
+            "text": "We start with naturally fermented vinegar, which gives pickle juice its sour taste.",
             "link_label": "",
             "link": ""
           }
@@ -214,9 +214,9 @@
         "card_4"
       ],
       "settings": {
-        "eyebrow": "Who uses it",
-        "heading": "Why do athletes drink pickle juice?",
-        "intro": "Athletes have used pickle juice for years. Here is why they reach for Pickl.d in particular.",
+        "eyebrow": "Pickle juice for athletes",
+        "heading": "Pickle juice benefits for people who train",
+        "intro": "Why do athletes drink pickle juice? Teams across India, from SoBo Mumbai Falcons to FC Goa, use Pickl.d. These four benefits of drinking pickle juice make it easy to use around sport.",
         "link_label": "",
         "link": "",
         "banner_asset": "",
@@ -233,32 +233,60 @@
     "research": {
       "type": "facts-points",
       "blocks": {
-        "point_1": {
-          "type": "point",
+        "study_1": {
+          "type": "research",
           "settings": {
-            "title": "",
-            "text": "Athletic trainers have used pickle juice for cramps for years, but until 2010 there was no lab study on it. That year, a US study found that a small drink of pickle juice eased a cramp faster than water."
+            "tag": "Research",
+            "source": "Medicine and Science in Sports and Exercise, 2010",
+            "finding": "Athletic trainers have used pickle juice for cramps for years, but until 2010 there was no lab study on it. That year, a US study found that a small drink of pickle juice eased a cramp faster than water.",
+            "link_label": "Read the study",
+            "link_url": "https://pubmed.ncbi.nlm.nih.gov/19997012/",
+            "image_asset": "research-pubmed.webp",
+            "image_alt": "Medicine and Science in Sports and Exercise, 2010, source page"
           }
         },
-        "point_2": {
-          "type": "point",
+        "study_2": {
+          "type": "research",
           "settings": {
-            "title": "",
-            "text": "A follow up by the same researcher found little to no change in the blood after people drank pickle juice. So the effect is not about topping up salt. It seems to start with the taste."
+            "tag": "Research",
+            "source": "Journal of Athletic Training, 2010",
+            "finding": "Follow up studies by the same team found little to no change in blood salt levels after people drank pickle juice. A 2010 study in the Journal of Athletic Training also found it stayed in the stomach longer than water. So the effect does not seem to come from topping up salt.",
+            "link_label": "Read the study",
+            "link_url": "https://nata.kglmeridian.com/view/journals/attr/45/6/article-p601.xml",
+            "image_asset": "research-nata.webp",
+            "image_alt": "Journal of Athletic Training, 2010, source page"
           }
         },
-        "point_3": {
-          "type": "point",
+        "study_3": {
+          "type": "research",
           "settings": {
-            "title": "",
-            "text": "The Australian Institute of Sport lists pickle juice as a product that may help delay muscle cramps during or after exercise, and asks athletes to speak to a sports dietitian before using any supplement."
+            "tag": "Guidance",
+            "source": "Australian Institute of Sport",
+            "finding": "The Australian Institute of Sport lists pickle juice as a product that may help delay muscle cramps during or after exercise, and asks athletes to speak to a sports dietitian before using any supplement.",
+            "link_label": "Read the AIS fact sheet",
+            "link_url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_b/tastants/transient-receptor-potential-channel-agonists",
+            "image_asset": "research-ais.webp",
+            "image_alt": "Australian Institute of Sport, source page"
+          }
+        },
+        "study_4": {
+          "type": "research",
+          "settings": {
+            "tag": "Clinical trial",
+            "source": "Michigan Medicine, 2022",
+            "finding": "A 2022 trial at Michigan Medicine gave 82 people with liver cirrhosis a tablespoon of pickle juice or a sip of tap water when a cramp began. In the pickle juice group, 69% said their cramps stopped, against 40% with water. The people in this trial had liver disease, not sports cramps.",
+            "link_label": "Read the article",
+            "link_url": "https://michiganmedicine.org/health-lab/can-pickle-juice-reduce-cirrhotic-muscle-cramping",
+            "image_asset": "research-michigan.webp",
+            "image_alt": "Michigan Medicine, 2022, source page"
           }
         }
       },
       "block_order": [
-        "point_1",
-        "point_2",
-        "point_3"
+        "study_1",
+        "study_2",
+        "study_3",
+        "study_4"
       ],
       "settings": {
         "eyebrow": "The research",
@@ -267,16 +295,16 @@
         "link_label": "Read more on our cramp page",
         "link": "/pages/cramp-recovery",
         "line": "",
-        "layout": "side",
+        "layout": "top",
         "align": "start",
-        "style": "list",
+        "style": "cards",
         "columns": "3",
         "tone": "surface",
         "anchor": "research",
-        "schema": "none",
-        "schema_name": "",
-        "schema_author": "",
-        "schema_date": "",
+        "schema": "article",
+        "schema_name": "What is pickle juice, and why do athletes drink it?",
+        "schema_author": "Pickl.d team",
+        "schema_date": "2026-12",
         "schema_about": "",
         "schema_about_link": ""
       }
@@ -303,9 +331,9 @@
           "type": "card",
           "settings": {
             "image_asset": "benefit-hydration.webp",
-            "image_alt": "Athlete drinking a Pickl.d pickle juice shot outdoors",
-            "title": "Hydration & Cramp Relief",
-            "text": "Replenish essential electrolytes in just 80ml. Pickl.d helps support hydration and provides a convenient way to support muscle cramp relief."
+            "image_alt": "Man drinking a Pickl.d pickle juice shot after training",
+            "title": "Hydration and cramp relief",
+            "text": "One 80 ml shot adds 0.47 g of sodium to replace some of the salt lost in sweat, and a 2010 study found pickle juice helped cramps ease sooner than water."
           }
         },
         "gut": {
@@ -313,17 +341,17 @@
           "settings": {
             "image_asset": "benefit-gut.webp",
             "image_alt": "Woman holding a Pickl.d shot and a yoga mat",
-            "title": "Gut Health Support",
-            "text": "Made with fermented pickle juice, Pickl.d brings natural tangy goodness to your daily routine and supports digestive wellness."
+            "title": "Gut friendly",
+            "text": "Pickl.d is made with naturally fermented vinegar and has no added sugar, which makes it a gut friendly choice next to sugary sports drinks."
           }
         },
         "morning": {
           "type": "card",
           "settings": {
             "image_asset": "benefit-morning.webp",
-            "image_alt": "Pickl.d shots on a party table with fries",
-            "title": "Morning-After Refresh",
-            "text": "After a long night, give your body a refreshing boost. Pickl.d provides electrolytes to help replenish what your body may have lost."
+            "image_alt": "Pickl.d shots on a party table",
+            "title": "Morning after support",
+            "text": "After a late night, a salty shot with zero sugar and no caffeine sits well next to water, food and rest."
           }
         }
       },
@@ -334,7 +362,7 @@
       ],
       "settings": {
         "eyebrow": "Small shot, big benefits",
-        "heading": "Why people choose Pickl.d pickle juice?",
+        "heading": "Why people choose Pickl.d pickle juice",
         "intro": "",
         "tone": "dark",
         "anchor": ""
@@ -347,8 +375,8 @@
           "type": "row",
           "settings": {
             "label": "How you get it",
-            "cell_1": "Pour out what is left after the pickles",
-            "cell_2": "Open the bottle",
+            "cell_1": "Open the bottle",
+            "cell_2": "Pour out what is left after the pickles",
             "cell_3": "",
             "cell_4": ""
           }
@@ -357,8 +385,8 @@
           "type": "row",
           "settings": {
             "label": "How much",
-            "cell_1": "Whatever is left in the jar",
-            "cell_2": "80 ml in every bottle",
+            "cell_1": "80 ml in every bottle",
+            "cell_2": "Whatever is left in the jar",
             "cell_3": "",
             "cell_4": ""
           }
@@ -367,8 +395,8 @@
           "type": "row",
           "settings": {
             "label": "Sugar",
-            "cell_1": "Depends on the brand",
-            "cell_2": "0 g",
+            "cell_1": "0 g",
+            "cell_2": "Depends on the brand",
             "cell_3": "",
             "cell_4": ""
           }
@@ -377,8 +405,8 @@
           "type": "row",
           "settings": {
             "label": "Easy to carry",
-            "cell_1": "Not really",
-            "cell_2": "Small enough for any bag",
+            "cell_1": "Small enough for any bag",
+            "cell_2": "Not really",
             "cell_3": "",
             "cell_4": ""
           }
@@ -387,8 +415,8 @@
           "type": "row",
           "settings": {
             "label": "Label",
-            "cell_1": "No nutrition facts for the liquid",
-            "cell_2": "Nutrition printed for every bottle",
+            "cell_1": "Nutrition printed for every bottle",
+            "cell_2": "No nutrition facts for the liquid",
             "cell_3": "",
             "cell_4": ""
           }
@@ -397,8 +425,8 @@
           "type": "row",
           "settings": {
             "label": "Checked for banned substances",
-            "cell_1": "Usually not",
-            "cell_2": "NFSU certified",
+            "cell_1": "NFSU certified",
+            "cell_2": "Usually not",
             "cell_3": "",
             "cell_4": ""
           }
@@ -417,13 +445,14 @@
         "heading": "Pickle juice from a jar vs a Pickl.d shot",
         "caption": "",
         "col_1": "",
-        "col_2": "Juice from a pickle jar",
-        "col_3": "Pickl.d shot",
+        "col_2": "Pickl.d shot",
+        "col_3": "Juice from a pickle jar",
         "col_4": "",
         "col_5": "",
         "note": "",
         "tone": "surface",
-        "anchor": ""
+        "anchor": "",
+        "highlight": "first"
       }
     },
     "taste": {
@@ -448,7 +477,7 @@
             "role": "Olympic swimmer and Arjuna Awardee",
             "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
             "image_asset": "athlete-nisha-millet.webp",
-            "image_alt": "Nisha Millet, Olympic swimmer and Arjuna Awardee, with Pickl.d"
+            "image_alt": "Nisha Millet"
           }
         },
         "athlete_2": {
@@ -458,7 +487,7 @@
             "role": "Fit India Movement Ambassador",
             "quote": "I appreciated how transparent they are about the ingredients.",
             "image_asset": "athlete-wanitha-ashok.webp",
-            "image_alt": "Wanitha Ashok, Fit India Movement Ambassador, who drinks Pickl.d"
+            "image_alt": "Wanitha Ashok"
           }
         }
       },
@@ -471,11 +500,11 @@
         "heading": "Tested at NFSU. Trusted by athletes.",
         "intro": "",
         "nfsu_title": "",
-        "nfsu_text": "The National Forensic Sciences University lists Pickl.d as a certified brand, after testing it for substances banned in sport and for heavy metals.",
+        "nfsu_text": "The National Forensic Sciences University lists Pickl.d as a certified brand, after testing it for substances banned in sport and for heavy metals. The latest certificate, for batch 0350, was issued on 25 August 2026.",
         "nfsu_link_label": "See the certificate",
         "nfsu_link": "/pages/nfsu-certification",
-        "link_label": "",
-        "link": "",
+        "link_label": "See our NFSU listing",
+        "link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
         "link_whatsapp": false,
         "review_label": "",
         "separator": "comma",
@@ -490,7 +519,7 @@
         "heading": "Start with 7 shots for ₹350",
         "intro": "Try one at your next run, workout or match. If it works for you, the bigger packs bring the price per shot down.",
         "image_asset": "shoot-shot-in-hand.webp",
-        "image_alt": "Pickl.d 80 ml recovery shot held in one hand",
+        "image_alt": "Pickl.d shot in hand",
         "preset_pack": "7",
         "preset_mode": "once",
         "badge_7": "",
@@ -531,7 +560,7 @@
           "type": "question",
           "settings": {
             "question": "Does pickle juice have side effects?",
-            "answer": "<p>The main thing to watch is salt, since one bottle holds 0.47 g of sodium. If you are cutting down on salt, ask a doctor first.</p>",
+            "answer": "<p>Of all pickle juice side effects, salt is the main one to watch, since one bottle holds 0.47 g of sodium. Ask a doctor first if you are cutting down.</p>",
             "in_schema": true
           }
         },
@@ -539,7 +568,7 @@
           "type": "question",
           "settings": {
             "question": "How much pickle juice is too much?",
-            "answer": "<p>Three Pickl.d shots hold 1.41 g of sodium, about 70% of the WHO daily limit of 2 g for adults. So keep to 3 shots a day at most.</p>",
+            "answer": "<p>Keep to 3 to 4 shots a day. Four shots hold 1.88 g of sodium, near the WHO daily limit of 2 g. Watching your salt? Ask a doctor.</p>",
             "in_schema": true
           }
         },
@@ -571,72 +600,22 @@
     },
     "sources": {
       "type": "facts-points",
-      "blocks": {
-        "source_1": {
-          "type": "source",
-          "settings": {
-            "label": "Miller and others. Reflex inhibition of electrically induced muscle cramps in hypohydrated humans. Medicine and Science in Sports and Exercise, 2010.",
-            "link": "https://pubmed.ncbi.nlm.nih.gov/19997012/"
-          }
-        },
-        "source_2": {
-          "type": "source",
-          "settings": {
-            "label": "North Dakota State University. News on Kevin Miller's pickle juice research.",
-            "link": "https://ndsu.edu/news/view/detail/3688"
-          }
-        },
-        "source_3": {
-          "type": "source",
-          "settings": {
-            "label": "Australian Institute of Sport. Sports Supplement Framework, pickle juice fact sheet.",
-            "link": "https://www.ais.gov.au/__data/assets/pdf_file/0010/999865/36194_Sport-supplement-fact-sheets-Pickle-juice.pdf"
-          }
-        },
-        "source_4": {
-          "type": "source",
-          "settings": {
-            "label": "World Health Organization. Sodium reduction fact sheet.",
-            "link": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
-          }
-        },
-        "source_5": {
-          "type": "source",
-          "settings": {
-            "label": "NFSU. Certified brands list.",
-            "link": "https://cnsts.nfsu.ac.in/brand_products?id=10"
-          }
-        },
-        "source_6": {
-          "type": "source",
-          "settings": {
-            "label": "Pickl.d product label.",
-            "link": "/products/pickld-hydration-shot"
-          }
-        }
-      },
-      "block_order": [
-        "source_1",
-        "source_2",
-        "source_3",
-        "source_4",
-        "source_5",
-        "source_6"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
         "eyebrow": "",
-        "heading": "Sources",
+        "heading": "",
         "intro": "",
         "link_label": "",
         "link": "",
         "line": "Last updated December 2026. Written by the Pickl.d team.",
         "layout": "top",
         "align": "start",
-        "style": "list",
+        "style": "cards",
         "columns": "3",
-        "tone": "panel",
+        "tone": "surface",
         "anchor": "sources",
-        "schema": "article",
+        "schema": "none",
         "schema_name": "What is pickle juice, and why do athletes drink it?",
         "schema_author": "Pickl.d team",
         "schema_date": "2026-12",

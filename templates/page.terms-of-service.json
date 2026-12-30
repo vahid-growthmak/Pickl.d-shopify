@@ -12,7 +12,7 @@
         "heading_1": {
           "type": "heading",
           "settings": {
-            "heading": "Section 1. Online store terms",
+            "heading": "Online store terms",
             "level": "h2"
           }
         },
@@ -25,7 +25,7 @@
         "heading_2": {
           "type": "heading",
           "settings": {
-            "heading": "Section 2. General conditions",
+            "heading": "General conditions",
             "level": "h2"
           }
         },
@@ -38,7 +38,7 @@
         "heading_3": {
           "type": "heading",
           "settings": {
-            "heading": "Section 3. Accuracy, completeness and timeliness of information",
+            "heading": "Accuracy, completeness and timeliness of information",
             "level": "h2"
           }
         },
@@ -51,7 +51,7 @@
         "heading_4": {
           "type": "heading",
           "settings": {
-            "heading": "Section 4. Modifications to the service and prices",
+            "heading": "Modifications to the service and prices",
             "level": "h2"
           }
         },
@@ -64,7 +64,7 @@
         "heading_5": {
           "type": "heading",
           "settings": {
-            "heading": "Section 5. Products and services",
+            "heading": "Products and services",
             "level": "h2"
           }
         },
@@ -77,7 +77,7 @@
         "heading_6": {
           "type": "heading",
           "settings": {
-            "heading": "Section 6. Accuracy of billing and account information",
+            "heading": "Accuracy of billing and account information",
             "level": "h2"
           }
         },
@@ -90,7 +90,7 @@
         "heading_7": {
           "type": "heading",
           "settings": {
-            "heading": "Section 7. Optional tools",
+            "heading": "Optional tools",
             "level": "h2"
           }
         },
@@ -103,7 +103,7 @@
         "heading_8": {
           "type": "heading",
           "settings": {
-            "heading": "Section 8. Third party links",
+            "heading": "Third party links",
             "level": "h2"
           }
         },
@@ -116,7 +116,7 @@
         "heading_9": {
           "type": "heading",
           "settings": {
-            "heading": "Section 9. User comments and submissions",
+            "heading": "User comments and submissions",
             "level": "h2"
           }
         },
@@ -129,7 +129,7 @@
         "heading_10": {
           "type": "heading",
           "settings": {
-            "heading": "Section 10. Personal information",
+            "heading": "Personal information",
             "level": "h2"
           }
         },
@@ -142,7 +142,7 @@
         "heading_11": {
           "type": "heading",
           "settings": {
-            "heading": "Section 11. Errors, inaccuracies and omissions",
+            "heading": "Errors, inaccuracies and omissions",
             "level": "h2"
           }
         },
@@ -155,7 +155,7 @@
         "heading_12": {
           "type": "heading",
           "settings": {
-            "heading": "Section 12. Prohibited uses",
+            "heading": "Prohibited uses",
             "level": "h2"
           }
         },
@@ -168,7 +168,7 @@
         "heading_13": {
           "type": "heading",
           "settings": {
-            "heading": "Section 13. Disclaimer of warranties and limitation of liability",
+            "heading": "Disclaimer of warranties and limitation of liability",
             "level": "h2"
           }
         },
@@ -181,7 +181,7 @@
         "heading_14": {
           "type": "heading",
           "settings": {
-            "heading": "Section 14. Indemnification",
+            "heading": "Indemnification",
             "level": "h2"
           }
         },
@@ -194,7 +194,7 @@
         "heading_15": {
           "type": "heading",
           "settings": {
-            "heading": "Section 15. Severability",
+            "heading": "Severability",
             "level": "h2"
           }
         },
@@ -207,7 +207,7 @@
         "heading_16": {
           "type": "heading",
           "settings": {
-            "heading": "Section 16. Termination",
+            "heading": "Termination",
             "level": "h2"
           }
         },
@@ -220,7 +220,7 @@
         "heading_17": {
           "type": "heading",
           "settings": {
-            "heading": "Section 17. Entire agreement",
+            "heading": "Entire agreement",
             "level": "h2"
           }
         },
@@ -233,7 +233,7 @@
         "heading_18": {
           "type": "heading",
           "settings": {
-            "heading": "Section 18. Governing law",
+            "heading": "Governing law",
             "level": "h2"
           }
         },
@@ -246,7 +246,7 @@
         "heading_19": {
           "type": "heading",
           "settings": {
-            "heading": "Section 19. Changes to terms",
+            "heading": "Changes to terms",
             "level": "h2"
           }
         },
@@ -259,7 +259,7 @@
         "heading_20": {
           "type": "heading",
           "settings": {
-            "heading": "Section 20. Contact information",
+            "heading": "Contact information",
             "level": "h2"
           }
         },

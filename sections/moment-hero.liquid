@@ -133,6 +133,13 @@
     <div class="pk-mhero__copy">
       {%- if bg -%}{{ chip_html }}{%- endif -%}
       {%- capture default_msg_html -%}
+      {%- if s.crumb_current != blank -%}
+        <nav class="pk-breadcrumb pk-mhero__crumbs" aria-label="{{ 'products.breadcrumb' | t }}">
+          <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ s.crumb_current | escape }}</span>
+        </nav>
+      {%- endif -%}
       {%- if s.eyebrow_image != blank or s.eyebrow_image_asset != blank -%}
         <p class="pk-mhero__eyebrowlogo">
           {%- render 'pk-img', image: s.eyebrow_image, asset: s.eyebrow_image_asset, alt: s.eyebrow, width: 480, height: 214, sizes: '240px', priority: true -%}
@@ -404,6 +411,12 @@
         }
       ],
       "default": "default"
+    },
+    {
+      "type": "text",
+      "id": "crumb_current",
+      "label": "Breadcrumb",
+      "info": "The current page name in a Home / page breadcrumb above the eyebrow. Leave empty on the home page."
     }
   ],
   "blocks": [

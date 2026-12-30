@@ -4,6 +4,7 @@
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
+  assign athletes = section.blocks | where: 'type', 'athlete'
   assign quotes = section.blocks | where: 'type', 'quote'
   assign has_app = false
   for block in section.blocks
@@ -17,6 +18,35 @@
   <div class="pk-container">
     {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, dark: true, uid: section.id %}
 
+    {%- liquid
+      assign wall = false
+      if athletes.size == 1 and quotes.size > 0
+        assign wall = true
+      endif
+    -%}
+    {%- if wall -%}<div class="pk-proofwall">{%- endif -%}
+    {%- if athletes.size > 0 -%}
+      <ul class="pk-athletes2{% if athletes.size == 1 %} pk-athletes2--solo{% elsif athletes.size == 2 %} pk-athletes2--2{% endif %}">
+        {%- for block in athletes -%}
+          {%- assign a = block.settings -%}
+          <li>
+            <figure class="pk-athlete2" {{ block.shopify_attributes }}>
+              {%- if a.image != blank or a.image_asset != blank -%}
+                <div class="pk-athlete2__media">
+                  {% render 'pk-img', image: a.image, asset: a.image_asset, alt: a.image_alt, width: 600, height: 460, sizes: '(max-width: 809px) 100vw, 33vw' %}
+                </div>
+              {%- endif -%}
+              <blockquote class="pk-athlete2__quote">“{{ a.quote | escape }}”</blockquote>
+              <figcaption class="pk-athlete2__who pk-pdpx-reviews__who">
+                <strong>{{ a.name | escape }}</strong>
+                {%- if a.role != blank -%}<span>{{ a.role | escape }}</span>{%- endif -%}
+              </figcaption>
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
     {%- if quotes.size > 0 -%}
       <ul class="pk-reviews2">
         {%- for block in quotes -%}
@@ -29,6 +59,7 @@
         {%- endfor -%}
       </ul>
     {%- endif -%}
+    {%- if wall -%}</div>{%- endif -%}
 
     {%- if has_app -%}
       <div class="pk-pdpx-reviews__app">
@@ -53,8 +84,9 @@
     line-height: 1.5;
     color: var(--pk-cream);
   }
+  .pk-pdpx-reviews__who { display: flex; flex-direction: column; gap: 2px; }
   @media (min-width: 1024px) {
-    .pk-pdpx-reviews .pk-reviews2:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pk-pdpx-reviews > .pk-container > .pk-reviews2:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 {% endstylesheet %}
 
@@ -106,6 +138,44 @@
     },
     {
       "type": "@app"
+    },
+    {
+      "type": "athlete",
+      "name": "Athlete",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Photo file in assets",
+          "info": "Used when no photo is picked, e.g. athlete-wanitha-ashok.webp"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Photo alt text"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Quote"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role"
+        }
+      ]
     }
   ],
   "presets": [

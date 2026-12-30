@@ -1,0 +1,74 @@
+{%- comment -%}
+  Upcoming events: a card per event with photo, type, name, date and time,
+  venue, what Pickl.d is doing there and a directions button. Events whose
+  date has passed are hidden. With no upcoming events the empty state shows.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign today = 'now' | date: '%Y-%m-%d'
+  assign shown = 0
+  capture cards
+    for block in section.blocks
+      assign b = block.settings
+      if s.hide_past and b.date != blank and b.date < today
+        continue
+      endif
+      assign shown = shown | plus: 1
+      render 'pk-event-card', block: block, b: b
+    endfor
+  endcapture
+-%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {% render 'pk-head', align: s.align, eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
+    {%- if shown > 0 -%}
+      <ul class="pk-events" role="list">{{ cards }}</ul>
+    {%- else -%}
+      <div class="pk-events-empty">
+        <span class="pk-events-empty__icon">{% render 'pk-icon', name: 'calendar', size: 26 %}</span>
+        {%- if s.empty_text != blank -%}<p>{{ s.empty_text | escape }}</p>{%- endif -%}
+        {%- if s.empty_button_label != blank and s.empty_button_link != blank -%}
+          {% render 'pk-btn', href: s.empty_button_link, label: s.empty_button_label %}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Events",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Upcoming events" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "select", "id": "align", "label": "Heading layout", "options": [ { "value": "split", "label": "Heading left, intro right" }, { "value": "center", "label": "Centred" }, { "value": "start", "label": "Left" } ], "default": "split" },
+    { "type": "select", "id": "tone", "label": "Background", "options": [ { "value": "surface", "label": "White" }, { "value": "panel", "label": "Cream" } ], "default": "surface" },
+    { "type": "checkbox", "id": "hide_past", "label": "Hide events whose date has passed", "default": true },
+    { "type": "header", "content": "When no events are listed" },
+    { "type": "textarea", "id": "empty_text", "label": "Text", "default": "No events are listed right now. Follow us on Instagram to hear about the next one first." },
+    { "type": "text", "id": "empty_button_label", "label": "Button text", "default": "Follow on Instagram" },
+    { "type": "url", "id": "empty_button_link", "label": "Button link" },
+    { "type": "text", "id": "anchor", "label": "Anchor id" }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "Event",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "image_alt", "label": "Photo alt text" },
+        { "type": "text", "id": "type", "label": "Event type", "default": "Marathon" },
+        { "type": "text", "id": "name", "label": "Event name", "default": "Event name" },
+        { "type": "text", "id": "date", "label": "Date", "info": "Write it as YYYY-MM-DD, for example 2027-01-18. The card hides itself after this day." },
+        { "type": "text", "id": "time", "label": "Time", "info": "For example 5:30 am to 10 am" },
+        { "type": "text", "id": "venue", "label": "Venue" },
+        { "type": "textarea", "id": "what", "label": "What Pickl.d is doing there" },
+        { "type": "text", "id": "link_label", "label": "Button text", "default": "Get directions" },
+        { "type": "url", "id": "link", "label": "Button link", "info": "A Google Maps link to the venue." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Events" }]
+}
+{% endschema %}

@@ -15,7 +15,7 @@
         "group_orders": {
           "type": "group",
           "settings": {
-            "heading": "",
+            "heading": "Orders and payment",
             "label": "Orders and payment",
             "anchor": "orders-and-payment"
           }
@@ -39,7 +39,7 @@
         "group_delivery": {
           "type": "group",
           "settings": {
-            "heading": "",
+            "heading": "Delivery",
             "label": "Delivery",
             "anchor": "delivery"
           }
@@ -64,7 +64,7 @@
           "type": "question",
           "settings": {
             "question": "Do you ship outside India?",
-            "answer": "<p>Yes. We ship outside India from our website. Delivery takes 7 to 14 business days, and customs duties or taxes are paid to the courier.</p>",
+            "answer": "<p>No. Pickl.d ships only within India for now. Orders leave within 24 to 48 hours and usually arrive at your door in 4 to 7 business days.</p>",
             "in_schema": true
           }
         },
@@ -79,7 +79,7 @@
         "group_returns": {
           "type": "group",
           "settings": {
-            "heading": "",
+            "heading": "Returns and refunds",
             "label": "Returns and refunds",
             "anchor": "returns-and-refunds"
           }

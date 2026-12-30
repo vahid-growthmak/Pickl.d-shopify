@@ -1,0 +1,25 @@
+{%- doc -%}
+  A team or partner logo on a white tile, as a list item. Links when a URL is
+  given. The alt text is the name, so the tile reads as "Punjab Kings logo".
+
+  @param {image} [image] - Logo picked in the theme editor
+  @param {string} [asset] - Logo file in /assets, used when no image is picked
+  @param {string} name - Team or partner name
+  @param {string} [url] - Link for the tile
+  @param {boolean} [decorative] - True for the repeated copy in a scrolling row
+{%- enddoc -%}
+{%- liquid
+  assign alt_text = 'general.accessibility.logo' | t: name: name
+  if decorative
+    assign alt_text = ''
+  endif
+-%}
+<li class="pk-logochip" title="{{ name | escape }}"{% if decorative %} aria-hidden="true"{% endif %}>
+  {%- if url != blank -%}
+    <a href="{{ url }}"{% if decorative %} tabindex="-1"{% endif %}{% if url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+      {%- render 'pk-img', image: image, asset: asset, alt: alt_text, width: 200, height: 200, sizes: '120px' -%}
+    </a>
+  {%- else -%}
+    {%- render 'pk-img', image: image, asset: asset, alt: alt_text, width: 200, height: 200, sizes: '120px' -%}
+  {%- endif -%}
+</li>

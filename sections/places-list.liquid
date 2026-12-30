@@ -1,0 +1,58 @@
+{%- comment -%}
+  Places that stock Pickl.d, in two columns. A "City" block starts a new
+  group with its own heading; places before the first city block sit under
+  the section heading.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+  <div class="pk-container">
+    {% render 'pk-head', align: s.align, eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
+    {%- if section.blocks.size > 0 -%}
+      <div class="pk-places">
+        {%- comment -%} Places before the first City block sit under the section heading. {%- endcomment -%}
+        {%- capture lead_items -%}
+          {%- for item in section.blocks -%}
+            {%- if item.type == 'city' -%}{%- break -%}{%- endif -%}
+            <li {{ item.shopify_attributes }}>{{ item.settings.name | escape }}</li>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if lead_items != blank -%}
+          <div class="pk-places__group"><ul class="pk-places__list" role="list">{{ lead_items }}</ul></div>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'city' -%}
+            {%- capture city_items -%}
+              {%- for item in section.blocks offset: forloop.index -%}
+                {%- if item.type == 'city' -%}{%- break -%}{%- endif -%}
+                <li {{ item.shopify_attributes }}>{{ item.settings.name | escape }}</li>
+              {%- endfor -%}
+            {%- endcapture -%}
+            <div class="pk-places__group" {{ block.shopify_attributes }}>
+              <h3 class="pk-eyebrow pk-places__h">{{ block.settings.name | escape }}</h3>
+              {%- if city_items != blank -%}<ul class="pk-places__list" role="list">{{ city_items }}</ul>{%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Places list",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Pickl.d here" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "select", "id": "align", "label": "Heading layout", "options": [ { "value": "split", "label": "Heading left, intro right" }, { "value": "center", "label": "Centred" }, { "value": "start", "label": "Left" } ], "default": "split" },
+    { "type": "select", "id": "tone", "label": "Background", "options": [ { "value": "panel", "label": "Cream" }, { "value": "surface", "label": "White" } ], "default": "panel" },
+    { "type": "text", "id": "anchor", "label": "Anchor id" }
+  ],
+  "blocks": [
+    { "type": "place", "name": "Place", "settings": [ { "type": "text", "id": "name", "label": "Name", "default": "Gym name" } ] },
+    { "type": "city", "name": "City", "settings": [ { "type": "text", "id": "name", "label": "City", "default": "Goa" } ] }
+  ],
+  "presets": [{ "name": "Places list" }]
+}
+{% endschema %}

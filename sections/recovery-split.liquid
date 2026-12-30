@@ -93,6 +93,7 @@
           <div class="pk-rsplit__copy">{{ body }}</div>
         </div>
     {%- endcase -%}
+    {% render 'pk-research-cards', blocks: section.blocks, title: s.research_title, link_label: s.research_link_label, link_url: s.research_link %}
   </div>
 </section>
 
@@ -101,6 +102,12 @@
     assign cite_count = 0
     for block in links
       if block.settings.cite and block.settings.link != blank
+        assign cite_count = cite_count | plus: 1
+      endif
+    endfor
+    assign studies = section.blocks | where: 'type', 'research'
+    for block in studies
+      if block.settings.cite_type != 'none' and block.settings.link_url != blank
         assign cite_count = cite_count | plus: 1
       endif
     endfor
@@ -137,6 +144,16 @@
               "@type": {{ block.settings.cite_type | json }},
               "name": {{ block.settings.cite_name | default: block.settings.label | json }},
               "url": {{ block.settings.link | json }}
+            }
+            {%- assign printed = printed | plus: 1 -%}
+          {%- endfor -%}
+          {%- for block in studies -%}
+            {%- if block.settings.cite_type == 'none' or block.settings.link_url == blank -%}{%- continue -%}{%- endif -%}
+            {%- if printed > 0 -%},{%- endif -%}
+            {
+              "@type": {{ block.settings.cite_type | json }},
+              "name": {{ block.settings.source | json }},
+              "url": {{ block.settings.link_url | json }}
             }
             {%- assign printed = printed | plus: 1 -%}
           {%- endfor -%}
@@ -244,6 +261,8 @@
   .pk-rsplit__links-label--source + .pk-rsplit__links--source { padding-top: 0; border-top: 0; }
   .pk-section--dark .pk-rsplit__links-label { color: color-mix(in srgb, var(--pk-cream) 75%, transparent); }
 
+  .pk-rsplit ~ .pk-research { margin-top: var(--sp-8); }
+
   @media (max-width: 1023.98px) {
     .pk-rsplit--solo { grid-template-columns: 1fr; }
   }
@@ -333,6 +352,30 @@
       "id": "links_label",
       "label": "Label above the links",
       "info": "For example: Sources for these facts. Leave empty for none."
+    },
+    {
+      "type": "header",
+      "content": "Study cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add Study blocks to show source cards across the width of the section, under the copy."
+    },
+    {
+      "type": "text",
+      "id": "research_title",
+      "label": "Label above the study cards",
+      "info": "For example: Where these facts come from."
+    },
+    {
+      "type": "text",
+      "id": "research_link_label",
+      "label": "Link under the study cards"
+    },
+    {
+      "type": "url",
+      "id": "research_link",
+      "label": "Link"
     },
     {
       "type": "header",
@@ -560,6 +603,82 @@
           "id": "cite_name",
           "label": "Citation name",
           "info": "Defaults to the link text."
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "name": "Study",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Type",
+          "default": "Research",
+          "info": "For example Research, Guidance, Review or Clinical trial."
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source",
+          "default": "Journal name, year"
+        },
+        {
+          "type": "textarea",
+          "id": "finding",
+          "label": "What it found"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Read the study"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Screenshot of the source"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme screenshot file",
+          "info": "Used when no screenshot is picked."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Screenshot alt text"
+        },
+        {
+          "type": "select",
+          "id": "cite_type",
+          "label": "Cite in structured data",
+          "info": "Only when the section's WebPage structured data is on.",
+          "options": [
+            {
+              "value": "none",
+              "label": "Don't cite"
+            },
+            {
+              "value": "ScholarlyArticle",
+              "label": "Study or review"
+            },
+            {
+              "value": "MedicalWebPage",
+              "label": "Health guide"
+            },
+            {
+              "value": "WebPage",
+              "label": "Other web page"
+            }
+          ],
+          "default": "none"
         }
       ]
     }

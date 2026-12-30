@@ -112,32 +112,32 @@
     "alcohol": {
       "type": "recovery-split",
       "blocks": {
-        "source_1": {
-          "type": "link",
+        "study_1": {
+          "type": "research",
           "settings": {
-            "label": "Cleveland Clinic. Hangover",
-            "link": "https://my.clevelandclinic.org/health/diseases/16627-hangover",
-            "new_tab": true,
-            "cite": true,
-            "cite_type": "MedicalWebPage",
-            "cite_name": ""
+            "tag": "Health guide",
+            "source": "Cleveland Clinic",
+            "finding": "A health guide on why alcohol leaves you short on water and salts the next morning.",
+            "link_label": "Read the guide",
+            "link_url": "https://my.clevelandclinic.org/health/diseases/16627-hangover",
+            "cite_type": "MedicalWebPage"
           }
         },
-        "source_2": {
-          "type": "link",
+        "study_2": {
+          "type": "research",
           "settings": {
-            "label": "Alcohol journal, 2024 review on hangover and dehydration",
-            "link": "https://www.sciencedirect.com/science/article/pii/S0741832924001009",
-            "new_tab": true,
-            "cite": true,
-            "cite_type": "ScholarlyArticle",
-            "cite_name": ""
+            "tag": "Review",
+            "source": "Alcohol journal, 2024",
+            "finding": "Researchers looked at many studies and found that drinking water alone did not stop a hangover.",
+            "link_label": "Read the review",
+            "link_url": "https://www.sciencedirect.com/science/article/pii/S0741832924001009",
+            "cite_type": "ScholarlyArticle"
           }
         }
       },
       "block_order": [
-        "source_1",
-        "source_2"
+        "study_1",
+        "study_2"
       ],
       "settings": {
         "eyebrow": "Why the morning feels dry",
@@ -155,25 +155,26 @@
         "schema_about": "Hangover",
         "schema_mentions": "Pickl.d Pickle Juice Recovery Shot 80 ml",
         "schema_mentions_link": "/products/pickld-hydration-shot",
-        "links_label": "Sources for these facts"
+        "links_label": "",
+        "research_title": "Where these facts come from"
       }
     },
     "fit": {
       "type": "split-media",
       "settings": {
-        "eyebrow": "The morning-after drink",
+        "eyebrow": "The morning after drink",
         "heading": "Where pickle juice fits in after a night out",
         "intro": "",
-        "text": "<p>After a night out, water, food and sleep come first. Pickle juice fits in next to them as a small, salty drink, and Pickl.d gives you that in one 80 ml hangover shot.</p><p>Drinking pickle juice straight from a jar of pickles is no fun the morning after. Pickl.d is the easier way. Most people say it tastes like pani puri water, and you drink it straight from the bottle with nothing to pour or mix.</p>",
+        "text": "<p>Pickle juice is salty and sour, and drinking it straight from a jar of pickles the morning after is no fun.</p><p>Pickl.d is the easier way. One 80 ml hangover shot, ready to drink straight from the bottle, with nothing to open, pour or mix.</p>",
         "image_asset": "shoot-shots-table.webp",
-        "image_alt": "Pickl.d pickle juice shots on a table after a night out",
+        "image_alt": "Pickl.d hangover shot on a bedside table",
         "reverse": true,
         "tone": "panel",
         "list_heading": "What is in one Pickl.d shot?",
-        "list_items": "0.47 g of sodium in every 80 ml bottle\n0 g sugar and 0 kcal\nNo caffeine, so you can have it before bed\nFive ingredients: natural vinegar, salt, water, natural flavouring and starch\nNFSU certified and made in Karnataka",
+        "list_items": "0.47 g of sodium in every 80 ml bottle\n0 g sugar and 0 kcal\nNo caffeine, so you can have it before bed\nFive ingredients, all printed on the label\nNFSU certified and made in Karnataka",
         "link_label": "See the full label",
         "link": "/products/pickld-hydration-shot#nutrition",
-        "small_line": "Pickl.d is not a cure or a medicine. For adults of legal drinking age."
+        "small_line": "For adults of legal drinking age."
       }
     },
     "steps": {
@@ -184,7 +185,7 @@
           "settings": {
             "icon": "none",
             "number": "01",
-            "title": "Order a week ahead",
+            "title": "Order 10 days ahead",
             "text": "Orders leave in 24 to 48 hours and take 4 to 7 business days to arrive, so order about 10 days before the big night. Eat a proper meal before you go out."
           }
         },
@@ -214,7 +215,7 @@
       ],
       "settings": {
         "eyebrow": "How to use it",
-        "heading": "Plan ahead for the big night",
+        "heading": "Hangover remedies to plan before the big night",
         "intro": "",
         "align": "split",
         "columns": "3",
@@ -278,7 +279,7 @@
         "heading": "Keep a pack at home",
         "intro": "Start with the party pack of 7. Pick 14 or 28 if friends are staying over or you have a wedding weekend coming up.",
         "image_asset": "product-box-of-7.webp",
-        "image_alt": "",
+        "image_alt": "Pickl.d party pack of 7",
         "preset_pack": "7",
         "preset_mode": "once",
         "badge_7": "Party pack",
@@ -327,7 +328,7 @@
           "type": "question",
           "settings": {
             "question": "Is pickle juice good for a hangover?",
-            "answer": "<p>Pickl.d is a recovery shot for the morning after, with zero sugar and no caffeine. Have it before you sleep or with breakfast. For adults of legal drinking age.</p>",
+            "answer": "<p>There is little research on pickle juice for hangovers. Alcohol makes you lose water and salts, and each shot adds 0.47 g of sodium, with no sugar.</p>",
             "in_schema": true
           }
         },
@@ -362,6 +363,14 @@
             "answer": "<p>Yes. Order about 10 days ahead, since delivery takes 4 to 7 business days. For a big wedding group, send us a bulk enquiry and we share a custom quote.</p>",
             "in_schema": true
           }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Should I have an electrolyte drink for a hangover?",
+            "answer": "<p>Drinking alcohol drains water and salts, so water and an electrolyte drink can help you rehydrate. Neither one cures a hangover. Pickl.d adds 0.47 g of sodium, with zero sugar.</p>",
+            "in_schema": true
+          }
         }
       },
       "block_order": [
@@ -369,6 +378,7 @@
         "question_2",
         "question_3",
         "question_4",
+        "question_6",
         "question_5"
       ],
       "settings": {

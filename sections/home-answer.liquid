@@ -21,6 +21,11 @@
               {%- endfor -%}
             </ol>
           {%- endif -%}
+          {%- if s.image != blank or s.image_asset != blank -%}
+            <div class="pk-hans__img">
+              {%- render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 1200, height: 344, sizes: '(min-width: 1024px) 660px, 100vw' -%}
+            </div>
+          {%- endif -%}
           {%- if s.note_title != blank or s.note_text != blank -%}
             <div class="pk-note pk-hans__note">
               <span class="pk-note__icon">{% render 'pk-icon', name: 'bottle', size: 20 %}</span>
@@ -47,6 +52,7 @@
           </div>
         {%- endif -%}
       </div>
+      {% render 'pk-research-cards', blocks: section.blocks, link_label: s.research_link_label, link_url: s.research_link %}
     </div>
   </div>
 </section>
@@ -55,6 +61,9 @@
   .pk-hans > .pk-kit-head { margin-bottom: 0; }
   .pk-hans .pk-answer__lead { max-width: 860px; }
   .pk-hans__notebody { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .pk-hans__img { border-radius: var(--radius); overflow: hidden; background: var(--pk-green); }
+  .pk-hans__img img { display: block; width: 100%; height: auto; }
+  .pk-hans > .pk-research { margin-top: var(--sp-5); }
   .pk-hans__side { display: flex; flex-direction: column; gap: var(--sp-5); min-width: 0; }
   .pk-hans__grid:not(.pk-hans__grid--table) .pk-hans__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pk-hans__grid:not(.pk-hans__grid--table) .pk-hans__note { max-width: 860px; }
@@ -128,6 +137,26 @@
     },
     {
       "type": "header",
+      "content": "Picture under the steps"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Picture"
+    },
+    {
+      "type": "text",
+      "id": "image_asset",
+      "label": "Theme picture file",
+      "info": "Used when no picture is picked."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Alt text"
+    },
+    {
+      "type": "header",
       "content": "At a glance table"
     },
     {
@@ -135,6 +164,24 @@
       "id": "table_caption",
       "label": "Table caption (read by screen readers)",
       "info": "Add Table row blocks to show the table on the right, with the steps and note stacked on the left."
+    },
+    {
+      "type": "header",
+      "content": "Study cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add Study blocks to show source cards under the table."
+    },
+    {
+      "type": "text",
+      "id": "research_link_label",
+      "label": "Link under the cards"
+    },
+    {
+      "type": "url",
+      "id": "research_link",
+      "label": "Link"
     },
     {
       "type": "header",
@@ -201,6 +248,57 @@
           "id": "value",
           "label": "Value",
           "default": "Value"
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "name": "Study",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Type",
+          "default": "Research",
+          "info": "For example Research, Guidance, Review or Clinical trial."
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source",
+          "default": "Journal name, year"
+        },
+        {
+          "type": "textarea",
+          "id": "finding",
+          "label": "What it found"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Read the study"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Screenshot of the source"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme screenshot file",
+          "info": "Used when no screenshot is picked."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Screenshot alt text"
         }
       ]
     }

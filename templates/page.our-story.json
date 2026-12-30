@@ -10,7 +10,7 @@
         "button_label": "Shop now",
         "button_link": "/products/pickld-hydration-shot",
         "image_asset": "story-pickld-court.webp",
-        "image_alt": "Pickl.d 80 ml pickle juice shots on a green court with a tennis racket and balls"
+        "image_alt": "Pickl.d shots on a sports court"
       }
     },
     "family": {
@@ -18,7 +18,7 @@
       "settings": {
         "eyebrow": "Where we come from",
         "heading": "A family that grows gherkins",
-        "lead": "Long before Pickl.d, our family was growing gherkins and sending them to buyers abroad, and has done so for decades. Brothers Skanda and Pranav took that know how and turned the salty pickle water into a shot you can drink.",
+        "lead": "Long before Pickl.d, our family was growing gherkins and sending them to buyers abroad, and has done so for decades. Brothers Skanda and Pranav took that know how and turned the salty pickle water into a shot you can drink. That is how Pickl.d became India's first fermented pickle juice brand.",
         "text": "",
         "image_asset": "",
         "image_alt": "",
@@ -84,7 +84,7 @@
             "icon": "run",
             "year": "",
             "title": "The people",
-            "text": "Most Pickl.d buyers are athletes, and none of them are paid to talk about it."
+            "text": "About 70% of Pickl.d buyers are athletes, and we do not pay influencers to talk about it."
           }
         }
       },
@@ -125,14 +125,110 @@
           "type": "fact",
           "settings": {
             "number": "03",
-            "text": "At 35 gyms and centres in Bengaluru, where members can pick it up."
+            "text": "At 35 gyms and centres in Bengaluru, Rush Arena's 20 centres among them, and at Snakebirds Pickleball in Goa."
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "number": "04",
+            "text": "Batch 0350 certified by NFSU on 25 August 2026, after testing for substances banned in sport."
+          }
+        },
+        "fact_5": {
+          "type": "fact",
+          "settings": {
+            "number": "05",
+            "text": "Official recovery partner of Churchill Brothers SC Goa and of Rush Sports."
+          }
+        },
+        "partner_logo_1": {
+          "type": "logo",
+          "settings": {
+            "name": "Churchill Brothers SC Goa",
+            "image_asset": "logo-churchill-brothers-sc-goa.webp",
+            "url": "/pages/teams-and-partners#partners"
+          }
+        },
+        "partner_logo_2": {
+          "type": "logo",
+          "settings": {
+            "name": "Rush Sports",
+            "image_asset": "logo-rush-sports.webp",
+            "url": "/pages/teams-and-partners#partners"
+          }
+        },
+        "fact_6": {
+          "type": "fact",
+          "settings": {
+            "number": "06",
+            "text": "Used by cricket and football teams, from Punjab Kings to the Italian Cricket Federation."
+          }
+        },
+        "team_logo_1": {
+          "type": "logo",
+          "settings": {
+            "name": "Punjab Kings",
+            "image_asset": "logo-punjab-kings.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_2": {
+          "type": "logo",
+          "settings": {
+            "name": "Mysore Warriors",
+            "image_asset": "logo-mysore-warriors.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_3": {
+          "type": "logo",
+          "settings": {
+            "name": "Hubli Tigers",
+            "image_asset": "logo-hubli-tigers.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_4": {
+          "type": "logo",
+          "settings": {
+            "name": "Gaur Gorakhpur Lions",
+            "image_asset": "logo-gaur-gorakhpur-lions.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_5": {
+          "type": "logo",
+          "settings": {
+            "name": "NECO Master Blaster",
+            "image_asset": "logo-neco-master-blaster.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_6": {
+          "type": "logo",
+          "settings": {
+            "name": "Nagpur Heroz",
+            "image_asset": "logo-nagpur-heroz.webp",
+            "url": "/pages/teams-and-partners"
           }
         }
       },
       "block_order": [
         "fact_1",
         "fact_2",
-        "fact_3"
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "partner_logo_1",
+        "partner_logo_2",
+        "fact_6",
+        "team_logo_1",
+        "team_logo_2",
+        "team_logo_3",
+        "team_logo_4",
+        "team_logo_5",
+        "team_logo_6"
       ],
       "settings": {
         "eyebrow": "Today",
@@ -140,22 +236,16 @@
         "button_label": "Shop on our website",
         "button_link": "/products/pickld-hydration-shot",
         "button_2_label": "Partner with us",
-        "button_2_link": "/pages/for-your-players#quote-sell",
+        "button_2_link": "/pages/for-your-players#sell",
         "tone": "panel",
-        "anchor": ""
+        "anchor": "",
+        "button_3_label": "Meet our teams and partners",
+        "button_3_link": "/pages/teams-and-partners"
       }
     },
     "drinkers": {
       "type": "proof-band",
       "blocks": {
-        "review_1": {
-          "type": "review",
-          "settings": {
-            "name": "Sunil S. State level sprinter, Karnataka",
-            "context": "",
-            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training."
-          }
-        },
         "review_2": {
           "type": "review",
           "settings": {
@@ -167,14 +257,24 @@
         "review_3": {
           "type": "review",
           "settings": {
-            "name": "Manjunath, 29. Switched from energy drinks",
-            "context": "",
+            "name": "Manjunath, 29",
+            "context": "Switched from energy drinks",
             "quote": "I'm never switching back now."
+          }
+        },
+        "athlete_1": {
+          "type": "athlete",
+          "settings": {
+            "name": "Sunil S",
+            "role": "State level sprinter, Karnataka",
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
+            "image_asset": "athlete-sunil-s.webp",
+            "image_alt": "Sunil S"
           }
         }
       },
       "block_order": [
-        "review_1",
+        "athlete_1",
         "review_2",
         "review_3"
       ],

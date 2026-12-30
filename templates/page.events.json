@@ -1,0 +1,164 @@
+{
+  "sections": {
+    "hero": {
+      "type": "moment-hero",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-events.webp",
+            "image_alt": "Runners, a cyclist, a cricketer and a footballer at sports events where Pickl.d takes part",
+            "focus_x": 55,
+            "focus_y": 50,
+            "below_header": true
+          }
+        },
+        "cert_1": {
+          "type": "cert",
+          "settings": {
+            "name": "FSSAI",
+            "image_asset": "mark-fssai.webp",
+            "image_alt": "FSSAI mark"
+          }
+        },
+        "cert_2": {
+          "type": "cert",
+          "settings": {
+            "name": "BRCGS",
+            "image_asset": "mark-brcgs.webp",
+            "image_alt": "BRCGS mark"
+          }
+        },
+        "cert_3": {
+          "type": "cert",
+          "settings": {
+            "name": "IFS",
+            "image_asset": "mark-ifs.webp",
+            "image_alt": "IFS mark"
+          }
+        },
+        "cert_4": {
+          "type": "cert",
+          "settings": {
+            "name": "Orthodox",
+            "image_asset": "mark-orthodox.webp",
+            "image_alt": "Orthodox mark"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "cert_1",
+        "cert_2",
+        "cert_3",
+        "cert_4"
+      ],
+      "settings": {
+        "crumb_current": "Events",
+        "eyebrow": "Something exciting is coming",
+        "heading": "Catch Us Where the Action Happens!",
+        "intro": "From sporting events to exciting community experiences, we're taking Pickl.d beyond the bottle. Watch this space and discover where we're heading next!",
+        "button_label": "Stay tuned",
+        "button_link": "#upcoming",
+        "button_line": "",
+        "media_layout": "background",
+        "card_title": "NFSU certified",
+        "card_line": "Checked for substances banned in sport",
+        "card_image_asset": "badge-nfsu-hero.webp",
+        "card_image_alt": "NFSU NSTS certified badge",
+        "certs_label": "Certifications",
+        "overlap": false,
+        "style": "default"
+      }
+    },
+    "upcoming": {
+      "type": "events-list",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Upcoming events",
+        "intro": "",
+        "align": "split",
+        "tone": "surface",
+        "hide_past": true,
+        "empty_text": "No events are listed right now. Follow us on Instagram to hear about the next one first.",
+        "empty_button_label": "Follow on Instagram",
+        "empty_button_link": "https://www.instagram.com/getpickl.d/",
+        "anchor": "upcoming"
+      }
+    },
+    "invite": {
+      "type": "dark-cta",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Organising a race or sports event?",
+        "text": "Race organisers, clubs and academies can invite Pickl.d to their event. Tell us about it and our team will get in touch.",
+        "button_label": "Invite Pickl.d",
+        "button_link": "/pages/contact#message",
+        "tone": "dark",
+        "anchor": ""
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find out about the next Pickl.d event?",
+            "answer": "<p>Every upcoming event is listed on this page with its date, venue and what we are doing there. You can also follow Pickl.d on Instagram.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can Pickl.d come to my race or sports event?",
+            "answer": "<p>Race organisers, clubs and academies can tell us about their event through our contact form. Choose Event invitation as the topic, and our team will reply.</p>",
+            "in_schema": true
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I buy Pickl.d if I miss the event?",
+            "answer": "<p>Yes. Order on our website any time, starting with 7 shots for ₹350. Orders are dispatched in 24 to 48 hours and arrive in 4 to 7 business days.</p>",
+            "in_schema": true
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Questions",
+        "side": "",
+        "whatsapp_button": "",
+        "tone": "surface",
+        "anchor": "faq"
+      }
+    },
+    "shop": {
+      "type": "buy-strip",
+      "settings": {
+        "heading": "Missed us at the event?",
+        "text": "Get 7 shots for ₹350, delivered across India.",
+        "add_label": "",
+        "add_pack": "7",
+        "link_label": "Shop now",
+        "link": "/products/pickld-hydration-shot",
+        "tone": "panel",
+        "anchor": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "upcoming",
+    "invite",
+    "faq",
+    "shop"
+  ]
+}

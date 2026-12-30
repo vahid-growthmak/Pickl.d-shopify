@@ -17,10 +17,12 @@
     assign narrow = true
   endif
 -%}
-<section class="pk-section pk-section--{{ s.tone }} pk-facts"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+<section class="pk-section pk-section--{{ s.tone }} pk-facts{% if s.heading == blank %} pk-facts--bare{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %}{% if s.heading != blank %} aria-labelledby="title-{{ section.id }}"{% endif %}>
   <div class="pk-container{% if narrow %} pk-container--narrow{% endif %}">
     <div class="pk-facts__wrap pk-facts__wrap--{{ s.layout }}">
-      {%- if s.layout == 'side' -%}
+      {%- if s.heading == blank -%}
+        {%- comment -%} No heading: the section is only its points, sources or closing line. {%- endcomment -%}
+      {%- elsif s.layout == 'side' -%}
         {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, dark: dark, uid: section.id %}
       {%- else -%}
         {% render 'pk-head', align: s.align, eyebrow: s.eyebrow, title: s.heading, intro: s.intro, dark: dark, uid: section.id %}
@@ -48,6 +50,8 @@
             </ul>
           {%- endif -%}
         {%- endif -%}
+
+        {% render 'pk-research-cards', blocks: section.blocks %}
 
         {%- if sources.size > 0 -%}
           <ul class="pk-facts__sources">
@@ -94,6 +98,14 @@
         {%- assign cited = cited | plus: 1 -%}
       {%- endif -%}
     {%- endfor -%}
+    {%- assign studies = section.blocks | where: 'type', 'research' -%}
+    {%- for block in studies -%}
+      {%- if block.settings.link_url contains '://' and block.settings.source != blank -%}
+        {%- if cited > 0 -%},{%- endif -%}
+        { "@type": "CreativeWork", "name": {{ block.settings.source | json }}, "url": {{ block.settings.link_url | json }} }
+        {%- assign cited = cited | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
   {%- endcapture -%}
   <script type="application/ld+json">
     {
@@ -119,6 +131,8 @@
 {%- endif -%}
 
 {% stylesheet %}
+  /* No heading, e.g. only a byline: it closes the section above it. */
+  .pk-section.pk-facts--bare { padding-top: 0; padding-bottom: var(--sp-7); }
   .pk-facts__wrap { display: flex; flex-direction: column; gap: var(--block-gap); }
   .pk-facts__wrap--side {
     display: grid;
@@ -424,6 +438,57 @@
           "id": "link",
           "label": "Link",
           "info": "Opens in a new tab. Only links to other websites are cited in the JSON-LD."
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "name": "Study",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Type",
+          "default": "Research",
+          "info": "For example Research, Guidance, Review or Clinical trial."
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source",
+          "default": "Journal name, year"
+        },
+        {
+          "type": "textarea",
+          "id": "finding",
+          "label": "What it found"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Read the study"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Screenshot of the source"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme screenshot file",
+          "info": "Used when no screenshot is picked."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Screenshot alt text"
         }
       ]
     }

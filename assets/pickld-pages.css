@@ -354,7 +354,7 @@
 .pk-story-today__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); }
 .pk-story-today__partner { margin: 0; font-family: var(--pk-font-body); font-size: 17px; line-height: 1.6; color: var(--pk-green); }
 .pk-story-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.pk-story-facts li {
+.pk-story-facts > li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: 20px;
@@ -455,7 +455,7 @@
   .pk-story-row > .pk-kit-head { position: static; }
 }
 @media (max-width: 767.98px) {
-  .pk-story-facts li { padding: 18px; gap: 14px; }
+  .pk-story-facts > li { padding: 18px; gap: 14px; }
   .pk-story-facts__n { width: 44px; height: 44px; font-size: 17px; }
   .pk-story-facts p { font-size: 17px; }
 }

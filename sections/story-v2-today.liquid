@@ -9,18 +9,33 @@
       <div class="pk-story-today__head">
         {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
       </div>
+      {%- comment -%} A Logo block shows under the fact before it. {%- endcomment -%}
       <ol class="pk-story-facts">
         {%- for block in section.blocks -%}
-          <li {{ block.shopify_attributes }}>
-            <span class="pk-story-facts__n" aria-hidden="true">{{ block.settings.number | escape }}</span>
-            <p>{{ block.settings.text | escape }}</p>
-          </li>
+          {%- if block.type == 'fact' -%}
+            {%- capture fact_logos -%}
+              {%- for item in section.blocks offset: forloop.index -%}
+                {%- if item.type == 'fact' -%}{%- break -%}{%- endif -%}
+                {%- if item.type == 'logo' -%}
+                  {%- render 'pk-logo-chip', image: item.settings.image, asset: item.settings.image_asset, name: item.settings.name, url: item.settings.url -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endcapture -%}
+            <li {{ block.shopify_attributes }}>
+              <span class="pk-story-facts__n" aria-hidden="true">{{ block.settings.number | escape }}</span>
+              <p>{{ block.settings.text | escape }}</p>
+              {%- if fact_logos != blank -%}
+                <ul class="pk-logorow pk-logorow--sm pk-logorow--start pk-sv2today__logos" role="list">{{ fact_logos }}</ul>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
         {%- endfor -%}
       </ol>
-      {%- if s.button_label != blank or s.button_2_label != blank -%}
+      {%- if s.button_label != blank or s.button_2_label != blank or s.button_3_label != blank -%}
         <div class="pk-sv2today__actions">
           {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
           {%- if s.button_2_label != blank -%}{% render 'pk-btn', href: s.button_2_link, label: s.button_2_label, variant: 'ghost' %}{%- endif -%}
+          {%- if s.button_3_label != blank -%}{% render 'pk-btn', href: s.button_3_link, label: s.button_3_label, variant: 'ghost' %}{%- endif -%}
         </div>
       {%- endif -%}
     </div>
@@ -34,6 +49,7 @@
   .pk-sv2today > .pk-story-facts { grid-column: 2; grid-row: 1 / span 2; }
   .pk-sv2today > .pk-sv2today__actions { grid-column: 1; grid-row: 2; align-self: start; }
   .pk-sv2today__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
+  .pk-sv2today__logos { grid-column: 2; margin-top: 4px; }
   @media (max-width: 1023.98px) {
     .pk-story-today.pk-sv2today { grid-template-rows: none; }
     .pk-sv2today > .pk-story-facts,
@@ -80,6 +96,17 @@
       "label": "Button 2 link"
     },
     {
+      "type": "text",
+      "id": "button_3_label",
+      "label": "Third button label",
+      "info": "Shown as a ghost button."
+    },
+    {
+      "type": "url",
+      "id": "button_3_link",
+      "label": "Third button link"
+    },
+    {
       "type": "select",
       "id": "tone",
       "label": "Background",
@@ -118,6 +145,38 @@
           "id": "text",
           "label": "Text",
           "default": "Fact"
+        }
+      ]
+    },
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Shows as a small logo tile under the fact above it."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Team"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Logo file in assets",
+          "info": "Used when no logo is picked, e.g. logo-fc-goa.webp"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
         }
       ]
     }

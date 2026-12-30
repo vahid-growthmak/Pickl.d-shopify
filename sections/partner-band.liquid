@@ -1,0 +1,121 @@
+{%- comment -%}
+  Partner band above the footer: the official recovery partners, then a slow
+  scrolling row of the teams that use Pickl.d, and a link to the Teams and
+  Partners page. It lives in the footer group, so the logos are edited once.
+  Pages that already show the partners (home, Teams and Partners, For Your
+  Players) and the quieter pages (contact, FAQs, policies) hide it by default.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign show = false
+  case request.page_type
+    when 'index'
+      assign show = s.show_home
+    when 'product', 'blog', 'article', 'collection'
+      assign show = true
+    when 'page'
+      assign show = true
+      case template.suffix
+        when 'contact', 'faqs'
+          assign show = s.show_contact
+        when 'privacy-policy', 'returns-exchanges', 'shipping-policy', 'subscription-policy', 'terms-of-service'
+          assign show = s.show_policies
+        when 'teams-and-partners', 'for-your-players'
+          assign show = s.show_teams
+      endcase
+  endcase
+  assign partners = section.blocks | where: 'type', 'partner'
+  assign teams = section.blocks | where: 'type', 'team'
+-%}
+{%- if show and section.blocks.size > 0 -%}
+  <section class="pk-pband" aria-label="{{ s.aria_label | escape }}">
+    <div class="pk-container">
+      {%- if partners.size > 0 -%}
+        <div class="pk-pband__top">
+          {%- if s.partners_label != blank -%}
+            <p class="pk-pband__title">{{ s.partners_label | escape }}</p>
+          {%- endif -%}
+          <ul class="pk-logorow pk-logorow--wide" role="list">
+            {%- for block in partners -%}
+              {%- render 'pk-logo-chip', image: block.settings.image, asset: block.settings.image_asset, name: block.settings.name, url: block.settings.url -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if teams.size > 0 -%}
+        {%- if s.teams_label != blank -%}
+          <p class="pk-pband__label">{{ s.teams_label | escape }}</p>
+        {%- endif -%}
+        {%- if s.scroll and teams.size > 4 -%}
+          <div class="pk-marquee">
+            <ul class="pk-marquee__track" role="list">
+              {%- for block in teams -%}
+                {%- render 'pk-logo-chip', image: block.settings.image, asset: block.settings.image_asset, name: block.settings.name, url: block.settings.url -%}
+              {%- endfor -%}
+              {%- for block in teams -%}
+                {%- render 'pk-logo-chip', image: block.settings.image, asset: block.settings.image_asset, name: block.settings.name, url: block.settings.url, decorative: true -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- else -%}
+          <ul class="pk-logorow" role="list">
+            {%- for block in teams -%}
+              {%- render 'pk-logo-chip', image: block.settings.image, asset: block.settings.image_asset, name: block.settings.name, url: block.settings.url -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if s.link_label != blank and s.link_url != blank -%}
+        <p class="pk-pband__link">{% render 'pk-textlink', href: s.link_url, label: s.link_label %}</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Partner band",
+  "tag": "div",
+  "class": "pk-pband-section",
+  "settings": [
+    { "type": "text", "id": "partners_label", "label": "Partners label", "default": "Official recovery partner of" },
+    { "type": "text", "id": "teams_label", "label": "Teams label", "default": "Teams that use Pickl.d" },
+    { "type": "checkbox", "id": "scroll", "label": "Scroll the team logos", "info": "Five or more teams scroll slowly. They stay still for visitors who turn motion off.", "default": true },
+    { "type": "text", "id": "link_label", "label": "Link text", "default": "See all teams and partners" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "text", "id": "aria_label", "label": "Name for screen readers", "default": "Partners and teams" },
+    { "type": "header", "content": "Where it shows" },
+    { "type": "paragraph", "content": "It always shows on the product, blog and other content pages." },
+    { "type": "checkbox", "id": "show_home", "label": "Home page", "info": "The home page has its own partners section.", "default": false },
+    { "type": "checkbox", "id": "show_teams", "label": "Teams and Partners, and For Your Players", "default": false },
+    { "type": "checkbox", "id": "show_contact", "label": "Contact and FAQs", "default": false },
+    { "type": "checkbox", "id": "show_policies", "label": "Policy pages", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "partner",
+      "name": "Partner",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Partner" },
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "image_asset", "label": "Theme logo file", "info": "Used when no logo is picked." },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "team",
+      "name": "Team",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Team" },
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "image_asset", "label": "Theme logo file", "info": "Used when no logo is picked." },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Partner band" }]
+}
+{% endschema %}

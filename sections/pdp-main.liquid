@@ -148,6 +148,19 @@
             <figcaption><strong>{{ s.review_name | escape }}</strong>{% if s.review_context != blank %}, {{ s.review_context | escape }}.{% endif %}</figcaption>
           </figure>
         {%- endif -%}
+        {%- assign partner_logos = section.blocks | where: 'type', 'partner_logo' -%}
+        {%- if s.partners_line != blank or partner_logos.size > 0 -%}
+          <div class="pk-pdp-partners">
+            {%- if s.partners_line != blank -%}<p>{{ s.partners_line | escape }}</p>{%- endif -%}
+            {%- if partner_logos.size > 0 -%}
+              <ul class="pk-logorow pk-logorow--sm pk-logorow--wide pk-logorow--start" role="list">
+                {%- for block in partner_logos -%}
+                  {%- render 'pk-logo-chip', image: block.settings.image, asset: block.settings.image_asset, name: block.settings.name, url: block.settings.url -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
         {%- for block in section.blocks -%}
           {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
         {%- endfor -%}
@@ -157,6 +170,8 @@
 </section>
 
 {% stylesheet %}
+  .pk-pdp-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 18px; border-top: 1px solid var(--pk-rule); }
+  .pk-pdp-partners p { margin: 0; flex: 1 1 220px; font-family: var(--pk-font-body); font-size: 15px; line-height: 1.45; color: var(--pk-muted); }
   .pk-pdpx-video { background: #000; }
   .pk-pdpx-video video,
   .pk-pdpx-video iframe { width: 100%; height: 100%; object-fit: contain; display: block; border: 0; }
@@ -246,6 +261,12 @@
       "type": "text",
       "id": "review_context",
       "label": "Context"
+    },
+    {
+      "type": "text",
+      "id": "partners_line",
+      "label": "Partner line under the quote",
+      "info": "Add Partner logo blocks to show the logos beside it."
     },
     {
       "type": "header",
@@ -345,6 +366,35 @@
     },
     {
       "type": "@app"
+    },
+    {
+      "type": "partner_logo",
+      "name": "Partner logo",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Partner"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme logo file",
+          "info": "Used when no logo is picked."
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
     }
   ],
   "enabled_on": {

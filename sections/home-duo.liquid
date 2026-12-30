@@ -30,6 +30,9 @@
               {%- if c.small_link_label != blank %} <a href="{{ c.small_link }}"{% if c.small_link contains '://' %} target="_blank" rel="noreferrer noopener"{% endif %}>{{ c.small_link_label | escape }}</a>{% endif -%}
             </p>
           {%- endif -%}
+          {%- if c.extra_link_label != blank and c.extra_link != blank -%}
+            <p class="pk-hduo__small"><a href="{{ c.extra_link }}">{{ c.extra_link_label | escape }}</a></p>
+          {%- endif -%}
         </article>
       {%- endfor -%}
     </div>
@@ -146,6 +149,16 @@
           "type": "url",
           "id": "small_link",
           "label": "Small line link"
+        },
+        {
+          "type": "text",
+          "id": "extra_link_label",
+          "label": "Second small link"
+        },
+        {
+          "type": "url",
+          "id": "extra_link",
+          "label": "Second small link URL"
         },
         {
           "type": "checkbox",

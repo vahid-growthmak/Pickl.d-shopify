@@ -21,7 +21,7 @@
               <tr>
                 {%- for i in (1..columns) -%}
                   {%- assign key = i | prepend: 'col_' -%}
-                  <th scope="col">{{ s[key] | escape }}</th>
+                  <th scope="col"{% if s.highlight == 'first' and i == 2 %} class="is-us"{% endif %}>{{ s[key] | escape }}</th>
                 {%- endfor -%}
               </tr>
             </thead>
@@ -31,7 +31,7 @@
                   <th scope="row">{{ block.settings.label | escape }}</th>
                   {%- for i in (1..cells) -%}
                     {%- assign key = i | prepend: 'cell_' -%}
-                    <td>{{ block.settings[key] | escape }}</td>
+                    <td{% if s.highlight == 'first' and i == 1 %} class="is-us"{% endif %}>{{ block.settings[key] | escape }}</td>
                   {%- endfor -%}
                 </tr>
               {%- endfor -%}
@@ -94,6 +94,22 @@
       "type": "textarea",
       "id": "note",
       "label": "Note under the table"
+    },
+    {
+      "type": "select",
+      "id": "highlight",
+      "label": "Highlight a column",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "first",
+          "label": "First column after the labels"
+        }
+      ],
+      "default": "none"
     },
     {
       "type": "select",

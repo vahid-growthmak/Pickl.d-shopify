@@ -37,13 +37,6 @@
             "value": "4 to 7 business days"
           }
         },
-        "row_2": {
-          "type": "row",
-          "settings": {
-            "label": "International shipping",
-            "value": "7 to 14 business days. Customs duties or taxes must be paid by the customer directly to the courier partner"
-          }
-        },
         "heading_3": {
           "type": "heading",
           "settings": {
@@ -115,15 +108,21 @@
             "label": "Returns, refunds and cancellation",
             "link": "/pages/returns-exchanges"
           }
+        },
+        "text_ship_india": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We ship only within India.</p>"
+          }
         }
       },
       "block_order": [
         "heading_1",
         "text_1",
         "heading_2",
+        "text_ship_india",
         "table_1",
         "row_1",
-        "row_2",
         "heading_3",
         "text_2",
         "heading_4",

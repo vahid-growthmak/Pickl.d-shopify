@@ -2,6 +2,123 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
+    "partner_band": {
+      "type": "partner-band",
+      "blocks": {
+        "partner_1": {
+          "type": "partner",
+          "settings": {
+            "name": "Churchill Brothers SC Goa",
+            "image_asset": "logo-churchill-brothers-sc-goa.webp",
+            "url": "/pages/teams-and-partners#partners"
+          }
+        },
+        "partner_2": {
+          "type": "partner",
+          "settings": {
+            "name": "Rush Sports",
+            "image_asset": "logo-rush-sports.webp",
+            "url": "/pages/teams-and-partners#partners"
+          }
+        },
+        "team_1": {
+          "type": "team",
+          "settings": {
+            "name": "Punjab Kings",
+            "image_asset": "logo-punjab-kings.webp"
+          }
+        },
+        "team_2": {
+          "type": "team",
+          "settings": {
+            "name": "Mysore Warriors",
+            "image_asset": "logo-mysore-warriors.webp"
+          }
+        },
+        "team_3": {
+          "type": "team",
+          "settings": {
+            "name": "Hubli Tigers",
+            "image_asset": "logo-hubli-tigers.webp"
+          }
+        },
+        "team_4": {
+          "type": "team",
+          "settings": {
+            "name": "Gaur Gorakhpur Lions",
+            "image_asset": "logo-gaur-gorakhpur-lions.webp"
+          }
+        },
+        "team_5": {
+          "type": "team",
+          "settings": {
+            "name": "NECO Master Blaster",
+            "image_asset": "logo-neco-master-blaster.webp"
+          }
+        },
+        "team_6": {
+          "type": "team",
+          "settings": {
+            "name": "Nagpur Heroz",
+            "image_asset": "logo-nagpur-heroz.webp"
+          }
+        },
+        "team_7": {
+          "type": "team",
+          "settings": {
+            "name": "SoBo Mumbai Falcons",
+            "image_asset": "logo-sobo-mumbai-falcons.webp"
+          }
+        },
+        "team_8": {
+          "type": "team",
+          "settings": {
+            "name": "Triumph Knights Mumbai North East",
+            "image_asset": "logo-triumph-knights.webp"
+          }
+        },
+        "team_9": {
+          "type": "team",
+          "settings": {
+            "name": "FC Goa",
+            "image_asset": "logo-fc-goa.webp"
+          }
+        },
+        "team_10": {
+          "type": "team",
+          "settings": {
+            "name": "Federazione Cricket Italiana",
+            "image_asset": "logo-federazione-cricket-italiana.webp"
+          }
+        }
+      },
+      "block_order": [
+        "partner_1",
+        "partner_2",
+        "team_1",
+        "team_2",
+        "team_3",
+        "team_4",
+        "team_5",
+        "team_6",
+        "team_7",
+        "team_8",
+        "team_9",
+        "team_10"
+      ],
+      "settings": {
+        "partners_label": "Official recovery partner of",
+        "teams_label": "Teams that use Pickl.d",
+        "scroll": true,
+        "link_label": "See all teams and partners",
+        "link_url": "/pages/teams-and-partners",
+        "aria_label": "Partners and teams",
+        "show_home": false,
+        "show_teams": false,
+        "show_contact": false,
+        "show_policies": false
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
@@ -18,7 +135,7 @@
           "settings": {
             "heading": "About",
             "menu": "pickld-footer-learn",
-            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nBlog | /blogs/news\nOur Story | /pages/our-story\nTested and Certified | /pages/nfsu-certification"
+            "menu_fallback": "Why Pickle Juice | /pages/why-pickle-juice\nTeams and Partners | /pages/teams-and-partners\nBlog | /blogs/news\nEvents | /pages/events\nOur Story | /pages/our-story\nTested and Certified | /pages/nfsu-certification"
           }
         },
         "column_3": {
@@ -55,6 +172,7 @@
     }
   },
   "order": [
+    "partner_band",
     "footer"
   ]
 }

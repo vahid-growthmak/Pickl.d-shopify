@@ -1,0 +1,517 @@
+{
+  "sections": {
+    "hero": {
+      "type": "players-hero",
+      "settings": {
+        "crumb_current": "Teams and Partners",
+        "eyebrow": "Teams and partners",
+        "heading": "Teams and partners that use Pickl.d",
+        "intro": "Pickl.d, the pickle juice shot made in Karnataka, is carried by cricket and football teams in India and Italy. Here are our official partners, the teams that use it and the Bengaluru gyms that stock it.",
+        "button_label": "Partner with Pickl.d",
+        "button_link": "#partner",
+        "button_line": "",
+        "image_asset": "home-banner-team-1.webp",
+        "image_alt": "Churchill Brothers SC Goa players holding Pickl.d shots on the pitch"
+      }
+    },
+    "partners": {
+      "type": "partners",
+      "blocks": {
+        "partner_1": {
+          "type": "partner",
+          "settings": {
+            "image_asset": "logo-churchill-brothers-sc-goa.webp",
+            "image_alt": "Churchill Brothers SC Goa logo",
+            "label": "Football club, Goa",
+            "name": "Churchill Brothers SC Goa",
+            "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, the Goa football club founded in 1988.",
+            "link_label": "Get Pickl.d for your team",
+            "link": "/pages/for-your-players"
+          }
+        },
+        "partner_2": {
+          "type": "partner",
+          "settings": {
+            "image_asset": "logo-rush-sports.webp",
+            "image_alt": "Rush Sports logo",
+            "label": "Sports partner, Bengaluru",
+            "name": "Rush Sports",
+            "text": "Pickl.d is the official recovery partner of Rush Sports. You can find our shots at all 20 Rush Arena centres, where people play football, box cricket and pickleball.",
+            "link_label": "Find Pickl.d near you",
+            "link": "#where"
+          }
+        }
+      },
+      "block_order": [
+        "partner_1",
+        "partner_2"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Our official recovery partners",
+        "intro": "Two sports names, one in Goa and one in Bengaluru, trust Pickl.d for recovery.",
+        "head_link_label": "",
+        "head_link": "",
+        "align": "split",
+        "tone": "surface",
+        "card_action": "button",
+        "teams_label": "",
+        "button_label": "",
+        "button_link": "",
+        "anchor": "partners"
+      }
+    },
+    "teams": {
+      "type": "team-grid",
+      "blocks": {
+        "team_1": {
+          "type": "team",
+          "settings": {
+            "name": "Punjab Kings",
+            "image_asset": "logo-punjab-kings.webp",
+            "meta": "Cricket. Indian Premier League"
+          }
+        },
+        "team_2": {
+          "type": "team",
+          "settings": {
+            "name": "Mysore Warriors",
+            "image_asset": "logo-mysore-warriors.webp",
+            "meta": "Cricket. Maharaja Trophy KSCA T20, Karnataka"
+          }
+        },
+        "team_3": {
+          "type": "team",
+          "settings": {
+            "name": "Hubli Tigers",
+            "image_asset": "logo-hubli-tigers.webp",
+            "meta": "Cricket. Maharaja Trophy KSCA T20, Karnataka"
+          }
+        },
+        "team_4": {
+          "type": "team",
+          "settings": {
+            "name": "Gaur Gorakhpur Lions",
+            "image_asset": "logo-gaur-gorakhpur-lions.webp",
+            "meta": "Cricket. UP T20 League, Uttar Pradesh"
+          }
+        },
+        "team_5": {
+          "type": "team",
+          "settings": {
+            "name": "NECO Master Blaster",
+            "image_asset": "logo-neco-master-blaster.webp",
+            "meta": "Cricket. Vidarbha Pro T20 League, Nagpur"
+          }
+        },
+        "team_6": {
+          "type": "team",
+          "settings": {
+            "name": "Nagpur Heroz",
+            "image_asset": "logo-nagpur-heroz.webp",
+            "meta": "Cricket. Vidarbha Pro T20 League, Nagpur"
+          }
+        },
+        "team_7": {
+          "type": "team",
+          "settings": {
+            "name": "SoBo Mumbai Falcons",
+            "image_asset": "logo-sobo-mumbai-falcons.webp",
+            "meta": "Cricket. T20 Mumbai League"
+          }
+        },
+        "team_8": {
+          "type": "team",
+          "settings": {
+            "name": "Triumph Knights Mumbai North East",
+            "image_asset": "logo-triumph-knights.webp",
+            "meta": "Cricket. T20 Mumbai League"
+          }
+        },
+        "team_9": {
+          "type": "team",
+          "settings": {
+            "name": "FC Goa",
+            "image_asset": "logo-fc-goa.webp",
+            "meta": "Football. Indian Super League"
+          }
+        },
+        "team_10": {
+          "type": "team",
+          "settings": {
+            "name": "Federazione Cricket Italiana",
+            "image_asset": "logo-federazione-cricket-italiana.webp",
+            "meta": "Cricket. Italian Cricket Federation"
+          }
+        }
+      },
+      "block_order": [
+        "team_1",
+        "team_2",
+        "team_3",
+        "team_4",
+        "team_5",
+        "team_6",
+        "team_7",
+        "team_8",
+        "team_9",
+        "team_10"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Teams that use Pickl.d",
+        "intro": "",
+        "align": "split",
+        "tone": "panel",
+        "anchor": "teams"
+      }
+    },
+    "why": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "shield",
+            "number": "",
+            "tag": "",
+            "title": "Certified for tested sport",
+            "text": "NFSU tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350, dated 25 August 2026.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "calf",
+            "number": "",
+            "tag": "",
+            "title": "Backed by cramp research",
+            "text": "Lab research from 2010 found that pickle juice shortened an induced muscle cramp by about 49 seconds compared with water.",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "bag",
+            "number": "",
+            "tag": "",
+            "title": "Easy for a squad",
+            "text": "One 80 ml shot per player, with 0 g sugar, 0 kcal and no caffeine. It needs no mixing and no fridge, so a box of 7 fits in any kit bag.",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Why teams carry Pickl.d",
+        "intro": "",
+        "link_label": "See our NFSU certificate",
+        "link": "/pages/nfsu-certification",
+        "banner_asset": "",
+        "banner_alt": "",
+        "align": "split",
+        "columns": "3",
+        "tone": "surface",
+        "after_trust": false,
+        "for_scope": false,
+        "show_if": "always",
+        "anchor": ""
+      }
+    },
+    "where": {
+      "type": "places-list",
+      "blocks": {
+        "place_1": {
+          "type": "place",
+          "settings": {
+            "name": "Barbell Therapy"
+          }
+        },
+        "place_2": {
+          "type": "place",
+          "settings": {
+            "name": "My 3rd Space"
+          }
+        },
+        "place_3": {
+          "type": "place",
+          "settings": {
+            "name": "Vertical Strength"
+          }
+        },
+        "place_4": {
+          "type": "place",
+          "settings": {
+            "name": "Performance HQ"
+          }
+        },
+        "place_5": {
+          "type": "place",
+          "settings": {
+            "name": "Black Box"
+          }
+        },
+        "place_6": {
+          "type": "place",
+          "settings": {
+            "name": "Rapid Sports Fitness, all centres"
+          }
+        },
+        "place_7": {
+          "type": "place",
+          "settings": {
+            "name": "EQ Rock Climbing, Indiranagar"
+          }
+        },
+        "place_8": {
+          "type": "place",
+          "settings": {
+            "name": "The Physio, Sadashivnagar"
+          }
+        },
+        "place_9": {
+          "type": "place",
+          "settings": {
+            "name": "Affinity Gym"
+          }
+        },
+        "place_10": {
+          "type": "place",
+          "settings": {
+            "name": "Tenzee Multifit"
+          }
+        },
+        "place_11": {
+          "type": "place",
+          "settings": {
+            "name": "Namma Crossfit"
+          }
+        },
+        "place_12": {
+          "type": "place",
+          "settings": {
+            "name": "Physique 57"
+          }
+        },
+        "place_13": {
+          "type": "place",
+          "settings": {
+            "name": "Academy of Strength"
+          }
+        },
+        "place_14": {
+          "type": "place",
+          "settings": {
+            "name": "Limitless Calisthenics"
+          }
+        },
+        "place_15": {
+          "type": "place",
+          "settings": {
+            "name": "Chakra Athletica, all centres"
+          }
+        },
+        "place_16": {
+          "type": "place",
+          "settings": {
+            "name": "NH2 Dopamine"
+          }
+        },
+        "place_17": {
+          "type": "place",
+          "settings": {
+            "name": "Skadoosh Recovery Studio"
+          }
+        },
+        "place_18": {
+          "type": "place",
+          "settings": {
+            "name": "Hyve, Ulsoor"
+          }
+        },
+        "place_19": {
+          "type": "place",
+          "settings": {
+            "name": "Rush Arena, all 20 centres"
+          }
+        },
+        "place_20": {
+          "type": "place",
+          "settings": {
+            "name": "Pickle and Play"
+          }
+        },
+        "place_21": {
+          "type": "place",
+          "settings": {
+            "name": "Padel Smash"
+          }
+        },
+        "place_22": {
+          "type": "place",
+          "settings": {
+            "name": "Pick n Padel"
+          }
+        },
+        "place_23": {
+          "type": "place",
+          "settings": {
+            "name": "Depot 18, Padel Park"
+          }
+        },
+        "place_24": {
+          "type": "place",
+          "settings": {
+            "name": "Go Rally, Indiranagar"
+          }
+        },
+        "place_25": {
+          "type": "place",
+          "settings": {
+            "name": "Beyond Supps"
+          }
+        },
+        "city_goa": {
+          "type": "city",
+          "settings": {
+            "name": "Goa"
+          }
+        },
+        "place_26": {
+          "type": "place",
+          "settings": {
+            "name": "Snakebirds Pickleball"
+          }
+        }
+      },
+      "block_order": [
+        "place_1",
+        "place_2",
+        "place_3",
+        "place_4",
+        "place_5",
+        "place_6",
+        "place_7",
+        "place_8",
+        "place_9",
+        "place_10",
+        "place_11",
+        "place_12",
+        "place_13",
+        "place_14",
+        "place_15",
+        "place_16",
+        "place_17",
+        "place_18",
+        "place_19",
+        "place_20",
+        "place_21",
+        "place_22",
+        "place_23",
+        "place_24",
+        "place_25",
+        "city_goa",
+        "place_26"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Find Pickl.d at these gyms and clubs in Bengaluru",
+        "intro": "You can buy Pickl.d at these Bengaluru gyms, clubs and sports centres, part of the 35 places that stock it.",
+        "align": "split",
+        "tone": "panel",
+        "anchor": "where"
+      }
+    },
+    "partner": {
+      "type": "dark-cta",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Run a team, club or gym?",
+        "text": "Teams can order for the whole squad, and gyms and clubs can stock Pickl.d for their members. Tell us what you need and our team will send a custom quote.",
+        "button_label": "Partner with Pickl.d",
+        "button_link": "/pages/for-your-players#quote",
+        "tone": "dark",
+        "anchor": "partner"
+      }
+    },
+    "faq": {
+      "type": "faq-split",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Which teams use Pickl.d?",
+            "answer": "<p>Cricket teams such as Punjab Kings, Hubli Tigers, Mysore Warriors and SoBo Mumbai Falcons use Pickl.d, along with football club FC Goa and the Italian Cricket Federation.</p>",
+            "in_schema": true
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "Who are Pickl.d's official partners?",
+            "answer": "<p>Pickl.d is the official recovery partner of Churchill Brothers SC Goa, a football club from Goa, and of Rush Sports. You can find Pickl.d at all 20 Rush Arena centres.</p>",
+            "in_schema": true
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How can my team or gym work with Pickl.d?",
+            "answer": "<p>Fill in the form on our For Your Players page. Choose whether you want to buy for your group or sell Pickl.d, and our team will contact you.</p>",
+            "in_schema": true
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Questions",
+        "side": "",
+        "whatsapp_button": "",
+        "tone": "surface",
+        "anchor": "faq"
+      }
+    },
+    "try": {
+      "type": "cta-panel",
+      "settings": {
+        "heading": "Try what the teams carry",
+        "text": "Try 7 shots for ₹350, delivered anywhere in India.",
+        "text_link_label": "",
+        "text_link": "",
+        "button_label": "",
+        "button_link": "",
+        "add_label": "Add the pack of 7",
+        "add_pack": "7",
+        "small": "",
+        "tone": "panel",
+        "show_if": "always",
+        "anchor": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "partners",
+    "teams",
+    "why",
+    "where",
+    "partner",
+    "faq",
+    "try"
+  ]
+}

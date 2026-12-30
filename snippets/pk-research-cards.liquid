@@ -1,0 +1,62 @@
+{%- doc -%}
+  Study cards: a section's "Study" blocks as source cards, each with a
+  screenshot of the source page, a type tag, the source, what it found and a
+  link to it. One card lies across the row with its picture on the left; two
+  or more sit in a grid.
+
+  Block settings read: image, image_asset, image_alt, tag, source, finding,
+  link_label, link_url.
+
+  @param {block[]} blocks - The section's blocks; only "research" ones are shown
+  @param {string} [title] - Small label above the cards
+  @param {string} [link_label] - Text link under the cards
+  @param {string} [link_url] - Where that link goes
+{%- enddoc -%}
+{%- liquid
+  assign studies = blocks | where: 'type', 'research'
+  assign count = studies.size
+-%}
+{%- if count > 0 -%}
+  <div class="pk-research">
+    {%- if title != blank -%}
+      <p class="pk-research__title">{{ title | escape }}</p>
+    {%- endif -%}
+    <ul class="pk-rcards{% if count == 1 %} pk-rcards--one{% endif %}" role="list">
+      {%- for block in studies -%}
+        {%- liquid
+          assign b = block.settings
+          assign has_media = false
+          if b.image != blank or b.image_asset != blank
+            assign has_media = true
+          endif
+        -%}
+        <li class="pk-rcard{% if has_media %} pk-rcard--media{% endif %}" {{ block.shopify_attributes }}>
+          {%- if has_media -%}
+            <div class="pk-rcard__media">
+              {%- render 'pk-img', image: b.image, asset: b.image_asset, alt: b.image_alt, width: 900, height: 400, sizes: '(min-width: 1024px) 420px, 100vw' -%}
+            </div>
+          {%- endif -%}
+          <div class="pk-rcard__body">
+            {%- if b.tag != blank -%}<span class="pk-rcard__tag">{{ b.tag | escape }}</span>{%- endif -%}
+            {%- if b.source != blank -%}<p class="pk-rcard__src">{{ b.source | escape }}</p>{%- endif -%}
+            {%- if b.finding != blank -%}<p class="pk-rcard__find">{{ b.finding | escape }}</p>{%- endif -%}
+            {%- if b.link_label != blank and b.link_url != blank -%}
+              <a class="pk-rcard__link" href="{{ b.link_url }}"{% if b.link_url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+                {{- b.link_label | escape -}}
+                {%- if b.link_url contains '://' -%}
+                  <span class="pk-sr-only"> {{ 'general.accessibility.new_window' | t }}</span>
+                  {%- render 'pk-icon', name: 'external', size: 16 -%}
+                {%- else -%}
+                  {%- render 'pk-icon', name: 'arrow-right', size: 16 -%}
+                {%- endif -%}
+              </a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if link_label != blank and link_url != blank -%}
+      <p class="pk-research__more">{% render 'pk-textlink', href: link_url, label: link_label %}</p>
+    {%- endif -%}
+  </div>
+{%- endif -%}

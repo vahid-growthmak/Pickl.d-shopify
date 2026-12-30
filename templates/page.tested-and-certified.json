@@ -7,7 +7,7 @@
         "crumb_current": "Tested and Certified",
         "eyebrow": "Tested and certified",
         "heading": "NFSU certified. Screened for substances banned in sport.",
-        "intro": "Pickl.d is listed on the official NFSU website as a certified brand. Here is what that means, what was checked, and how you can check it yourself.",
+        "intro": "Pickl.d holds an NFSU NSTS certificate for batch 0350, issued on 25 August 2026, and NFSU lists Pickl.d among its certified brands. Here is the certificate, what was checked and how to verify it.",
         "button_label": "Verify on the NFSU website",
         "button_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
         "secondary_label": "",
@@ -26,7 +26,7 @@
           "settings": {
             "name": "NFSU NSTS Certified",
             "image_asset": "badge-nfsu.webp",
-            "image_alt": ""
+            "image_alt": "NFSU NSTS Certified mark"
           }
         },
         "logo_2": {
@@ -34,7 +34,7 @@
           "settings": {
             "name": "FSSAI licence 10012043000215",
             "image_asset": "mark-fssai.webp",
-            "image_alt": ""
+            "image_alt": "FSSAI licence 10012043000215 mark"
           }
         },
         "logo_3": {
@@ -42,7 +42,7 @@
           "settings": {
             "name": "BRCGS",
             "image_asset": "mark-brcgs.webp",
-            "image_alt": ""
+            "image_alt": "BRCGS mark"
           }
         },
         "logo_4": {
@@ -50,7 +50,7 @@
           "settings": {
             "name": "IFS",
             "image_asset": "mark-ifs.webp",
-            "image_alt": ""
+            "image_alt": "IFS mark"
           }
         },
         "logo_5": {
@@ -58,7 +58,7 @@
           "settings": {
             "name": "Orthodox",
             "image_asset": "mark-orthodox.webp",
-            "image_alt": ""
+            "image_alt": "Orthodox mark"
           }
         }
       },
@@ -155,7 +155,7 @@
         "align": "start",
         "style": "list",
         "columns": "3",
-        "tone": "surface",
+        "tone": "panel",
         "anchor": "nfsu-certified",
         "schema": "webpage",
         "schema_name": "Pickl.d testing and certification",
@@ -186,7 +186,7 @@
           "type": "point",
           "settings": {
             "title": "What was found",
-            "text": "No banned substances. Pickl.d is listed as certified on the NFSU website."
+            "text": "Batch 0350 met the certification criteria, and Pickl.d is listed as certified on the NFSU website."
           }
         }
       },
@@ -206,7 +206,7 @@
         "align": "split",
         "style": "cards",
         "columns": "3",
-        "tone": "panel",
+        "tone": "surface",
         "anchor": "nfsu-test",
         "schema": "none",
         "schema_name": "",
@@ -222,21 +222,21 @@
         "fact_1": {
           "type": "fact",
           "settings": {
-            "number": "1",
+            "number": "01",
             "text": "Open the certified brands page on the NFSU website."
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "number": "2",
+            "number": "02",
             "text": "Look for Pickl.d in the list of brands."
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "number": "3",
+            "number": "03",
             "text": "Check that the status next to our product says Certified."
           }
         }
@@ -254,7 +254,7 @@
         "line": "",
         "link_label": "",
         "link": "",
-        "tone": "surface",
+        "tone": "panel",
         "anchor": "verify"
       }
     },
@@ -350,7 +350,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d WADA approved?",
-            "answer": "<p>WADA does not approve or certify any product. It publishes the list of banned substances. Pickl.d is tested against that list by NFSU, a national university in India.</p>",
+            "answer": "<p>There are no WADA approved supplements, since WADA does not certify any product. It lists banned substances, and NFSU tested Pickl.d against that list in India.</p>",
             "in_schema": true
           }
         },
@@ -358,7 +358,7 @@
           "type": "question",
           "settings": {
             "question": "Can I see the certificate?",
-            "answer": "<p>Yes. You can check Pickl.d on the certified brands list on the NFSU website at any time, using the link on this page. It shows our certified status.</p>",
+            "answer": "<p>Yes. Our certificate is shown on this page, number CR10VISHAAL12026 for batch 0350, dated 25 August 2026. You can also check our certified status on the NFSU website.</p>",
             "in_schema": true
           }
         },
@@ -407,11 +407,98 @@
         "tone": "surface",
         "anchor": ""
       }
+    },
+    "certificate": {
+      "type": "contact-table",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "term": "Product named on the certificate",
+            "kind": "text",
+            "value": "pickl.d Hydro Shots, the name printed on our bottle"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "term": "Company",
+            "kind": "text",
+            "value": "Vishaal Natural Food Products"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "term": "Certificate number",
+            "kind": "text",
+            "value": "CR10VISHAAL12026"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "term": "Batch number",
+            "kind": "text",
+            "value": "0350"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "term": "Date issued",
+            "kind": "text",
+            "value": "25 August 2026"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "term": "Issued by",
+            "kind": "text",
+            "value": "Centre of Excellence in Nutritional Supplements Testing for Sportsperson, NFSU"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "term": "What it confirms",
+            "kind": "text",
+            "value": "The batch meets the NFSU NSTS certification criteria for prohibited substances in sport"
+          }
+        },
+        "row_8": {
+          "type": "row",
+          "settings": {
+            "term": "How to check it",
+            "kind": "text",
+            "value": "The certificate carries a QR code, and it can be verified on the NFSU website"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7",
+        "row_8"
+      ],
+      "settings": {
+        "heading": "Our NFSU certificate",
+        "image_asset": "nfsu-certificate.webp",
+        "image_alt": "Pickl.d NFSU NSTS certificate CR10VISHAAL12026 for batch 0350",
+        "tone": "surface",
+        "anchor": "certificate"
+      }
     }
   },
   "order": [
     "hero",
     "logos",
+    "certificate",
     "meaning",
     "checked",
     "verify",

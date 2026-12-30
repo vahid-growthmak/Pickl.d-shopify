@@ -17,7 +17,8 @@
       {%- endif -%}
       {%- capture cards -%}
         <ul class="pk-kcards pk-kcards--{{ s.columns }}">
-          {%- for block in section.blocks -%}
+          {%- assign card_blocks = section.blocks | where: 'type', 'card' -%}
+          {%- for block in card_blocks -%}
             {%- assign c = block.settings -%}
             <li class="pk-kcard" {{ block.shopify_attributes }}>
               {%- if c.number != blank -%}<span class="pk-kcard__n">{{ c.number | escape }}</span>{%- endif -%}
@@ -37,6 +38,7 @@
       {%- else -%}
         {{ cards }}
       {%- endif -%}
+      {% render 'pk-research-cards', blocks: section.blocks, link_label: s.research_link_label, link_url: s.research_link %}
     </div>
   </section>
 {%- endif -%}
@@ -185,6 +187,24 @@
       "id": "anchor",
       "label": "Anchor",
       "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    },
+    {
+      "type": "header",
+      "content": "Study cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add Study blocks to show source cards under the cards."
+    },
+    {
+      "type": "text",
+      "id": "research_link_label",
+      "label": "Link under the study cards"
+    },
+    {
+      "type": "url",
+      "id": "research_link",
+      "label": "Link"
     }
   ],
   "blocks": [
@@ -330,6 +350,57 @@
           "type": "url",
           "id": "link",
           "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "name": "Study",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Type",
+          "default": "Research",
+          "info": "For example Research, Guidance, Review or Clinical trial."
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source",
+          "default": "Journal name, year"
+        },
+        {
+          "type": "textarea",
+          "id": "finding",
+          "label": "What it found"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Read the study"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Screenshot of the source"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme screenshot file",
+          "info": "Used when no screenshot is picked."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Screenshot alt text"
         }
       ]
     }

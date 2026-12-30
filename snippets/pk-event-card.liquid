@@ -1,0 +1,40 @@
+{%- doc -%}
+  One event card for the Events section.
+  @param {block} block - The event block
+  @param {object} b - The block's settings
+{%- enddoc -%}
+<li class="pk-event" {{ block.shopify_attributes }}>
+  {%- if b.image != blank -%}
+    <div class="pk-event__media">
+      {%- render 'pk-img', image: b.image, alt: b.image_alt, width: 800, height: 500, sizes: '(min-width: 1024px) 440px, (min-width: 768px) 50vw, 100vw' -%}
+    </div>
+  {%- endif -%}
+  <div class="pk-event__body">
+    {%- if b.type != blank -%}<span class="pk-tag">{{ b.type | escape }}</span>{%- endif -%}
+    <h3 class="pk-event__name">{{ b.name | escape }}</h3>
+    {%- if b.date != blank or b.time != blank or b.venue != blank -%}
+      <dl class="pk-event__meta">
+        {%- if b.date != blank or b.time != blank -%}
+          <div>
+            <dt>{% render 'pk-icon', name: 'calendar', size: 18 %}<span class="pk-sr-only">{{ 'events.when' | t }}</span></dt>
+            <dd>
+              {%- if b.date != blank -%}<time datetime="{{ b.date | escape }}">{{ b.date | date: '%A %-d %B %Y' }}</time>{%- endif -%}
+              {%- if b.date != blank and b.time != blank %}, {% endif -%}
+              {{- b.time | escape -}}
+            </dd>
+          </div>
+        {%- endif -%}
+        {%- if b.venue != blank -%}
+          <div>
+            <dt>{% render 'pk-icon', name: 'pin', size: 18 %}<span class="pk-sr-only">{{ 'events.where' | t }}</span></dt>
+            <dd>{{ b.venue | escape }}</dd>
+          </div>
+        {%- endif -%}
+      </dl>
+    {%- endif -%}
+    {%- if b.what != blank -%}<p class="pk-event__what">{{ b.what | escape }}</p>{%- endif -%}
+    {%- if b.link_label != blank and b.link != blank -%}
+      <div class="pk-event__action">{% render 'pk-btn', href: b.link, label: b.link_label, variant: 'ghost' %}</div>
+    {%- endif -%}
+  </div>
+</li>

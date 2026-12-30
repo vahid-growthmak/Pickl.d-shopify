@@ -8,9 +8,10 @@
   <div class="pk-container">
     {% render 'pk-head', align: s.align, eyebrow: s.eyebrow, title: s.heading, intro: s.text, uid: section.id %}
 
-    {%- if section.blocks.size > 0 -%}
+    {%- assign points = section.blocks | where: 'type', 'point' -%}
+    {%- if points.size > 0 -%}
       <ul class="pk-kcards pk-kcards--{{ s.columns }}">
-        {%- for block in section.blocks -%}
+        {%- for block in points -%}
           {%- assign p = block.settings -%}
           <li class="pk-kcard" {{ block.shopify_attributes }}>
             {%- if p.icon != 'none' -%}<span class="pk-kcard__icon">{% render 'pk-icon', name: p.icon, size: 22 %}</span>{%- endif -%}
@@ -28,6 +29,7 @@
         {%- if s.button_label != blank -%}<div class="pk-points__action">{% render 'pk-btn', href: s.button_link, label: s.button_label %}</div>{%- endif -%}
       </div>
     {%- endif -%}
+    {% render 'pk-research-cards', blocks: section.blocks %}
   </div>
 </section>
 
@@ -35,6 +37,7 @@
   .pk-points__foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-5); }
   .pk-points__foot .pk-note { width: 100%; }
   .pk-points__link { margin: 0; }
+  .pk-kcards ~ .pk-points__foot ~ .pk-research { margin-top: var(--sp-6); }
   @media (max-width: 767.98px) {
     .pk-points__action, .pk-points__action .pk-btn { width: 100%; }
   }
@@ -240,6 +243,57 @@
           "type": "textarea",
           "id": "text",
           "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "research",
+      "name": "Study",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Type",
+          "default": "Research",
+          "info": "For example Research, Guidance, Review or Clinical trial."
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source",
+          "default": "Journal name, year"
+        },
+        {
+          "type": "textarea",
+          "id": "finding",
+          "label": "What it found"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Read the study"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Screenshot of the source"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme screenshot file",
+          "info": "Used when no screenshot is picked."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Screenshot alt text"
         }
       ]
     }
