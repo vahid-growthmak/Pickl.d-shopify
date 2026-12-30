@@ -20,35 +20,6 @@
             "focus_x": 100
           }
         },
-        "slide_7": {
-          "type": "slide",
-          "settings": {
-            "image_asset": "home-banner-team-1.webp",
-            "image_alt": "Churchill Brothers SC Goa players holding Pickl.d Hydro Shots on the pitch",
-            "focus_x": 100,
-            "focus_y": 50,
-            "below_header": true,
-            "eyebrow": "Milestone achieved",
-            "heading": "A Partnership Built for Champions.",
-            "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, bringing our pickle juice shot closer to the sporting community and the spirit of the game.",
-            "button_label": "Discover our journey",
-            "button_link": "/pages/our-story"
-          }
-        },
-        "slide_8": {
-          "type": "slide",
-          "settings": {
-            "image_asset": "home-banner-team-2.webp",
-            "image_alt": "Pickl.d Hydro Shots and Churchill Brothers SC Goa logos above a football and four Pickl.d shots",
-            "focus_y": 50,
-            "below_header": true,
-            "eyebrow": "Milestone achieved",
-            "heading": "A Partnership Built for Champions.",
-            "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, bringing our pickle juice shot closer to the sporting community and the spirit of the game.",
-            "button_label": "Discover our journey",
-            "button_link": "/pages/our-story"
-          }
-        },
         "slide_9": {
           "type": "slide",
           "settings": {
@@ -140,13 +111,27 @@
             "image_asset": "mark-orthodox.webp",
             "image_alt": "Orthodox mark"
           }
+        },
+        "slide_13": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-partners.webp",
+            "image_alt": "Churchill Brothers SC Goa, Pickl.d Hydro Shots and Rush Sports logos above the team, a football, four Pickl.d shots and Rush Arena football, cricket and pickleball",
+            "focus_x": 60,
+            "focus_y": 20,
+            "below_header": true,
+            "eyebrow": "Milestone achieved",
+            "heading": "A Partnership Built for Champions.",
+            "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, bringing our pickle juice shot closer to the sporting community and the spirit of the game.",
+            "button_label": "Discover our journey",
+            "button_link": "/pages/our-story"
+          }
         }
       },
       "block_order": [
         "slide_1",
         "slide_6",
-        "slide_7",
-        "slide_8",
+        "slide_13",
         "slide_9",
         "slide_11",
         "slide_10",
