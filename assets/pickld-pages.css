@@ -334,6 +334,14 @@
 }
 .pk-story-row__media { border-radius: var(--radius-lg); overflow: hidden; background: var(--pk-green-soft); }
 .pk-story-row__media img { width: 100%; height: auto; display: block; }
+/* "Show the text in a card": the body on a bordered card, like the study cards. */
+.pk-story-row__body--card {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid var(--pk-rule);
+  border-radius: var(--radius-lg);
+  background: var(--pk-paper);
+}
+.pk-section--panel .pk-story-row__body--card { background: var(--pk-surface); }
 
 .pk-story-why .pk-copy { gap: var(--sp-4); font-size: calc(var(--fs-body) + 2px); }
 .pk-story-why .pk-copy p:last-child {

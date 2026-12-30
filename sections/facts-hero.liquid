@@ -1,13 +1,18 @@
 {%- comment -%}
   Page hero with a visible breadcrumb (Home / current page) above the H1.
-  "photo" uses the photo hero layout (pk-mhero); "plain" uses the centred page
-  header layout (pk-pagehead) for heroes without a photo.
+  "photo" uses the photo hero layout (pk-mhero), with the photo as a wide
+  banner behind the text (Background layout) or as a card beside it; "plain"
+  uses the centred page header layout (pk-pagehead) for heroes without a photo.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign has_image = false
   if s.image != blank or s.image_asset != blank
     assign has_image = true
+  endif
+  assign bg = false
+  if has_image and s.media_layout == 'background'
+    assign bg = true
   endif
 -%}
 {%- capture crumb -%}
@@ -38,11 +43,21 @@
     </div>
   </section>
 {%- else -%}
-  <section class="pk-mhero pk-facts-hero" aria-labelledby="pk-h1">
+  {%- capture media_html -%}
+    {%- if has_image -%}
+      <div class="pk-mhero__media">
+        <div class="pk-mhero__frame">
+          {%- render 'pk-hero-photo', bg: bg, image: s.image, asset: s.image_asset, alt: s.image_alt, focus_x: s.focus_x, focus_y: s.focus_y, below_header: s.below_header, priority: true -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endcapture -%}
+  <section class="pk-mhero pk-facts-hero{% if bg %} pk-mhero--bg{% endif %}" aria-labelledby="pk-h1">
+    {%- if bg -%}{{ media_html }}{%- endif -%}
     <div class="pk-mhero__inner{% unless has_image %} pk-facts-hero__inner--solo{% endunless %}">
       <div class="pk-mhero__copy">
         {{ crumb }}
-        {%- if s.eyebrow != blank -%}<p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- render 'pk-hero-eyebrow', text: s.eyebrow, bg: bg -%}
         <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | default: page.title | escape }}</h1>
         {%- if s.intro != blank -%}<p class="pk-mhero__intro">{{ s.intro | escape }}</p>{%- endif -%}
         {%- if s.button_label != blank or s.secondary_label != blank -%}
@@ -52,13 +67,7 @@
           </div>
         {%- endif -%}
       </div>
-      {%- if has_image -%}
-        <div class="pk-mhero__media">
-          <div class="pk-mhero__frame">
-            {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: true %}
-          </div>
-        </div>
-      {%- endif -%}
+      {%- unless bg -%}{{ media_html }}{%- endunless -%}
     </div>
   </section>
 {%- endif -%}
@@ -159,6 +168,43 @@
       "type": "text",
       "id": "image_alt",
       "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "media_layout",
+      "label": "Photo layout",
+      "options": [
+        { "value": "background", "label": "Background behind the hero" },
+        { "value": "card", "label": "Card beside the text" }
+      ],
+      "default": "background"
+    },
+    {
+      "type": "range",
+      "id": "focus_x",
+      "label": "Crop: show from the left (0) to the right (100)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "focus_y",
+      "label": "Crop: show from the top (0) to the bottom (100)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "below_header",
+      "label": "Start the photo below the header",
+      "info": "For banners with logos or text at the top, so the header doesn't cover them. Background layout only.",
+      "default": false
     },
     {
       "type": "header",

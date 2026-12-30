@@ -121,8 +121,15 @@ New blocks and settings in existing sections:
 - Photo hero: "Breadcrumb" shows Home / page over the slides (Events page).
 - Table: "Highlight a column" marks the first column as Pickl.d.
 - Points and sources: with the heading left blank, the section shows without one and with less space (the Why page byline).
+- Points and sources: "Study screenshots: Top strip only" shows just each source's masthead band (the Why page). The NATA and Michigan cards use `research-nata-masthead.webp` and `research-michigan-masthead.webp`, clean strips cut from their screenshots.
 
 Logos and study screenshots are theme files (`assets/logo-*.webp`, `assets/research-*.webp`), named in each block's file setting ("Theme logo file", "Logo file in assets" or "Theme screenshot file"). Picking an image in the block overrides the file. Event photos have no theme file; pick them in the block.
+
+## One hero and one proof section on every page
+
+- **Page heroes** look like the home hero: the photo is a wide banner behind the text, fading into the green. Recovery hero, Photo hero with breadcrumb, Story hero and Hero with breadcrumb have a "Photo layout" setting (Background behind the hero, or the older Card beside the text), crop settings (left to right, top to bottom) and "Start the photo below the header" for banners with logos or text at the top. Page header with breadcrumb (Contact, FAQs) becomes the same hero when it has a photo, and stays the centred header without one.
+- Cramp, Hangover, Monthly Plan and Tested and Certified use the matching home banners (`home-banner-cramp`, `-hangover`, `-offer`, `-nfsu`). On Cramp, `?for=cramp` still shows the runners photo.
+- **Proof section:** Cramp, Why Pickle Juice, For Your Players and Our Story use the home page's Athletes and quotes section, with the same three athletes, three quotes, NFSU callout and line, and their own heading. It now also takes Partner and Team logo blocks and a link under the quotes. The product page's Reviews section shows the same athletes and quotes above the reviews app. The older Athletes and reviews section (`proof-band`) is no longer used by any page.
 
 ## Brand guide (pickl.d_brand_guide.pdf)
 

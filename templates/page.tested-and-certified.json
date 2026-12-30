@@ -12,9 +12,13 @@
         "button_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
         "secondary_label": "",
         "secondary_link": "",
-        "image_asset": "",
-        "image_alt": "",
-        "style": "plain",
+        "image_asset": "home-banner-nfsu.webp",
+        "image_alt": "Pickl.d Hydro Shot in a lab beside the NFSU crest and the NFSU NSTS certified badge",
+        "media_layout": "background",
+        "focus_x": 100,
+        "focus_y": 50,
+        "below_header": true,
+        "style": "photo",
         "tone": "panel"
       }
     },

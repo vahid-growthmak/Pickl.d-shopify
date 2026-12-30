@@ -51,6 +51,7 @@
           <ul>
             {%- if menu.links.size > 0 -%}
               {%- for link in menu.links -%}
+                {%- if settings.blog_live == false and link.url contains '/blogs' -%}{%- continue -%}{%- endif -%}
                 <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
               {%- endfor -%}
             {%- else -%}

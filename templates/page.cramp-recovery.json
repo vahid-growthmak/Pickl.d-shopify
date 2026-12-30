@@ -15,10 +15,14 @@
         "button_link": "#shop",
         "button_line": "28 shots at about ₹39 each",
         "line_position": "beside",
-        "image_asset": "shoot-runners-drinking.webp",
-        "image_alt": "Runner holding a Pickl.d pickle juice shot during a long run",
-        "image_cramp_asset": "",
-        "image_cramp_alt": "",
+        "image_asset": "home-banner-cramp.webp",
+        "image_alt": "A pickleball player holding his calf with a cramp, with a Pickl.d pickle juice shot, paddle and ball on the court",
+        "media_layout": "background",
+        "focus_x": 90,
+        "focus_y": 50,
+        "below_header": true,
+        "image_cramp_asset": "shoot-runners-drinking.webp",
+        "image_cramp_alt": "Runner holding a Pickl.d pickle juice shot during a long run",
         "image_gym_asset": "shoot-drinking-after-workout.webp",
         "image_gym_alt": "Gym goer drinking a Pickl.d shot",
         "image_match_asset": "shoot-kit-bag.webp",
@@ -345,14 +349,14 @@
       }
     },
     "athletes": {
-      "type": "proof-band",
+      "type": "home-athletes",
       "blocks": {
         "athlete_1": {
           "type": "athlete",
           "settings": {
+            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
             "name": "Nisha Millet",
             "role": "Olympic swimmer and Arjuna Awardee",
-            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
             "image_asset": "athlete-nisha-millet.webp",
             "image_alt": "Nisha Millet"
           }
@@ -360,9 +364,19 @@
         "athlete_2": {
           "type": "athlete",
           "settings": {
+            "quote": "I appreciated how transparent they are about the ingredients.",
+            "name": "Wanitha Ashok",
+            "role": "Fit India Movement Ambassador",
+            "image_asset": "athlete-wanitha-ashok.webp",
+            "image_alt": "Wanitha Ashok"
+          }
+        },
+        "athlete_3": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
             "name": "Sunil S",
             "role": "State level sprinter, Karnataka",
-            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
             "image_asset": "athlete-sunil-s.webp",
             "image_alt": "Sunil S"
           }
@@ -370,9 +384,25 @@
         "review_1": {
           "type": "review",
           "settings": {
+            "quote": "We drink this before every session now.",
             "name": "Sachin and Deval",
-            "context": "",
-            "quote": "We drink this before every session now."
+            "context": ""
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "quote": "I'm never switching back now.",
+            "name": "Manjunath, 29",
+            "context": "Switched from energy drinks"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
+            "name": "Shivpratap, 20",
+            "context": ""
           }
         },
         "team_1": {
@@ -449,7 +479,10 @@
       "block_order": [
         "athlete_1",
         "athlete_2",
+        "athlete_3",
         "review_1",
+        "review_2",
+        "review_3",
         "team_1",
         "team_2",
         "team_3",
@@ -465,16 +498,18 @@
         "eyebrow": "Real athletes",
         "heading": "Carried by people who train hard",
         "intro": "",
-        "nfsu_title": "",
-        "nfsu_text": "",
-        "nfsu_link_label": "",
+        "callout_title": "Tested at NFSU",
+        "callout_text": "The National Forensic Sciences University tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350.",
+        "callout_link_label": "Check our listing on the NFSU website",
+        "callout_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
         "link_label": "",
-        "review_label": "",
-        "separator": "dot",
-        "layout": "stacked",
-        "anchor": "athletes",
+        "link": "",
         "logos_line": "Also used by teams such as Punjab Kings, FC Goa and SoBo Mumbai Falcons.",
-        "logos_team_link": "/pages/teams-and-partners"
+        "logos_link_label": "",
+        "logos_link": "",
+        "logos_team_link": "/pages/teams-and-partners",
+        "anchor": "athletes"
       }
     },
     "drink": {
@@ -640,33 +675,6 @@
         "tone": "panel",
         "show_if": "always"
       }
-    },
-    "related": {
-      "type": "recovery-links",
-      "blocks": {
-        "link_1": {
-          "type": "link",
-          "settings": {
-            "label": "See the pickle juice shot",
-            "link": "/products/pickld-hydration-shot"
-          }
-        },
-        "link_2": {
-          "type": "link",
-          "settings": {
-            "label": "Why athletes drink pickle juice",
-            "link": "/pages/why-pickle-juice"
-          }
-        }
-      },
-      "block_order": [
-        "link_1",
-        "link_2"
-      ],
-      "settings": {
-        "label": "Find out more",
-        "tone": "surface"
-      }
     }
   },
   "order": [
@@ -682,7 +690,6 @@
     "shop",
     "players",
     "faq",
-    "final",
-    "related"
+    "final"
   ]
 }

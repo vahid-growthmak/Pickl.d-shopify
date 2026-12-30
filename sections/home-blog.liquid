@@ -1,4 +1,6 @@
 {%- assign s = section.settings -%}
+{%- comment -%} Hidden while the Blog is live theme setting is off. {%- endcomment -%}
+{%- if settings.blog_live -%}
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
     {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, link_label: s.link_label, link_url: s.link %}
@@ -26,6 +28,7 @@
     </ul>
   </div>
 </section>
+{%- endif -%}
 
 {% stylesheet %}
   .pk-hblog {

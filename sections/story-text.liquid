@@ -9,7 +9,7 @@
     -%}
     <div class="pk-story-row{% if has_image %} pk-story-row--media{% endif %}">
       {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
-      <div class="pk-story-row__body{% if s.lead == blank %} pk-story-why{% endif %}">
+      <div class="pk-story-row__body{% if s.lead == blank %} pk-story-why{% endif %}{% if s.card %} pk-story-row__body--card{% endif %}">
         {%- if s.lead != blank -%}<p class="framer-text framer-styles-preset-x5rafm pk-ink-dark pk-story-lead">{{ s.lead | escape }}</p>{%- endif -%}
         {%- if s.text != blank -%}<div class="pk-copy">{{ s.text }}</div>{%- endif -%}
         {%- if has_image -%}
@@ -46,6 +46,13 @@
       "type": "richtext",
       "id": "text",
       "label": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "card",
+      "label": "Show the text in a card",
+      "info": "Puts the text on the right in a bordered card.",
+      "default": false
     },
     {
       "type": "image_picker",

@@ -14,6 +14,10 @@
         "secondary_link": "/products/pickld-hydration-shot",
         "image_asset": "photo-pour-gherkins.webp",
         "image_alt": "Pickl.d pickle juice shot next to a jar of gherkins",
+        "media_layout": "background",
+        "focus_x": 50,
+        "focus_y": 50,
+        "below_header": false,
         "style": "photo",
         "tone": "panel"
       }
@@ -253,7 +257,7 @@
             "finding": "Follow up studies by the same team found little to no change in blood salt levels after people drank pickle juice. A 2010 study in the Journal of Athletic Training also found it stayed in the stomach longer than water. So the effect does not seem to come from topping up salt.",
             "link_label": "Read the study",
             "link_url": "https://nata.kglmeridian.com/view/journals/attr/45/6/article-p601.xml",
-            "image_asset": "research-nata.webp",
+            "image_asset": "research-nata-masthead.webp",
             "image_alt": "Journal of Athletic Training, 2010, source page"
           }
         },
@@ -277,7 +281,7 @@
             "finding": "A 2022 trial at Michigan Medicine gave 82 people with liver cirrhosis a tablespoon of pickle juice or a sip of tap water when a cramp began. In the pickle juice group, 69% said their cramps stopped, against 40% with water. The people in this trial had liver disease, not sports cramps.",
             "link_label": "Read the article",
             "link_url": "https://michiganmedicine.org/health-lab/can-pickle-juice-reduce-cirrhotic-muscle-cramping",
-            "image_asset": "research-michigan.webp",
+            "image_asset": "research-michigan-masthead.webp",
             "image_alt": "Michigan Medicine, 2022, source page"
           }
         }
@@ -306,7 +310,8 @@
         "schema_author": "Pickl.d team",
         "schema_date": "2026-12",
         "schema_about": "",
-        "schema_about_link": ""
+        "schema_about_link": "",
+        "research_media": "strip"
       }
     },
     "label": {
@@ -468,14 +473,14 @@
       }
     },
     "proof": {
-      "type": "proof-band",
+      "type": "home-athletes",
       "blocks": {
         "athlete_1": {
           "type": "athlete",
           "settings": {
+            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
             "name": "Nisha Millet",
             "role": "Olympic swimmer and Arjuna Awardee",
-            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
             "image_asset": "athlete-nisha-millet.webp",
             "image_alt": "Nisha Millet"
           }
@@ -483,32 +488,71 @@
         "athlete_2": {
           "type": "athlete",
           "settings": {
+            "quote": "I appreciated how transparent they are about the ingredients.",
             "name": "Wanitha Ashok",
             "role": "Fit India Movement Ambassador",
-            "quote": "I appreciated how transparent they are about the ingredients.",
             "image_asset": "athlete-wanitha-ashok.webp",
             "image_alt": "Wanitha Ashok"
+          }
+        },
+        "athlete_3": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
+            "name": "Sunil S",
+            "role": "State level sprinter, Karnataka",
+            "image_asset": "athlete-sunil-s.webp",
+            "image_alt": "Sunil S"
+          }
+        },
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "quote": "We drink this before every session now.",
+            "name": "Sachin and Deval",
+            "context": ""
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "quote": "I'm never switching back now.",
+            "name": "Manjunath, 29",
+            "context": "Switched from energy drinks"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
+            "name": "Shivpratap, 20",
+            "context": ""
           }
         }
       },
       "block_order": [
         "athlete_1",
-        "athlete_2"
+        "athlete_2",
+        "athlete_3",
+        "review_1",
+        "review_2",
+        "review_3"
       ],
       "settings": {
         "eyebrow": "Proof",
         "heading": "Tested at NFSU. Trusted by athletes.",
         "intro": "",
-        "nfsu_title": "",
-        "nfsu_text": "The National Forensic Sciences University lists Pickl.d as a certified brand, after testing it for substances banned in sport and for heavy metals. The latest certificate, for batch 0350, was issued on 25 August 2026.",
-        "nfsu_link_label": "See the certificate",
-        "nfsu_link": "/pages/nfsu-certification",
+        "callout_title": "Tested at NFSU",
+        "callout_text": "The National Forensic Sciences University lists Pickl.d as a certified brand, after testing it for substances banned in sport and for heavy metals. The latest certificate, for batch 0350, was issued on 25 August 2026.",
+        "callout_link_label": "See the certificate",
+        "callout_link": "/pages/nfsu-certification",
+        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
         "link_label": "See our NFSU listing",
         "link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
-        "link_whatsapp": false,
-        "review_label": "",
-        "separator": "comma",
-        "layout": "split",
+        "logos_line": "",
+        "logos_link_label": "",
+        "logos_link": "",
+        "logos_team_link": "",
         "anchor": "why-proof"
       }
     },

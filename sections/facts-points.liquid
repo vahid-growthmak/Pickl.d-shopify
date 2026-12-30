@@ -51,7 +51,7 @@
           {%- endif -%}
         {%- endif -%}
 
-        {% render 'pk-research-cards', blocks: section.blocks %}
+        {% render 'pk-research-cards', blocks: section.blocks, media: section.settings.research_media %}
 
         {%- if sources.size > 0 -%}
           <ul class="pk-facts__sources">
@@ -342,6 +342,23 @@
         }
       ],
       "default": "surface"
+    },
+    {
+      "type": "select",
+      "id": "research_media",
+      "label": "Study screenshots",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full screenshot"
+        },
+        {
+          "value": "strip",
+          "label": "Top strip only"
+        }
+      ],
+      "default": "full",
+      "info": "Top strip only shows just the source's masthead, for example the National Library of Medicine band."
     },
     {
       "type": "text",

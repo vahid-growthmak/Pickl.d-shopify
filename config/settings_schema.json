@@ -294,6 +294,18 @@
     ]
   },
   {
+    "name": "Blog",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "blog_live",
+        "label": "Blog is live",
+        "default": false,
+        "info": "When off, the blog is hidden across the site: menu and footer links to /blogs, the home page blog section, the 404 blog button and articles in search. Blog and article pages send visitors to the home page and are kept out of search engines."
+      }
+    ]
+  },
+  {
     "name": "Subscriptions",
     "settings": [
       {

@@ -126,11 +126,43 @@
             "button_label": "Discover our journey",
             "button_link": "/pages/our-story"
           }
+        },
+        "slide_14": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-cramp.webp",
+            "image_alt": "A pickleball player holding his calf with a cramp, with a Pickl.d pickle juice shot, paddle and ball on the court",
+            "focus_x": 90,
+            "focus_y": 50,
+            "below_header": true,
+            "eyebrow": "Cramp recovery",
+            "heading": "Pickle juice for cramps and muscle recovery",
+            "text": "Pickl.d is a pickle juice shot for cramp and muscle recovery that you can carry anywhere. Take it on runs, to the gym and on match day. It has zero sugar and no caffeine.",
+            "button_label": "Explore cramp recovery",
+            "button_link": "/pages/cramp-recovery"
+          }
+        },
+        "slide_15": {
+          "type": "slide",
+          "settings": {
+            "image_asset": "home-banner-hangover.webp",
+            "image_alt": "A man in bed holding his head the morning after, with a Pickl.d pickle juice shot and a glass of lemon water on the bedside table",
+            "focus_x": 85,
+            "focus_y": 20,
+            "below_header": true,
+            "eyebrow": "Big night? Better morning.",
+            "heading": "The hangover drink to keep at home",
+            "text": "Keep a pack of Pickl.d at home for the morning after. Have one 80 ml shot before you go to bed, or with breakfast the next day. It has no sugar and no caffeine.",
+            "button_label": "Explore hangover recovery",
+            "button_link": "/pages/hangover-recovery"
+          }
         }
       },
       "block_order": [
         "slide_1",
         "slide_6",
+        "slide_14",
+        "slide_15",
         "slide_13",
         "slide_9",
         "slide_11",

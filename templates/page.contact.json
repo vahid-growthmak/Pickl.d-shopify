@@ -6,6 +6,11 @@
         "breadcrumb": "Contact",
         "heading": "Contact Pickl.d",
         "intro": "Questions about an order, a return or Pickl.d itself? Write to us, call us, or send a message below.",
+        "image_asset": "shoot-handing-shot.webp",
+        "image_alt": "One hand passing a Pickl.d pickle juice shot to another",
+        "focus_x": 50,
+        "focus_y": 45,
+        "below_header": false,
         "tone": "panel"
       }
     },

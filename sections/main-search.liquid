@@ -5,6 +5,7 @@
       <form class="pk-searchform" action="{{ routes.search_url }}" method="get" role="search">
         <label class="pk-sr-only" for="pk-search">{{ 'search.placeholder' | t }}</label>
         <input id="pk-search" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+        {%- unless settings.blog_live -%}<input type="hidden" name="type" value="product,page">{%- endunless -%}
         <button type="submit" class="pk-btn pk-btn--primary">{{ 'search.submit' | t }}</button>
       </form>
     </div>
@@ -25,6 +26,7 @@
         {%- if search.results_count > 0 -%}
           <ul class="pk-kcards pk-kcards--3 pk-results">
             {%- for item in search.results -%}
+              {%- if settings.blog_live == false and item.object_type == 'article' -%}{%- continue -%}{%- endif -%}
               {%- if item.object_type == 'product' -%}
                 <li>{% render 'pk-product-card', card_product: item %}</li>
               {%- else -%}

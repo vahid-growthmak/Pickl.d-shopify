@@ -53,7 +53,10 @@
           <li>
             <figure class="pk-review2" {{ block.shopify_attributes }}>
               <blockquote class="pk-review2__quote">“{{ block.settings.quote | escape }}”</blockquote>
-              <figcaption class="pk-review2__who"><strong>{{ block.settings.name | escape }}</strong></figcaption>
+              <figcaption class="pk-review2__who pk-pdpx-reviews__who">
+                <strong>{{ block.settings.name | escape }}</strong>
+                {%- if block.settings.context != blank -%}<span>{{ block.settings.context | escape }}</span>{%- endif -%}
+              </figcaption>
             </figure>
           </li>
         {%- endfor -%}
@@ -133,6 +136,11 @@
           "type": "text",
           "id": "name",
           "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "context",
+          "label": "Line under the name"
         }
       ]
     },

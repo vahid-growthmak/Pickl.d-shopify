@@ -1,0 +1,30 @@
+{%- doc -%}
+  One photo inside a photo hero's frame (.pk-mhero__frame). In the Background
+  layout it fills the hero behind the text, as on the home page, cropped to
+  its focus point, and can start under the fixed header so a banner's logos
+  and text stay clear of it.
+  @param {image} [image] - Image picked in the theme editor
+  @param {string} [asset] - File name in /assets, used when no image is picked
+  @param {string} [alt] - Alt text
+  @param {boolean} [bg] - True in the Background layout
+  @param {number} [focus_x] - Crop, from the left (0) to the right (100)
+  @param {number} [focus_y] - Crop, from the top (0) to the bottom (100)
+  @param {boolean} [below_header] - Start the photo under the header (Background layout)
+  @param {string} [classes] - Extra classes on the wrapper
+  @param {string} [shot] - data-shot value, for the recovery hero's ?for= photos
+  @param {boolean} [priority] - True for the LCP image
+{%- enddoc -%}
+{%- liquid
+  if bg
+    assign photo_sizes = '(max-width: 1023px) 100vw, 56vw'
+  else
+    assign photo_sizes = '(max-width: 809px) 100vw, 46vw'
+  endif
+-%}
+<div
+  class="pk-mhero__photo{% if bg and below_header %} pk-mhero__photo--below{% endif %}{% if classes != blank %} {{ classes }}{% endif %}"
+  style="--pk-focus-x: {{ focus_x | default: 50 }}%; --pk-focus-y: {{ focus_y | default: 50 }}%;"
+  {%- if shot != blank %} data-shot="{{ shot }}"{% endif %}
+>
+  {% render 'pk-img', image: image, asset: asset, alt: alt, width: 900, height: 1000, sizes: photo_sizes, priority: priority %}
+</div>

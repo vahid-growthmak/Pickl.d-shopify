@@ -10,7 +10,11 @@
         "button_label": "Shop now",
         "button_link": "/products/pickld-hydration-shot",
         "image_asset": "story-pickld-court.webp",
-        "image_alt": "Pickl.d shots on a sports court"
+        "image_alt": "Pickl.d shots on a sports court",
+        "media_layout": "background",
+        "focus_x": 50,
+        "focus_y": 60,
+        "below_header": false
       }
     },
     "family": {
@@ -23,7 +27,8 @@
         "image_asset": "",
         "image_alt": "",
         "tone": "surface",
-        "anchor": ""
+        "anchor": "",
+        "card": true
       }
     },
     "why": {
@@ -100,7 +105,7 @@
         "heading": "From our family to your kit bag",
         "link_label": "See how Pickl.d is tested",
         "link": "/pages/nfsu-certification",
-        "tone": "surface",
+        "tone": "panel",
         "anchor": ""
       }
     },
@@ -212,6 +217,38 @@
             "image_asset": "logo-nagpur-heroz.webp",
             "url": "/pages/teams-and-partners"
           }
+        },
+        "team_logo_7": {
+          "type": "logo",
+          "settings": {
+            "name": "SoBo Mumbai Falcons",
+            "image_asset": "logo-sobo-mumbai-falcons.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_8": {
+          "type": "logo",
+          "settings": {
+            "name": "Triumph Knights Mumbai North East",
+            "image_asset": "logo-triumph-knights.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_9": {
+          "type": "logo",
+          "settings": {
+            "name": "FC Goa",
+            "image_asset": "logo-fc-goa.webp",
+            "url": "/pages/teams-and-partners"
+          }
+        },
+        "team_logo_10": {
+          "type": "logo",
+          "settings": {
+            "name": "Federazione Cricket Italiana",
+            "image_asset": "logo-federazione-cricket-italiana.webp",
+            "url": "/pages/teams-and-partners"
+          }
         }
       },
       "block_order": [
@@ -228,7 +265,11 @@
         "team_logo_3",
         "team_logo_4",
         "team_logo_5",
-        "team_logo_6"
+        "team_logo_6",
+        "team_logo_7",
+        "team_logo_8",
+        "team_logo_9",
+        "team_logo_10"
       ],
       "settings": {
         "eyebrow": "Today",
@@ -237,44 +278,75 @@
         "button_link": "/products/pickld-hydration-shot",
         "button_2_label": "Partner with us",
         "button_2_link": "/pages/for-your-players#sell",
-        "tone": "panel",
+        "tone": "surface",
         "anchor": "",
         "button_3_label": "Meet our teams and partners",
         "button_3_link": "/pages/teams-and-partners"
       }
     },
     "drinkers": {
-      "type": "proof-band",
+      "type": "home-athletes",
       "blocks": {
+        "athlete_1": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
+            "name": "Nisha Millet",
+            "role": "Olympic swimmer and Arjuna Awardee",
+            "image_asset": "athlete-nisha-millet.webp",
+            "image_alt": "Nisha Millet"
+          }
+        },
+        "athlete_2": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I appreciated how transparent they are about the ingredients.",
+            "name": "Wanitha Ashok",
+            "role": "Fit India Movement Ambassador",
+            "image_asset": "athlete-wanitha-ashok.webp",
+            "image_alt": "Wanitha Ashok"
+          }
+        },
+        "athlete_3": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
+            "name": "Sunil S",
+            "role": "State level sprinter, Karnataka",
+            "image_asset": "athlete-sunil-s.webp",
+            "image_alt": "Sunil S"
+          }
+        },
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "quote": "We drink this before every session now.",
+            "name": "Sachin and Deval",
+            "context": ""
+          }
+        },
         "review_2": {
           "type": "review",
           "settings": {
-            "name": "Sachin and Deval",
-            "context": "",
-            "quote": "We drink this before every session now."
+            "quote": "I'm never switching back now.",
+            "name": "Manjunath, 29",
+            "context": "Switched from energy drinks"
           }
         },
         "review_3": {
           "type": "review",
           "settings": {
-            "name": "Manjunath, 29",
-            "context": "Switched from energy drinks",
-            "quote": "I'm never switching back now."
-          }
-        },
-        "athlete_1": {
-          "type": "athlete",
-          "settings": {
-            "name": "Sunil S",
-            "role": "State level sprinter, Karnataka",
-            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
-            "image_asset": "athlete-sunil-s.webp",
-            "image_alt": "Sunil S"
+            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
+            "name": "Shivpratap, 20",
+            "context": ""
           }
         }
       },
       "block_order": [
         "athlete_1",
+        "athlete_2",
+        "athlete_3",
+        "review_1",
         "review_2",
         "review_3"
       ],
@@ -282,16 +354,17 @@
         "eyebrow": "Carried by athletes",
         "heading": "Who drinks Pickl.d",
         "intro": "",
-        "nfsu_title": "",
-        "nfsu_text": "",
-        "nfsu_link_label": "",
-        "nfsu_link": "",
+        "callout_title": "Tested at NFSU",
+        "callout_text": "The National Forensic Sciences University tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350.",
+        "callout_link_label": "Check our listing on the NFSU website",
+        "callout_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
         "link_label": "Read all reviews",
         "link": "/products/pickld-hydration-shot#reviews",
-        "link_whatsapp": false,
-        "review_label": "",
-        "separator": "dot",
-        "layout": "stacked",
+        "logos_line": "",
+        "logos_link_label": "",
+        "logos_link": "",
+        "logos_team_link": "",
         "anchor": ""
       }
     },
@@ -445,10 +518,10 @@
     "hero",
     "family",
     "why",
+    "who",
     "made",
     "today",
     "drinkers",
-    "who",
     "faq",
     "try"
   ]

@@ -10,8 +10,12 @@
         "button_label": "Start my Monthly Plan",
         "button_link": "#choose",
         "button_line": "Delivered anywhere in India.",
-        "image_asset": "shoot-hands-shots.webp",
-        "image_alt": "Hands holding Pickl.d shots"
+        "image_asset": "home-banner-offer.webp",
+        "image_alt": "A man drinking a Pickl.d shot beside a pack and a calendar of ticked days",
+        "media_layout": "background",
+        "focus_x": 85,
+        "focus_y": 50,
+        "below_header": true
       }
     },
     "how": {

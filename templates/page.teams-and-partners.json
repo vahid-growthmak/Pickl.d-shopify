@@ -11,7 +11,11 @@
         "button_link": "#partner",
         "button_line": "",
         "image_asset": "home-banner-team-1.webp",
-        "image_alt": "Churchill Brothers SC Goa players holding Pickl.d shots on the pitch"
+        "image_alt": "Churchill Brothers SC Goa players holding Pickl.d shots on the pitch",
+        "media_layout": "background",
+        "focus_x": 55,
+        "focus_y": 50,
+        "below_header": true
       }
     },
     "partners": {

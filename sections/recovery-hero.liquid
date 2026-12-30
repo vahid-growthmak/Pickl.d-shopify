@@ -1,5 +1,9 @@
 {%- liquid
   assign s = section.settings
+  assign bg = false
+  if s.media_layout == 'background'
+    assign bg = true
+  endif
   assign has_lines = false
   if s.line_cramp != blank or s.line_gym != blank or s.line_match != blank
     assign has_lines = true
@@ -17,7 +21,28 @@
     assign default_shot = default_shot | append: ' match'
   endif
 -%}
-<section class="pk-mhero pk-rhero{% if s.overlap %} pk-mhero--overlap{% endif %}" aria-labelledby="pk-h1">
+{%- comment -%}
+  The ?for= photos keep a centred crop a little above the middle, since the
+  focus settings are set for the main photo.
+{%- endcomment -%}
+{%- capture media_html -%}
+  <div class="pk-mhero__media">
+    <div class="pk-mhero__frame pk-rhero__frame" data-for-scope>
+      {%- render 'pk-hero-photo', bg: bg, classes: 'pk-rhero__shot', shot: default_shot, image: s.image, asset: s.image_asset, alt: s.image_alt, focus_x: s.focus_x, focus_y: s.focus_y, below_header: s.below_header, priority: true -%}
+      {%- if s.image_cramp != blank or s.image_cramp_asset != blank -%}
+        {%- render 'pk-hero-photo', bg: bg, classes: 'pk-rhero__shot', shot: 'cramp', image: s.image_cramp, asset: s.image_cramp_asset, alt: s.image_cramp_alt, focus_y: 30, below_header: s.below_header -%}
+      {%- endif -%}
+      {%- if s.image_gym != blank or s.image_gym_asset != blank -%}
+        {%- render 'pk-hero-photo', bg: bg, classes: 'pk-rhero__shot', shot: 'gym', image: s.image_gym, asset: s.image_gym_asset, alt: s.image_gym_alt, focus_y: 30, below_header: s.below_header -%}
+      {%- endif -%}
+      {%- if s.image_match != blank or s.image_match_asset != blank -%}
+        {%- render 'pk-hero-photo', bg: bg, classes: 'pk-rhero__shot', shot: 'match', image: s.image_match, asset: s.image_match_asset, alt: s.image_match_alt, focus_y: 30, below_header: s.below_header -%}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endcapture -%}
+<section class="pk-mhero pk-rhero{% if s.overlap %} pk-mhero--overlap{% endif %}{% if bg %} pk-mhero--bg{% endif %}" aria-labelledby="pk-h1">
+  {%- if bg -%}{{ media_html }}{%- endif -%}
   <div class="pk-mhero__inner">
     <div class="pk-mhero__copy">
       {%- if s.crumb_current != blank -%}
@@ -27,7 +52,7 @@
           <span aria-current="page">{{ s.crumb_current | escape }}</span>
         </nav>
       {%- endif -%}
-      {%- if s.eyebrow != blank -%}<p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- render 'pk-hero-eyebrow', text: s.eyebrow, bg: bg -%}
       <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | escape }}</h1>
       {%- if s.intro != blank -%}
         <p class="pk-mhero__intro">
@@ -51,29 +76,7 @@
         </div>
       {%- endif -%}
     </div>
-
-    <div class="pk-mhero__media">
-      <div class="pk-mhero__frame pk-rhero__frame" data-for-scope>
-        <div class="pk-rhero__shot" data-shot="{{ default_shot }}">
-          {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: true %}
-        </div>
-        {%- if s.image_cramp != blank or s.image_cramp_asset != blank -%}
-          <div class="pk-rhero__shot" data-shot="cramp">
-            {% render 'pk-img', image: s.image_cramp, asset: s.image_cramp_asset, alt: s.image_cramp_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
-          </div>
-        {%- endif -%}
-        {%- if s.image_gym != blank or s.image_gym_asset != blank -%}
-          <div class="pk-rhero__shot" data-shot="gym">
-            {% render 'pk-img', image: s.image_gym, asset: s.image_gym_asset, alt: s.image_gym_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
-          </div>
-        {%- endif -%}
-        {%- if s.image_match != blank or s.image_match_asset != blank -%}
-          <div class="pk-rhero__shot" data-shot="match">
-            {% render 'pk-img', image: s.image_match, asset: s.image_match_asset, alt: s.image_match_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
-          </div>
-        {%- endif -%}
-      </div>
-    </div>
+    {%- unless bg -%}{{ media_html }}{%- endunless -%}
   </div>
 </section>
 
@@ -215,6 +218,43 @@
       "type": "text",
       "id": "image_alt",
       "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "media_layout",
+      "label": "Photo layout",
+      "options": [
+        { "value": "background", "label": "Background behind the hero" },
+        { "value": "card", "label": "Card beside the text" }
+      ],
+      "default": "background"
+    },
+    {
+      "type": "range",
+      "id": "focus_x",
+      "label": "Crop: show from the left (0) to the right (100)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "focus_y",
+      "label": "Crop: show from the top (0) to the bottom (100)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "below_header",
+      "label": "Start the photo below the header",
+      "info": "For banners with logos or text at the top, so the header doesn't cover them. Background layout only.",
+      "default": false
     },
     {
       "type": "header",

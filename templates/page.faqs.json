@@ -6,6 +6,11 @@
         "breadcrumb": "FAQs",
         "heading": "Pickl.d FAQs",
         "intro": "Quick answers about ordering, delivery and returns. For questions about the shot itself, pick a topic below.",
+        "image_asset": "home-banner-2.webp",
+        "image_alt": "Pickl.d pickle juice shots beside the 7 shot pack on stone",
+        "focus_x": 100,
+        "focus_y": 50,
+        "below_header": false,
         "tone": "panel"
       }
     },

@@ -1,3 +1,8 @@
+{%- comment -%}
+  The proof section on every page (home, Cramp, Why, For Your Players, Our
+  Story): heading with the NFSU callout beside it, athlete cards, quotes, a
+  line, then the team and partner logos and a link when a page has them.
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign athletes = section.blocks | where: 'type', 'athlete'
@@ -62,6 +67,12 @@
 
     {%- if s.line != blank -%}
       <p class="pk-hath__line">{{ s.line | escape }}</p>
+    {%- endif -%}
+
+    {% render 'pk-logo-strip', blocks: section.blocks, line: s.logos_line, link_label: s.logos_link_label, link_url: s.logos_link, team_url: s.logos_team_link, dark: true %}
+
+    {%- if s.link_label != blank and s.link != blank -%}
+      <p class="pk-proof2__more">{% render 'pk-textlink', href: s.link, label: s.link_label, dark: true %}</p>
     {%- endif -%}
   </div>
 </section>
@@ -138,6 +149,49 @@
     },
     {
       "type": "text",
+      "id": "link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Logos"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add Partner and Team blocks to show their logos in a panel under the quotes."
+    },
+    {
+      "type": "text",
+      "id": "logos_line",
+      "label": "Line under the logos"
+    },
+    {
+      "type": "text",
+      "id": "logos_link_label",
+      "label": "Link label"
+    },
+    {
+      "type": "url",
+      "id": "logos_link",
+      "label": "Link"
+    },
+    {
+      "type": "url",
+      "id": "logos_team_link",
+      "label": "Link for team logos",
+      "info": "Used by team logos that have no link of their own."
+    },
+    {
+      "type": "header",
+      "content": "Anchor"
+    },
+    {
+      "type": "text",
       "id": "anchor",
       "label": "Anchor"
     }
@@ -201,6 +255,26 @@
           "id": "context",
           "label": "Line under the name"
         }
+      ]
+    },
+    {
+      "type": "partner",
+      "name": "Partner logo",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Partner" },
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "image_asset", "label": "Theme logo, used until one is picked", "info": "File name in the theme assets folder." },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "team",
+      "name": "Team logo",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Team" },
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "image_asset", "label": "Theme logo, used until one is picked", "info": "File name in the theme assets folder." },
+        { "type": "url", "id": "url", "label": "Link" }
       ]
     }
   ],

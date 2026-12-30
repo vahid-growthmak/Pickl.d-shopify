@@ -152,6 +152,11 @@
 .pk-kit-head__aside { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); padding-bottom: 6px; }
 .pk-kit-head__aside p { margin: 0; max-width: 44ch; }
 .pk-kit-title { margin: 0; text-wrap: balance; }
+/* Centred heads: even heading lines and a centred intro. The Framer type rules
+   set text-wrap and text-align on the element itself from these variables, and
+   the intro's text preset sets its alignment to start, so set them here. */
+.pk-kit-head--center :is(.pk-kit-title, .pk-pagehead__title) { --framer-text-wrap-override: balance; }
+.pk-kit-head.pk-kit-head--center > p.framer-text { --framer-text-alignment: center; }
 .pk-section--dark .pk-eyebrow { color: var(--pk-lime); }
 .pk-soft { opacity: 0.82; }
 
@@ -734,6 +739,29 @@
   .pk-mhero--bg .pk-mhero__slide img { object-position: var(--pk-focus-x, 50%) var(--pk-focus-y, 10%); }
   /* Clear the dots too, so they don't sit on the banner's logos. */
   .pk-mhero--bg .pk-mhero__slide--below { top: calc(var(--pk-header-h) + 56px); }
+}
+
+/* Page heroes: one photo (snippets/pk-hero-photo) in the same frame, cropped
+   to its focus point on every screen. In the Background layout it fills the
+   hero behind the text, and a banner with logos or text at the top can start
+   under the header. */
+.pk-mhero__photo { height: 100%; }
+.pk-mhero__photo img { object-position: var(--pk-focus-x, 50%) var(--pk-focus-y, 50%); }
+.pk-mhero--bg .pk-mhero__photo { position: absolute; inset: 0; height: auto; }
+.pk-mhero--bg .pk-mhero__photo--below { top: var(--pk-header-h); }
+/* A single slide (the Events banner) sits the same way, so "Start the image
+   below the header" moves it too. It has no dots to clear. */
+.pk-mhero--bg .pk-mhero__slide:only-of-type { position: absolute; height: auto; }
+.pk-mhero--bg .pk-mhero__slide--below:only-of-type { top: var(--pk-header-h); }
+/* Short page heroes (Contact, FAQs) still read as a banner on wide screens,
+   with the text at the foot. The home hero is taller than this already. */
+@media (min-width: 1024px) {
+  .pk-mhero--bg { min-height: min(640px, 85svh); }
+}
+/* A trust strip overlapping the hero's foot (Cramp, Hangover) clears the text. */
+.pk-mhero--bg.pk-mhero--overlap { padding-bottom: calc(var(--sp-8) + 56px); }
+@media (max-width: 767.98px) {
+  .pk-mhero--bg.pk-mhero--overlap { padding-bottom: var(--sp-8); }
 }
 
 /* ================================================================== */
@@ -1901,6 +1929,8 @@ html[data-motion="off"] .pk-marquee__track > [aria-hidden="true"] { display: non
 .pk-section--surface .pk-rcard { background: var(--pk-paper); }
 .pk-rcard__media { aspect-ratio: 9 / 4; overflow: hidden; background: var(--pk-surface); border-bottom: 1px solid var(--pk-rule); }
 .pk-rcard__media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+/* Top strip only: the source's masthead band, 900 by 96 of each screenshot */
+.pk-rcards--strip .pk-rcard__media { aspect-ratio: 75 / 8; }
 .pk-rcard__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 22px 18px; min-width: 0; }
 .pk-rcard__tag {
   padding: 4px 10px 3px;

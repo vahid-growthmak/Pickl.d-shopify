@@ -10,7 +10,18 @@
     {%- else -%}
       <link rel="canonical" href="{{ canonical_url }}">
     {%- endif -%}
-    {%- if request.page_type == 'blog' and blog.articles_count == 0 -%}
+    {%- comment -%} Blog switch off: blog and article pages stay out of search and send visitors home (not in the theme editor). {%- endcomment -%}
+    {%- assign blog_hidden = false -%}
+    {%- if settings.blog_live == false -%}
+      {%- if request.page_type == 'blog' or request.page_type == 'article' -%}{%- assign blog_hidden = true -%}{%- endif -%}
+    {%- endif -%}
+    {%- if blog_hidden -%}
+      <meta name="robots" content="noindex, nofollow">
+      {%- unless request.design_mode -%}
+        <meta http-equiv="refresh" content="0; url={{ routes.root_url }}">
+        <script>location.replace({{ routes.root_url | json }});</script>
+      {%- endunless -%}
+    {%- elsif request.page_type == 'blog' and blog.articles_count == 0 -%}
       <meta name="robots" content="noindex, follow">
     {%- endif -%}
 

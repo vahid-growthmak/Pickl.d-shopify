@@ -30,6 +30,7 @@
     <nav class="pk-header__nav" aria-label="{{ 'header.main' | t }}">
       {%- if menu.links.size > 0 -%}
         {%- for link in menu.links -%}
+          {%- if settings.blog_live == false and link.url contains '/blogs' -%}{%- continue -%}{%- endif -%}
           <a href="{{ link.url }}" class="pk-navlink"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
         {%- endfor -%}
       {%- else -%}
@@ -60,6 +61,7 @@
     <nav class="pk-drawer__nav" aria-label="{{ 'header.main_mobile' | t }}">
       {%- if menu.links.size > 0 -%}
         {%- for link in menu.links -%}
+          {%- if settings.blog_live == false and link.url contains '/blogs' -%}{%- continue -%}{%- endif -%}
           <a href="{{ link.url }}" class="pk-drawer__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
         {%- endfor -%}
       {%- else -%}

@@ -7,7 +7,9 @@
       <p class="framer-text framer-styles-preset-x5rafm pk-ink-muted">{{ s.text | escape }}</p>
       <div class="pk-404__actions">
         {%- if s.button_label != blank -%}<a href="{{ s.button_link }}" class="pk-btn pk-btn--primary">{{ s.button_label | escape }}</a>{%- endif -%}
-        {%- if s.second_label != blank -%}<a href="{{ s.second_link }}" class="pk-btn pk-btn--ghost">{{ s.second_label | escape }}</a>{%- endif -%}
+        {%- assign second_hidden = false -%}
+        {%- if settings.blog_live == false and s.second_link contains '/blogs' -%}{%- assign second_hidden = true -%}{%- endif -%}
+        {%- if s.second_label != blank and second_hidden == false -%}<a href="{{ s.second_link }}" class="pk-btn pk-btn--ghost">{{ s.second_label | escape }}</a>{%- endif -%}
       </div>
     </div>
   </div>

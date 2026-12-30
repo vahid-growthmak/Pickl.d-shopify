@@ -43,7 +43,11 @@
         "button_link": "#quote",
         "button_line": "",
         "image_asset": "shoot-players-sharing.webp",
-        "image_alt": "Pickl.d box with players at a football turf"
+        "image_alt": "Pickl.d box with players at a football turf",
+        "media_layout": "background",
+        "focus_x": 50,
+        "focus_y": 70,
+        "below_header": false
       }
     },
     "who": {
@@ -280,14 +284,60 @@
       }
     },
     "proof": {
-      "type": "proof-band",
+      "type": "home-athletes",
       "blocks": {
+        "athlete_1": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I love sipping on pickle.juice during my long swim workouts or after running sessions to train for my upcoming Hyrox competition.",
+            "name": "Nisha Millet",
+            "role": "Olympic swimmer and Arjuna Awardee",
+            "image_asset": "athlete-nisha-millet.webp",
+            "image_alt": "Nisha Millet"
+          }
+        },
+        "athlete_2": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I appreciated how transparent they are about the ingredients.",
+            "name": "Wanitha Ashok",
+            "role": "Fit India Movement Ambassador",
+            "image_asset": "athlete-wanitha-ashok.webp",
+            "image_alt": "Wanitha Ashok"
+          }
+        },
+        "athlete_3": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
+            "name": "Sunil S",
+            "role": "State level sprinter, Karnataka",
+            "image_asset": "athlete-sunil-s.webp",
+            "image_alt": "Sunil S"
+          }
+        },
         "review_1": {
           "type": "review",
           "settings": {
-            "name": "Shivpratap",
-            "context": "20",
-            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat."
+            "quote": "We drink this before every session now.",
+            "name": "Sachin and Deval",
+            "context": ""
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "quote": "I'm never switching back now.",
+            "name": "Manjunath, 29",
+            "context": "Switched from energy drinks"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
+            "name": "Shivpratap, 20",
+            "context": ""
           }
         },
         "partner_1": {
@@ -378,7 +428,12 @@
         }
       },
       "block_order": [
+        "athlete_1",
+        "athlete_2",
+        "athlete_3",
         "review_1",
+        "review_2",
+        "review_3",
         "partner_1",
         "partner_2",
         "team_1",
@@ -396,19 +451,18 @@
         "eyebrow": "Already trusted",
         "heading": "Teams and gyms that already use Pickl.d",
         "intro": "We work with Churchill Brothers SC Goa and Rush Sports as their official recovery partner, and Pickl.d is stocked at 35 gyms and centres across Bengaluru, including all 20 Rush Arena centres.",
-        "nfsu_title": "",
-        "nfsu_text": "",
-        "nfsu_link_label": "",
-        "nfsu_link": "",
+        "callout_title": "Tested at NFSU",
+        "callout_text": "The National Forensic Sciences University tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350.",
+        "callout_link_label": "Check our listing on the NFSU website",
+        "callout_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
         "link_label": "",
         "link": "",
-        "link_whatsapp": false,
-        "review_label": "",
-        "separator": "comma",
-        "layout": "stacked",
-        "anchor": "",
+        "logos_line": "",
         "logos_link_label": "See every team, partner and gym",
-        "logos_link": "/pages/teams-and-partners"
+        "logos_link": "/pages/teams-and-partners",
+        "logos_team_link": "",
+        "anchor": ""
       }
     },
     "quote": {

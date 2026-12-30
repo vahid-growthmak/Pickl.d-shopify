@@ -11,6 +11,7 @@
   @param {string} [title] - Small label above the cards
   @param {string} [link_label] - Text link under the cards
   @param {string} [link_url] - Where that link goes
+  @param {string} [media] - 'strip' shows only the top band of each screenshot (the source's masthead)
 {%- enddoc -%}
 {%- liquid
   assign studies = blocks | where: 'type', 'research'
@@ -21,7 +22,7 @@
     {%- if title != blank -%}
       <p class="pk-research__title">{{ title | escape }}</p>
     {%- endif -%}
-    <ul class="pk-rcards{% if count == 1 %} pk-rcards--one{% endif %}" role="list">
+    <ul class="pk-rcards{% if count == 1 %} pk-rcards--one{% endif %}{% if media == 'strip' %} pk-rcards--strip{% endif %}" role="list">
       {%- for block in studies -%}
         {%- liquid
           assign b = block.settings

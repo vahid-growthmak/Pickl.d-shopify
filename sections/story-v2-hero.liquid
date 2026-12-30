@@ -1,10 +1,31 @@
 {%- comment -%}
-  Our Story hero: breadcrumb, eyebrow, H1, intro and one button beside a photo.
-  Same markup as the photo hero (moment-hero), with the breadcrumb the content
-  documents put at the top of every hero.
+  Our Story hero: breadcrumb, eyebrow, H1, intro and one button, over a wide
+  photo banner (Background layout) or beside a photo card. Same markup as the
+  photo hero (moment-hero), with the breadcrumb the content documents put at
+  the top of every hero.
 {%- endcomment -%}
-{%- assign s = section.settings -%}
-<section class="pk-mhero pk-sv2hero" aria-labelledby="pk-h1">
+{%- liquid
+  assign s = section.settings
+  assign has_image = false
+  if s.image != blank or s.image_asset != blank
+    assign has_image = true
+  endif
+  assign bg = false
+  if has_image and s.media_layout == 'background'
+    assign bg = true
+  endif
+-%}
+{%- capture media_html -%}
+  {%- if has_image -%}
+    <div class="pk-mhero__media">
+      <div class="pk-mhero__frame">
+        {%- render 'pk-hero-photo', bg: bg, image: s.image, asset: s.image_asset, alt: s.image_alt, focus_x: s.focus_x, focus_y: s.focus_y, below_header: s.below_header, priority: true -%}
+      </div>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+<section class="pk-mhero pk-sv2hero{% if bg %} pk-mhero--bg{% endif %}" aria-labelledby="pk-h1">
+  {%- if bg -%}{{ media_html }}{%- endif -%}
   <div class="pk-mhero__inner">
     <div class="pk-mhero__copy">
       <nav class="pk-breadcrumb pk-sv2hero__crumbs" aria-label="{{ 'products.breadcrumb' | t }}">
@@ -12,21 +33,14 @@
         <span aria-hidden="true">/</span>
         <span aria-current="page">{{ s.breadcrumb | default: page.title | escape }}</span>
       </nav>
-      {%- if s.eyebrow != blank -%}<p class="pk-eyebrow pk-mhero__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- render 'pk-hero-eyebrow', text: s.eyebrow, bg: bg -%}
       <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | default: page.title | escape }}</h1>
       {%- if s.intro != blank -%}<p class="pk-mhero__intro">{{ s.intro | escape }}</p>{%- endif -%}
       {%- if s.button_label != blank -%}
         <div class="pk-mhero__actions">{% render 'pk-btn', href: s.button_link, label: s.button_label %}</div>
       {%- endif -%}
     </div>
-
-    {%- if s.image != blank or s.image_asset != blank -%}
-      <div class="pk-mhero__media">
-        <div class="pk-mhero__frame">
-          {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw', priority: true %}
-        </div>
-      </div>
-    {%- endif -%}
+    {%- unless bg -%}{{ media_html }}{%- endunless -%}
   </div>
 </section>
 
@@ -92,6 +106,43 @@
       "type": "text",
       "id": "image_alt",
       "label": "Alt text"
+    },
+    {
+      "type": "select",
+      "id": "media_layout",
+      "label": "Photo layout",
+      "options": [
+        { "value": "background", "label": "Background behind the hero" },
+        { "value": "card", "label": "Card beside the text" }
+      ],
+      "default": "background"
+    },
+    {
+      "type": "range",
+      "id": "focus_x",
+      "label": "Crop: show from the left (0) to the right (100)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "focus_y",
+      "label": "Crop: show from the top (0) to the bottom (100)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "below_header",
+      "label": "Start the photo below the header",
+      "info": "For banners with logos or text at the top, so the header doesn't cover them. Background layout only.",
+      "default": false
     }
   ],
   "presets": [
