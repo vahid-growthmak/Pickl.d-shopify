@@ -347,16 +347,6 @@
             "image_alt": "Nisha Millet"
           }
         },
-        "athlete_2": {
-          "type": "athlete",
-          "settings": {
-            "quote": "I appreciated how transparent they are about the ingredients.",
-            "name": "Wanitha Ashok",
-            "role": "Fit India Movement Ambassador",
-            "image_asset": "athlete-wanitha-ashok.webp",
-            "image_alt": "Wanitha Ashok"
-          }
-        },
         "athlete_3": {
           "type": "athlete",
           "settings": {
@@ -372,22 +362,6 @@
           "settings": {
             "quote": "We drink this before every session now.",
             "name": "Sachin and Deval",
-            "context": ""
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "quote": "I'm never switching back now.",
-            "name": "Manjunath, 29",
-            "context": "Switched from energy drinks"
-          }
-        },
-        "review_3": {
-          "type": "review",
-          "settings": {
-            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
-            "name": "Shivpratap, 20",
             "context": ""
           }
         },
@@ -464,11 +438,8 @@
       },
       "block_order": [
         "athlete_1",
-        "athlete_2",
         "athlete_3",
         "review_1",
-        "review_2",
-        "review_3",
         "team_1",
         "team_2",
         "team_3",
@@ -484,11 +455,11 @@
         "eyebrow": "Real athletes",
         "heading": "Carried by people who train hard",
         "intro": "",
-        "callout_title": "Tested at NFSU",
-        "callout_text": "The National Forensic Sciences University tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350.",
-        "callout_link_label": "Check our listing on the NFSU website",
-        "callout_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
-        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
+        "callout_title": "",
+        "callout_text": "",
+        "callout_link_label": "",
+        "callout_link": "",
+        "line": "",
         "link_label": "",
         "link": "",
         "logos_line": "Also used by teams such as Punjab Kings, FC Goa and SoBo Mumbai Falcons.",

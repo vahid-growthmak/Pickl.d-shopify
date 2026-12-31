@@ -534,59 +534,21 @@
             "image_asset": "athlete-wanitha-ashok.webp",
             "image_alt": "Wanitha Ashok"
           }
-        },
-        "athlete_3": {
-          "type": "athlete",
-          "settings": {
-            "quote": "I have been using Pickld Hydration shots during my sprint sessions on the weekends and as a pre workout for strength training.",
-            "name": "Sunil S",
-            "role": "State level sprinter, Karnataka",
-            "image_asset": "athlete-sunil-s.webp",
-            "image_alt": "Sunil S"
-          }
-        },
-        "review_1": {
-          "type": "review",
-          "settings": {
-            "quote": "We drink this before every session now.",
-            "name": "Sachin and Deval",
-            "context": ""
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "quote": "I'm never switching back now.",
-            "name": "Manjunath, 29",
-            "context": "Switched from energy drinks"
-          }
-        },
-        "review_3": {
-          "type": "review",
-          "settings": {
-            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
-            "name": "Shivpratap, 20",
-            "context": ""
-          }
         }
       },
       "block_order": [
         "athlete_1",
-        "athlete_2",
-        "athlete_3",
-        "review_1",
-        "review_2",
-        "review_3"
+        "athlete_2"
       ],
       "settings": {
         "eyebrow": "Proof",
         "heading": "Tested at NFSU. Trusted by athletes.",
         "intro": "",
-        "callout_title": "Tested at NFSU",
+        "callout_title": "",
         "callout_text": "The National Forensic Sciences University lists Pickl.d as a certified brand, after testing it for substances banned in sport and for heavy metals. The latest certificate, for batch 0350, was issued on 25 August 2026.",
         "callout_link_label": "See the certificate",
         "callout_link": "/pages/nfsu-certification",
-        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
+        "line": "",
         "link_label": "See our NFSU listing",
         "link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
         "logos_line": "",

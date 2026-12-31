@@ -2,6 +2,8 @@
   The proof section on every page (home, Cramp, Why, For Your Players, Our
   Story): heading with the NFSU callout beside it, athlete cards, quotes, a
   line, then the team and partner logos and a link when a page has them.
+  Each page lists its own people. One athlete with quotes sits as a wide
+  card beside a column of quotes, as on the product page.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -26,8 +28,15 @@
       {%- endif -%}
     </div>
 
+    {%- liquid
+      assign wall = false
+      if athletes.size == 1 and reviews.size > 0
+        assign wall = true
+      endif
+    -%}
+    {%- if wall -%}<div class="pk-proofwall">{%- endif -%}
     {%- if athletes.size > 0 -%}
-      <ul class="pk-athletes2{% if athletes.size == 2 %} pk-athletes2--2{% endif %}">
+      <ul class="pk-athletes2{% if athletes.size == 1 %} pk-athletes2--solo{% elsif athletes.size == 2 %} pk-athletes2--2{% endif %}">
         {%- for block in athletes -%}
           {%- assign a = block.settings -%}
           <li>
@@ -64,6 +73,7 @@
         {%- endfor -%}
       </ul>
     {%- endif -%}
+    {%- if wall -%}</div>{%- endif -%}
 
     {%- if s.line != blank -%}
       <p class="pk-hath__line">{{ s.line | escape }}</p>
@@ -90,6 +100,11 @@
     font-size: 16px;
     line-height: 1.5;
     color: color-mix(in srgb, var(--pk-cream) 85%, transparent);
+  }
+  .pk-hath .pk-proof2__head:not(:has(.pk-callout)) { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) {
+    .pk-hath > .pk-container > .pk-reviews2:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
+    .pk-hath > .pk-container > .pk-reviews2:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 {% endstylesheet %}
 
