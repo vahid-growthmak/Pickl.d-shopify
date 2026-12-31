@@ -759,8 +759,8 @@
 @media (min-width: 1024px) {
   .pk-mhero--bg { min-height: min(700px, 88svh); }
   body:not(.template-index) .pk-mhero--bg { min-height: 880px; }
-  /* Page banners start their text at the top, under the header; the home hero keeps it at the foot. */
-  body:not(.template-index) .pk-mhero--bg .pk-mhero__inner { align-items: start; }
+  /* Page banners centre their text in the banner, below the header; the home hero keeps it at the foot. */
+  body:not(.template-index) .pk-mhero--bg .pk-mhero__inner { align-items: center; }
 }
 /* A trust strip overlapping the hero's foot (Cramp, Hangover) clears the text. */
 .pk-mhero--bg.pk-mhero--overlap { padding-bottom: calc(var(--sp-8) + 56px); }

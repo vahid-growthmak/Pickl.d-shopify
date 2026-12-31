@@ -44,12 +44,12 @@
         "button_2_label": "",
         "button_2_link": "",
         "button_line": "",
-        "image_asset": "shoot-players-sharing.webp",
-        "image_alt": "Pickl.d box with players at a football turf",
+        "image_asset": "page-banner-partner.webp",
+        "image_alt": "Two pickleball players smiling and raising Pickl.d shots at a courtside table with gherkins",
         "media_layout": "background",
-        "focus_x": 50,
-        "focus_y": 70,
-        "below_header": false
+        "focus_x": 85,
+        "focus_y": 40,
+        "below_header": true
       }
     },
     "who": {
