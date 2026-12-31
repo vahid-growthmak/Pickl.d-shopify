@@ -127,7 +127,7 @@
           "settings": {
             "heading": "Shop",
             "menu": "pickld-footer-shop",
-            "menu_fallback": "Shop | /products/pickld-hydration-shot\nMonthly Plan | /pages/monthly-plan\nFor Your Players | /pages/for-your-players"
+            "menu_fallback": "Shop | /products/pickld-hydration-shot\nMonthly Plan | /pages/monthly-plan"
           }
         },
         "column_2": {
@@ -143,7 +143,7 @@
           "settings": {
             "heading": "Help",
             "menu": "pickld-footer-help",
-            "menu_fallback": "FAQs | /pages/faqs\nPartner with Us | /pages/for-your-players#quote-sell\nContact | /pages/contact"
+            "menu_fallback": "FAQs | /pages/faqs\nPartner with Us | /pages/partner-with-us#sell\nContact | /pages/contact"
           }
         },
         "column_4": {

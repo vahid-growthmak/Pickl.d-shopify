@@ -12,7 +12,7 @@
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="{{ title_id }}">
   <div class="pk-container pk-container--narrow">
     <div class="pk-cform">
-      {% render 'pk-head', title: s.heading, uid: section.id %}
+      {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
       {%- form 'contact', id: form_id, class: 'pk-form pk-cform__form', aria-labelledby: title_id -%}
         <div class="pk-form__row">
           <div class="pk-field">
@@ -60,6 +60,19 @@
     </div>
   </div>
 </section>
+{%- comment -%} A link such as /pages/contact?topic=Event+invitation picks that topic and scrolls to the form (Events doc, invite button). {%- endcomment -%}
+<script>
+  (function () {
+    var topic = new URLSearchParams(location.search).get('topic');
+    var select = document.getElementById('topic-{{ section.id }}');
+    if (!topic || !select) return;
+    var match = Array.prototype.find.call(select.options, function (o) { return o.value.toLowerCase() === topic.toLowerCase(); });
+    if (!match) return;
+    select.value = match.value;
+    var field = document.getElementById('message-{{ section.id }}');
+    if (field) field.scrollIntoView({ block: 'center' });
+  })();
+</script>
 
 {% stylesheet %}
   .pk-cform { display: flex; flex-direction: column; gap: var(--sp-6); }
@@ -75,6 +88,12 @@
 {
   "name": "Message form",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Write to us"
+    },
     {
       "type": "text",
       "id": "heading",
@@ -114,7 +133,7 @@
       "id": "topic_options",
       "label": "Topic options",
       "info": "One option per line.",
-      "default": "Order help\nReturns or refunds\nMonthly Plan\nBulk order or selling\nSomething else"
+      "default": "Order help\nReturns or refunds\nMonthly Plan\nBulk order or selling\nEvent invitation\nSomething else"
     },
     {
       "type": "text",

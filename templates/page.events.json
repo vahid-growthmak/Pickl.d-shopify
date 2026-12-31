@@ -74,26 +74,33 @@
     "upcoming": {
       "type": "events-list",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Coming up",
         "heading": "Upcoming events",
         "intro": "",
         "align": "split",
         "tone": "surface",
         "hide_past": true,
+        "anchor": "upcoming",
         "empty_text": "No events are listed right now. Follow us on Instagram to hear about the next one first.",
         "empty_button_label": "Follow on Instagram",
         "empty_button_link": "https://www.instagram.com/getpickl.d/",
-        "anchor": "upcoming"
+        "show_past": true,
+        "past_eyebrow": "Past events",
+        "past_heading": "Where we have been",
+        "past_limit": 6,
+        "past_more_label": "Show more",
+        "past_tone": "panel",
+        "past_anchor": "past"
       }
     },
     "invite": {
       "type": "dark-cta",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "For organisers",
         "heading": "Organising a race or sports event?",
         "text": "Race organisers, clubs and academies can invite Pickl.d to their event. Tell us about it and our team will get in touch.",
         "button_label": "Invite Pickl.d",
-        "button_link": "/pages/contact#message",
+        "button_link": "/pages/contact?topic=Event+invitation#message",
         "tone": "dark",
         "anchor": ""
       }
@@ -105,7 +112,7 @@
           "type": "question",
           "settings": {
             "question": "How do I find out about the next Pickl.d event?",
-            "answer": "<p>Every upcoming event is listed on this page with its date, venue and what we are doing there. You can also follow Pickl.d on Instagram.</p>",
+            "answer": "<p>Every upcoming event is listed on this page with its date, venue and what we are doing there. Follow Pickl.d on Instagram to hear about new events first, as soon as the dates are confirmed.</p>",
             "in_schema": true
           }
         },
@@ -113,15 +120,39 @@
           "type": "question",
           "settings": {
             "question": "Can Pickl.d come to my race or sports event?",
-            "answer": "<p>Race organisers, clubs and academies can tell us about their event through our contact form. Choose Event invitation as the topic, and our team will reply.</p>",
+            "answer": "<p>Yes. Race organisers, clubs and academies can tell us about their event through our contact form. Choose Event invitation as the topic, share the date, venue and type of event, and our team will reply.</p>",
             "in_schema": true
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
+            "question": "What does Pickl.d do at an event?",
+            "answer": "<p>It depends on the event. We may set up a stall at the race expo or hand out shots near the finish line. Each event card on this page says exactly what we are doing at that event.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Which kinds of events does Pickl.d go to?",
+            "answer": "<p>We focus on events where people sweat and push hard, such as marathons, cycling rides, cricket and football matches and swimming events. Each event is added to this page once its date and venue are set.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
             "question": "Can I buy Pickl.d if I miss the event?",
-            "answer": "<p>Yes. Order on our website any time, starting with 7 shots for ₹350. Orders are dispatched in 24 to 48 hours and arrive in 4 to 7 business days.</p>",
+            "answer": "<p>Yes. You can order on our website any time, starting with a box of 7 shots for ₹350. We send orders within 24 to 48 hours, and they arrive in 4 to 7 business days.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "Why are no events listed right now?",
+            "answer": "<p>We are still confirming dates and venues for our next events. Once an event is fixed, it shows up here with all the details. Until then, follow Pickl.d on Instagram for the latest news. We share new dates there first.</p>",
             "in_schema": true
           }
         }
@@ -129,11 +160,14 @@
       "block_order": [
         "question_1",
         "question_2",
-        "question_3"
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "Questions",
+        "eyebrow": "Questions",
+        "heading": "Event questions",
         "side": "",
         "whatsapp_button": "",
         "tone": "surface",
@@ -143,8 +177,8 @@
     "shop": {
       "type": "buy-strip",
       "settings": {
-        "heading": "Missed us at the event?",
-        "text": "Get 7 shots for ₹350, delivered across India.",
+        "heading": "",
+        "text": "Missed us at the event? Get 7 shots for ₹350, delivered across India.",
         "add_label": "",
         "add_pack": "7",
         "link_label": "Shop now",

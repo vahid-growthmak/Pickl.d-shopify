@@ -1,20 +1,21 @@
 {%- comment -%}
-  Partner band above the footer: the official recovery partners, then a slow
-  scrolling row of the teams that use Pickl.d, and a link to the Teams and
-  Partners page. It lives in the footer group, so the logos are edited once.
-  Pages that already show the partners (home, Teams and Partners, For Your
-  Players) and the quieter pages (contact, FAQs, policies) hide it by default.
+  Partner band above the footer (and its newsletter): the official recovery
+  partners, then a slow scrolling row of the teams that use Pickl.d, and a link
+  to the Teams and Partners page. It lives in the footer group, so the logos are
+  edited once. It shows on every page except the ones that already show the
+  partners (home, Teams and Partners, Partner with Us, which uses the
+  for-your-players template) and the quieter pages (contact, FAQs, policies),
+  which hide it by default.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign show = false
+  assign show = true
   case request.page_type
     when 'index'
       assign show = s.show_home
-    when 'product', 'blog', 'article', 'collection'
-      assign show = true
+    when 'policy'
+      assign show = s.show_policies
     when 'page'
-      assign show = true
       case template.suffix
         when 'contact', 'faqs'
           assign show = s.show_contact
@@ -87,9 +88,9 @@
     { "type": "url", "id": "link_url", "label": "Link" },
     { "type": "text", "id": "aria_label", "label": "Name for screen readers", "default": "Partners and teams" },
     { "type": "header", "content": "Where it shows" },
-    { "type": "paragraph", "content": "It always shows on the product, blog and other content pages." },
+    { "type": "paragraph", "content": "It always shows on the product, blog, content and other pages, except the ones turned off below." },
     { "type": "checkbox", "id": "show_home", "label": "Home page", "info": "The home page has its own partners section.", "default": false },
-    { "type": "checkbox", "id": "show_teams", "label": "Teams and Partners, and For Your Players", "default": false },
+    { "type": "checkbox", "id": "show_teams", "label": "Teams and Partners, and Partner with Us", "info": "Both pages have their own partners section. Partner with Us uses the for-your-players template.", "default": false },
     { "type": "checkbox", "id": "show_contact", "label": "Contact and FAQs", "default": false },
     { "type": "checkbox", "id": "show_policies", "label": "Policy pages", "default": false }
   ],

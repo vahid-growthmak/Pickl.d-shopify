@@ -29,7 +29,7 @@
           "type": "question",
           "settings": {
             "question": "How do I pay for my order?",
-            "answer": "<p>You pay online at checkout. We accept cards and UPI, and you will see every option available before you pay. All prices on our website include GST.</p>",
+            "answer": "<p>You pay online at checkout. We accept cards and UPI, and you will see every payment option before you pay. All prices on our website include GST, so the price you see on a pack is what you pay.</p>",
             "in_schema": true
           }
         },
@@ -37,7 +37,7 @@
           "type": "question",
           "settings": {
             "question": "Can I cancel my order?",
-            "answer": "<p>Yes, within 12 hours of placing it, as long as it has not been packed or dispatched. Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> with your order number. Sale orders cannot be cancelled.</p>",
+            "answer": "<p>Yes, within 12 hours of placing it, as long as it has not been packed or dispatched yet. Email <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> with your order number to cancel it. Orders placed during a sale cannot be cancelled.</p>",
             "in_schema": true
           }
         },
@@ -53,7 +53,7 @@
           "type": "question",
           "settings": {
             "question": "How do I track my order?",
-            "answer": "<p>Once your order is dispatched, we send you its tracking details. If you cannot find them, write to <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> with your order number and we will help.</p>",
+            "answer": "<p>Once your order is dispatched, we send you its tracking details. If you cannot find them, write to <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> with your order number, and our team will share the latest status of your delivery. Or call <a href=\"tel:+919448992890\">+91 94489 92890</a>.</p>",
             "in_schema": true
           }
         },
@@ -61,7 +61,7 @@
           "type": "question",
           "settings": {
             "question": "Is delivery free?",
-            "answer": "<p>Delivery is free on orders above ₹500, so the 14 and 28 shot packs always ship free. Smaller orders have a delivery charge, shown at checkout.</p>",
+            "answer": "<p>Delivery is free on all orders above ₹500, so the 14 and 28 shot packs and both Monthly Plan packs always ship free. Smaller orders have a delivery charge, which is shown at checkout before you pay.</p>",
             "in_schema": true
           }
         },
@@ -69,7 +69,7 @@
           "type": "question",
           "settings": {
             "question": "Do you ship outside India?",
-            "answer": "<p>No. Pickl.d ships only within India for now. Orders leave within 24 to 48 hours and usually arrive at your door in 4 to 7 business days.</p>",
+            "answer": "<p>No. Pickl.d ships only within India for now. Orders leave within 24 to 48 hours and usually reach your door in 4 to 7 business days. We do not take orders from other countries at the moment.</p>",
             "in_schema": true
           }
         },
@@ -77,7 +77,7 @@
           "type": "question",
           "settings": {
             "question": "What if I entered the wrong address?",
-            "answer": "<p>Please check your address and pin code before you pay. Delays from a wrong or incomplete address are not covered, so write to us quickly if you spot a mistake.</p>",
+            "answer": "<p>Please check your address and pin code carefully before you pay. Delays from a wrong or incomplete address are not covered, so write to <a href=\"mailto:info@pickld.co.in\">info@pickld.co.in</a> quickly if you spot a mistake after ordering, before it is dispatched.</p>",
             "in_schema": true
           }
         },
@@ -93,7 +93,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return Pickl.d if I do not like the taste?",
-            "answer": "<p>No. Because Pickl.d is a food product, we cannot take back opened bottles or returns for taste. If you are unsure, start with the pack of 7.</p>",
+            "answer": "<p>No. Pickl.d is a food product, so we cannot take back opened bottles or accept returns because of taste. If you are not sure you will like it, start with the pack of 7 shots for ₹350.</p>",
             "in_schema": true
           }
         },
@@ -101,7 +101,7 @@
           "type": "question",
           "settings": {
             "question": "When will I get my refund?",
-            "answer": "<p>Once our quality team approves your claim, card and net banking refunds take 10 to 14 working days. In busy periods, allow up to 15 to 18 business days.</p>",
+            "answer": "<p>Once our quality team approves your claim, card and net banking refunds take 10 to 14 working days to show in your account. During busy periods, please allow up to 15 to 18 business days.</p>",
             "in_schema": true
           }
         }
@@ -193,8 +193,8 @@
             "tag": "",
             "title": "Bulk and selling",
             "line": "Quotes for groups and selling at your business.",
-            "link": "/pages/for-your-players#faq",
-            "link_label": "For Your Players page questions"
+            "link": "/pages/partner-with-us#faq",
+            "link_label": "Partner With Us page questions"
           }
         },
         "card_8": {
@@ -233,6 +233,7 @@
     "still": {
       "type": "cta-panel",
       "settings": {
+        "eyebrow": "Need help",
         "heading": "Still have a question?",
         "text": "Write to info@pickld.co.in or call +91 94489 92890.",
         "text_link_label": "",

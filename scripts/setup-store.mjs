@@ -101,20 +101,26 @@ async function pages() {
   for (const p of data.pages) {
     let page = await findPage(p.handle);
     // A page that moved to a new URL: rename it and let Shopify redirect the old URL.
+    // previousHandle may be one handle or a list, newest first.
+    let old = null;
+    let oldHandle = null;
     if (!page && p.previousHandle) {
-      const old = await findPage(p.previousHandle);
-      if (old) {
-        log('rename', `/pages/${p.previousHandle} to /pages/${p.handle} (with a redirect), title "${p.title}", template "${p.templateSuffix}" and SEO`);
-        if (APPLY) {
-          await mutate(
-            'mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }',
-            { id: old.id, page: { handle: p.handle, redirectNewHandle: true, title: p.title, templateSuffix: p.templateSuffix, metafields: seoMetafields(p) } },
-            'pageUpdate',
-          );
-        }
-        ids[`/pages/${p.handle}`] = ['PAGE', old.id];
-        continue;
+      for (const handle of [].concat(p.previousHandle)) {
+        old = await findPage(handle);
+        if (old) { oldHandle = handle; break; }
       }
+    }
+    if (!page && old) {
+      log('rename', `/pages/${oldHandle} to /pages/${p.handle} (with a redirect), title "${p.title}", template "${p.templateSuffix}" and SEO`);
+      if (APPLY) {
+        await mutate(
+          'mutation ($id: ID!, $page: PageUpdateInput!) { pageUpdate(id: $id, page: $page) { page { id } userErrors { field message } } }',
+          { id: old.id, page: { handle: p.handle, redirectNewHandle: true, title: p.title, templateSuffix: p.templateSuffix, metafields: seoMetafields(p) } },
+          'pageUpdate',
+        );
+      }
+      ids[`/pages/${p.handle}`] = ['PAGE', old.id];
+      continue;
     }
     if (page) {
       ids[`/pages/${p.handle}`] = ['PAGE', page.id];

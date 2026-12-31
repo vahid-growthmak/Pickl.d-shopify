@@ -264,7 +264,61 @@
         "type": "textarea",
         "id": "delivery_line",
         "label": "Delivery line",
+        "info": "Shown in the cart drawer when its own note is empty.",
         "default": "Ships in 24 to 48 hours. Delivered in 4 to 7 business days. Free delivery above ₹500."
+      },
+      {
+        "type": "text",
+        "id": "delivery_title",
+        "label": "Delivery and returns title",
+        "default": "Delivery and returns",
+        "info": "The buy box shows this title, the four rows and the two policy links under the Add to cart button."
+      },
+      {
+        "type": "text",
+        "id": "delivery_item_1",
+        "label": "Delivery row 1",
+        "default": "Ships in 24 to 48 hours"
+      },
+      {
+        "type": "text",
+        "id": "delivery_item_2",
+        "label": "Delivery row 2",
+        "default": "Delivered in 4 to 7 business days across India"
+      },
+      {
+        "type": "text",
+        "id": "delivery_item_3",
+        "label": "Delivery row 3",
+        "default": "Free delivery on orders above ₹500"
+      },
+      {
+        "type": "text",
+        "id": "delivery_item_4",
+        "label": "Delivery row 4",
+        "default": "Damaged or wrong item? Tell us within 24 hours"
+      },
+      {
+        "type": "text",
+        "id": "shipping_link_label",
+        "label": "Shipping policy link text",
+        "default": "Shipping policy"
+      },
+      {
+        "type": "url",
+        "id": "shipping_link",
+        "label": "Shipping policy link"
+      },
+      {
+        "type": "text",
+        "id": "returns_link_label",
+        "label": "Returns policy link text",
+        "default": "Returns policy"
+      },
+      {
+        "type": "url",
+        "id": "returns_link",
+        "label": "Returns policy link"
       },
       {
         "type": "text",

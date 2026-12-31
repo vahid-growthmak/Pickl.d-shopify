@@ -75,6 +75,7 @@
           {%- if s.button_line != blank -%}<p class="pk-mhero__line pk-rhero__line">{{ s.button_line | escape }}</p>{%- endif -%}
         </div>
       {%- endif -%}
+      {%- if s.byline != blank -%}<p class="pk-rhero__byline">{{ s.byline | escape }}</p>{%- endif -%}
     </div>
     {%- unless bg -%}{{ media_html }}{%- endunless -%}
   </div>
@@ -91,6 +92,15 @@
   /* The small line sits under the button when the page asks for it, on every screen. */
   .pk-rhero__actions--under { flex-direction: column; align-items: flex-start; gap: 12px; }
   .pk-rhero__line { display: block; }
+
+  /* Who wrote the page and when, in small type under the button. */
+  .pk-rhero__byline {
+    margin: calc(var(--sp-2) * -1) 0 0;
+    font-family: var(--pk-font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--pk-cream) 72%, transparent);
+  }
 
   /*
    * One photo per ?for= version. Every photo is in the HTML; theme.js sets
@@ -198,6 +208,12 @@
         }
       ],
       "default": "beside"
+    },
+    {
+      "type": "text",
+      "id": "byline",
+      "label": "Byline",
+      "info": "Small line under the button, for example: Written by the Pickl.d team. Last updated December 2026."
     },
     {
       "type": "header",

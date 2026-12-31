@@ -1,8 +1,23 @@
 {%- doc -%}
   Mobile sticky add to cart bar and the WhatsApp button. The bar appears after
-  the page's main Add to cart button has scrolled out of view.
+  the page's main Add to cart button has scrolled out of view. Pages with no
+  buy box whose documents ask for the bar (Our Story, Tested and Certified,
+  Teams and Partners, Events, the blog and its articles) show it, with the
+  default pack, once the first section has scrolled out of view.
 {%- enddoc -%}
-<div class="pk-sticky" data-show="false" aria-hidden="true" inert data-pk-sticky>
+{%- liquid
+  assign free = false
+  case request.page_type
+    when 'blog', 'article'
+      assign free = true
+    when 'page'
+      case template.suffix
+        when 'our-story', 'tested-and-certified', 'teams-and-partners', 'events'
+          assign free = true
+      endcase
+  endcase
+-%}
+<div class="pk-sticky" data-show="false" aria-hidden="true" inert data-pk-sticky{% if free %} data-pk-sticky-free{% endif %}>
   <span class="pk-sticky__meta">
     <span class="pk-sticky__l1" data-pk-sticky-l1></span>
     <span class="pk-sticky__l2" data-pk-sticky-l2></span>

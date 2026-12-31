@@ -12,7 +12,7 @@
     assign dark = true
   endif
 -%}
-<section class="pk-section pk-section--{{ s.tone }} pk-partners"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
+<section class="pk-section pk-section--{{ s.tone }} pk-partners{% if s.logo_position == 'top' %} pk-partners--logo-top{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
     {% render 'pk-head', align: s.align, eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, dark: dark, link_label: s.head_link_label, link_url: s.head_link %}
 
@@ -72,6 +72,7 @@
     { "type": "url", "id": "head_link", "label": "Link" },
     { "type": "select", "id": "align", "label": "Heading layout", "options": [ { "value": "center", "label": "Centred" }, { "value": "split", "label": "Heading left, intro right" }, { "value": "start", "label": "Left" } ], "default": "center" },
     { "type": "select", "id": "tone", "label": "Background", "options": [ { "value": "dark", "label": "Green" }, { "value": "surface", "label": "White" }, { "value": "panel", "label": "Cream" } ], "default": "dark" },
+    { "type": "select", "id": "logo_position", "label": "Logo position in each card", "options": [ { "value": "side", "label": "Beside the text" }, { "value": "top", "label": "Above the text" } ], "default": "side" },
     { "type": "select", "id": "card_action", "label": "Card link style", "options": [ { "value": "link", "label": "Text link" }, { "value": "button", "label": "Button" } ], "default": "link" },
     { "type": "text", "id": "teams_label", "label": "Label over the team logos", "default": "Also used by these teams" },
     { "type": "text", "id": "button_label", "label": "Button text" },

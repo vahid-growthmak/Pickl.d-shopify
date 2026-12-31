@@ -1,13 +1,13 @@
 {
   "product": {
     "handle": "pickld-hydration-shot",
-    "seoTitle": "Pickl.d Pickle Juice Shots 80ml | Pack of 7, 14 & 28",
-    "seoDescription": "Buy Pickl.d pickle juice shots in packs of 7, 14 or 28. Each 80ml shot contains 0 calories and 0.47g sodium. Get convenient recovery support with shipping in 24–48 hours.",
+    "seoTitle": "Pickl.d Pickle Juice Shots 80 ml | Pack of 7, 14 & 28",
+    "seoDescription": "Buy Pickl.d pickle juice shots in packs of 7, 14 or 28. Each 80 ml shot has 0 kcal and 0.47 g sodium, and ships in 24 to 48 hours.",
     "create": {
-      "title": "Pickl.d Pickle Juice Recovery Shot 80 ml",
+      "title": "Pickl.d Pickle Juice Shot 80 ml",
       "vendor": "Pickl.d",
       "productType": "Recovery shot",
-      "descriptionHtml": "<p>A salty, tangy 80 ml pickle juice shot for cramp, muscle and hangover recovery. Made in Karnataka from natural vinegar, salt, water, natural flavouring and starch.</p><table><tbody><tr><th>Brand</th><td>Pickl.d</td></tr><tr><th>Product</th><td>Pickle juice recovery shot</td></tr><tr><th>Size</th><td>One 80 ml bottle</td></tr><tr><th>Packs</th><td>7, 14 or 28 shots</td></tr><tr><th>Manufactured by</th><td>Vishaal Natural Food Products (I) Pvt. Ltd., Sy. No. 261/1, G. Nagenahalli, Kasaba Hobli, Kortegere Taluk, Tumkur Dist, India</td></tr><tr><th>Country of origin</th><td>India</td></tr><tr><th>FSSAI licence</th><td>10012043000215</td></tr><tr><th>Barcode</th><td>0 746935 566920</td></tr><tr><th>Customer care</th><td>+91 94489 92890. info@pickld.co.in</td></tr></tbody></table>",
+      "descriptionHtml": "<p>A salty, tangy 80 ml pickle juice shot for cramp, muscle and hangover recovery. Made in Karnataka with naturally fermented vinegar, salt, water, natural flavouring and starch.</p><table><tbody><tr><th>Brand</th><td>Pickl.d</td></tr><tr><th>Product</th><td>Pickle juice recovery shot</td></tr><tr><th>Type</th><td>Electrolyte shot with 0.47 g sodium, zero sugar and no added colours</td></tr><tr><th>Where to buy</th><td>Buy pickle juice online here or on Amazon, with delivery across India. Blinkit delivers it in Bengaluru</td></tr><tr><th>Size</th><td>One 80 ml bottle</td></tr><tr><th>Packs</th><td>7, 14 or 28 shots</td></tr><tr><th>Gut friendly</th><td>Made with naturally fermented vinegar</td></tr><tr><th>Storage</th><td>Shelf stable. Does not need a fridge</td></tr><tr><th>Manufactured by</th><td>Vishaal Natural Food Products (I) Pvt. Ltd., Sy. No. 261/1, G. Nagenahalli, Kasaba Hobli, Kortegere Taluk, Tumkur Dist, India</td></tr><tr><th>Country of origin</th><td>India</td></tr><tr><th>FSSAI licence</th><td>10012043000215</td></tr><tr><th>Barcode</th><td>0 746935 566920</td></tr><tr><th>Customer care</th><td>+91 94489 92890. info@pickld.co.in</td></tr></tbody></table>",
       "option": "Pack",
       "variants": [
         {
@@ -33,13 +33,13 @@
         "https://cdn.shopify.com/s/files/1/0950/6367/1101/files/Artboard_7.png"
       ]
     },
-    "ogTitle": "Pickl.d Pickle Juice Shots 80ml – Pack of 7, 14 & 28",
+    "ogTitle": "Pickl.d Pickle Juice Shots 80ml | Pack of 7, 14 & 28",
     "ogDescription": "Salty, tangy and ready to drink. Order 7, 14 or 28 shots online."
   },
   "home": {
     "seoTitle": "Buy Pickle Juice Recovery Shots in India from ₹350 | Pickl.d",
     "seoDescription": "Cramps after a run or tired after a late night? Try Pickl.d pickle juice recovery shots. Zero sugar, no caffeine, NFSU certified. Get 7 shots for just ₹350.",
-    "ogTitle": "A tiny fermented pickle juice shot that does big things to your body",
+    "ogTitle": "India's First Fermented Pickle Juice Shot | Pickl.d",
     "ogDescription": "An 80 ml pickle juice shot with zero sugar and no caffeine, made in India and certified by NFSU."
   },
   "pages": [
@@ -67,18 +67,21 @@
       "templateSuffix": "why-pickle-juice",
       "seoTitle": "Pickle Juice Benefits & Why Athletes Drink It | Pickl.d",
       "seoDescription": "What are the real benefits of pickle juice? See what is in it, what research says about cramps, how it tastes and why runners and players carry it.",
-      "ogTitle": "Pickle juice, explained in 2 minutes",
+      "ogTitle": "Pickle juice benefits, explained in 2 minutes",
       "ogDescription": "What it is, how Pickl.d makes it, and why athletes carry it."
     },
     {
-      "handle": "for-your-players",
-      "title": "For Your Players",
+      "handle": "partner-with-us",
+      "title": "Partner with Us",
       "templateSuffix": "for-your-players",
-      "previousHandle": "for-our-players",
-      "seoTitle": "Bulk Pickle Juice Shots for Gyms, Turfs & Teams | Pickl.d",
-      "seoDescription": "Buying for your players or members? Tell us how many Pickl.d shots you need, 20, 30 or more, and get a custom quote for your gym, turf, academy or team.",
-      "ogTitle": "Pickl.d for your players and members",
-      "ogDescription": "Tell us how many shots you need and get a custom quote."
+      "previousHandle": [
+        "for-your-players",
+        "for-our-players"
+      ],
+      "seoTitle": "Bulk Pickle Juice Shots for Teams, Gyms & Stores | Pickl.d",
+      "seoDescription": "Buy Pickl.d in bulk for your team, gym or event, or sell it at your store. Tell us how many shots you need and get a custom quote or partner prices.",
+      "ogTitle": "Partner with Pickl.d. Bulk orders and stockists",
+      "ogDescription": "Buy in bulk or sell Pickl.d. Tell us what you need and get a custom quote."
     },
     {
       "handle": "monthly-plan",
@@ -115,8 +118,8 @@
       "templateSuffix": "teams-and-partners",
       "seoTitle": "Teams & Partners Using Pickl.d | Official Recovery Partner",
       "seoDescription": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa and Rush Sports, and is used by teams like Punjab Kings, FC Goa and Hubli Tigers.",
-      "ogTitle": "Teams that carry Pickl.d",
-      "ogDescription": "Official recovery partner of Churchill Brothers SC Goa and Rush Sports, and used by teams across India."
+      "ogTitle": "The teams and partners behind Pickl.d",
+      "ogDescription": "Official recovery partner of Churchill Brothers SC Goa and Rush Sports."
     },
     {
       "handle": "events",
@@ -124,8 +127,8 @@
       "templateSuffix": "events",
       "seoTitle": "Upcoming Events at Marathons & Races in India | Pickl.d",
       "seoDescription": "See where to find Pickl.d next. Upcoming marathons, races and sports events in India, with dates, venues and what we are doing at each one.",
-      "ogTitle": "Catch Pickl.d at the next race",
-      "ogDescription": "Marathons, races and sports events where you can find Pickl.d."
+      "ogTitle": "Catch Pickl.d Where the Action Happens",
+      "ogDescription": "Marathons, races and sports events where you can find Pickl.d next."
     },
     {
       "handle": "faqs",
@@ -211,8 +214,8 @@
           "path": "/pages/why-pickle-juice"
         },
         {
-          "title": "For Your Players",
-          "path": "/pages/for-your-players"
+          "title": "Partner with Us",
+          "path": "/pages/partner-with-us"
         },
         {
           "title": "Our Story",
@@ -231,10 +234,6 @@
         {
           "title": "Monthly Plan",
           "path": "/pages/monthly-plan"
-        },
-        {
-          "title": "For Your Players",
-          "path": "/pages/for-your-players"
         }
       ]
     },
@@ -278,7 +277,7 @@
         },
         {
           "title": "Partner with Us",
-          "path": "/pages/for-your-players#quote-sell"
+          "path": "/pages/partner-with-us#sell"
         },
         {
           "title": "Contact",

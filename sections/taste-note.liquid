@@ -3,6 +3,7 @@
   <div class="pk-container pk-container--narrow">
     {%- if s.style == 'large' -%}
       <div class="pk-lrn-taste">
+        {%- if s.eyebrow != blank -%}<p class="pk-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
         <h2 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-kit-title" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
         <p class="framer-text framer-styles-preset-x5rafm pk-ink-dark pk-lrn-taste__text">
           {{- s.text | escape -}}
@@ -11,6 +12,7 @@
       </div>
     {%- else -%}
       <div class="pk-taste">
+        {%- if s.eyebrow != blank -%}<p class="pk-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
         <h2 class="framer-text framer-styles-preset-v72n15 pk-display pk-ink-dark pk-kit-title" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
         {% render 'pk-note', text: s.text %}
       </div>
@@ -18,10 +20,20 @@
   </div>
 </section>
 
+{% stylesheet %}
+  .pk-lrn-taste > .pk-eyebrow,
+  .pk-taste > .pk-eyebrow { margin: 0; }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Taste note",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
     {
       "type": "text",
       "id": "heading",

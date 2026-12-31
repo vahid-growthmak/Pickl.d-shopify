@@ -53,7 +53,7 @@
             "icon": "heart",
             "year": "",
             "title": "The gherkins",
-            "text": "It starts with a family that knows gherkins and pickling inside out."
+            "text": "It starts with a family that has grown gherkins and known pickling for decades."
           }
         },
         "step_2": {
@@ -62,7 +62,7 @@
             "icon": "drop",
             "year": "",
             "title": "The brine",
-            "text": "The brine is made in house from natural vinegar, salt and water. Natural flavouring and starch complete the recipe."
+            "text": "Our brine is made in house with natural vinegar, salt, water, natural flavouring and starch."
           }
         },
         "step_3": {
@@ -80,7 +80,7 @@
             "icon": "shield",
             "year": "",
             "title": "The test",
-            "text": "Pickl.d is screened at NFSU for substances banned in sport."
+            "text": "Pickl.d is screened at NFSU for substances banned in sport, and the certificate is on our website."
           }
         },
         "step_5": {
@@ -277,7 +277,7 @@
         "button_label": "Shop on our website",
         "button_link": "/products/pickld-hydration-shot",
         "button_2_label": "Partner with us",
-        "button_2_link": "/pages/for-your-players#sell",
+        "button_2_link": "/pages/partner-with-us#sell",
         "tone": "surface",
         "anchor": "",
         "button_3_label": "Meet our teams and partners",
@@ -456,7 +456,8 @@
         "row_9"
       ],
       "settings": {
-        "heading": "Who we are",
+        "eyebrow": "Who we are",
+        "heading": "Meet the founders and the company behind every shot",
         "tone": "surface",
         "anchor": "",
         "image_asset": "founders-story.webp",
@@ -470,7 +471,7 @@
           "type": "question",
           "settings": {
             "question": "Who founded Pickl.d?",
-            "answer": "<p>Pickl.d was started by brothers Skanda and Pranav. Their family has farmed gherkins for decades, and the company office today is in Seshadripuram, Bengaluru, Karnataka.</p>",
+            "answer": "<p>Pickl.d was started by two brothers, Skanda and Pranav. Their family has grown gherkins and sent them to buyers abroad for decades, and the company office today is in Seshadripuram, Bengaluru. Pickl.d grew out of that family know how.</p>",
             "in_schema": true
           }
         },
@@ -478,17 +479,53 @@
           "type": "question",
           "settings": {
             "question": "Where is Pickl.d made?",
-            "answer": "<p>Pickl.d is made by Vishaal Natural Food Products in Tumkur district, Karnataka. The brine is made in house and bottled in batches under FSSAI licence 10012043000215.</p>",
+            "answer": "<p>Pickl.d is made by Vishaal Natural Food Products at its factory in Tumkur district, Karnataka, under FSSAI licence number 10012043000215. The brand is owned by Vishaal Natural Food Products LLP in Bengaluru. Every bottle carries this licence number.</p>",
+            "in_schema": true
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "Why did the brothers start Pickl.d?",
+            "answer": "<p>Most drinks on the shelf were full of sugar, caffeine or big promises. Skanda and Pranav wanted something small, salty and honest instead, so they made the shot they wanted to drink themselves. The goal is fewer sugary drinks.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Who buys Pickl.d?",
+            "answer": "<p>Athletes make up about 70% of Pickl.d buyers, from runners and gym goers to cricket and football players. We do not pay influencers to talk about it. Adults also keep it at home for the morning after.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How is Pickl.d made?",
+            "answer": "<p>The brine is mixed in house from naturally fermented vinegar, salt and water, with natural flavouring and starch. It is then bottled as an 80 ml shot in Tumkur, and the batch is screened by NFSU.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact the Pickl.d team?",
+            "answer": "<p>Write to info@pickld.co.in or phone us on +91 94489 92890. You can also use the form on our Contact page. Our office is at 147, 2nd Floor, 1st Main Road, Seshadripuram, Bengaluru 560020. For orders, please include your order number.</p>",
             "in_schema": true
           }
         }
       },
       "block_order": [
         "question_1",
-        "question_2"
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Questions",
         "heading": "About Pickl.d",
         "side": "",
         "whatsapp_button": "",

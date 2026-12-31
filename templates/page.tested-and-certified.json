@@ -6,7 +6,7 @@
         "crumb_home": "Home",
         "crumb_current": "Tested and Certified",
         "eyebrow": "Tested and certified",
-        "heading": "NFSU certified. Screened for substances banned in sport.",
+        "heading": "NFSU certified and tested for banned substances",
         "intro": "Pickl.d holds an NFSU NSTS certificate for batch 0350, issued on 25 August 2026, and NFSU lists Pickl.d among its certified brands. Here is the certificate, what was checked and how to verify it.",
         "button_label": "Verify on the NFSU website",
         "button_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
@@ -99,14 +99,14 @@
           "type": "point",
           "settings": {
             "title": "",
-            "text": "These labs are among India's first built to test supplements for substances on the WADA banned list, and they follow the ISO/IEC 17025 standard for testing labs."
+            "text": "These labs are among India's first built to test supplements for substances on the WADA banned list. They follow ISO/IEC 17025, the global standard for testing labs."
           }
         },
         "point_4": {
           "type": "point",
           "settings": {
             "title": "",
-            "text": "The program was set up with India's Ministry of Youth Affairs and Sports and FSSAI."
+            "text": "The labs were set up with India's Ministry of Youth Affairs and Sports and FSSAI, to help athletes avoid taking a banned substance by mistake."
           }
         },
         "point_5": {
@@ -116,25 +116,40 @@
             "text": "NFSU certified means each batch is screened for banned substances. It is not a medical approval, and it does not mean Pickl.d treats any condition."
           }
         },
-        "source_1": {
-          "type": "source",
+        "study_1": {
+          "type": "research",
           "settings": {
-            "label": "NFSU. NSTS certified program",
-            "link": "https://cnsts.nfsu.ac.in/nsts_certified"
+            "tag": "Official site",
+            "source": "NFSU, NSTS certified program",
+            "finding": "How the program works and which brands are certified.",
+            "link_label": "Visit the NFSU page",
+            "link_url": "https://cnsts.nfsu.ac.in/nsts_certified",
+            "image_asset": "",
+            "image_alt": ""
           }
         },
-        "source_2": {
-          "type": "source",
+        "study_2": {
+          "type": "research",
           "settings": {
-            "label": "Press Information Bureau. Ministry of Youth Affairs and Sports",
-            "link": "https://pib.gov.in/PressReleasePage.aspx?PRID=2162280"
+            "tag": "Government release",
+            "source": "Press Information Bureau",
+            "finding": "The government note on the new supplement testing labs and why athletes need them.",
+            "link_label": "Read the release",
+            "link_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2162280",
+            "image_asset": "",
+            "image_alt": ""
           }
         },
-        "source_3": {
-          "type": "source",
+        "study_3": {
+          "type": "research",
           "settings": {
-            "label": "Parliament of India. Answer on supplement testing labs",
-            "link": "https://eparlib.sansad.in/bitstream/123456789/3021519/1/AS127_vtd6Ro.pdf"
+            "tag": "Parliament answer",
+            "source": "Parliament of India",
+            "finding": "The written answer in Parliament on India's supplement testing labs.",
+            "link_label": "Read the answer",
+            "link_url": "https://eparlib.sansad.in/bitstream/123456789/3021519/1/AS127_vtd6Ro.pdf",
+            "image_asset": "",
+            "image_alt": ""
           }
         }
       },
@@ -144,9 +159,9 @@
         "point_3",
         "point_4",
         "point_5",
-        "source_1",
-        "source_2",
-        "source_3"
+        "study_1",
+        "study_2",
+        "study_3"
       ],
       "settings": {
         "eyebrow": "The certification",
@@ -165,8 +180,9 @@
         "schema_name": "Pickl.d testing and certification",
         "schema_author": "",
         "schema_date": "",
-        "schema_about": "Pickl.d Pickle Juice Recovery Shot 80 ml",
-        "schema_about_link": "/products/pickld-hydration-shot"
+        "schema_about": "Pickl.d Pickle Juice Shot 80 ml",
+        "schema_about_link": "/products/pickld-hydration-shot",
+        "research_columns": "1"
       }
     },
     "checked": {
@@ -176,14 +192,14 @@
           "type": "point",
           "settings": {
             "title": "Who tested it",
-            "text": "The Centre of Excellence in Nutritional Supplements Testing for Sportsperson at NFSU."
+            "text": "The NFSU supplement testing centre in Gandhinagar, Gujarat, which tests products for athletes."
           }
         },
         "point_2": {
           "type": "point",
           "settings": {
             "title": "What was checked",
-            "text": "Substances on the WADA prohibited list, along with heavy metals."
+            "text": "Substances on the WADA prohibited list, along with heavy metals, in our finished product."
           }
         },
         "point_3": {
@@ -226,21 +242,21 @@
         "fact_1": {
           "type": "fact",
           "settings": {
-            "number": "01",
+            "number": "1",
             "text": "Open the certified brands page on the NFSU website."
           }
         },
         "fact_2": {
           "type": "fact",
           "settings": {
-            "number": "02",
+            "number": "2",
             "text": "Look for Pickl.d in the list of brands."
           }
         },
         "fact_3": {
           "type": "fact",
           "settings": {
-            "number": "03",
+            "number": "3",
             "text": "Check that the status next to our product says Certified."
           }
         }
@@ -346,7 +362,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d OK for athletes who get tested?",
-            "answer": "<p>Pickl.d is NFSU NSTS certified for substances banned in sport. Check our listing on the NFSU website, and ask your team doctor or sports dietitian if you are unsure.</p>",
+            "answer": "<p>Pickl.d is NFSU NSTS certified, which means its batch was screened for substances banned in sport. You can check our listing on the NFSU website. If you are unsure, ask your team doctor or sports dietitian first.</p>",
             "in_schema": true
           }
         },
@@ -354,7 +370,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d WADA approved?",
-            "answer": "<p>There are no WADA approved supplements, since WADA does not certify any product. It lists banned substances, and NFSU tested Pickl.d against that list in India.</p>",
+            "answer": "<p>No product is WADA approved, because WADA does not certify any product. WADA publishes the list of banned substances, and NFSU tested Pickl.d against that list at its testing centre in Gujarat, India. Athletes are tested against this list.</p>",
             "in_schema": true
           }
         },
@@ -362,7 +378,7 @@
           "type": "question",
           "settings": {
             "question": "Can I see the certificate?",
-            "answer": "<p>Yes. Our certificate is shown on this page, number CR10VISHAAL12026 for batch 0350, dated 25 August 2026. You can also check our certified status on the NFSU website.</p>",
+            "answer": "<p>Yes. Our full certificate is shown right here on this page. Its number is CR10VISHAAL12026, for batch 0350, dated 25 August 2026. You can also check that Pickl.d is listed as certified on the official NFSU website.</p>",
             "in_schema": true
           }
         },
@@ -370,7 +386,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d FSSAI licensed?",
-            "answer": "<p>Yes. Pickl.d is made under FSSAI licence number 10012043000215 by Vishaal Natural Food Products in Karnataka. The number is printed on the label of every bottle.</p>",
+            "answer": "<p>Yes. Pickl.d is made under FSSAI licence number 10012043000215 by Vishaal Natural Food Products in Tumkur, Karnataka. The licence number is printed on the label of every bottle, as the law requires. You can check it on the FSSAI website.</p>",
             "in_schema": true
           }
         },
@@ -378,7 +394,23 @@
           "type": "question",
           "settings": {
             "question": "How often is Pickl.d tested?",
-            "answer": "<p>Under the NFSU NSTS program, every batch of the finished product must be tested. A batch can only carry the certified mark once its test certificate is issued.</p>",
+            "answer": "<p>Under the NFSU NSTS program, every batch of the finished product has to be sent for testing. A batch can carry the certified mark only after its test certificate is issued, so each new batch is checked.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "What is NFSU?",
+            "answer": "<p>NFSU is the National Forensic Sciences University, set up by the Government of India. Its supplement testing centre in Gandhinagar was set up with the Ministry of Youth Affairs and Sports and FSSAI to test for banned substances.</p>",
+            "in_schema": true
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Does certification remove all doping risk?",
+            "answer": "<p>No product is fully risk free, and NADA India says the same. Its advice is to choose batch tested products and check with a nutritionist who knows anti doping rules. NFSU certification is that batch test for Pickl.d.</p>",
             "in_schema": true
           }
         }
@@ -388,10 +420,12 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_6",
+        "question_7"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Questions",
         "heading": "Testing questions",
         "side": "",
         "whatsapp_button": "",
@@ -491,9 +525,10 @@
         "row_8"
       ],
       "settings": {
+        "eyebrow": "Our certificate",
         "heading": "Our NFSU certificate",
         "image_asset": "nfsu-certificate.webp",
-        "image_alt": "Pickl.d NFSU NSTS certificate CR10VISHAAL12026 for batch 0350",
+        "image_alt": "NFSU NSTS certificate for pickl.d Hydro Shots, batch 0350",
         "tone": "surface",
         "anchor": "certificate"
       }

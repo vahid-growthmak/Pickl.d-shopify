@@ -1,4 +1,5 @@
 {%- assign threshold = settings.free_delivery_threshold | times: 100 -%}
+{%- assign cart_note = section.settings.note | default: settings.delivery_line -%}
 <button type="button" class="pk-cart__scrim" data-open="false" tabindex="-1" aria-hidden="true" data-cart-close></button>
 <aside class="pk-cart" data-open="false" aria-label="{{ 'cart.drawer' | t }}" inert>
   <div class="pk-cart__head">
@@ -43,17 +44,15 @@
         <span>{{ 'cart.subtotal' | t }}</span>
         <strong>{% render 'pk-money', cents: cart.total_price %}</strong>
       </p>
-      <p class="pk-cart__note">
-        {%- if cart.total_price == 0 -%}
-          {{ settings.delivery_line | escape }}
-        {%- elsif cart.total_price < threshold -%}
-          {%- assign short = threshold | minus: cart.total_price -%}
-          {%- capture short_money -%}{% render 'pk-money', cents: short %}{%- endcapture -%}
-          {{ 'cart.away' | t: price: short_money }}
-        {%- else -%}
-          {{ 'cart.free' | t }}
-        {%- endif -%}
-      </p>
+      {%- comment -%} The note from the product page document shows on every cart; below the free delivery amount, the line above it says how far away it is. {%- endcomment -%}
+      {%- if cart.total_price > 0 and cart.total_price < threshold -%}
+        {%- assign short = threshold | minus: cart.total_price -%}
+        {%- capture short_money -%}{% render 'pk-money', cents: short %}{%- endcapture -%}
+        <p class="pk-cart__note pk-cart__away">{{ 'cart.away' | t: price: short_money }}</p>
+      {%- endif -%}
+      {%- if cart_note != blank -%}
+        <p class="pk-cart__note">{{ cart_note | escape }}</p>
+      {%- endif -%}
       <button type="submit" name="checkout" class="pk-btn pk-btn--primary pk-btn--block" {% if cart.item_count == 0 %}disabled{% endif %}>
         {{- 'cart.checkout' | t -}}
       </button>
@@ -61,9 +60,21 @@
   </div>
 </aside>
 
+{% stylesheet %}
+  .pk-cart__away { color: var(--pk-green); font-weight: 600; }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Cart drawer",
-  "settings": []
+  "settings": [
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note above the Checkout button",
+      "default": "Ships in 24 to 48 hours. Delivered in 4 to 7 business days. Free delivery above ₹500.",
+      "info": "Shown on every cart. Below the free delivery amount, a line above it says how far away free delivery is."
+    }
+  ]
 }
 {% endschema %}

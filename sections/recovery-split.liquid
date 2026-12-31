@@ -1,7 +1,17 @@
+{%- comment -%}
+  Copy with points, sources and study cards. Layouts:
+  - Photo or badge beside the copy, or the heading beside the copy (no photo).
+  - Points as cards or numbered steps in a row under the heading
+    ("Points layout"); steps are an ordered list.
+  - A callout box with an info or warning icon ("Callout").
+  WebPage structured data: one section per page prints it; other sections can
+  add their cited studies to the same WebPage (same @id).
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign points = section.blocks | where: 'type', 'point'
   assign links = section.blocks | where: 'type', 'link'
+  assign studies = section.blocks | where: 'type', 'research'
   assign has_image = false
   if s.image != blank or s.image_asset != blank
     assign has_image = true
@@ -11,15 +21,31 @@
     assign dark = true
   endif
 
+  assign points_layout = s.points_layout | default: 'list'
+  assign callout = s.callout | default: 'none'
+
   assign arrangement = 'solo'
-  if has_image
+  if callout != 'none'
+    assign arrangement = 'callout'
+  elsif points_layout != 'list' and points.size > 0
+    assign arrangement = 'wide'
+  elsif has_image
     assign arrangement = 'photo'
     if s.image_style == 'badge'
       assign arrangement = 'badge'
     endif
   endif
+
+  assign columns = points.size
+  if columns > 4
+    assign columns = 4
+  endif
+  if columns < 2
+    assign columns = 2
+  endif
 -%}
-{%- capture body -%}
+
+{%- capture copy_html -%}
   {%- if s.text != blank -%}<div class="pk-copy{% if dark %} pk-copy--dark{% endif %}">{{ s.text }}</div>{%- endif -%}
   {%- if s.fact != blank -%}
     <p class="pk-rsplit__fact">
@@ -27,22 +53,75 @@
       <span>{{ s.fact | escape }}</span>
     </p>
   {%- endif -%}
-  {%- if s.line != blank -%}<p class="pk-rsplit__line">{{ s.line | escape }}</p>{%- endif -%}
-  {%- if points.size > 0 -%}
-    <ul class="pk-rsplit__points">
-      {%- for block in points -%}
-        <li {{ block.shopify_attributes }}>
-          {%- if block.settings.icon != 'none' -%}
-            <span class="pk-kcard__icon">{% render 'pk-icon', name: block.settings.icon, size: 22 %}</span>
-          {%- endif -%}
-          <div class="pk-rsplit__point">
-            <h3 class="pk-kcard__title">{{ block.settings.title | escape }}</h3>
-            {%- if block.settings.text != blank -%}<p class="pk-kcard__text">{{ block.settings.text | escape }}</p>{%- endif -%}
-          </div>
-        </li>
+  {%- if s.list_items != blank -%}
+    {%- assign list_items = s.list_items | newline_to_br | split: '<br />' -%}
+    <ul class="pk-rsplit__list">
+      {%- for item in list_items -%}
+        {%- assign item_text = item | strip -%}
+        {%- if item_text != blank -%}<li>{{ item_text | escape }}</li>{%- endif -%}
       {%- endfor -%}
     </ul>
   {%- endif -%}
+{%- endcapture -%}
+
+{%- capture points_html -%}
+  {%- if points.size > 0 -%}
+    {%- liquid
+      assign list_tag = 'ul'
+      assign list_class = 'pk-rsplit__points'
+      if arrangement == 'wide'
+        assign list_class = 'pk-kcards pk-kcards--' | append: columns | append: ' pk-rgrid'
+        if points_layout == 'steps'
+          assign list_tag = 'ol'
+          assign list_class = list_class | append: ' pk-rgrid--steps'
+        endif
+      endif
+    -%}
+    <{{ list_tag }} class="{{ list_class }}" role="list">
+      {%- for block in points -%}
+        {%- assign p = block.settings -%}
+        {%- capture point_icon -%}
+          {%- case p.icon -%}
+            {%- when 'meal' -%}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M7 3v4M11 3v4M9 3v4" /> <path d="M17 21V3c-2 1.5-3 4-3 7 0 1.7.8 3 3 3" /></svg>
+            {%- when 'moon' -%}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" /></svg>
+            {%- when 'rest' -%}
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3.5 3.5 0 0 0-3.5-3.5H11v6" /> <circle cx="7" cy="11.5" r="2" /></svg>
+            {%- else -%}
+              {%- render 'pk-icon', name: p.icon, size: 22 -%}
+          {%- endcase -%}
+        {%- endcapture -%}
+        {%- if arrangement == 'wide' -%}
+          <li class="pk-kcard{% if p.highlight %} pk-kcard--hl{% endif %}" {{ block.shopify_attributes }}>
+            {%- if p.number != blank -%}<span class="pk-kcard__n">{{ p.number | escape }}</span>{%- endif -%}
+            {%- if p.icon != 'none' -%}<span class="pk-kcard__icon">{{ point_icon }}</span>{%- endif -%}
+            <h3 class="pk-kcard__title">{{ p.title | escape }}</h3>
+            {%- if p.text != blank -%}<p class="pk-kcard__text">{{ p.text | escape }}</p>{%- endif -%}
+          </li>
+        {%- else -%}
+          <li {{ block.shopify_attributes }}>
+            {%- if p.number != blank -%}
+              <span class="pk-rsplit__n">{{ p.number | escape }}</span>
+            {%- elsif p.icon != 'none' -%}
+              <span class="pk-kcard__icon">{{ point_icon }}</span>
+            {%- endif -%}
+            <div class="pk-rsplit__point">
+              <h3 class="pk-kcard__title">{{ p.title | escape }}</h3>
+              {%- if p.text != blank -%}<p class="pk-kcard__text">{{ p.text | escape }}</p>{%- endif -%}
+            </div>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </{{ list_tag }}>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture end_html -%}
+  {%- if s.line != blank -%}<p class="pk-rsplit__line">{{ s.line | escape }}</p>{%- endif -%}
+{%- endcapture -%}
+
+{%- capture after_html -%}
   {%- if s.note != blank -%}<p class="pk-rsplit__note">{{ s.note | escape }}</p>{%- endif -%}
   {%- if links.size > 0 -%}
     {%- if s.links_label != blank -%}<p class="pk-rsplit__links-label{% if s.link_style == 'source' %} pk-rsplit__links-label--source{% endif %}">{{ s.links_label | escape }}</p>{%- endif -%}
@@ -64,23 +143,49 @@
   {%- endif -%}
 {%- endcapture -%}
 
+{%- comment -%} The copy column of every layout but "wide", which places these parts itself. {%- endcomment -%}
+{%- capture body -%}
+  {{ copy_html }}{{ end_html }}{{ points_html }}{{ after_html }}
+{%- endcapture -%}
+
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
     {%- case arrangement -%}
+      {%- when 'callout' -%}
+        <div class="pk-rsplit pk-rcallout pk-rcallout--{{ callout }}">
+          <span class="pk-rcallout__icon">
+            {%- if callout == 'warning' -%}
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 4.2 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0Z" /> <path d="M12 9.5v4.5M12 17.3v.2" /></svg>
+            {%- else -%}
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /> <path d="M12 11v5.5M12 7.6v.2" /></svg>
+            {%- endif -%}
+          </span>
+          <div class="pk-rsplit__copy pk-rcallout__body">
+            {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, dark: dark %}
+            {{ body }}
+          </div>
+        </div>
+      {%- when 'wide' -%}
+        <div class="pk-rsplit pk-rsplit--wide">
+          {% render 'pk-head', align: 'split', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, dark: dark %}
+          {%- if copy_html != blank -%}<div class="pk-rsplit__copy">{{ copy_html }}</div>{%- endif -%}
+          {{ points_html }}
+          {%- if end_html != blank or after_html != blank -%}<div class="pk-rsplit__copy">{{ end_html }}{{ after_html }}</div>{%- endif -%}
+        </div>
       {%- when 'badge' -%}
         <div class="pk-nfsu pk-rsplit pk-rsplit--badge">
           <div class="pk-nfsu__badge">
             {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 494, height: 700, sizes: '180px' %}
           </div>
           <div class="pk-nfsu__copy pk-rsplit__copy">
-            {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id, dark: dark %}
+            {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, dark: dark %}
             {{ body }}
           </div>
         </div>
       {%- when 'photo' -%}
         <div class="pk-split{% if s.reverse %} pk-split--reverse{% endif %} pk-rsplit">
           <div class="pk-split__copy pk-rsplit__copy">
-            {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id, dark: dark %}
+            {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, dark: dark %}
             {{ body }}
           </div>
           <div class="pk-split__media">
@@ -89,7 +194,7 @@
         </div>
       {%- else -%}
         <div class="pk-rsplit pk-rsplit--solo">
-          {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id, dark: dark %}
+          {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, dark: dark %}
           <div class="pk-rsplit__copy">{{ body }}</div>
         </div>
     {%- endcase -%}
@@ -97,15 +202,15 @@
   </div>
 </section>
 
-{%- if s.schema_webpage -%}
+{%- if s.schema_webpage or s.schema_cite -%}
   {%- liquid
+    assign webpage_id = canonical_url | append: '#webpage'
     assign cite_count = 0
     for block in links
       if block.settings.cite and block.settings.link != blank
         assign cite_count = cite_count | plus: 1
       endif
     endfor
-    assign studies = section.blocks | where: 'type', 'research'
     for block in studies
       if block.settings.cite_type != 'none' and block.settings.link_url != blank
         assign cite_count = cite_count | plus: 1
@@ -118,49 +223,63 @@
       endunless
     endif
   -%}
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": {{ s.schema_name | default: page.title | json }},
-      "url": {{ canonical_url | json }}
-      {%- if s.schema_about != blank -%},
-        "about": { "@type": "Thing", "name": {{ s.schema_about | json }} }
-      {%- endif -%}
-      {%- if s.schema_mentions != blank -%},
-        "mentions": {
-          "@type": "Product",
-          "name": {{ s.schema_mentions | json }}
-          {%- if mention_url != blank -%},"url": {{ mention_url | json }}{%- endif -%}
-        }
-      {%- endif -%}
-      {%- if cite_count > 0 -%},
-        "citation": [
-          {%- assign printed = 0 -%}
-          {%- for block in links -%}
-            {%- unless block.settings.cite and block.settings.link != blank -%}{%- continue -%}{%- endunless -%}
-            {%- if printed > 0 -%},{%- endif -%}
-            {
-              "@type": {{ block.settings.cite_type | json }},
-              "name": {{ block.settings.cite_name | default: block.settings.label | json }},
-              "url": {{ block.settings.link | json }}
-            }
-            {%- assign printed = printed | plus: 1 -%}
-          {%- endfor -%}
-          {%- for block in studies -%}
-            {%- if block.settings.cite_type == 'none' or block.settings.link_url == blank -%}{%- continue -%}{%- endif -%}
-            {%- if printed > 0 -%},{%- endif -%}
-            {
-              "@type": {{ block.settings.cite_type | json }},
-              "name": {{ block.settings.source | json }},
-              "url": {{ block.settings.link_url | json }}
-            }
-            {%- assign printed = printed | plus: 1 -%}
-          {%- endfor -%}
-        ]
-      {%- endif -%}
-    }
-  </script>
+  {%- capture citations -%}
+    {%- assign printed = 0 -%}
+    {%- for block in links -%}
+      {%- unless block.settings.cite and block.settings.link != blank -%}{%- continue -%}{%- endunless -%}
+      {%- if printed > 0 -%},{%- endif -%}
+      {
+        "@type": {{ block.settings.cite_type | json }},
+        "name": {{ block.settings.cite_name | default: block.settings.label | json }},
+        "url": {{ block.settings.link | json }}
+      }
+      {%- assign printed = printed | plus: 1 -%}
+    {%- endfor -%}
+    {%- for block in studies -%}
+      {%- if block.settings.cite_type == 'none' or block.settings.link_url == blank -%}{%- continue -%}{%- endif -%}
+      {%- if printed > 0 -%},{%- endif -%}
+      {
+        "@type": {{ block.settings.cite_type | json }},
+        "name": {{ block.settings.source | json }},
+        "url": {{ block.settings.link_url | json }}
+      }
+      {%- assign printed = printed | plus: 1 -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if s.schema_webpage -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": {{ webpage_id | json }},
+        "name": {{ s.schema_name | default: page.title | json }},
+        "url": {{ canonical_url | json }}
+        {%- if s.schema_about != blank -%},
+          "about": { "@type": "Thing", "name": {{ s.schema_about | json }} }
+        {%- endif -%}
+        {%- if s.schema_mentions != blank -%},
+          "mentions": {
+            "@type": "Product",
+            "name": {{ s.schema_mentions | json }}
+            {%- if mention_url != blank -%},"url": {{ mention_url | json }}{%- endif -%}
+          }
+        {%- endif -%}
+        {%- if cite_count > 0 -%},
+          "citation": [{{ citations }}]
+        {%- endif -%}
+      }
+    </script>
+  {%- elsif cite_count > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": {{ webpage_id | json }},
+        "url": {{ canonical_url | json }},
+        "citation": [{{ citations }}]
+      }
+    </script>
+  {%- endif -%}
 {%- endif -%}
 
 {% stylesheet %}
@@ -263,10 +382,81 @@
 
   .pk-rsplit ~ .pk-research { margin-top: var(--sp-8); }
 
+  /* The badge card stays visible on a white band. */
+  .pk-section--surface .pk-rsplit--badge { background: var(--pk-paper); }
+
+  /* A step number in place of the icon, in the list layout. */
+  .pk-rsplit__n {
+    flex: none;
+    min-width: 44px;
+    font-family: var(--pk-font-heading);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.2;
+    color: var(--pk-green-mid);
+  }
+  .pk-section--dark .pk-rsplit__n { color: var(--pk-lime); }
+
+  /* A plain bullet list. */
+  .pk-rsplit__list {
+    margin: 0;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--pk-font-body);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--pk-green);
+  }
+  .pk-rsplit__list li::marker { color: var(--pk-green-mid); }
+  .pk-section--dark .pk-rsplit__list { color: var(--pk-cream); }
+  .pk-section--dark .pk-rsplit__list li::marker { color: var(--pk-lime); }
+
+  /* Points as cards or numbered steps across the row, under the heading. */
+  .pk-rsplit--wide { display: flex; flex-direction: column; gap: var(--sp-6); }
+  .pk-rsplit--wide > .pk-kit-head { margin: 0; }
+  .pk-section--surface .pk-rgrid > .pk-kcard { background: var(--pk-paper); }
+  /* One card picked out in brand green. White text: cream is under 4.5:1 on it. */
+  .pk-rgrid > .pk-kcard.pk-kcard--hl { background: var(--pk-green-mid); border-color: var(--pk-green-mid); }
+  .pk-kcard--hl .pk-kcard__title,
+  .pk-kcard--hl .pk-kcard__text,
+  .pk-kcard--hl .pk-kcard__n { color: #fff; }
+  .pk-kcard--hl .pk-kcard__icon { background: var(--pk-lime); color: var(--pk-lime-ink); }
+
+  /* Callout box: a light border and an info icon, or a red edge and a warning icon. */
+  .pk-rcallout {
+    --fs-display: clamp(26px, 2.6vw, 36px);
+    --pk-warn: #b42318;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-5);
+    max-width: 920px;
+    padding: var(--sp-7);
+    border-radius: var(--radius-lg);
+    background: var(--pk-surface);
+    border: 1px solid var(--pk-rule);
+  }
+  .pk-section--surface .pk-rcallout { background: var(--pk-paper); }
+  .pk-rcallout__icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--pk-green-soft);
+    color: var(--pk-green);
+  }
+  .pk-rcallout--warning { border-color: color-mix(in srgb, var(--pk-warn) 30%, var(--pk-rule)); border-left: 6px solid var(--pk-warn); }
+  .pk-rcallout--warning .pk-rcallout__icon { background: color-mix(in srgb, var(--pk-warn) 10%, #fff); color: var(--pk-warn); }
+  .pk-rcallout--warning .pk-rsplit__list li::marker { color: var(--pk-warn); }
+  .pk-rcallout--warning .pk-rsplit__line { border-left-color: var(--pk-warn); }
+
   @media (max-width: 1023.98px) {
     .pk-rsplit--solo { grid-template-columns: 1fr; }
   }
   @media (max-width: 767.98px) {
+    .pk-rcallout { grid-template-columns: 1fr; gap: var(--sp-4); padding: var(--sp-5); }
     .pk-rsplit__points li { padding: 16px; gap: 14px; }
     .pk-rsplit__links { flex-direction: column; gap: 12px; }
   }
@@ -288,9 +478,21 @@
       "default": "Heading"
     },
     {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "info": "Short line with the heading. Beside it when the points are cards or steps."
+    },
+    {
       "type": "richtext",
       "id": "text",
       "label": "Text"
+    },
+    {
+      "type": "textarea",
+      "id": "list_items",
+      "label": "Bullet list",
+      "info": "One item per line."
     },
     {
       "type": "text",
@@ -352,6 +554,52 @@
       "id": "links_label",
       "label": "Label above the links",
       "info": "For example: Sources for these facts. Leave empty for none."
+    },
+    {
+      "type": "header",
+      "content": "Points"
+    },
+    {
+      "type": "select",
+      "id": "points_layout",
+      "label": "Points layout",
+      "options": [
+        {
+          "value": "list",
+          "label": "List in the copy"
+        },
+        {
+          "value": "cards",
+          "label": "Cards in a row"
+        },
+        {
+          "value": "steps",
+          "label": "Numbered steps in a row"
+        }
+      ],
+      "default": "list",
+      "info": "Cards and steps run across the section under the heading, and leave out the photo. Steps are an ordered list."
+    },
+    {
+      "type": "select",
+      "id": "callout",
+      "label": "Callout",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "info",
+          "label": "Box with an info icon"
+        },
+        {
+          "value": "warning",
+          "label": "Box with a red edge and a warning icon"
+        }
+      ],
+      "default": "none",
+      "info": "Puts the heading and copy in a box. Leaves out the photo."
     },
     {
       "type": "header",
@@ -460,6 +708,13 @@
       "default": false
     },
     {
+      "type": "checkbox",
+      "id": "schema_cite",
+      "label": "Add this section's citations to the page's WebPage",
+      "default": false,
+      "info": "For a second section with studies, when another section prints the WebPage. Uses the same @id, so search engines read one page."
+    },
+    {
       "type": "text",
       "id": "schema_name",
       "label": "Page name"
@@ -533,9 +788,55 @@
             {
               "value": "package",
               "label": "Package"
+            },
+            {
+              "value": "refresh",
+              "label": "Refresh"
+            },
+            {
+              "value": "sunrise",
+              "label": "Sun"
+            },
+            {
+              "value": "calf",
+              "label": "Calf"
+            },
+            {
+              "value": "bolt",
+              "label": "Bolt"
+            },
+            {
+              "value": "head",
+              "label": "Head"
+            },
+            {
+              "value": "whistle",
+              "label": "Whistle"
+            },
+            {
+              "value": "trophy",
+              "label": "Trophy"
+            },
+            {
+              "value": "rest",
+              "label": "Rest"
+            },
+            {
+              "value": "meal",
+              "label": "Meal"
+            },
+            {
+              "value": "moon",
+              "label": "Sleep"
             }
           ],
           "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Step number",
+          "info": "For example 01. Shown in place of the icon in the list layout."
         },
         {
           "type": "text",
@@ -547,6 +848,13 @@
           "type": "textarea",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Highlight in brand green",
+          "default": false,
+          "info": "Cards and steps layouts."
         }
       ]
     },

@@ -75,8 +75,9 @@
         "@context": "https://schema.org",
         "@graph": [
           {
-            {{ organization }}
-            {%- if settings.brand_sentence != blank -%},"description": {{ settings.brand_sentence | json }}{%- endif -%}
+            {{ organization }},
+            {%- comment -%} Home doc schema note: the Organization description. {%- endcomment -%}
+            "description": "India's first fermented pickle juice recovery shot"
           },
           {
             "@type": "WebSite",
@@ -98,7 +99,7 @@
       assign description = product.description | strip_html | replace: '&nbsp;', ' ' | replace: '&amp;', '&' | strip | truncate: 500
       if is_main
         assign crumb_name = 'Pickle Juice Recovery Shot'
-        assign description = 'A salty, tangy 80 ml pickle juice shot for cramp, muscle and hangover recovery. Made in Karnataka from natural vinegar, salt, water, natural flavouring and starch.'
+        assign description = 'A salty, tangy 80 ml pickle juice shot for cramp, muscle and hangover recovery. Made in Karnataka with naturally fermented vinegar, salt, water, natural flavouring and starch.'
       endif
       assign product_sku = product.variants.first.sku
       assign free_from = settings.free_delivery_threshold | times: 100
@@ -302,12 +303,20 @@
             {
               "@context": "https://schema.org",
               "@type": "WebPage",
-              "name": "Bulk orders of Pickl.d for gyms, turfs and teams",
+              "name": "Bulk orders and partnerships for Pickl.d",
               "url": {{ page_url | json }}
               {%- if main_url != blank -%},
                 "about": { "@type": "Product", "name": {{ settings.main_product.title | json }}, "url": {{ main_url | json }} }
               {%- endif -%}
             }
+          </script>
+        {%- when 'teams-and-partners' -%}
+          <script type="application/ld+json">
+            { "@context": "https://schema.org", "@type": "WebPage", "name": "Teams and partners that use Pickl.d", "url": {{ page_url | json }} }
+          </script>
+        {%- when 'events' -%}
+          <script type="application/ld+json">
+            { "@context": "https://schema.org", "@type": "WebPage", "name": "Catch Us Where the Action Happens", "url": {{ page_url | json }} }
           </script>
         {%- when 'monthly-plan' -%}
           {%- liquid

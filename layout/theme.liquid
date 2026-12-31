@@ -10,16 +10,31 @@
     {%- else -%}
       <link rel="canonical" href="{{ canonical_url }}">
     {%- endif -%}
-    {%- comment -%} Blog switch off: blog and article pages stay out of search and send visitors home (not in the theme editor). {%- endcomment -%}
+    {%- comment -%}
+      Blog switch off: blog and article pages stay out of search and send visitors home (not in the theme editor).
+      The three old posts were not moved to the new site: they always go to the page that replaced them
+      (home doc, footer note). Set the same 301 redirects in Online Store > Navigation > URL redirects once the posts are deleted.
+    {%- endcomment -%}
     {%- assign blog_hidden = false -%}
+    {%- assign blog_target = routes.root_url -%}
     {%- if settings.blog_live == false -%}
       {%- if request.page_type == 'blog' or request.page_type == 'article' -%}{%- assign blog_hidden = true -%}{%- endif -%}
+    {%- endif -%}
+    {%- if request.page_type == 'article' -%}
+      {%- case article.handle -%}
+        {%- when 'the-smarter-way-to-deal-with-cramps-while-working-out' -%}
+          {%- assign blog_hidden = true -%}{%- assign blog_target = '/pages/cramp-recovery' -%}
+        {%- when 'your-gut-knows-everything-and-yes-it-knows-when-you-drank-last-night' -%}
+          {%- assign blog_hidden = true -%}{%- assign blog_target = '/pages/hangover-recovery' -%}
+        {%- when 'pickl-d-hydrates-faster-than-water' -%}
+          {%- assign blog_hidden = true -%}{%- assign blog_target = '/pages/why-pickle-juice' -%}
+      {%- endcase -%}
     {%- endif -%}
     {%- if blog_hidden -%}
       <meta name="robots" content="noindex, nofollow">
       {%- unless request.design_mode -%}
-        <meta http-equiv="refresh" content="0; url={{ routes.root_url }}">
-        <script>location.replace({{ routes.root_url | json }});</script>
+        <meta http-equiv="refresh" content="0; url={{ blog_target }}">
+        <script>location.replace({{ blog_target | json }});</script>
       {%- endunless -%}
     {%- elsif request.page_type == 'blog' and blog.articles_count == 0 -%}
       <meta name="robots" content="noindex, follow">

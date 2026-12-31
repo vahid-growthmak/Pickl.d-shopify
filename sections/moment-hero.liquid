@@ -131,8 +131,9 @@
   {%- if bg -%}{{ media_html }}{%- endif -%}
   <div class="pk-mhero__inner">
     <div class="pk-mhero__copy">
-      {%- if bg -%}{{ chip_html }}{%- endif -%}
+      {%- comment -%} With the Background layout the chip belongs to the main text, so it shows with the h1 slides only. {%- endcomment -%}
       {%- capture default_msg_html -%}
+      {%- if bg -%}{{ chip_html }}{%- endif -%}
       {%- if s.crumb_current != blank -%}
         <nav class="pk-breadcrumb pk-mhero__crumbs" aria-label="{{ 'products.breadcrumb' | t }}">
           <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>

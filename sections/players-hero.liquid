@@ -1,9 +1,10 @@
 {%- comment -%}
   Photo hero with a visible breadcrumb (Home / this page), for the pages whose
-  content document opens with a breadcrumb: For Your Players and Monthly Plan.
-  Same markup and look as the Photo hero (moment-hero), with its Background
-  layout (the wide banner behind the text) or the photo card. Chips sit in the
-  copy column as a list.
+  content document opens with a breadcrumb: Partner with Us, Teams and
+  Partners and Monthly Plan. Same markup and look as the Photo hero
+  (moment-hero), with its Background layout (the wide banner behind the text)
+  or the photo card. An optional second button sits beside the first, in the
+  outline style. Chips sit in the copy column as a list.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -32,9 +33,10 @@
       <h1 id="pk-h1" class="framer-text framer-styles-preset-1r422lg pk-display-xl pk-ink-light pk-mhero__title">{{ s.heading | default: page.title | escape }}</h1>
       {%- if s.intro != blank -%}<p class="pk-mhero__intro">{{ s.intro | escape }}</p>{%- endif -%}
 
-      {%- if s.button_label != blank or s.button_line != blank -%}
+      {%- if s.button_label != blank or s.button_2_label != blank or s.button_line != blank -%}
         <div class="pk-mhero__actions">
           {%- if s.button_label != blank -%}{% render 'pk-btn', href: s.button_link, label: s.button_label %}{%- endif -%}
+          {%- if s.button_2_label != blank -%}{% render 'pk-btn', href: s.button_2_link, label: s.button_2_label, variant: 'ghost' %}{%- endif -%}
           {%- if s.button_line != blank -%}<p class="pk-mhero__line">{{ s.button_line | escape }}</p>{%- endif -%}
         </div>
       {%- endif -%}
@@ -56,6 +58,11 @@
   .pk-crumbhero .pk-breadcrumb a { color: color-mix(in srgb, var(--pk-cream) 80%, transparent); }
   .pk-crumbhero .pk-breadcrumb a:hover { color: var(--pk-cream); }
   .pk-crumbhero__crumbs { margin-bottom: calc(var(--sp-2) * -1); }
+  .pk-crumbhero .pk-btn--ghost {
+    color: var(--pk-cream);
+    border-color: color-mix(in srgb, var(--pk-cream) 45%, transparent);
+  }
+  .pk-crumbhero .pk-btn--ghost:hover { background: color-mix(in srgb, var(--pk-cream) 10%, transparent); }
   .pk-crumbhero__chips {
     list-style: none;
     margin: 0;
@@ -116,6 +123,17 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button label",
+      "info": "Outline button beside the first. Hidden when empty."
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Second button link"
     },
     {
       "type": "text",

@@ -24,7 +24,8 @@
         "image_cramp_asset": "",
         "image_gym_asset": "",
         "image_match_asset": "",
-        "overlap": true
+        "overlap": true,
+        "byline": "Written by the Pickl.d team. Last updated December 2026."
       }
     },
     "trust": {
@@ -157,7 +158,7 @@
         "schema_webpage": true,
         "schema_name": "The hangover drink to keep at home",
         "schema_about": "Hangover",
-        "schema_mentions": "Pickl.d Pickle Juice Recovery Shot 80 ml",
+        "schema_mentions": "Pickl.d Pickle Juice Shot 80 ml",
         "schema_mentions_link": "/products/pickld-hydration-shot",
         "links_label": "",
         "research_title": "Where these facts come from"
@@ -190,7 +191,7 @@
             "icon": "none",
             "number": "01",
             "title": "Order 10 days ahead",
-            "text": "Orders leave in 24 to 48 hours and take 4 to 7 business days to arrive, so order about 10 days before the big night. Eat a proper meal before you go out."
+            "text": "Delivery takes 4 to 7 business days after dispatch, so order about 10 days before the big night."
           }
         },
         "card_2": {
@@ -199,7 +200,7 @@
             "icon": "none",
             "number": "02",
             "title": "Have one before bed",
-            "text": "Drink a glass of water and one Pickl.d shot before you go to sleep."
+            "text": "Eat a proper meal before you go out. Before you sleep, drink a glass of water and one Pickl.d shot."
           }
         },
         "card_3": {
@@ -225,7 +226,8 @@
         "columns": "3",
         "tone": "surface",
         "for_scope": false,
-        "show_if": "always"
+        "show_if": "always",
+        "anchor": "plan-ahead"
       }
     },
     "why": {
@@ -300,7 +302,7 @@
           "type": "link",
           "settings": {
             "label": "Request a bulk quote",
-            "link": "/pages/for-your-players#quote",
+            "link": "/pages/partner-with-us",
             "new_tab": false,
             "cite": false
           }
@@ -332,7 +334,7 @@
           "type": "question",
           "settings": {
             "question": "Is pickle juice good for a hangover?",
-            "answer": "<p>There is little research on pickle juice for hangovers. Alcohol makes you lose water and salts, and each shot adds 0.47 g of sodium, with no sugar.</p>",
+            "answer": "<p>There is very little research on pickle juice for hangovers. Alcohol makes you lose water and salts, and a Pickl.d shot adds 0.47 g of sodium with no sugar, so it sits well beside water and food.</p>",
             "in_schema": true
           }
         },
@@ -340,7 +342,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d a hangover cure?",
-            "answer": "<p>No. Pickl.d is not a cure or a medicine. It is a small salty shot to add to water, food and rest the next day.</p>",
+            "answer": "<p>No. Pickl.d is not a cure or a medicine, and no drink can cure a hangover. It is a small salty shot to have along with water, food and sleep, which are what help most the next day.</p>",
             "in_schema": true
           }
         },
@@ -348,7 +350,7 @@
           "type": "question",
           "settings": {
             "question": "What is the best drink for a hangover?",
-            "answer": "<p>Water is the best place to start, along with food and sleep. No drink is a cure. Pickl.d is a caffeine free 80 ml shot to go with them.</p>",
+            "answer": "<p>Plain water is the best place to start, along with a proper breakfast and rest. No drink works as a cure. Pickl.d is a caffeine free 80 ml shot you can have alongside them for a little salt.</p>",
             "in_schema": true
           }
         },
@@ -356,23 +358,31 @@
           "type": "question",
           "settings": {
             "question": "When should I drink pickle juice after a night out?",
-            "answer": "<p>Have one before bed after a night out, or first thing the next morning. Keep a pack at home so it is ready for weddings, weekends and trips.</p>",
+            "answer": "<p>Have one shot before you sleep, with a glass of water, or first thing the next morning with breakfast. Keep a pack at home so it is ready after weddings, parties, weekends and trips. Drink plenty of water as well.</p>",
             "in_schema": true
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "Can I order before a wedding or a trip?",
-            "answer": "<p>Yes. Order about 10 days ahead, since delivery takes 4 to 7 business days. For a big wedding group, send us a bulk enquiry and we share a custom quote.</p>",
+            "question": "Should I have an electrolyte drink for a hangover?",
+            "answer": "<p>It can help you rehydrate, because alcohol makes your body lose water and salts. Neither water nor an electrolyte drink cures a hangover. Pickl.d adds 0.47 g of sodium with zero sugar and zero calories.</p>",
             "in_schema": true
           }
         },
         "question_6": {
           "type": "question",
           "settings": {
-            "question": "Should I have an electrolyte drink for a hangover?",
-            "answer": "<p>Drinking alcohol drains water and salts, so water and an electrolyte drink can help you rehydrate. Neither one cures a hangover. Pickl.d adds 0.47 g of sodium, with zero sugar.</p>",
+            "question": "Can I order before a wedding or a trip?",
+            "answer": "<p>Yes. Order about 10 days ahead, because delivery takes 4 to 7 business days after dispatch. For a big wedding group, send us a bulk enquiry from our Partner with Us page for a custom quote.</p>",
+            "in_schema": true
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I have Pickl.d before I sleep?",
+            "answer": "<p>Yes. Pickl.d has no caffeine, so it will not keep you awake, and it has no sugar or calories either. After a night out, drink the shot with a full glass of water just before you go to bed.</p>",
             "in_schema": true
           }
         }
@@ -382,8 +392,9 @@
         "question_2",
         "question_3",
         "question_4",
+        "question_5",
         "question_6",
-        "question_5"
+        "question_7"
       ],
       "settings": {
         "eyebrow": "Questions",
@@ -442,6 +453,91 @@
         "label": "Find out more",
         "tone": "surface"
       }
+    },
+    "tips": {
+      "type": "cards-grid",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "title": "Eat first",
+            "text": "Have a proper meal before you start. Food in your stomach slows down how fast your body takes in alcohol."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "title": "Go slow",
+            "text": "Stick to about one drink an hour, and drink less overall. Fewer drinks usually means a milder morning after."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "title": "Water in between",
+            "text": "Have a glass of plain water between drinks. It slows you down and puts back some of the water alcohol takes out."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "title": "Pick lighter drinks",
+            "text": "Lighter coloured drinks tend to cause milder hangovers than darker ones, says Cleveland Clinic, so choose them when you can."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ],
+      "settings": {
+        "eyebrow": "Drink smarter",
+        "heading": "How to lower your chances of a hangover",
+        "intro": "The only sure way to avoid a hangover is not to drink. If you do drink, these simple habits from Cleveland Clinic can help.",
+        "align": "split",
+        "columns": "4",
+        "tone": "panel",
+        "for_scope": false,
+        "show_if": "always"
+      }
+    },
+    "warning": {
+      "type": "recovery-split",
+      "blocks": {
+        "study_1": {
+          "type": "research",
+          "settings": {
+            "tag": "Health guide",
+            "source": "NHS, alcohol poisoning",
+            "finding": "The signs of alcohol poisoning and what to do while you wait for help.",
+            "link_label": "Read the NHS guide",
+            "link_url": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+            "cite_type": "MedicalWebPage"
+          }
+        }
+      },
+      "block_order": [
+        "study_1"
+      ],
+      "settings": {
+        "eyebrow": "Health note",
+        "heading": "When it is more than a hangover",
+        "intro": "",
+        "text": "<p>Too much alcohol can lead to alcohol poisoning, which needs urgent help. Call 112 or 108 at once if someone shows any of these signs.</p>",
+        "list_items": "Confusion, or they cannot speak clearly\nThey keep vomiting\nSlow or uneven breathing\nPale or blue tinged skin\nA seizure, or they pass out and cannot be woken",
+        "line": "Stay with them until help arrives. Do not give them more alcohol, coffee or a cold shower.",
+        "points_layout": "list",
+        "callout": "warning",
+        "tone": "surface",
+        "schema_webpage": false,
+        "schema_cite": true
+      }
     }
   },
   "order": [
@@ -451,6 +547,8 @@
     "alcohol",
     "fit",
     "steps",
+    "tips",
+    "warning",
     "why",
     "shop",
     "groups",

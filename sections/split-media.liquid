@@ -1,7 +1,8 @@
 {%- assign s = section.settings -%}
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
-    {%- assign lines = section.blocks -%}
+    {%- assign lines = section.blocks | where: 'type', 'line' -%}
+    {%- assign cards = section.blocks | where: 'type', 'card' -%}
     <div class="pk-split{% if s.reverse %} pk-split--reverse{% endif %}">
       <div class="pk-split__copy">
         {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
@@ -33,6 +34,34 @@
         {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
       </div>
     </div>
+    {%- if cards.size > 0 -%}
+      {%- liquid
+        assign card_columns = cards.size
+        if card_columns > 4
+          assign card_columns = 4
+        endif
+      -%}
+      <div class="pk-splitcards">
+        {%- if s.cards_heading != blank -%}<h3 class="pk-splitcards__title">{{ s.cards_heading | escape }}</h3>{%- endif -%}
+        {%- capture card_list -%}
+          <ul class="pk-kcards pk-kcards--{{ card_columns }}">
+            {%- for block in cards -%}
+              {%- assign c = block.settings -%}
+              <li class="pk-kcard" {{ block.shopify_attributes }}>
+                {%- if c.icon != 'none' -%}<span class="pk-kcard__icon">{% render 'pk-icon', name: c.icon, size: 22 %}</span>{%- endif -%}
+                <h3 class="pk-kcard__title">{{ c.title | escape }}</h3>
+                {%- if c.text != blank -%}<p class="pk-kcard__text">{{ c.text | escape }}</p>{%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endcapture -%}
+        {%- if s.cards_for_scope -%}
+          <div class="pk-forcards" data-for-scope>{{ card_list }}</div>
+        {%- else -%}
+          {{ card_list }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -42,6 +71,15 @@
   .pk-split__list li::marker { color: var(--pk-lime); }
   .pk-split__link { margin: 0; }
   .pk-split__small { margin: 0; font-family: var(--pk-font-body); font-size: 14px; color: var(--pk-muted); }
+
+  /* Cards under the photo and text, with their own small heading. */
+  .pk-splitcards { margin-top: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-5); }
+  .pk-splitcards__title { margin: 0; font-family: var(--pk-font-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; color: var(--pk-green); }
+  .pk-section--dark .pk-splitcards__title { color: var(--pk-cream); }
+  .pk-section--surface .pk-splitcards .pk-kcard { background: var(--pk-paper); }
+  @media (max-width: 767.98px) {
+    .pk-splitcards { margin-top: var(--sp-7); }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -116,6 +154,27 @@
       "id": "reverse",
       "label": "Photo on the left",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "Cards under the photo"
+    },
+    {
+      "type": "text",
+      "id": "cards_heading",
+      "label": "Heading over the cards (H3)",
+      "info": "Add Card blocks to show them in a row under the photo and text."
+    },
+    {
+      "type": "checkbox",
+      "id": "cards_for_scope",
+      "label": "Put the card matching ?for= first on phones",
+      "default": false,
+      "info": "Cards in the order cramp, gym, match."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
     },
     {
       "type": "select",
@@ -262,6 +321,107 @@
           "id": "text",
           "label": "Text",
           "default": "Line"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "run",
+              "label": "run"
+            },
+            {
+              "value": "heart",
+              "label": "heart"
+            },
+            {
+              "value": "bag",
+              "label": "bag"
+            },
+            {
+              "value": "sunrise",
+              "label": "sunrise"
+            },
+            {
+              "value": "package",
+              "label": "package"
+            },
+            {
+              "value": "bottle",
+              "label": "bottle"
+            },
+            {
+              "value": "shield",
+              "label": "shield"
+            },
+            {
+              "value": "truck",
+              "label": "truck"
+            },
+            {
+              "value": "nosugar",
+              "label": "nosugar"
+            },
+            {
+              "value": "nocaffeine",
+              "label": "nocaffeine"
+            },
+            {
+              "value": "refresh",
+              "label": "refresh"
+            },
+            {
+              "value": "drop",
+              "label": "drop"
+            },
+            {
+              "value": "clock",
+              "label": "clock"
+            },
+            {
+              "value": "calf",
+              "label": "calf"
+            },
+            {
+              "value": "whistle",
+              "label": "whistle"
+            },
+            {
+              "value": "bolt",
+              "label": "bolt"
+            },
+            {
+              "value": "trophy",
+              "label": "trophy"
+            },
+            {
+              "value": "calendar",
+              "label": "calendar"
+            }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (H3)",
+          "default": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
         }
       ]
     }

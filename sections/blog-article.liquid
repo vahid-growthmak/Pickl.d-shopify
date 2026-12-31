@@ -2,15 +2,23 @@
   Blog article, in the order of the Blog content document's article template:
   breadcrumb (Home, Blog, category), category tag, H1, byline (team, published,
   last updated, read time), short answer box (the article excerpt), hero image,
-  contents (links to each H2 of the body), body, key facts table, where Pickl.d
-  fits, FAQs, sources, related articles (same category) and a closing button.
-  The category is the article's first tag. The parts after the body come from
-  article metafields and are hidden when empty:
+  contents (links to each H2 of the body), body with research cards, key facts
+  table, where Pickl.d fits, FAQs, related articles (same category) and a
+  closing button. There is no sources list: each source is a research card
+  right under the fact it backs up.
+  The category is the article's first tag. These parts come from article
+  metafields and are hidden when empty:
   - custom.key_facts (multi line text): one row per line, "Label | Value"
   - custom.pickld_fits (rich text or multi line text)
   - custom.faqs (JSON): [{"question": "...", "answer": "..."}]
-  - custom.sources (multi line text): one source per line, "Title | https://..."
-  Prints BreadcrumbList and, when there are questions, FAQPage JSON-LD.
+  - custom.research (JSON): [{"tag": "Research", "source": "Journal, 2010",
+    "finding": "...", "link_label": "Read the study", "link_url": "https://...",
+    "image": "https://cdn.shopify.com/... (optional screenshot)", "image_alt": "..."}]
+    Card 1 replaces a body paragraph that reads only [research 1], card 2 one
+    that reads [research 2], and so on. A card with no such paragraph shows
+    under the key facts table.
+  Prints BlogPosting (author, dates, each study as a citation), BreadcrumbList
+  and, when there are questions, FAQPage JSON-LD.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -66,8 +74,71 @@
   assign facts_raw = article.metafields.custom.key_facts.value
   assign fits = article.metafields.custom.pickld_fits
   assign faqs = article.metafields.custom.faqs.value
-  assign sources_raw = article.metafields.custom.sources.value
+  assign research = article.metafields.custom.research.value
 -%}
+{%- liquid
+  assign body_open = '<div class="pk-copy pk-rte pk-barticle__body">'
+  assign research_rest = ''
+  assign citations = ''
+-%}
+{%- if research != blank and research.size > 0 -%}
+  {%- for item in research -%}
+    {%- if item.source == blank and item.finding == blank -%}{%- continue -%}{%- endif -%}
+    {%- capture card -%}
+      <div class="pk-research pk-barticle__research">
+        <ul class="pk-rcards pk-rcards--one" role="list">
+          <li class="pk-rcard{% if item.image != blank %} pk-rcard--media{% endif %}">
+            {%- if item.image != blank -%}
+              <div class="pk-rcard__media">
+                <img src="{{ item.image | escape }}" alt="{{ item.image_alt | escape }}" width="900" height="400" loading="lazy">
+              </div>
+            {%- endif -%}
+            <div class="pk-rcard__body">
+              {%- if item.tag != blank -%}<span class="pk-rcard__tag">{{ item.tag | escape }}</span>{%- endif -%}
+              {%- if item.source != blank -%}<p class="pk-rcard__src">{{ item.source | escape }}</p>{%- endif -%}
+              {%- if item.finding != blank -%}<p class="pk-rcard__find">{{ item.finding | escape }}</p>{%- endif -%}
+              {%- if item.link_label != blank and item.link_url != blank -%}
+                <a class="pk-rcard__link" href="{{ item.link_url | escape }}"{% if item.link_url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+                  {{- item.link_label | escape -}}
+                  {%- if item.link_url contains '://' -%}
+                    <span class="pk-sr-only"> {{ 'general.accessibility.new_window' | t }}</span>
+                    {%- render 'pk-icon', name: 'external', size: 16 -%}
+                  {%- else -%}
+                    {%- render 'pk-icon', name: 'arrow-right', size: 16 -%}
+                  {%- endif -%}
+                </a>
+              {%- endif -%}
+            </div>
+          </li>
+        </ul>
+      </div>
+    {%- endcapture -%}
+    {%- liquid
+      assign marker = '<p>[research ' | append: forloop.index | append: ']</p>'
+      if body contains marker
+        assign placed = '</div>' | append: card | append: body_open
+        assign body = body | replace: marker, placed
+      else
+        assign research_rest = research_rest | append: card
+      endif
+      if item.link_url contains '://'
+        assign cite_name = item.source | default: item.finding | strip
+        capture cite
+          echo '{"@type":"CreativeWork","name":'
+          echo cite_name | json
+          echo ',"url":'
+          echo item.link_url | strip | json
+          echo '}'
+        endcapture
+        if citations != blank
+          assign citations = citations | append: ','
+        endif
+        assign citations = citations | append: cite
+      endif
+    -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- assign body = body_open | append: body | append: '</div>' -%}
 <article class="pk-barticle">
   <section class="pk-section pk-pagehead pk-section--panel" aria-labelledby="pk-h1">
     <div class="pk-container pk-container--narrow">
@@ -112,7 +183,7 @@
         </nav>
       {%- endif -%}
 
-      <div class="pk-copy pk-rte pk-barticle__body">{{ body }}</div>
+      {{ body }}
 
       {%- if facts_raw != blank -%}
         {%- assign fact_lines = facts_raw | newline_to_br | split: '<br />' -%}
@@ -139,6 +210,8 @@
           </div>
         </section>
       {%- endif -%}
+
+      {{ research_rest }}
 
       {%- if fits != blank -%}
         <section class="pk-barticle__part pk-barticle__fits" aria-labelledby="fits-{{ section.id }}">
@@ -167,27 +240,6 @@
         </section>
       {%- endif -%}
 
-      {%- if sources_raw != blank -%}
-        {%- assign source_lines = sources_raw | newline_to_br | split: '<br />' -%}
-        <section class="pk-barticle__part" aria-labelledby="sources-{{ section.id }}">
-          <h2 class="pk-barticle__h2" id="sources-{{ section.id }}">{{ s.sources_heading | escape }}</h2>
-          <ol class="pk-barticle__sources">
-            {%- for line in source_lines -%}
-              {%- assign row = line | strip -%}
-              {%- if row == blank -%}{%- continue -%}{%- endif -%}
-              {%- if row contains '|' -%}
-                {%- assign source_title = row | split: '|' | first | strip -%}
-                {%- assign source_url = row | remove_first: source_title | remove_first: '|' | strip -%}
-                <li><a href="{{ source_url | escape }}" target="_blank" rel="noopener">{{ source_title | escape }}</a></li>
-              {%- elsif row contains '://' -%}
-                <li><a href="{{ row | escape }}" target="_blank" rel="noopener">{{ row | escape }}</a></li>
-              {%- else -%}
-                <li>{{ row | escape }}</li>
-              {%- endif -%}
-            {%- endfor -%}
-          </ol>
-        </section>
-      {%- endif -%}
     </div>
   </section>
 
@@ -236,6 +288,29 @@
   {%- endif -%}
 </article>
 
+{%- liquid
+  assign article_full_url = shop.url | append: article.url
+  assign brand = settings.brand_name | default: shop.name
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ article.title | json }},
+    "url": {{ article_full_url | json }},
+    "mainEntityOfPage": {{ article_full_url | json }},
+    {%- if article.image -%}"image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},{%- endif -%}
+    {%- if article.excerpt != blank -%}"description": {{ article.excerpt | strip_html | strip | json }},{%- endif -%}
+    {%- if category != blank -%}"articleSection": {{ category | json }},{%- endif -%}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%z' | json }},
+    "author": { "@type": "Organization", "name": {{ brand | json }}, "url": {{ home_url | json }} },
+    "publisher": { "@type": "Organization", "name": {{ brand | json }}, "url": {{ home_url | json }} }
+    {%- if citations != blank -%},
+    "citation": [{{ citations }}]
+    {%- endif -%}
+  }
+</script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -302,8 +377,6 @@
   .pk-barticle__facts tbody th { width: 45%; font-family: var(--pk-font-display); font-weight: 700; color: var(--pk-green); }
   .pk-barticle__fits { padding: var(--sp-5) var(--sp-6); border-radius: var(--radius); background: var(--pk-paper); border: 1px solid var(--pk-rule); }
   .pk-barticle__faq { border-top: 1px solid var(--pk-rule); }
-  .pk-barticle__sources { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-family: var(--pk-font-body); font-size: 16px; line-height: 1.5; color: var(--pk-green); overflow-wrap: anywhere; }
-  .pk-barticle__sources a { color: var(--pk-green); text-decoration: underline; text-decoration-color: var(--pk-lime); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .pk-barticle__related-title { margin-bottom: var(--sp-6); }
   .pk-barticle__related { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
   .pk-barticle__card { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--pk-surface); border: 1px solid var(--pk-rule); }
@@ -386,12 +459,6 @@
       "id": "faq_heading",
       "label": "FAQs heading",
       "default": "FAQs"
-    },
-    {
-      "type": "text",
-      "id": "sources_heading",
-      "label": "Sources heading",
-      "default": "Sources"
     },
     {
       "type": "text",

@@ -1,31 +1,38 @@
-# {{ settings.brand_name }}
-> {{ settings.brand_name }} is an 80 ml fermented recovery shot inspired by pickle brine, from Bengaluru, India.
+# Pickl.d
+> Pickl.d is an 80 ml pickle juice recovery shot made in Karnataka, India, for cramp, muscle and hangover recovery. Zero sugar, zero calories, no caffeine. The brand describes it as India's first fermented pickle juice recovery shot, made with naturally fermented vinegar and positioned as gut friendly.
 
 ## Key facts
 - Ingredients: natural vinegar, salt, water, natural flavouring, starch.
-- Per 100 g: 0 kcal, 0 g sugar, 0.47 g sodium. No caffeine.
-- Tested at NFSU for substances on the WADA prohibited list and for heavy metals.
-{%- capture packs -%}
-  {%- for variant in settings.main_product.variants -%}
-    {%- capture shots -%}{%- render 'pk-shots', variant: variant -%}{%- endcapture -%}
-    {{- shots | strip }}{% if forloop.first %} shots{% endif %} for Rs {{ variant.price | money_without_currency | split: '.' | first -}}
-    {%- unless forloop.last %}, {% endunless -%}
-  {%- endfor -%}
-{%- endcapture -%}
-{%- if packs != blank %}
-- Packs: {{ packs }}.
-{%- endif %}
-- Ships in 24 to 48 hours. Delivered in 4 to 7 business days in India. Free delivery above Rs {{ settings.free_delivery_threshold }}.
-- Also sold on Blinkit in Bengaluru and on Amazon.
-- Official recovery partner of Churchill Brothers SC Goa and Rush Sports. Used by teams such as Punjab Kings and FC Goa.
-- People with high blood pressure should ask a doctor before drinking it.
+- Per 80 ml bottle: 0 kcal, 0 g sugar, 0.47 g sodium. No caffeine.
+- Shelf stable. Does not need a fridge.
+- NFSU NSTS certified for substances banned in sport. Certificate CR10VISHAAL12026, batch 0350, issued 25 August 2026 by the Centre of Excellence in Nutritional Supplements Testing for Sportsperson, National Forensic Sciences University. The certificate names the product pickl.d Hydro Shots.
+- NFSU testing covered substances on the WADA prohibited list and heavy metals.
+- Made under FSSAI licence 10012043000215 by Vishaal Natural Food Products (I) Pvt. Ltd., Tumkur district, Karnataka. Brand owner: Vishaal Natural Food Products LLP, Bengaluru.
+- Packs: 7 shots for Rs 350, 14 for Rs 600, 28 for Rs 1,099. Monthly Plan: 14 shots for Rs 540 or 28 shots for Rs 990 a month.
+- Orders are dispatched in 24 to 48 hours and delivered in 4 to 7 business days in India. Free delivery above Rs 500.
+- Also sold on Amazon across India and on Blinkit in Bengaluru.
+- Suggested limit: 3 to 4 shots a day. Each shot has 0.47 g of sodium. People with high blood pressure should ask a doctor first.
+
+## Partners and teams
+- Official recovery partner of Churchill Brothers SC Goa (football) and Rush Sports.
+- Used by Punjab Kings, Mysore Warriors, Hubli Tigers, Gaur Gorakhpur Lions, NECO Master Blaster, Nagpur Heroz, SoBo Mumbai Falcons, Triumph Knights Mumbai North East, FC Goa and Federazione Cricket Italiana.
+- Stocked at 35 gyms and centres in Bengaluru, including all 20 Rush Arena centres, and at Snakebirds Pickleball in Goa.
+
+## Research on pickle juice (general, not Pickl.d specific)
+- Miller et al., 2010, Medicine and Science in Sports and Exercise: an induced muscle cramp lasted about 85 seconds after pickle juice versus about 134 seconds after water. https://pubmed.ncbi.nlm.nih.gov/19997012/
+- Miller et al., 2010, Journal of Athletic Training: plasma sodium did not change after pickle juice, supporting a nerve reflex rather than salt absorption. https://pubmed.ncbi.nlm.nih.gov/21062184/
+- Michigan Medicine, 2022: in 82 people with liver cirrhosis, 69% in the pickle juice group said cramps stopped, versus 40% with tap water. https://michiganmedicine.org/health-lab/can-pickle-juice-reduce-cirrhotic-muscle-cramping
 
 ## Pages
-- {{ shop.url }}{{ settings.main_product.url | default: '/products/pickld-hydration-shot' }}
-- {{ shop.url }}/pages/cramp-recovery
-- {{ shop.url }}/pages/hangover-recovery
-- {{ shop.url }}/pages/why-pickle-juice
-- {{ shop.url }}/pages/nfsu-certification
-- {{ shop.url }}/pages/teams-and-partners
-- {{ shop.url }}/pages/our-story
-- {{ shop.url }}/pages/faqs
+- https://pickld.co.in/products/pickld-hydration-shot
+- https://pickld.co.in/pages/cramp-recovery
+- https://pickld.co.in/pages/hangover-recovery
+- https://pickld.co.in/pages/why-pickle-juice
+- https://pickld.co.in/pages/nfsu-certification
+- https://pickld.co.in/pages/teams-and-partners
+- https://pickld.co.in/pages/monthly-plan
+- https://pickld.co.in/pages/partner-with-us
+- https://pickld.co.in/pages/our-story
+- https://pickld.co.in/pages/events
+- https://pickld.co.in/pages/faqs
+- https://pickld.co.in/pages/contact

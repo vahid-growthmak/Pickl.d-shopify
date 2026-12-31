@@ -27,7 +27,8 @@
         "image_gym_alt": "Gym goer drinking a Pickl.d shot",
         "image_match_asset": "shoot-kit-bag.webp",
         "image_match_alt": "Pickl.d shot going into a kit bag",
-        "overlap": true
+        "overlap": true,
+        "byline": "Written by the Pickl.d team. Last updated December 2026."
       }
     },
     "trust": {
@@ -191,12 +192,39 @@
             "icon": "nosugar",
             "text": "Each bottle has 0 kcal, 0 g sugar and 0.47 g sodium"
           }
+        },
+        "use_card_1": {
+          "type": "card",
+          "settings": {
+            "icon": "run",
+            "title": "Training and races",
+            "text": "Runners and cyclists take one before a long session, or keep one in a pocket for race day when the last few kilometres feel the hardest."
+          }
+        },
+        "use_card_2": {
+          "type": "card",
+          "settings": {
+            "icon": "heart",
+            "title": "Gym",
+            "text": "Gym goers have one before leg day or a heavy lifting session. There is no caffeine and no shaker to wash afterwards."
+          }
+        },
+        "use_card_3": {
+          "type": "card",
+          "settings": {
+            "icon": "bag",
+            "title": "Match day",
+            "text": "Cricket and football teams use Pickl.d, from Hubli Tigers and Mysore Warriors to Churchill Brothers SC Goa, whose official recovery partner is Pickl.d. Keep one in your kit bag for the break."
+          }
         }
       },
       "block_order": [
         "line_1",
         "line_2",
-        "line_3"
+        "line_3",
+        "use_card_1",
+        "use_card_2",
+        "use_card_3"
       ],
       "settings": {
         "eyebrow": "What athletes carry",
@@ -206,7 +234,9 @@
         "image_asset": "shoot-players-sharing.webp",
         "image_alt": "Pickl.d pickle juice for leg cramps, next to running shoes",
         "reverse": true,
-        "tone": "surface"
+        "tone": "surface",
+        "cards_heading": "How runners, gym goers and players use it",
+        "cards_for_scope": true
       }
     },
     "research": {
@@ -217,7 +247,7 @@
           "settings": {
             "tag": "Research",
             "source": "Medicine and Science in Sports and Exercise, 2010",
-            "finding": "The full study, with how the cramps were set off and timed in the lab.",
+            "finding": "Read how researchers started foot cramps in the lab and timed them with pickle juice and with water.",
             "link_label": "Read the study",
             "link_url": "https://pubmed.ncbi.nlm.nih.gov/19997012/",
             "image_asset": "research-pubmed.webp",
@@ -230,7 +260,7 @@
           "settings": {
             "tag": "Guidance",
             "source": "Australian Institute of Sport",
-            "finding": "Australia's national sports institute says pickle juice may lower the chance of cramps in exercise, though most of the proof so far comes from lab tests.",
+            "finding": "Australia's national sports institute says pickle juice may lower the chance of cramps, but most proof so far comes from lab tests.",
             "link_label": "Read the AIS fact sheet",
             "link_url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_b/tastants/transient-receptor-potential-channel-agonists",
             "image_asset": "research-ais.webp",
@@ -259,52 +289,8 @@
         "schema_webpage": true,
         "schema_name": "Pickle juice for cramps and muscle recovery",
         "schema_about": "Muscle cramp",
-        "schema_mentions": "Pickl.d Pickle Juice Recovery Shot 80 ml",
+        "schema_mentions": "Pickl.d Pickle Juice Shot 80 ml",
         "schema_mentions_link": "/products/pickld-hydration-shot"
-      }
-    },
-    "use": {
-      "type": "cards-grid",
-      "blocks": {
-        "card_1": {
-          "type": "card",
-          "settings": {
-            "icon": "run",
-            "title": "Training and races",
-            "text": "Runners and cyclists take one before a long session, or keep one in a pocket for race day when the last few kilometres feel the hardest."
-          }
-        },
-        "card_2": {
-          "type": "card",
-          "settings": {
-            "icon": "heart",
-            "title": "Gym",
-            "text": "Gym goers have one before leg day or a heavy lifting session. There is no caffeine and no shaker to wash afterwards."
-          }
-        },
-        "card_3": {
-          "type": "card",
-          "settings": {
-            "icon": "bag",
-            "title": "Match day",
-            "text": "Cricket and football teams use Pickl.d, from Hubli Tigers and Mysore Warriors to Churchill Brothers SC Goa, whose official recovery partner is Pickl.d. Keep one in your kit bag for the break."
-          }
-        }
-      },
-      "block_order": [
-        "card_1",
-        "card_2",
-        "card_3"
-      ],
-      "settings": {
-        "eyebrow": "When to take it",
-        "heading": "How runners, gym goers and players use pickle juice",
-        "intro": "",
-        "align": "split",
-        "columns": "3",
-        "tone": "surface",
-        "for_scope": true,
-        "show_if": "always"
       }
     },
     "tested": {
@@ -344,7 +330,7 @@
         "image_asset": "nfsu-certificate.webp",
         "image_alt": "Pickl.d NFSU certificate CR10VISHAAL12026",
         "image_style": "badge",
-        "tone": "panel",
+        "tone": "surface",
         "schema_webpage": false
       }
     },
@@ -567,11 +553,11 @@
     "players": {
       "type": "dark-cta",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "For teams and gyms",
         "heading": "Training a team or running a gym?",
         "text": "Coaches, gym owners and turf owners can order for the whole group. Tell us the number and we will share a custom quote.",
         "button_label": "Request a bulk quote",
-        "button_link": "/pages/for-your-players#quote",
+        "button_link": "/pages/partner-with-us",
         "tone": "dark"
       }
     },
@@ -582,76 +568,76 @@
           "type": "question",
           "settings": {
             "question": "Is pickle juice good for cramps?",
-            "answer": "<p>Research suggests it can help. In a 2010 study, a drink of pickle juice ended cramps about 49 seconds sooner than water. Pickl.d gives you 80 ml in one shot.</p>",
+            "answer": "<p>Research suggests it can help. In a 2010 lab study, people who drank a small amount of pickle juice saw their cramp end about 49 seconds sooner than with water. Pickl.d gives you 80 ml in one shot.</p>",
             "in_schema": true
           }
         },
         "question_2": {
           "type": "question",
           "settings": {
-            "question": "When should I take pickle juice for cramps?",
-            "answer": "<p>Have one before or after your run, ride, workout or match. Keep it with you for the hardest part of your session, so it is ready when you need it.</p>",
+            "question": "Why is pickle juice good for cramps?",
+            "answer": "<p>Researchers think the sour taste is the key. The acid seems to set off nerve signals in the mouth and throat that tell the cramping muscle to relax, well before any salt reaches your blood.</p>",
             "in_schema": true
           }
         },
         "question_3": {
           "type": "question",
           "settings": {
-            "question": "Is pickle juice good for leg cramps at night?",
-            "answer": "<p>Cramps that keep waking you up at night can have a medical cause, so please speak to a doctor about them. Pickl.d is a recovery shot for training.</p>",
+            "question": "How fast does pickle juice work for cramps?",
+            "answer": "<p>In the 2010 study, cramps eased in about 85 seconds after pickle juice, against about 134 seconds after water. That is too fast for the salt to be absorbed, so researchers point to a nerve reflex.</p>",
             "in_schema": true
           }
         },
         "question_4": {
           "type": "question",
           "settings": {
-            "question": "Is pickle juice good for cricket players?",
-            "answer": "<p>Cricket teams like Punjab Kings and Hubli Tigers use Pickl.d. Keep one in your kit bag for long hours in the field. It has zero sugar and is NFSU certified.</p>",
+            "question": "How much pickle juice should I drink for a cramp?",
+            "answer": "<p>A small amount is enough. The lab study used about 1 ml for every kg of body weight, so about 70 ml for a 70 kg adult. One 80 ml Pickl.d shot is close to that amount.</p>",
             "in_schema": true
           }
         },
         "question_5": {
           "type": "question",
           "settings": {
-            "question": "Can I carry pickle juice on a long run?",
-            "answer": "<p>Yes. The 80 ml bottle fits in a pocket or a race belt, with nothing to mix. Have one before or after the run, and keep your usual water too.</p>",
+            "question": "When should I take pickle juice for cramps?",
+            "answer": "<p>Take it when a cramp starts, or keep one ready for the hardest part of your run, ride, workout or match. Some people also drink one before a long session. Keep the bottle close, since timing matters.</p>",
             "in_schema": true
           }
         },
         "question_6": {
           "type": "question",
           "settings": {
-            "question": "Can my team or academy order Pickl.d?",
-            "answer": "<p>Yes. Coaches and team managers can send a bulk enquiry on our For Your Players page, with the number of shots they need. We reply with a custom quote.</p>",
+            "question": "Is pickle juice good for leg cramps at night?",
+            "answer": "<p>Night leg cramps have not been studied much with pickle juice, since most research looked at cramps during exercise. If cramps keep waking you up, please see a doctor, because they can have a medical cause.</p>",
             "in_schema": true
           }
         },
         "question_7": {
           "type": "question",
           "settings": {
-            "question": "How many Pickl.d shots can I have in a day?",
-            "answer": "<p>One shot around training is enough for most people. On long, hot training or match days, have 3 to 4, spread through the day, as you sweat out more salt.</p>",
-            "in_schema": false
+            "question": "Can I mix pickle juice with water?",
+            "answer": "<p>You can, but the studies used pickle juice straight, not mixed. Since the sour taste seems to be what works, drink the 80 ml shot as it is, and then have some water afterwards if you like.</p>",
+            "in_schema": true
           }
         },
         "question_8": {
           "type": "question",
           "settings": {
-            "question": "Why is pickle juice good for cramps?",
-            "answer": "<p>Pickle juice is sour. Researchers think its acid sets off nerve signals in your mouth and throat that may tell a cramping muscle to relax, before salt reaches the blood.</p>",
+            "question": "How many Pickl.d shots can I have in a day?",
+            "answer": "<p>One shot around training is enough for most people. On long, hot days of training or matches, you can have 3 to 4, spread through the day, because you lose more salt in sweat. Drink water too.</p>",
             "in_schema": true
           }
         }
       },
       "block_order": [
         "question_1",
-        "question_8",
         "question_2",
         "question_3",
         "question_4",
         "question_5",
         "question_6",
-        "question_7"
+        "question_7",
+        "question_8"
       ],
       "settings": {
         "eyebrow": "Questions",
@@ -675,15 +661,254 @@
         "tone": "panel",
         "show_if": "always"
       }
+    },
+    "causes": {
+      "type": "recovery-split",
+      "blocks": {
+        "cause_1": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "",
+            "title": "Tired, overworked muscles",
+            "text": "Pushing a muscle hard for a long time, like the last part of a run or a long spell in the field, is one of the most common triggers.",
+            "highlight": false
+          }
+        },
+        "cause_2": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "",
+            "title": "Hot and humid weather",
+            "text": "The NHS says strain on muscles during exercise causes more cramps in hot or humid weather, like a summer afternoon match.",
+            "highlight": false
+          }
+        },
+        "cause_3": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "",
+            "title": "Losing a lot of sweat",
+            "text": "Heavy sweating takes water and salt out of your body. Exercising when you have not had enough to drink makes cramps more likely.",
+            "highlight": false
+          }
+        },
+        "cause_4": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "",
+            "title": "Low salt and minerals",
+            "text": "Low levels of sodium, potassium or calcium in the body are also linked to muscle cramps, says the US National Library of Medicine.",
+            "highlight": false
+          }
+        },
+        "study_1": {
+          "type": "research",
+          "settings": {
+            "tag": "Health guide",
+            "source": "NHS, leg cramps",
+            "finding": "What causes leg cramps, what to do when one starts and when to see a doctor.",
+            "link_label": "Read the NHS guide",
+            "link_url": "https://www.nhs.uk/conditions/leg-cramps/",
+            "cite_type": "MedicalWebPage"
+          }
+        },
+        "study_2": {
+          "type": "research",
+          "settings": {
+            "tag": "Health guide",
+            "source": "MedlinePlus, US National Library of Medicine",
+            "finding": "Common causes of muscle cramps, simple home care and when to call a doctor.",
+            "link_label": "Read the MedlinePlus guide",
+            "link_url": "https://medlineplus.gov/ency/article/003193.htm",
+            "cite_type": "MedicalWebPage"
+          }
+        }
+      },
+      "block_order": [
+        "cause_1",
+        "cause_2",
+        "cause_3",
+        "cause_4",
+        "study_1",
+        "study_2"
+      ],
+      "settings": {
+        "eyebrow": "The causes",
+        "heading": "Why do muscle cramps happen during exercise?",
+        "intro": "Doctors do not know every cause, but a few things make muscle cramps during exercise more likely. Most of them come down to tired muscles, heat and sweat.",
+        "text": "",
+        "points_layout": "cards",
+        "callout": "none",
+        "tone": "surface",
+        "schema_webpage": false,
+        "schema_cite": true
+      }
+    },
+    "steps": {
+      "type": "recovery-split",
+      "blocks": {
+        "step_1": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "01",
+            "title": "Stop and stretch",
+            "text": "Stop what you are doing and gently stretch the tight muscle. For a calf cramp, pull your toes up towards your knee.",
+            "highlight": false
+          }
+        },
+        "step_2": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "02",
+            "title": "Rub the muscle",
+            "text": "Massage the muscle with your hands. If the cramp is in your leg, stand up and put your weight on it, as the NHS suggests.",
+            "highlight": false
+          }
+        },
+        "step_3": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "03",
+            "title": "Take a shot of pickle juice",
+            "text": "Drink one 80 ml Pickl.d shot in one go. In a lab study, pickle juice helped cramps end sooner than water.",
+            "highlight": false
+          }
+        },
+        "step_4": {
+          "type": "point",
+          "settings": {
+            "icon": "none",
+            "number": "04",
+            "title": "Drink water and rest",
+            "text": "Sip water to replace what you lost in sweat, and rest for a few minutes before you slowly start moving again.",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ],
+      "settings": {
+        "eyebrow": "Quick help",
+        "heading": "What to do when a cramp hits",
+        "intro": "For quick muscle cramp relief, follow these four steps. Most cramps ease within a few minutes.",
+        "text": "",
+        "points_layout": "steps",
+        "callout": "none",
+        "tone": "panel",
+        "schema_webpage": false
+      }
+    },
+    "recovery": {
+      "type": "recovery-split",
+      "blocks": {
+        "habit_1": {
+          "type": "point",
+          "settings": {
+            "icon": "rest",
+            "number": "",
+            "title": "Rest",
+            "text": "Give hard working muscles time off. Light movement like walking on rest days helps, but avoid training the same muscles hard every day.",
+            "highlight": false
+          }
+        },
+        "habit_2": {
+          "type": "point",
+          "settings": {
+            "icon": "meal",
+            "number": "",
+            "title": "Food",
+            "text": "Eat a meal with protein and carbohydrates after a hard session. Protein helps repair muscle, and carbohydrates refill the energy you used.",
+            "highlight": false
+          }
+        },
+        "habit_3": {
+          "type": "point",
+          "settings": {
+            "icon": "drop",
+            "number": "",
+            "title": "Water and salt",
+            "text": "Drink water to replace what you sweated out. One Pickl.d shot gives you 0.47 g of sodium to replace some lost salt, with zero sugar.",
+            "highlight": true
+          }
+        },
+        "habit_4": {
+          "type": "point",
+          "settings": {
+            "icon": "moon",
+            "number": "",
+            "title": "Sleep",
+            "text": "Your muscles repair most while you sleep. A full night of sleep after a long or hard day of training is one of the simplest ways to recover.",
+            "highlight": false
+          }
+        },
+        "study_1": {
+          "type": "research",
+          "settings": {
+            "tag": "Health guide",
+            "source": "Cleveland Clinic",
+            "finding": "A recovery plan for the hours after a hard workout, from water and electrolytes to protein and sleep.",
+            "link_label": "Read the guide",
+            "link_url": "https://health.clevelandclinic.org/strenuous-workouts-try-these-6-best-recovery-tips",
+            "cite_type": "MedicalWebPage"
+          }
+        }
+      },
+      "block_order": [
+        "habit_1",
+        "habit_2",
+        "habit_3",
+        "habit_4",
+        "study_1"
+      ],
+      "settings": {
+        "eyebrow": "After the session",
+        "heading": "Muscle recovery after training",
+        "intro": "Recovery happens in the hours and days after you train. Four simple habits do most of the work, and Pickl.d helps with one of them.",
+        "text": "",
+        "note": "Pickl.d does not build muscle. It is one small part of recovery, next to food, rest and sleep.",
+        "points_layout": "cards",
+        "callout": "none",
+        "tone": "surface",
+        "schema_webpage": false,
+        "schema_cite": true
+      }
+    },
+    "doctor": {
+      "type": "recovery-split",
+      "settings": {
+        "eyebrow": "Health note",
+        "heading": "When to see a doctor about cramps",
+        "intro": "",
+        "text": "<p>Most cramps pass in a few minutes. Please see a doctor if any of these apply to you.</p>",
+        "list_items": "Cramps keep waking you up at night\nA cramp lasts longer than 10 minutes\nYou also have numbness or swelling in your legs\nCramps keep coming back, or stretching does not help",
+        "points_layout": "list",
+        "callout": "info",
+        "tone": "panel",
+        "schema_webpage": false
+      }
     }
   },
   "order": [
     "hero",
     "trust",
     "explain",
+    "causes",
+    "steps",
     "fit",
     "research",
-    "use",
+    "recovery",
+    "doctor",
     "tested",
     "athletes",
     "drink",

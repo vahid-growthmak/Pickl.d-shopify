@@ -8,7 +8,7 @@
   <div class="pk-container">
     <div class="pk-story-row">
       <div class="pk-dtable__side">
-        {% render 'pk-head', title: s.heading, uid: section.id %}
+        {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
         {%- if s.image != blank or s.image_asset != blank -%}
           <div class="pk-dtable__media">
             {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 600, height: 610, sizes: '(max-width: 1023px) 100vw, 40vw' %}
@@ -60,6 +60,11 @@
 {
   "name": "Details table",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
     {
       "type": "text",
       "id": "heading",

@@ -62,7 +62,7 @@
             "heading": "Subscribe Monthly. Enjoy 10% Off Every Time.",
             "text": "Join the Pickl.d Monthly Plan and get 10% off every order of 14 or 28 shots. Stay stocked, save more, and change or stop your plan whenever you need.",
             "button_label": "Explore subscription",
-            "button_link": "/products/pickld-hydration-shot"
+            "button_link": "/pages/monthly-plan"
           }
         },
         "slide_12": {
@@ -77,7 +77,7 @@
             "heading": "Catch Us Where the Action Happens!",
             "text": "From sporting events to exciting community experiences, we're taking Pickl.d beyond the bottle. Watch this space and discover where we're heading next!",
             "button_label": "Stay tuned",
-            "button_link": "https://www.instagram.com/getpickl.d/"
+            "button_link": "/pages/events"
           }
         },
         "cert_1": {
@@ -124,7 +124,7 @@
             "heading": "A Partnership Built for Champions.",
             "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, bringing our pickle juice shot closer to the sporting community and the spirit of the game.",
             "button_label": "Discover our journey",
-            "button_link": "/pages/our-story"
+            "button_link": "/pages/teams-and-partners"
           }
         },
         "slide_14": {
@@ -261,10 +261,11 @@
         "tile_1": {
           "type": "tile",
           "settings": {
-            "title": "Pickle juice for runners",
-            "line": "Carry one on long runs, rides and race day. It fits in your pocket and is ready whenever you need it.",
-            "link_label": "",
-            "link": "/pages/cramp-recovery?for=cramp",
+            "title": "Cramp and muscle recovery",
+            "line": "For runs, gym sessions and match days. Have one shot before or after training, small enough for any pocket or kit bag.",
+            "chips": "Running | /pages/cramp-recovery?for=cramp\nGym | /pages/cramp-recovery?for=gym\nMatch day | /pages/cramp-recovery?for=match",
+            "link_label": "Explore cramp recovery",
+            "link": "/pages/cramp-recovery",
             "image_asset": "shoot-runners-drinking.webp",
             "image_alt": "Two runners drinking Pickl.d shots"
           }
@@ -272,31 +273,10 @@
         "tile_2": {
           "type": "tile",
           "settings": {
-            "title": "Muscle recovery for the gym",
-            "line": "Have one before or after a heavy session, and keep a few in your gym bag.",
-            "link_label": "",
-            "link": "/pages/cramp-recovery?for=gym",
-            "image_asset": "shoot-drinking-after-workout.webp",
-            "image_alt": "Gym goer drinking a Pickl.d shot after a workout"
-          }
-        },
-        "tile_3": {
-          "type": "tile",
-          "settings": {
-            "title": "Pickle juice for sports",
-            "line": "Used by cricket and football teams such as Punjab Kings and FC Goa. Keep one in your kit bag for match day.",
-            "link_label": "",
-            "link": "/pages/cramp-recovery?for=match",
-            "image_asset": "shoot-kit-bag.webp",
-            "image_alt": "Pickl.d shot going into a kit bag"
-          }
-        },
-        "tile_4": {
-          "type": "tile",
-          "settings": {
-            "title": "Hangover drink",
-            "line": "Party hard and recover harder. Have one before you sleep or first thing the next morning.",
-            "link_label": "",
+            "title": "Hangover drink and recovery",
+            "line": "Party hard and recover harder. Have one shot before bed or with breakfast, with no sugar and no caffeine. For adults of legal drinking age.",
+            "chips": "Before bed | /pages/hangover-recovery#plan-ahead\nNext morning | /pages/hangover-recovery#plan-ahead",
+            "link_label": "Explore hangover recovery",
             "link": "/pages/hangover-recovery",
             "image_asset": "shoot-shots-raised.webp",
             "image_alt": "Friends raising Pickl.d shots"
@@ -305,14 +285,12 @@
       },
       "block_order": [
         "tile_1",
-        "tile_2",
-        "tile_3",
-        "tile_4"
+        "tile_2"
       ],
       "settings": {
         "eyebrow": "Shop by moment",
-        "heading": "When to drink a pickle juice recovery shot",
-        "intro": "Pickl.d fits four moments, from the last kilometres of a long run to the morning after a party.",
+        "heading": "When to drink Pickl.d",
+        "intro": "From the last kilometres of a long run to the morning after a party, Pickl.d is made for both.",
         "tone": "panel",
         "after_trust": true,
         "anchor": ""
@@ -472,7 +450,7 @@
         "image_alt": "Salt, water and natural vinegar, the three main ingredients",
         "table_caption": "Pickl.d at a glance",
         "research_link_label": "See all the research",
-        "research_link": "/pages/why-pickle-juice"
+        "research_link": "/pages/why-pickle-juice#research"
       }
     },
     "shop": {
@@ -669,12 +647,12 @@
             "mission": "",
             "list": "Gyms\nTurfs\nAcademies\nTeams and clubs\nEvents and runs",
             "button_label": "Request a bulk quote",
-            "button_link": "/pages/for-your-players#quote",
+            "button_link": "/pages/partner-with-us#quote",
             "link_label": "",
             "link": "",
             "small_text": "Want to sell Pickl.d at your gym or store?",
             "small_link_label": "Partner with us",
-            "small_link": "/pages/for-your-players#quote-sell",
+            "small_link": "/pages/partner-with-us#sell",
             "dark": false,
             "anchor": "",
             "extra_link_label": "See the gyms and clubs that stock Pickl.d",
@@ -698,7 +676,7 @@
           "type": "question",
           "settings": {
             "question": "Is there a pickle juice brand made in India?",
-            "answer": "<p>Yes. Pickl.d is a pickle juice shot made in Karnataka and delivered across India. It is NFSU certified and made under FSSAI licence number 10012043000215.</p>",
+            "answer": "<p>Yes. Pickl.d is a pickle juice shot made in Tumkur, Karnataka, and delivered across India. It is NFSU certified for substances banned in sport and made under FSSAI licence number 10012043000215, printed on every bottle.</p>",
             "in_schema": true
           }
         },
@@ -706,7 +684,7 @@
           "type": "question",
           "settings": {
             "question": "Where can I buy pickle juice in India?",
-            "answer": "<p>You can buy Pickl.d on our website and Amazon across India, on Blinkit in Bengaluru for quick delivery, and at gyms and centres across Bengaluru.</p>",
+            "answer": "<p>You can buy Pickl.d on our website or on Amazon, with delivery anywhere in India. In Bengaluru, Blinkit brings it fast, and 35 gyms and sports centres stock it, including all 20 Rush Arena centres.</p>",
             "in_schema": true
           }
         },
@@ -714,7 +692,7 @@
           "type": "question",
           "settings": {
             "question": "Who is Pickl.d for?",
-            "answer": "<p>Runners, gym goers and players carry it for cramp and muscle recovery. Adults of legal drinking age keep a pack at home for the morning after a party.</p>",
+            "answer": "<p>Pickl.d is for runners, gym goers and players who want a quick shot for cramp and muscle recovery. Adults of legal drinking age also keep a pack at home for the morning after a late night.</p>",
             "in_schema": true
           }
         },
@@ -722,7 +700,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d an energy drink?",
-            "answer": "<p>No. Pickl.d is a salty 80 ml recovery shot, not an energy drink. It has no caffeine, so you can have it before training or late at night.</p>",
+            "answer": "<p>No. Pickl.d is a salty 80 ml recovery shot, not an energy drink. It has no caffeine and no sugar, so you can drink it before training, during a match break or late at night.</p>",
             "in_schema": true
           }
         },
@@ -730,7 +708,23 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d a natural electrolyte drink?",
-            "answer": "<p>Yes. It gives you natural electrolytes, sodium from salt, along with naturally fermented vinegar and water. Each 80 ml shot has 0.47 g of sodium, zero sugar and no caffeine.</p>",
+            "answer": "<p>Yes. Its electrolyte is sodium from salt, mixed with naturally fermented vinegar and water. Each 80 ml shot has 0.47 g of sodium, 0 g sugar and no caffeine, so it suits people who sweat a lot.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How is Pickl.d different from a sports drink?",
+            "answer": "<p>Most sports drinks come in big bottles with sugar for energy. Pickl.d is a small 80 ml shot with no sugar, no calories and no caffeine. You drink it in one go, with nothing to mix or measure.</p>",
+            "in_schema": true
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "How much does Pickl.d cost?",
+            "answer": "<p>A pack of 7 shots costs ₹350, which is ₹50 a shot. The pack of 14 costs ₹600 and the pack of 28 costs ₹1,099. Orders above ₹500 get free delivery anywhere in India. Bigger packs cost less per shot.</p>",
             "in_schema": true
           }
         }
@@ -740,7 +734,9 @@
         "question_2",
         "question_3",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_6",
+        "question_7"
       ],
       "settings": {
         "eyebrow": "Questions",

@@ -331,8 +331,11 @@
       });
     });
 
-    /* The sticky bar shows once the main Add to cart button has scrolled out of view. */
+    /* The sticky bar shows once the main Add to cart button has scrolled out of view.
+       On pages with no buy box that ask for the bar (data-pk-sticky-free), the first
+       section stands in for the button. */
     var main = $('[data-pk-main-add]');
+    if (!main && bar && bar.hasAttribute('data-pk-sticky-free')) main = $('#content > .shopify-section');
     if (bar && main && state.pack && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         var e = entries[entries.length - 1];

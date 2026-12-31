@@ -169,6 +169,57 @@
   </div>
 </section>
 
+{%- comment -%}
+  VideoObject for the gallery video (product page document, Part B), with the
+  video's poster as the thumbnail. The video plays only on request, with controls.
+{%- endcomment -%}
+{%- if film and film.preview_image -%}
+  {%- liquid
+    assign film_poster = film.preview_image | image_url: width: 1200 | prepend: 'https:'
+    assign film_desc = s.description | default: product.description | strip_html | strip | truncate: 300
+    assign film_date = product.published_at | default: product.created_at | date: '%Y-%m-%d'
+    assign film_src = ''
+    assign film_embed = ''
+    assign film_duration = ''
+    if film_kind == 'external_video'
+      if film.host == 'youtube'
+        assign film_embed = 'https://www.youtube.com/embed/' | append: film.external_id
+      elsif film.host == 'vimeo'
+        assign film_embed = 'https://player.vimeo.com/video/' | append: film.external_id
+      endif
+    else
+      assign film_height = 0
+      for source in film.sources
+        if source.format == 'mp4' and source.height > film_height
+          assign film_src = source.url
+          assign film_height = source.height
+        endif
+      endfor
+      assign film_start = film_src | slice: 0, 2
+      if film_start == '//'
+        assign film_src = film_src | prepend: 'https:'
+      endif
+      if film.duration > 0
+        assign film_seconds = film.duration | divided_by: 1000
+        assign film_duration = 'PT' | append: film_seconds | append: 'S'
+      endif
+    endif
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": {{ film_alt | json }},
+      {%- if film_desc != blank -%}"description": {{ film_desc | json }},{%- endif -%}
+      "thumbnailUrl": [{{ film_poster | json }}],
+      {%- if film_src != blank -%}"contentUrl": {{ film_src | json }},{%- endif -%}
+      {%- if film_embed != blank -%}"embedUrl": {{ film_embed | json }},{%- endif -%}
+      {%- if film_duration != blank -%}"duration": {{ film_duration | json }},{%- endif -%}
+      "uploadDate": {{ film_date | json }}
+    }
+  </script>
+{%- endif -%}
+
 {% stylesheet %}
   .pk-pdp-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 18px; border-top: 1px solid var(--pk-rule); }
   .pk-pdp-partners p { margin: 0; flex: 1 1 220px; font-family: var(--pk-font-body); font-size: 15px; line-height: 1.45; color: var(--pk-muted); }

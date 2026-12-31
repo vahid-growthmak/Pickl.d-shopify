@@ -1,6 +1,6 @@
 {%- doc -%}
   A team or partner logo on a white tile, as a list item. Links when a URL is
-  given. The alt text is the name, so the tile reads as "Punjab Kings logo".
+  given. The alt text is the team or partner name, as the content documents ask.
 
   @param {image} [image] - Logo picked in the theme editor
   @param {string} [asset] - Logo file in /assets, used when no image is picked
@@ -9,7 +9,7 @@
   @param {boolean} [decorative] - True for the repeated copy in a scrolling row
 {%- enddoc -%}
 {%- liquid
-  assign alt_text = 'general.accessibility.logo' | t: name: name
+  assign alt_text = name
   if decorative
     assign alt_text = ''
   endif

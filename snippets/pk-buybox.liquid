@@ -237,13 +237,9 @@
       {%- endfor -%}
     </div>
 
-    {%- comment -%} Order from the product page doc: pack cards, delivery line, Add to cart, payment and damage lines. {%- endcomment -%}
+    {%- comment -%} Order from the product page doc: pack cards, Add to cart, delivery and returns rows with the policy links, then the payment, damage and Blinkit lines. {%- endcomment -%}
     {%- if note != blank -%}
       <p class="pk-bb__note">{{ note | escape }}</p>
-    {%- else -%}
-      <ul class="pk-bb__lines">
-        <li>{% render 'pk-icon', name: 'truck', size: 18 %}<span>{{ settings.delivery_line | escape }}</span></li>
-      </ul>
     {%- endif -%}
 
     <button
@@ -271,6 +267,23 @@
     <p class="pk-bb__error" role="alert" data-pk-error hidden></p>
 
     {%- if note == blank -%}
+    {%- if settings.delivery_title != blank or settings.delivery_item_1 != blank -%}
+      <div class="pk-bb__delivery">
+        {%- if settings.delivery_title != blank -%}<p class="pk-bb__delivery-title">{{ settings.delivery_title | escape }}</p>{%- endif -%}
+        <ul class="pk-bb__lines">
+          {%- if settings.delivery_item_1 != blank -%}<li>{% render 'pk-icon', name: 'clock', size: 18 %}<span>{{ settings.delivery_item_1 | escape }}</span></li>{%- endif -%}
+          {%- if settings.delivery_item_2 != blank -%}<li>{% render 'pk-icon', name: 'truck', size: 18 %}<span>{{ settings.delivery_item_2 | escape }}</span></li>{%- endif -%}
+          {%- if settings.delivery_item_3 != blank -%}<li>{% render 'pk-icon', name: 'package', size: 18 %}<span>{{ settings.delivery_item_3 | escape }}</span></li>{%- endif -%}
+          {%- if settings.delivery_item_4 != blank -%}<li>{% render 'pk-icon', name: 'refresh', size: 18 %}<span>{{ settings.delivery_item_4 | escape }}</span></li>{%- endif -%}
+        </ul>
+        {%- if settings.shipping_link != blank or settings.returns_link != blank -%}
+          <p class="pk-bb__policies">
+            {%- if settings.shipping_link != blank and settings.shipping_link_label != blank -%}<a href="{{ settings.shipping_link }}">{{ settings.shipping_link_label | escape }}</a>{%- endif -%}
+            {%- if settings.returns_link != blank and settings.returns_link_label != blank -%}<a href="{{ settings.returns_link }}">{{ settings.returns_link_label | escape }}</a>{%- endif -%}
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
     <ul class="pk-bb__lines">
       <li>{% render 'pk-icon', name: 'card', size: 18 %}<span>{{ settings.payment_line | escape }}</span></li>
       <li>{% render 'pk-icon', name: 'heart', size: 18 %}<span>{{ settings.damage_line | escape }}</span></li>

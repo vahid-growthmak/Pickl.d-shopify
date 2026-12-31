@@ -1119,6 +1119,11 @@ a.pk-trust__item:hover strong { text-decoration: underline; text-underline-offse
 .pk-bb__lines { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .pk-bb__lines li { display: flex; gap: 10px; align-items: flex-start; font-family: var(--pk-font-body); font-size: 15px; line-height: 1.4; color: var(--pk-muted); }
 .pk-bb__lines svg { flex: none; color: var(--pk-green); margin-top: 1px; }
+.pk-bb__delivery { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid var(--pk-rule); border-bottom: 1px solid var(--pk-rule); }
+.pk-bb__delivery .pk-bb__lines { margin: 0; }
+.pk-bb__delivery-title { margin: 0; font-family: var(--pk-font-body); font-size: 15px; font-weight: 700; color: var(--pk-green); }
+.pk-bb__policies { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; font-family: var(--pk-font-body); font-size: 15px; }
+.pk-bb__policies a { color: var(--pk-green); text-decoration: underline; text-underline-offset: 3px; }
 .pk-bb__blinkit {
   align-self: flex-start;
   display: inline-flex;
@@ -1392,6 +1397,7 @@ a.pk-trust__item:hover strong { text-decoration: underline; text-underline-offse
   border: 64px solid color-mix(in srgb, var(--pk-lime) 9%, transparent);
 }
 .pk-ctapanel__copy { display: flex; flex-direction: column; gap: 16px; }
+.pk-ctapanel .pk-eyebrow { margin: 0; color: var(--pk-lime); }
 .pk-ctapanel__title {
   margin: 0;
   font-family: var(--pk-font-heading);
@@ -1826,6 +1832,8 @@ html[data-motion="off"] .pk-marquee__track > [aria-hidden="true"] { display: non
 .pk-section--panel .pk-partner__logo,
 .pk-section--dark .pk-partner__logo { background: var(--pk-paper); border-color: transparent; }
 .pk-partner__logo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.pk-partners--logo-top .pk-partner { grid-template-columns: minmax(0, 1fr); align-items: start; }
+.pk-partners--logo-top .pk-partner__logo { width: 148px; }
 .pk-partner__body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
 .pk-partner__label {
   margin: 0;

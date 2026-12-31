@@ -1,27 +1,97 @@
 {%- comment -%}
-  Every team that uses Pickl.d: logo, name, and sport with league.
+  Every team that uses Pickl.d: a logo grid with the team name and sport under
+  each logo, then the same list as an HTML table (team, sport, league or body)
+  so search engines and AI tools can read it. The teams also go into the
+  page's JSON-LD as an ItemList of SportsTeam entries.
+  Logo alt text is the team name.
 {%- endcomment -%}
-{%- assign s = section.settings -%}
+{%- liquid
+  assign s = section.settings
+  assign teams = section.blocks | where: 'type', 'team'
+  assign show_table = false
+  if s.table == true and s.col_team != blank
+    assign show_table = true
+  endif
+-%}
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
     {% render 'pk-head', align: s.align, eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
-    {%- if section.blocks.size > 0 -%}
+    {%- if teams.size > 0 -%}
       <ul class="pk-teamgrid" role="list">
-        {%- for block in section.blocks -%}
+        {%- for block in teams -%}
           {%- assign b = block.settings -%}
-          {%- assign logo_alt = 'general.accessibility.logo' | t: name: b.name -%}
           <li class="pk-team" {{ block.shopify_attributes }}>
             <div class="pk-team__logo">
-              {%- render 'pk-img', image: b.image, asset: b.image_asset, alt: logo_alt, width: 300, height: 300, sizes: '200px' -%}
+              {%- render 'pk-img', image: b.image, asset: b.image_asset, alt: b.name, width: 300, height: 300, sizes: '200px' -%}
             </div>
-            <h3 class="pk-team__name">{{ b.name | escape }}</h3>
-            {%- if b.meta != blank -%}<p class="pk-team__meta">{{ b.meta | escape }}</p>{%- endif -%}
+            <p class="pk-team__name">{{ b.name | escape }}</p>
+            {%- if b.sport != blank -%}<p class="pk-team__meta">{{ b.sport | escape }}</p>{%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
+
+      {%- if show_table -%}
+        <div class="pk-ctable pk-teamtable">
+          <div class="pk-ctable__scroll" tabindex="0" role="region" aria-labelledby="title-{{ section.id }}">
+            <table>
+              <caption class="pk-sr-only">{{ s.heading | escape }}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{{ s.col_team | escape }}</th>
+                  {%- if s.col_sport != blank -%}<th scope="col">{{ s.col_sport | escape }}</th>{%- endif -%}
+                  {%- if s.col_league != blank -%}<th scope="col">{{ s.col_league | escape }}</th>{%- endif -%}
+                </tr>
+              </thead>
+              <tbody>
+                {%- for block in teams -%}
+                  <tr>
+                    <th scope="row">{{ block.settings.name | escape }}</th>
+                    {%- if s.col_sport != blank -%}<td>{{ block.settings.sport | escape }}</td>{%- endif -%}
+                    {%- if s.col_league != blank -%}<td>{{ block.settings.league | escape }}</td>{%- endif -%}
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if s.in_schema -%}
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": {{ s.heading | json }},
+            "numberOfItems": {{ teams.size }},
+            "itemListElement": [
+              {%- for block in teams -%}
+                {
+                  "@type": "ListItem",
+                  "position": {{ forloop.index }},
+                  "item": {
+                    "@type": "SportsTeam",
+                    "name": {{ block.settings.name | json }}
+                    {%- if block.settings.sport != blank -%},
+                    "sport": {{ block.settings.sport | json }}
+                    {%- endif -%}
+                  }
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        </script>
+      {%- endif -%}
     {%- endif -%}
   </div>
 </section>
+
+{% stylesheet %}
+  .pk-teamtable { margin-top: var(--sp-7); }
+  .pk-teamtable table { min-width: 560px; }
+  .pk-teamtable th,
+  .pk-teamtable td { padding: 14px 20px; font-size: 16px; }
+  .pk-teamtable tbody th { font-weight: 700; color: var(--pk-green); }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -32,6 +102,12 @@
     { "type": "textarea", "id": "intro", "label": "Intro" },
     { "type": "select", "id": "align", "label": "Heading layout", "options": [ { "value": "split", "label": "Heading left, intro right" }, { "value": "center", "label": "Centred" }, { "value": "start", "label": "Left" } ], "default": "split" },
     { "type": "select", "id": "tone", "label": "Background", "options": [ { "value": "panel", "label": "Cream" }, { "value": "surface", "label": "White" } ], "default": "panel" },
+    { "type": "header", "content": "Table under the logos" },
+    { "type": "checkbox", "id": "table", "label": "Show the teams as a table too", "default": true },
+    { "type": "text", "id": "col_team", "label": "Column 1 heading", "default": "Team" },
+    { "type": "text", "id": "col_sport", "label": "Column 2 heading", "default": "Sport", "info": "Leave empty to drop the column." },
+    { "type": "text", "id": "col_league", "label": "Column 3 heading", "default": "League or body", "info": "Leave empty to drop the column." },
+    { "type": "checkbox", "id": "in_schema", "label": "Add the teams to structured data", "info": "An ItemList of SportsTeam entries with name and sport.", "default": true },
     { "type": "text", "id": "anchor", "label": "Anchor id" }
   ],
   "blocks": [
@@ -39,10 +115,11 @@
       "type": "team",
       "name": "Team",
       "settings": [
-        { "type": "text", "id": "name", "label": "Name", "default": "Team" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Team", "info": "Also the logo's alt text." },
         { "type": "image_picker", "id": "image", "label": "Logo" },
         { "type": "text", "id": "image_asset", "label": "Theme logo file", "info": "Used when no logo is picked." },
-        { "type": "text", "id": "meta", "label": "Sport and league", "default": "Cricket. League name" }
+        { "type": "text", "id": "sport", "label": "Sport", "default": "Cricket" },
+        { "type": "text", "id": "league", "label": "League or body", "default": "League name" }
       ]
     }
   ],

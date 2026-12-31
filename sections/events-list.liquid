@@ -1,28 +1,60 @@
 {%- comment -%}
-  Upcoming events: a card per event with photo, type, name, date and time,
-  venue, what Pickl.d is doing there and a directions button. Events whose
-  date has passed are hidden. With no upcoming events the empty state shows.
+  Events page: upcoming events, then past events.
+
+  Upcoming: a card per event with photo, type, name, date and time, venue,
+  what Pickl.d is doing there and a directions button, soonest date first.
+  With no upcoming events the empty text and button show in place of the
+  cards. Each upcoming event is also printed as Event JSON-LD.
+
+  Past: once an event's date has passed (the day after it), its card moves to
+  the Past events group: photo, name, and month and city, newest first. The
+  first cards show (6 by default), the rest behind a Show more button. The
+  group shows only when at least one event is past.
+
+  Dates are written YYYY-MM-DD and compared with today in the store's time
+  zone.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign today = 'now' | date: '%Y-%m-%d'
-  assign shown = 0
-  capture cards
-    for block in section.blocks
-      assign b = block.settings
-      if s.hide_past and b.date != blank and b.date < today
-        continue
-      endif
-      assign shown = shown | plus: 1
-      render 'pk-event-card', block: block, b: b
-    endfor
-  endcapture
+  assign brand = settings.brand_name | default: shop.name
+  assign home_url = shop.url | append: '/'
+  assign past_limit = s.past_limit | default: 6
+
+  # Sort keys "date~1000+index": the date sorts the cards, the index finds the block again.
+  assign up_keys = ''
+  assign past_keys = ''
+  for block in section.blocks
+    if block.type != 'event'
+      continue
+    endif
+    assign event_date = block.settings.date | strip
+    assign key_index = forloop.index0 | plus: 1000
+    if s.hide_past and event_date != blank and event_date < today
+      assign past_keys = past_keys | append: event_date | append: '~' | append: key_index | append: ','
+    else
+      assign sort_date = event_date | default: '9999-12-31'
+      assign up_keys = up_keys | append: sort_date | append: '~' | append: key_index | append: ','
+    endif
+  endfor
+  assign up_list = up_keys | split: ',' | sort
+  assign past_list = past_keys | split: ',' | sort | reverse
+  assign show_past = false
+  if s.show_past and past_list.size > 0
+    assign show_past = true
+  endif
 -%}
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
     {% render 'pk-head', align: s.align, eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id %}
-    {%- if shown > 0 -%}
-      <ul class="pk-events" role="list">{{ cards }}</ul>
+    {%- if up_list.size > 0 -%}
+      <ul class="pk-events" role="list">
+        {%- for key in up_list -%}
+          {%- assign block_index = key | split: '~' | last | minus: 1000 -%}
+          {%- assign block = section.blocks[block_index] -%}
+          {%- render 'pk-event-card', block: block, b: block.settings -%}
+        {%- endfor -%}
+      </ul>
     {%- else -%}
       <div class="pk-events-empty">
         <span class="pk-events-empty__icon">{% render 'pk-icon', name: 'calendar', size: 26 %}</span>
@@ -35,37 +67,169 @@
   </div>
 </section>
 
+{%- for key in up_list -%}
+  {%- liquid
+    assign block_index = key | split: '~' | last | minus: 1000
+    assign b = section.blocks[block_index].settings
+    if b.date == blank or b.name == blank
+      continue
+    endif
+    assign event_name = b.schema_name | default: b.name
+    assign end_date = b.end_date | default: b.date
+    assign place_address = b.address | default: b.venue
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": {{ event_name | json }},
+      "startDate": {{ b.date | strip | json }},
+      "endDate": {{ end_date | strip | json }},
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "eventStatus": "https://schema.org/EventScheduled"
+      {%- if b.venue != blank -%},
+        "location": { "@type": "Place", "name": {{ b.venue | json }}, "address": {{ place_address | json }} }
+      {%- endif -%}
+      {%- if b.what != blank -%},
+        "description": {{ b.what | json }}
+      {%- endif -%}
+      {%- if b.image != blank -%},
+        "image": {{ b.image | image_url: width: 1200 | prepend: 'https:' | json }}
+      {%- endif -%},
+      "organizer": { "@type": "Organization", "name": {{ brand | json }}, "url": {{ home_url | json }} }
+    }
+  </script>
+{%- endfor -%}
+
+{%- if show_past -%}
+  {%- assign past_title_id = 'title-past-' | append: section.id -%}
+  {%- assign past_list_id = 'past-list-' | append: section.id -%}
+  <section class="pk-section pk-section--{{ s.past_tone }}"{% if s.past_anchor != blank %} id="{{ s.past_anchor | escape }}"{% endif %} aria-labelledby="{{ past_title_id }}" data-pk-past>
+    <div class="pk-container">
+      {%- assign past_uid = 'past-' | append: section.id -%}
+      {% render 'pk-head', align: s.align, eyebrow: s.past_eyebrow, title: s.past_heading, uid: past_uid %}
+      <ul class="pk-events pk-events--past" role="list" id="{{ past_list_id }}">
+        {%- for key in past_list -%}
+          {%- liquid
+            assign block_index = key | split: '~' | last | minus: 1000
+            assign block = section.blocks[block_index]
+            assign b = block.settings
+            assign photo = b.image
+            assign photo_alt = b.image_alt
+            if b.past_image != blank
+              assign photo = b.past_image
+              assign photo_alt = b.past_image_alt
+            endif
+            assign month = b.date | date: '%B %Y'
+          -%}
+          <li class="pk-event"{% if forloop.index > past_limit %} hidden{% endif %} {{ block.shopify_attributes }}>
+            {%- if photo != blank -%}
+              <div class="pk-event__media">
+                {%- render 'pk-img', image: photo, alt: photo_alt, width: 800, height: 500, sizes: '(min-width: 1024px) 440px, (min-width: 768px) 50vw, 100vw' -%}
+              </div>
+            {%- endif -%}
+            <div class="pk-event__body">
+              <h3 class="pk-event__name">{{ b.name | escape }}</h3>
+              <p class="pk-event__what">
+                <time datetime="{{ b.date | date: '%Y-%m' }}">{{ month }}</time>
+                {%- if b.city != blank -%}. {{ b.city | escape }}{%- endif -%}
+              </p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if past_list.size > past_limit and s.past_more_label != blank -%}
+        <div class="pk-events__more">
+          <button type="button" class="pk-btn pk-btn--ghost" aria-controls="{{ past_list_id }}" aria-expanded="false" data-pk-past-more hidden>
+            {{- s.past_more_label | escape -}}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .pk-events .pk-event[hidden] { display: none; }
+  .pk-events__more { display: flex; justify-content: center; margin-top: var(--sp-7); }
+  .pk-events__more [hidden] { display: none; }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function boot() {
+      document.querySelectorAll('[data-pk-past-more]').forEach(function (button) {
+        if (button.hasAttribute('data-ready')) return;
+        button.setAttribute('data-ready', '');
+        var list = document.getElementById(button.getAttribute('aria-controls'));
+        if (!list) return;
+        button.hidden = false;
+        button.addEventListener('click', function () {
+          list.querySelectorAll('.pk-event[hidden]').forEach(function (card) {
+            card.hidden = false;
+          });
+          button.setAttribute('aria-expanded', 'true');
+          button.hidden = true;
+        });
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+    document.addEventListener('shopify:section:load', boot);
+  })();
+{% endjavascript %}
+
 {% schema %}
 {
   "name": "Events",
   "settings": [
+    { "type": "header", "content": "Upcoming events" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Upcoming events" },
     { "type": "textarea", "id": "intro", "label": "Intro" },
     { "type": "select", "id": "align", "label": "Heading layout", "options": [ { "value": "split", "label": "Heading left, intro right" }, { "value": "center", "label": "Centred" }, { "value": "start", "label": "Left" } ], "default": "split" },
     { "type": "select", "id": "tone", "label": "Background", "options": [ { "value": "surface", "label": "White" }, { "value": "panel", "label": "Cream" } ], "default": "surface" },
-    { "type": "checkbox", "id": "hide_past", "label": "Hide events whose date has passed", "default": true },
+    { "type": "checkbox", "id": "hide_past", "label": "Take events whose date has passed out of Upcoming events", "info": "They move to Past events, or are hidden when Past events is off.", "default": true },
+    { "type": "text", "id": "anchor", "label": "Anchor id" },
     { "type": "header", "content": "When no events are listed" },
     { "type": "textarea", "id": "empty_text", "label": "Text", "default": "No events are listed right now. Follow us on Instagram to hear about the next one first." },
     { "type": "text", "id": "empty_button_label", "label": "Button text", "default": "Follow on Instagram" },
     { "type": "url", "id": "empty_button_link", "label": "Button link" },
-    { "type": "text", "id": "anchor", "label": "Anchor id" }
+    { "type": "header", "content": "Past events" },
+    { "type": "checkbox", "id": "show_past", "label": "Show past events", "info": "Shows only when at least one event's date has passed. Newest first.", "default": true },
+    { "type": "text", "id": "past_eyebrow", "label": "Eyebrow", "default": "Past events" },
+    { "type": "text", "id": "past_heading", "label": "Heading", "default": "Where we have been" },
+    { "type": "range", "id": "past_limit", "label": "Cards before the Show more button", "min": 3, "max": 12, "step": 3, "default": 6 },
+    { "type": "text", "id": "past_more_label", "label": "Show more button", "default": "Show more" },
+    { "type": "select", "id": "past_tone", "label": "Background", "options": [ { "value": "surface", "label": "White" }, { "value": "panel", "label": "Cream" } ], "default": "panel" },
+    { "type": "text", "id": "past_anchor", "label": "Anchor id", "default": "past" }
   ],
   "blocks": [
     {
       "type": "event",
       "name": "Event",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "The event or venue, 1200 by 800." },
         { "type": "text", "id": "image_alt", "label": "Photo alt text" },
-        { "type": "text", "id": "type", "label": "Event type", "default": "Marathon" },
-        { "type": "text", "id": "name", "label": "Event name", "default": "Event name" },
-        { "type": "text", "id": "date", "label": "Date", "info": "Write it as YYYY-MM-DD, for example 2027-01-18. The card hides itself after this day." },
-        { "type": "text", "id": "time", "label": "Time", "info": "For example 5:30 am to 10 am" },
-        { "type": "text", "id": "venue", "label": "Venue" },
-        { "type": "textarea", "id": "what", "label": "What Pickl.d is doing there" },
+        { "type": "text", "id": "type", "label": "Event type", "default": "Marathon", "info": "For example Marathon, Cycling, Cricket, Football, Swimming." },
+        { "type": "text", "id": "name", "label": "Event name", "default": "Event name", "info": "The official name of the event." },
+        { "type": "text", "id": "date", "label": "Date", "info": "Write it as YYYY-MM-DD, for example 2027-01-18. The day after, the card moves to Past events." },
+        { "type": "text", "id": "time", "label": "Time", "info": "The hours Pickl.d will be there, for example 5:30 am to 10 am." },
+        { "type": "text", "id": "venue", "label": "Venue", "info": "Venue name and city." },
+        { "type": "textarea", "id": "what", "label": "What Pickl.d is doing there", "info": "One line, for example stall at the race expo." },
         { "type": "text", "id": "link_label", "label": "Button text", "default": "Get directions" },
-        { "type": "url", "id": "link", "label": "Button link", "info": "A Google Maps link to the venue." }
+        { "type": "url", "id": "link", "label": "Button link", "info": "A Google Maps link to the venue. Opens in a new tab." },
+        { "type": "header", "content": "Structured data" },
+        { "type": "text", "id": "schema_name", "label": "Name of the Pickl.d stall or activity", "info": "For example Pickl.d stall at the race expo. The event name is used when empty." },
+        { "type": "text", "id": "end_date", "label": "Last day", "info": "YYYY-MM-DD, for events over more than one day. The date above is used when empty." },
+        { "type": "text", "id": "address", "label": "Venue address", "info": "The venue is used when empty." },
+        { "type": "header", "content": "Once the event is past" },
+        { "type": "text", "id": "city", "label": "City", "info": "Shown with the month, for example January 2027. Bengaluru." },
+        { "type": "image_picker", "id": "past_image", "label": "Photo from the event", "info": "A real photo of the Pickl.d stall or team. The photo above is used when empty." },
+        { "type": "text", "id": "past_image_alt", "label": "Photo from the event, alt text" }
       ]
     }
   ],

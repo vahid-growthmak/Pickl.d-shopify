@@ -1,13 +1,21 @@
 {%- comment -%}
-  Heading, then text points or cards, then source links, a text link and a
-  closing line. Used for research, sources and certification explainers.
+  Heading, then text points or cards, study cards, source links, a text link
+  and a closing line. Used for research, sources and certification explainers.
   Every source link opens in a new tab with rel noopener.
-  Optional Article or WebPage JSON-LD cites the outside sources listed here.
+  Optional Article or WebPage JSON-LD cites the study cards and the outside
+  source links here, including source links marked "Only in structured data".
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign points = section.blocks | where: 'type', 'point'
   assign sources = section.blocks | where: 'type', 'source'
+  assign studies = section.blocks | where: 'type', 'research'
+  assign shown_sources = 0
+  for block in sources
+    unless block.settings.schema_only
+      assign shown_sources = shown_sources | plus: 1
+    endunless
+  endfor
   assign dark = false
   if s.tone == 'dark'
     assign dark = true
@@ -51,11 +59,16 @@
           {%- endif -%}
         {%- endif -%}
 
-        {% render 'pk-research-cards', blocks: section.blocks, media: section.settings.research_media %}
+        {%- if studies.size > 0 -%}
+          <div class="pk-facts__research pk-facts__research--{{ s.research_columns | default: '2' }}">
+            {%- render 'pk-research-cards', blocks: section.blocks, media: s.research_media -%}
+          </div>
+        {%- endif -%}
 
-        {%- if sources.size > 0 -%}
+        {%- if shown_sources > 0 -%}
           <ul class="pk-facts__sources">
             {%- for block in sources -%}
+              {%- if block.settings.schema_only -%}{%- continue -%}{%- endif -%}
               <li {{ block.shopify_attributes }}>
                 {%- if block.settings.link != blank -%}
                   <a href="{{ block.settings.link }}" target="_blank" rel="noopener">{{ block.settings.label | escape }}</a>
@@ -98,7 +111,6 @@
         {%- assign cited = cited | plus: 1 -%}
       {%- endif -%}
     {%- endfor -%}
-    {%- assign studies = section.blocks | where: 'type', 'research' -%}
     {%- for block in studies -%}
       {%- if block.settings.link_url contains '://' and block.settings.source != blank -%}
         {%- if cited > 0 -%},{%- endif -%}
@@ -193,6 +205,10 @@
     overflow-wrap: anywhere;
   }
   .pk-facts__sources a:focus-visible { outline: 3px solid var(--pk-lime); outline-offset: 3px; }
+  .pk-facts__research--1 .pk-rcards { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) {
+    .pk-facts__research--3 .pk-rcards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .pk-facts__link { margin: 0; }
   .pk-facts__line { margin: 0; font-family: var(--pk-font-body); font-size: 15px; line-height: 1.5; color: var(--pk-muted); }
   .pk-section--dark .pk-facts__point { background: rgb(255 255 255 / 5%); border-color: color-mix(in srgb, var(--pk-cream) 18%, transparent); border-left-color: var(--pk-lime); }
@@ -361,6 +377,27 @@
       "info": "Top strip only shows just the source's masthead, for example the National Library of Medicine band."
     },
     {
+      "type": "select",
+      "id": "research_columns",
+      "label": "Study cards per row",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "default": "2",
+      "info": "On desktop. Phones always show one per row."
+    },
+    {
       "type": "text",
       "id": "anchor",
       "label": "Anchor",
@@ -374,7 +411,7 @@
       "type": "select",
       "id": "schema",
       "label": "Print JSON-LD",
-      "info": "Citations are the source links to other websites in this section.",
+      "info": "Citations are the study cards and the source links to other websites in this section.",
       "options": [
         {
           "value": "none",
@@ -455,6 +492,13 @@
           "id": "link",
           "label": "Link",
           "info": "Opens in a new tab. Only links to other websites are cited in the JSON-LD."
+        },
+        {
+          "type": "checkbox",
+          "id": "schema_only",
+          "label": "Only in structured data",
+          "info": "Cited in the JSON-LD but not shown on the page, for a source already linked elsewhere on the page.",
+          "default": false
         }
       ]
     },

@@ -225,7 +225,7 @@
           "type": "question",
           "settings": {
             "question": "How often will my Monthly Plan arrive?",
-            "answer": "<p>Once a month. Your first pack ships in 24 to 48 hours, and a new order is placed for you every month after that, with no need to reorder.</p>",
+            "answer": "<p>Once a month. Your first pack ships within 24 to 48 hours, and after that a new order is placed for you every month, so you never have to remember to reorder your shots. You get 14 or 28 shots.</p>",
             "in_schema": true
           }
         },
@@ -233,7 +233,7 @@
           "type": "question",
           "settings": {
             "question": "Which packs can I get on the Monthly Plan?",
-            "answer": "<p>You can pick 14 or 28 shots each month. The Monthly Plan starts at 14 shots, so if you want to try first, buy a one time pack of 7.</p>",
+            "answer": "<p>You can choose 14 or 28 shots each month. The plan starts at 14 shots, so if you want to try the taste first, buy a one time pack of 7 for ₹350 before you subscribe.</p>",
             "in_schema": true
           }
         },
@@ -241,7 +241,7 @@
           "type": "question",
           "settings": {
             "question": "Do I pay for delivery on the Monthly Plan?",
-            "answer": "<p>No. Both Monthly Plan packs come to more than ₹500, so delivery is free on every order. That is ₹540 for 14 shots and ₹990 for 28 shots.</p>",
+            "answer": "<p>No. Both Monthly Plan packs cost more than ₹500, so delivery is free on every order. The plan costs ₹540 for 14 shots and ₹990 for 28 shots, with no delivery charge added at checkout.</p>",
             "in_schema": true
           }
         },
@@ -249,7 +249,23 @@
           "type": "question",
           "settings": {
             "question": "Is the Monthly Plan available across India?",
-            "answer": "<p>Yes. The Monthly Plan works anywhere we deliver in India. Each pack leaves within 24 to 48 hours and takes 4 to 7 business days to reach you.</p>",
+            "answer": "<p>Yes. The Monthly Plan works anywhere we deliver in India. Each monthly pack leaves within 24 to 48 hours of the order date and takes 4 to 7 business days to reach your door. Just add your address at checkout.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "How much do I save on the Monthly Plan?",
+            "answer": "<p>You get 10% off every order. That means 14 shots for ₹540 instead of ₹600, and 28 shots for ₹990 instead of ₹1,099, which works out to about ₹35 a shot. Delivery is also free on both packs.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I change or stop my Monthly Plan?",
+            "answer": "<p>Email info@pickld.co.in or call +91 94489 92890 to change your pack or stop your plan, and our team will update it for you. Full details are in our Subscription Policy, linked in the footer of every page.</p>",
             "in_schema": true
           }
         }
@@ -258,10 +274,12 @@
         "question_1",
         "question_2",
         "question_3",
-        "question_4"
+        "question_4",
+        "question_5",
+        "question_6"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Questions",
         "heading": "Monthly Plan questions",
         "side": "",
         "whatsapp_button": "",

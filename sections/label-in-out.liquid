@@ -1,3 +1,8 @@
+{%- comment -%}
+  What is in it and what is not, a label line, then an optional callout box
+  (light border, info icon) with an H3, a short text, a list and one or more
+  study cards from "Study" blocks.
+{%- endcomment -%}
 {%- assign s = section.settings -%}
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container pk-container--narrow">
@@ -28,8 +33,80 @@
     </div>
     {%- if s.line != blank -%}<p class="pk-lrn-labelline">{{ s.line | escape }}</p>{%- endif -%}
     {%- if s.caution != blank -%}{% render 'pk-note', icon: 'heart', text: s.caution %}{%- endif -%}
+    {%- liquid
+      assign callout_lines = s.callout_list | newline_to_br | split: '<br />'
+      assign studies = section.blocks | where: 'type', 'research'
+    -%}
+    {%- if s.callout_title != blank or s.callout_text != blank or studies.size > 0 -%}
+      <div class="pk-lrn-callout">
+        <span class="pk-lrn-callout__icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5"/><path d="M12 8h.01"/></svg>
+        </span>
+        <div class="pk-lrn-callout__body">
+          {%- if s.callout_title != blank -%}<h3 class="pk-lrn-callout__title">{{ s.callout_title | escape }}</h3>{%- endif -%}
+          {%- if s.callout_text != blank -%}<p class="pk-lrn-callout__text">{{ s.callout_text | escape }}</p>{%- endif -%}
+          {%- if s.callout_list != blank -%}
+            <ul class="pk-lrn-callout__list">
+              {%- for line in callout_lines -%}
+                {%- assign label = line | strip -%}
+                {%- if label != blank -%}<li>{{ label | escape }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- render 'pk-research-cards', blocks: section.blocks -%}
+        </div>
+      </div>
+    {%- endif -%}
   </div>
 </section>
+
+{% stylesheet %}
+  .pk-lrn-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: var(--sp-6);
+    padding: 24px 26px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--pk-rule);
+    background: var(--pk-surface);
+    color: var(--pk-green);
+  }
+  .pk-lrn-callout__icon { flex: none; display: inline-flex; margin-top: 2px; color: var(--pk-green); }
+  .pk-lrn-callout__body { flex: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .pk-lrn-callout__title {
+    margin: 0;
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--pk-green);
+  }
+  .pk-lrn-callout__text { margin: 0; font-family: var(--pk-font-body); font-size: var(--fs-body); line-height: 1.6; color: var(--pk-green); }
+  .pk-lrn-callout__list {
+    margin: 0;
+    padding: 0 0 0 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--pk-font-body);
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    color: var(--pk-green);
+  }
+  .pk-lrn-callout__list li::marker { color: var(--pk-green-mid); }
+  .pk-lrn-callout .pk-research { margin-top: 4px; }
+  .pk-lrn-callout .pk-rcard { background: var(--pk-paper); }
+  .pk-lrn-callout .pk-rcard__tag { background: var(--pk-surface); }
+  .pk-section--dark .pk-lrn-callout { background: rgb(255 255 255 / 5%); border-color: color-mix(in srgb, var(--pk-cream) 18%, transparent); }
+  .pk-section--dark .pk-lrn-callout__icon,
+  .pk-section--dark .pk-lrn-callout__title,
+  .pk-section--dark .pk-lrn-callout__text,
+  .pk-section--dark .pk-lrn-callout__list { color: var(--pk-cream); }
+  @media (max-width: 767.98px) {
+    .pk-lrn-callout { flex-direction: column; gap: 12px; padding: 20px; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -79,6 +156,29 @@
       "label": "Caution note"
     },
     {
+      "type": "header",
+      "content": "Callout box"
+    },
+    {
+      "type": "paragraph",
+      "content": "A box under the label with an info icon. Add Study blocks to put source cards inside it."
+    },
+    {
+      "type": "text",
+      "id": "callout_title",
+      "label": "Callout title (H3)"
+    },
+    {
+      "type": "textarea",
+      "id": "callout_text",
+      "label": "Callout text"
+    },
+    {
+      "type": "textarea",
+      "id": "callout_list",
+      "label": "Callout points, one per line"
+    },
+    {
       "type": "select",
       "id": "tone",
       "label": "Background",
@@ -103,6 +203,60 @@
       "id": "anchor",
       "label": "Anchor",
       "info": "Lets a link scroll here. Use \"shop\" for #shop."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "research",
+      "name": "Study",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Type",
+          "default": "Health guide",
+          "info": "For example Research, Guidance, Clinical trial or Health guide."
+        },
+        {
+          "type": "text",
+          "id": "source",
+          "label": "Source",
+          "default": "Source name"
+        },
+        {
+          "type": "textarea",
+          "id": "finding",
+          "label": "What it found"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link text",
+          "default": "Read the guide"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link",
+          "info": "Links to other websites open in a new tab."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Screenshot of the source"
+        },
+        {
+          "type": "text",
+          "id": "image_asset",
+          "label": "Theme screenshot file",
+          "info": "Used when no screenshot is picked."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Screenshot alt text"
+        }
+      ]
     }
   ],
   "presets": [

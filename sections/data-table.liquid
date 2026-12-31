@@ -10,6 +10,14 @@
         endif
       endfor
       assign cells = columns | minus: 1
+      # The highlighted column, counted among the data cells (1 is the first column after the labels).
+      assign us_cell = 0
+      if s.highlight == 'first'
+        assign us_cell = 1
+      elsif s.highlight == 'last'
+        assign us_cell = cells
+      endif
+      assign us_col = us_cell | plus: 1
     -%}
     {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
     <div class="pk-lrn-table">
@@ -21,7 +29,7 @@
               <tr>
                 {%- for i in (1..columns) -%}
                   {%- assign key = i | prepend: 'col_' -%}
-                  <th scope="col"{% if s.highlight == 'first' and i == 2 %} class="is-us"{% endif %}>{{ s[key] | escape }}</th>
+                  <th scope="col"{% if us_cell > 0 and i == us_col %} class="is-us"{% endif %}>{{ s[key] | escape }}</th>
                 {%- endfor -%}
               </tr>
             </thead>
@@ -31,7 +39,7 @@
                   <th scope="row">{{ block.settings.label | escape }}</th>
                   {%- for i in (1..cells) -%}
                     {%- assign key = i | prepend: 'cell_' -%}
-                    <td{% if s.highlight == 'first' and i == 1 %} class="is-us"{% endif %}>{{ block.settings[key] | escape }}</td>
+                    <td{% if us_cell > 0 and i == us_cell %} class="is-us"{% endif %}>{{ block.settings[key] | escape }}</td>
                   {%- endfor -%}
                 </tr>
               {%- endfor -%}
@@ -107,6 +115,10 @@
         {
           "value": "first",
           "label": "First column after the labels"
+        },
+        {
+          "value": "last",
+          "label": "Last column"
         }
       ],
       "default": "none"

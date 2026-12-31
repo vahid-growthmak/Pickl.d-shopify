@@ -35,12 +35,14 @@
         "chip_4"
       ],
       "settings": {
-        "crumb_current": "For Your Players",
-        "eyebrow": "Bulk orders",
-        "heading": "Pickl.d for your players and members",
-        "intro": "Buying for a gym, turf, academy or team? Tell us how many shots you need, whether it is 20, 30 or more, and we will send you a custom quote.",
-        "button_label": "Request a quote",
-        "button_link": "#quote",
+        "crumb_current": "Partner with Us",
+        "eyebrow": "Partner with us",
+        "heading": "Bulk orders and partnerships for teams, gyms and stores",
+        "intro": "Buying for a team, gym, academy or event? Or want to sell Pickl.d at your store? Tell us what you need, and we will send you a custom quote or partner prices.",
+        "button_label": "Buy in bulk",
+        "button_link": "#quote-buy",
+        "button_2_label": "Sell Pickl.d",
+        "button_2_link": "#quote-sell",
         "button_line": "",
         "image_asset": "shoot-players-sharing.webp",
         "image_alt": "Pickl.d box with players at a football turf",
@@ -83,8 +85,8 @@
             "icon": "user",
             "number": "",
             "tag": "",
-            "title": "Academies and coaches",
-            "text": "One shot for every player at training.",
+            "title": "Academies, teams and coaches",
+            "text": "One shot for every player at training or on match day.",
             "link_label": "",
             "link": ""
           }
@@ -92,11 +94,11 @@
         "card_4": {
           "type": "card",
           "settings": {
-            "icon": "run",
+            "icon": "bag",
             "number": "",
             "tag": "",
-            "title": "Teams and running clubs",
-            "text": "Pack the kit bag for match day or the long run.",
+            "title": "Stores and cafes",
+            "text": "Stock Pickl.d for customers who train hard.",
             "link_label": "",
             "link": ""
           }
@@ -135,8 +137,8 @@
         "card_6"
       ],
       "settings": {
-        "eyebrow": "Made for groups",
-        "heading": "Who buys Pickl.d for their players?",
+        "eyebrow": "Who it is for",
+        "heading": "Who partners with Pickl.d?",
         "intro": "",
         "link_label": "",
         "link": "",
@@ -229,7 +231,7 @@
           "settings": {
             "icon": "card",
             "title": "FSSAI licence",
-            "text": "10012043000215"
+            "text": "Licence 10012043000215, printed on every bottle"
           }
         },
         "point_3": {
@@ -237,7 +239,7 @@
           "settings": {
             "icon": "nosugar",
             "title": "Zero sugar and zero calories",
-            "text": "0 g sugar and 0 kcal in each bottle"
+            "text": "0 g sugar and 0 kcal per bottle"
           }
         },
         "point_4": {
@@ -441,10 +443,10 @@
         "team_3",
         "team_4",
         "team_5",
-        "team_6",
+        "team_9",
         "team_7",
         "team_8",
-        "team_9",
+        "team_6",
         "team_10"
       ],
       "settings": {
@@ -486,7 +488,7 @@
         "label_more": "Anything else",
         "button": "Send my request",
         "success": "Thanks. Our team will call you soon.",
-        "subject": "Bulk quote request, For Your Players page",
+        "subject": "Bulk quote request, Partner with Us page",
         "tone": "panel",
         "anchor": "quote"
       }
@@ -498,7 +500,7 @@
           "type": "question",
           "settings": {
             "question": "How many shots can I order in bulk?",
-            "answer": "<p>Any number that suits your group, from 20 or 30 shots for a small squad to bigger orders for events. Just add the number in the form.</p>",
+            "answer": "<p>Order any number that suits your group, from 20 or 30 shots for a small squad to large orders for events and academies. Just enter the number of shots you need in the form on this page.</p>",
             "in_schema": true
           }
         },
@@ -506,7 +508,7 @@
           "type": "question",
           "settings": {
             "question": "How is the bulk price decided?",
-            "answer": "<p>It depends on how many shots you need and where they are going. Send the form and our team will share a custom price for your order.</p>",
+            "answer": "<p>The price depends on how many shots you need and where they are going. Send the form with your numbers and delivery city, and our team will reply with a custom price for your group order.</p>",
             "in_schema": true
           }
         },
@@ -514,7 +516,7 @@
           "type": "question",
           "settings": {
             "question": "How long does a bulk order take?",
-            "answer": "<p>Once you confirm your quote, we pack and ship your order. Tell us your date in the form, and for events, send your request at least 10 days before.</p>",
+            "answer": "<p>Once you confirm your quote, we pack and ship your order. Add the date you need it by in the form. For events, please send your request at least 10 days before, so there is time to deliver.</p>",
             "in_schema": true
           }
         },
@@ -522,7 +524,7 @@
           "type": "question",
           "settings": {
             "question": "Can I get a monthly supply for my gym?",
-            "answer": "<p>Yes. Mention it in the form and our team will plan a regular supply for your gym, turf or academy, with a custom price for each month.</p>",
+            "answer": "<p>Yes. Mention it in the form and our team will plan a regular monthly supply for your gym, turf or academy. You get a custom price based on how many shots you need each month.</p>",
             "in_schema": true
           }
         },
@@ -530,7 +532,7 @@
           "type": "question",
           "settings": {
             "question": "I want to sell Pickl.d at my store. What do I do?",
-            "answer": "<p>Pick Sell Pickl.d at my business in the form and add your business details. Our team will call you and share partner prices for your type of business.</p>",
+            "answer": "<p>Choose Sell Pickl.d at my business in the form and add your business details. Our team will call you to talk about stocking Pickl.d and share partner prices. Turfs, cafes and health stores can apply too.</p>",
             "in_schema": true
           }
         },
@@ -538,7 +540,15 @@
           "type": "question",
           "settings": {
             "question": "Can I order for a wedding or party?",
-            "answer": "<p>Yes. Tell us how many guests are coming and your date, and we will put together a custom order of Pickl.d shots for the morning after.</p>",
+            "answer": "<p>Yes. Tell us how many guests are coming and the date in the form, and we will put together a custom order of Pickl.d shots for the morning after. The shots are for adults of legal drinking age.</p>",
+            "in_schema": true
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Can I try Pickl.d before a bulk order?",
+            "answer": "<p>Yes. Order the pack of 7 shots on our website for ₹350 and let a few players or members try it first. When you are ready, come back to this page and send the form for a bulk quote.</p>",
             "in_schema": true
           }
         }
@@ -549,10 +559,11 @@
         "question_3",
         "question_4",
         "question_5",
-        "question_6"
+        "question_6",
+        "question_7"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Questions",
         "heading": "Bulk order questions",
         "side": "",
         "whatsapp_button": "",
@@ -618,7 +629,7 @@
         "link_label": "",
         "link": "",
         "button_label": "Apply to sell Pickl.d",
-        "button_link": "#quote",
+        "button_link": "#quote-sell",
         "align": "split",
         "columns": "3",
         "tone": "surface",

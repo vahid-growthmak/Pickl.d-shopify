@@ -1,5 +1,5 @@
 {%- comment -%}
-  Request a quote form on For Your Players. A Shopify contact form: every
+  Request a quote form on Partner with Us. A Shopify contact form: every
   entry is emailed to the store's contact email (Settings > Notifications),
   with the hidden Subject field marking it as a bulk quote request.
 
@@ -7,8 +7,9 @@
   keeps Email optional, so when it is left empty the theme's contact email
   (theme settings, then the store email) is sent in its place.
 
-  A link to #<anchor>-sell (#quote-sell) scrolls here and picks "Sell Pickl.d
-  at my business". Business name shows only while that option is picked.
+  A link to #<anchor>-buy (#quote-buy) scrolls here and picks "Buy for my
+  group"; #<anchor>-sell (#quote-sell) picks "Sell Pickl.d at my business".
+  Business name shows only while that option is picked.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -20,8 +21,10 @@
   assign fallback_email = settings.email | default: shop.email
   assign types = s.types | strip | newline_to_br | split: '<br />'
 -%}
-<section class="pk-section pk-section--{{ s.tone }}" id="{{ anchor | escape }}" aria-labelledby="{{ title_id }}" data-pk-quote data-pk-quote-hash="{{ anchor | escape }}-sell">
-  <div class="pk-container pk-container--narrow" id="{{ anchor | escape }}-sell">
+<section class="pk-section pk-section--{{ s.tone }}" id="{{ anchor | escape }}" aria-labelledby="{{ title_id }}" data-pk-quote data-pk-quote-hash="{{ anchor | escape }}">
+  <div class="pk-container pk-container--narrow">
+    <span class="pk-quote__mark" id="{{ anchor | escape }}-buy"></span>
+    <span class="pk-quote__mark" id="{{ anchor | escape }}-sell"></span>
     {% render 'pk-head', align: 'center', eyebrow: s.eyebrow, title: s.heading, uid: uid %}
 
     {%- form 'contact', id: form_id, class: 'pk-form pk-quote', aria-labelledby: title_id -%}
@@ -39,7 +42,7 @@
         <legend>{{ s.label_want | escape }}</legend>
         <div class="pk-quote__options">
           <label class="pk-quote__option">
-            <input type="radio" name="contact[{{ s.label_want | escape }}]" value="{{ s.option_buy | escape }}" required>
+            <input type="radio" name="contact[{{ s.label_want | escape }}]" value="{{ s.option_buy | escape }}" required data-pk-quote-buy>
             <span>{{ s.option_buy | escape }}</span>
           </label>
           <label class="pk-quote__option">
@@ -121,6 +124,7 @@
 </section>
 
 {% stylesheet %}
+  .pk-quote__mark { display: block; height: 0; }
   .pk-quote__status:empty { display: none; }
   .pk-quote__ok { color: var(--pk-green); font-family: var(--pk-font-display); font-weight: 700; font-size: 17px; }
   .pk-quote__want { margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -166,19 +170,25 @@
     function setup(root) {
       if (!root || root.hasAttribute('data-pk-quote-ready')) return;
       root.setAttribute('data-pk-quote-ready', '');
-      var hash = '#' + root.getAttribute('data-pk-quote-hash');
+      var base = '#' + root.getAttribute('data-pk-quote-hash');
+      var choices = {};
+      choices[base + '-buy'] = '[data-pk-quote-buy]';
+      choices[base + '-sell'] = '[data-pk-quote-sell]';
 
-      function pickSell() {
-        var sell = root.querySelector('[data-pk-quote-sell]');
-        if (sell) sell.checked = true;
+      /* #quote-buy picks Buy for my group, #quote-sell picks Sell Pickl.d at my business. */
+      function pick(hash) {
+        var selector = choices[hash];
+        if (!selector) return;
+        var input = root.querySelector(selector);
+        if (input) input.checked = true;
       }
-      if (window.location.hash === hash) pickSell();
+      pick(window.location.hash);
       window.addEventListener('hashchange', function () {
-        if (window.location.hash === hash) pickSell();
+        pick(window.location.hash);
       });
       document.addEventListener('click', function (e) {
         var link = e.target.closest ? e.target.closest('a[href]') : null;
-        if (link && link.hash === hash && link.pathname === window.location.pathname) pickSell();
+        if (link && link.pathname === window.location.pathname) pick(link.hash);
       });
 
       var form = root.querySelector('form');
@@ -365,7 +375,7 @@
       "id": "anchor",
       "label": "Anchor",
       "default": "quote",
-      "info": "Links to #quote scroll here. #quote-sell also picks the second choice."
+      "info": "Links to #quote scroll here. #quote-buy also picks the first choice, #quote-sell the second."
     }
   ],
   "presets": [

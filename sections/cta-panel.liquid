@@ -11,6 +11,7 @@
     <div class="pk-container">
       <div class="pk-ctapanel">
         <div class="pk-ctapanel__copy">
+          {%- if s.eyebrow != blank -%}<p class="pk-eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
           <h2 class="pk-ctapanel__title" id="title-{{ section.id }}">{{ s.heading | escape }}</h2>
           {%- if s.text != blank -%}
             <p class="pk-ctapanel__text">
@@ -39,6 +40,11 @@
 {
   "name": "Call to action panel",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
     {
       "type": "text",
       "id": "heading",

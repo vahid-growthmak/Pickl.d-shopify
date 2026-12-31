@@ -226,7 +226,7 @@
             "number": "",
             "tag": "",
             "title": "After the party",
-            "text": "Keep one by your bed after a night out and drink it before you sleep. For adults of legal drinking age.",
+            "text": "Drink one before you sleep after a night out. For adults of legal drinking age.",
             "link_label": "Hangover drink",
             "link": "/pages/hangover-recovery"
           }
@@ -267,7 +267,7 @@
         "show_if": "always",
         "anchor": "",
         "research_link_label": "How pickle juice may work",
-        "research_link": "/pages/why-pickle-juice"
+        "research_link": "/pages/why-pickle-juice#research"
       }
     },
     "details": {
@@ -603,12 +603,13 @@
     "players": {
       "type": "cta-panel",
       "settings": {
+        "eyebrow": "For teams and gyms",
         "heading": "Buying for your players?",
         "text": "Run a gym, turf, academy or team? Order in bulk and get a custom quote for your group. FC Goa, Punjab Kings and other teams already use Pickl.d.",
         "text_link_label": "",
         "text_link": "",
         "button_label": "Request a bulk quote",
-        "button_link": "/pages/for-your-players#quote",
+        "button_link": "/pages/partner-with-us#quote",
         "add_label": "",
         "add_pack": "7",
         "small": "",
@@ -624,7 +625,7 @@
           "type": "question",
           "settings": {
             "question": "Should I drink pickle juice before or after a workout?",
-            "answer": "<p>Either works. Have one before a long or hard workout, or after it as part of your recovery. One 80 ml shot is one serving, with nothing to mix.</p>",
+            "answer": "<p>Both work. Have one shot before a long or hard session, or right after it as part of your recovery. Drink the whole 80 ml in one go, and keep drinking water as usual through the day.</p>",
             "in_schema": true
           }
         },
@@ -632,7 +633,7 @@
           "type": "question",
           "settings": {
             "question": "How much sodium is in pickle juice?",
-            "answer": "<p>Each 80 ml bottle has 0.47 g of sodium, which is why it tastes salty. If you have high blood pressure, speak to your doctor before you drink it.</p>",
+            "answer": "<p>Each 80 ml bottle of Pickl.d has 0.47 g of sodium, which gives it the salty taste. If you have high blood pressure or your doctor has asked you to cut down on salt, check with them first.</p>",
             "in_schema": true
           }
         },
@@ -640,7 +641,7 @@
           "type": "question",
           "settings": {
             "question": "Is Pickl.d made from real pickles?",
-            "answer": "<p>No. There are no pickle pieces in the bottle. Pickl.d copies the salty, sour taste of pickle water using vinegar, salt, water, flavouring and starch.</p>",
+            "answer": "<p>No. There are no pickle pieces in the bottle. Pickl.d is made to taste like the salty water in a pickle jar, using naturally fermented vinegar as its base. All five ingredients are printed on every bottle.</p>",
             "in_schema": true
           }
         },
@@ -648,7 +649,7 @@
           "type": "question",
           "settings": {
             "question": "How long does delivery take?",
-            "answer": "<p>We pack and send your order within 24 to 48 hours, and it reaches you in 4 to 7 business days anywhere in India. Delivery is free above ₹500.</p>",
+            "answer": "<p>We pack and send your order within 24 to 48 hours. It then reaches you in 4 to 7 business days anywhere in India. Delivery is free on orders above ₹500, so 14 and 28 shot packs ship free.</p>",
             "in_schema": true
           }
         },
@@ -656,7 +657,7 @@
           "type": "question",
           "settings": {
             "question": "What if my order arrives damaged?",
-            "answer": "<p>Send photos and your order number within 24 hours of delivery. Once our team approves it, you get a free replacement, or a refund within 10 to 14 working days.</p>",
+            "answer": "<p>Email photos and your order number to us within 24 hours of delivery. Once our team checks and approves it, we send you a free replacement or refund your money within 10 to 14 working days.</p>",
             "in_schema": true
           }
         },
@@ -664,7 +665,15 @@
           "type": "question",
           "settings": {
             "question": "Does Pickl.d need to be kept in a fridge?",
-            "answer": "<p>No. Pickl.d is shelf stable, so it does not need a fridge and lasts a long time. Keep it in your kit bag or gym bag until you need it.</p>",
+            "answer": "<p>No. Pickl.d is shelf stable, so it does not need a fridge. Keep the bottles in a cool, dry place or carry them in your kit bag. Chill a bottle only if you like it cold.</p>",
+            "in_schema": true
+          }
+        },
+        "question_7": {
+          "type": "question",
+          "settings": {
+            "question": "Which pack should I buy first?",
+            "answer": "<p>If you are new to pickle juice, start with the pack of 7 for ₹350 to try the taste. If you train often, the pack of 28 for ₹1,099 works out cheapest, at about ₹39 a shot.</p>",
             "in_schema": true
           }
         }
@@ -675,7 +684,8 @@
         "question_3",
         "question_6",
         "question_4",
-        "question_5"
+        "question_5",
+        "question_7"
       ],
       "settings": {
         "eyebrow": "Questions",

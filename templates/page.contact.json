@@ -103,8 +103,8 @@
             "tag": "",
             "title": "Bulk order or selling Pickl.d",
             "line": "Request a quote or apply to sell at your business.",
-            "link": "/pages/for-your-players#quote",
-            "link_label": "For Your Players page"
+            "link": "/pages/partner-with-us#quote",
+            "link_label": "Partner With Us page"
           }
         },
         "card_4": {
@@ -139,6 +139,7 @@
     "message": {
       "type": "contact-form",
       "settings": {
+        "eyebrow": "Write to us",
         "heading": "Send us a message",
         "name_label": "Name",
         "email_label": "Email",
@@ -205,6 +206,7 @@
         "row_5"
       ],
       "settings": {
+        "eyebrow": "Company",
         "heading": "Company details",
         "tone": "panel",
         "anchor": ""

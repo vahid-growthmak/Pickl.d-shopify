@@ -28,9 +28,9 @@
             "image_alt": "Churchill Brothers SC Goa logo",
             "label": "Football club, Goa",
             "name": "Churchill Brothers SC Goa",
-            "text": "Pickl.d is the official recovery partner of Churchill Brothers SC Goa, the Goa football club founded in 1988.",
+            "text": "Churchill Brothers SC Goa is a football club from Goa, founded in 1988. The club made Pickl.d its official recovery partner.",
             "link_label": "Get Pickl.d for your team",
-            "link": "/pages/for-your-players"
+            "link": "/pages/partner-with-us"
           }
         },
         "partner_2": {
@@ -40,7 +40,7 @@
             "image_alt": "Rush Sports logo",
             "label": "Sports partner, Bengaluru",
             "name": "Rush Sports",
-            "text": "Pickl.d is the official recovery partner of Rush Sports. You can find our shots at all 20 Rush Arena centres, where people play football, box cricket and pickleball.",
+            "text": "Rush Sports is our partner in Bengaluru. You will find Pickl.d at all 20 Rush Arena centres, where people play football, box cricket and pickleball.",
             "link_label": "Find Pickl.d near you",
             "link": "#where"
           }
@@ -51,7 +51,8 @@
         "partner_2"
       ],
       "settings": {
-        "eyebrow": "",
+        "logo_position": "top",
+        "eyebrow": "Official partners",
         "heading": "Our official recovery partners",
         "intro": "Two sports names, one in Goa and one in Bengaluru, trust Pickl.d for recovery.",
         "head_link_label": "",
@@ -73,7 +74,8 @@
           "settings": {
             "name": "Punjab Kings",
             "image_asset": "logo-punjab-kings.webp",
-            "meta": "Cricket. Indian Premier League"
+            "sport": "Cricket",
+            "league": "Indian Premier League"
           }
         },
         "team_2": {
@@ -81,7 +83,8 @@
           "settings": {
             "name": "Mysore Warriors",
             "image_asset": "logo-mysore-warriors.webp",
-            "meta": "Cricket. Maharaja Trophy KSCA T20, Karnataka"
+            "sport": "Cricket",
+            "league": "Maharaja Trophy KSCA T20, Karnataka"
           }
         },
         "team_3": {
@@ -89,7 +92,8 @@
           "settings": {
             "name": "Hubli Tigers",
             "image_asset": "logo-hubli-tigers.webp",
-            "meta": "Cricket. Maharaja Trophy KSCA T20, Karnataka"
+            "sport": "Cricket",
+            "league": "Maharaja Trophy KSCA T20, Karnataka"
           }
         },
         "team_4": {
@@ -97,7 +101,8 @@
           "settings": {
             "name": "Gaur Gorakhpur Lions",
             "image_asset": "logo-gaur-gorakhpur-lions.webp",
-            "meta": "Cricket. UP T20 League, Uttar Pradesh"
+            "sport": "Cricket",
+            "league": "UP T20 League, Uttar Pradesh"
           }
         },
         "team_5": {
@@ -105,7 +110,8 @@
           "settings": {
             "name": "NECO Master Blaster",
             "image_asset": "logo-neco-master-blaster.webp",
-            "meta": "Cricket. Vidarbha Pro T20 League, Nagpur"
+            "sport": "Cricket",
+            "league": "Vidarbha Pro T20 League, Nagpur"
           }
         },
         "team_6": {
@@ -113,7 +119,8 @@
           "settings": {
             "name": "Nagpur Heroz",
             "image_asset": "logo-nagpur-heroz.webp",
-            "meta": "Cricket. Vidarbha Pro T20 League, Nagpur"
+            "sport": "Cricket",
+            "league": "Vidarbha Pro T20 League, Nagpur"
           }
         },
         "team_7": {
@@ -121,7 +128,8 @@
           "settings": {
             "name": "SoBo Mumbai Falcons",
             "image_asset": "logo-sobo-mumbai-falcons.webp",
-            "meta": "Cricket. T20 Mumbai League"
+            "sport": "Cricket",
+            "league": "T20 Mumbai League"
           }
         },
         "team_8": {
@@ -129,7 +137,8 @@
           "settings": {
             "name": "Triumph Knights Mumbai North East",
             "image_asset": "logo-triumph-knights.webp",
-            "meta": "Cricket. T20 Mumbai League"
+            "sport": "Cricket",
+            "league": "T20 Mumbai League"
           }
         },
         "team_9": {
@@ -137,7 +146,8 @@
           "settings": {
             "name": "FC Goa",
             "image_asset": "logo-fc-goa.webp",
-            "meta": "Football. Indian Super League"
+            "sport": "Football",
+            "league": "Indian Super League"
           }
         },
         "team_10": {
@@ -145,7 +155,8 @@
           "settings": {
             "name": "Federazione Cricket Italiana",
             "image_asset": "logo-federazione-cricket-italiana.webp",
-            "meta": "Cricket. Italian Cricket Federation"
+            "sport": "Cricket",
+            "league": "Italian Cricket Federation"
           }
         }
       },
@@ -162,11 +173,16 @@
         "team_10"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Teams",
         "heading": "Teams that use Pickl.d",
         "intro": "",
         "align": "split",
         "tone": "panel",
+        "table": true,
+        "col_team": "Team",
+        "col_sport": "Sport",
+        "col_league": "League or body",
+        "in_schema": true,
         "anchor": "teams"
       }
     },
@@ -180,7 +196,7 @@
             "number": "",
             "tag": "",
             "title": "Certified for tested sport",
-            "text": "NFSU tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350, dated 25 August 2026.",
+            "text": "NFSU checked Pickl.d for banned substances and heavy metals. The certificate for batch 0350 is dated 25 August 2026.",
             "link_label": "",
             "link": ""
           }
@@ -192,7 +208,7 @@
             "number": "",
             "tag": "",
             "title": "Backed by cramp research",
-            "text": "Lab research from 2010 found that pickle juice shortened an induced muscle cramp by about 49 seconds compared with water.",
+            "text": "Lab research from 2010 found that pickle juice cut a cramp short by about 49 seconds compared with water.",
             "link_label": "",
             "link": ""
           }
@@ -204,7 +220,7 @@
             "number": "",
             "tag": "",
             "title": "Easy for a squad",
-            "text": "One 80 ml shot per player, with 0 g sugar, 0 kcal and no caffeine. It needs no mixing and no fridge, so a box of 7 fits in any kit bag.",
+            "text": "One 80 ml shot per player, with no sugar and no caffeine. No mixing, no fridge, and a box of 7 fits in any kit bag.",
             "link_label": "",
             "link": ""
           }
@@ -216,7 +232,7 @@
         "card_3"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Why teams pick it",
         "heading": "Why teams carry Pickl.d",
         "intro": "",
         "link_label": "See our NFSU certificate",
@@ -428,7 +444,7 @@
         "place_26"
       ],
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Where to buy",
         "heading": "Find Pickl.d at these gyms and clubs in Bengaluru",
         "intro": "You can buy Pickl.d at these Bengaluru gyms, clubs and sports centres, part of the 35 places that stock it.",
         "align": "split",
@@ -439,11 +455,11 @@
     "partner": {
       "type": "dark-cta",
       "settings": {
-        "eyebrow": "",
+        "eyebrow": "Work with us",
         "heading": "Run a team, club or gym?",
         "text": "Teams can order for the whole squad, and gyms and clubs can stock Pickl.d for their members. Tell us what you need and our team will send a custom quote.",
         "button_label": "Partner with Pickl.d",
-        "button_link": "/pages/for-your-players#quote",
+        "button_link": "/pages/partner-with-us#quote",
         "tone": "dark",
         "anchor": "partner"
       }
@@ -455,7 +471,7 @@
           "type": "question",
           "settings": {
             "question": "Which teams use Pickl.d?",
-            "answer": "<p>Cricket teams such as Punjab Kings, Hubli Tigers, Mysore Warriors and SoBo Mumbai Falcons use Pickl.d, along with football club FC Goa and the Italian Cricket Federation.</p>",
+            "answer": "<p>Cricket teams such as Punjab Kings, Hubli Tigers, Mysore Warriors and SoBo Mumbai Falcons use Pickl.d. So do football club FC Goa and the Italian Cricket Federation. The full list of ten teams is on this page.</p>",
             "in_schema": true
           }
         },
@@ -463,7 +479,7 @@
           "type": "question",
           "settings": {
             "question": "Who are Pickl.d's official partners?",
-            "answer": "<p>Pickl.d is the official recovery partner of Churchill Brothers SC Goa, a football club from Goa, and of Rush Sports. You can find Pickl.d at all 20 Rush Arena centres.</p>",
+            "answer": "<p>Pickl.d has two official recovery partners. One is Churchill Brothers SC Goa, a football club founded in Goa in 1988. The other is Rush Sports, which runs 20 Rush Arena centres in Bengaluru that all sell Pickl.d.</p>",
             "in_schema": true
           }
         },
@@ -471,7 +487,31 @@
           "type": "question",
           "settings": {
             "question": "How can my team or gym work with Pickl.d?",
-            "answer": "<p>Fill in the form on our For Your Players page. Choose whether you want to buy for your group or sell Pickl.d, and our team will contact you.</p>",
+            "answer": "<p>Fill in the form on our Partner with Us page. Choose whether you want to buy for your group or sell Pickl.d at your business, and our team will contact you with a quote or partner prices.</p>",
+            "in_schema": true
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I find Pickl.d in Bengaluru?",
+            "answer": "<p>You can buy Pickl.d at 35 gyms and sports centres around Bengaluru, and at every one of the 20 Rush Arena centres. The full list is on this page. Blinkit also delivers it quickly in the city.</p>",
+            "in_schema": true
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "Is Pickl.d available in Goa?",
+            "answer": "<p>Yes. You can find Pickl.d at Snakebirds Pickleball in Goa, and it is the recovery partner of Churchill Brothers SC Goa. Anyone in Goa can also order on our website, with delivery in 4 to 7 business days.</p>",
+            "in_schema": true
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How do I get my gym listed as a stockist?",
+            "answer": "<p>Go to our Partner with Us page, fill in the form and pick Sell Pickl.d at my business. Our team will get in touch, and once your gym or club stocks Pickl.d, it can be added to this list.</p>",
             "in_schema": true
           }
         }
@@ -479,11 +519,14 @@
       "block_order": [
         "question_1",
         "question_2",
-        "question_3"
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
       ],
       "settings": {
-        "eyebrow": "",
-        "heading": "Questions",
+        "eyebrow": "Questions",
+        "heading": "Teams and partners questions",
         "side": "",
         "whatsapp_button": "",
         "tone": "surface",
