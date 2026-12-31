@@ -12,12 +12,12 @@
         "button_link": "/pages/cramp-recovery",
         "secondary_label": "Or shop now",
         "secondary_link": "/products/pickld-hydration-shot",
-        "image_asset": "photo-pour-gherkins.webp",
-        "image_alt": "Pickl.d pickle juice shot next to a jar of gherkins",
+        "image_asset": "page-banner-why.webp",
+        "image_alt": "Pickl.d pickle juice shots beside gherkins on a green surface with water drops",
         "media_layout": "background",
-        "focus_x": 50,
+        "focus_x": 100,
         "focus_y": 50,
-        "below_header": false,
+        "below_header": true,
         "style": "photo",
         "tone": "panel"
       }

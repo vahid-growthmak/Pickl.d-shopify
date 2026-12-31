@@ -419,41 +419,6 @@
         "show_if": "always"
       }
     },
-    "related": {
-      "type": "recovery-links",
-      "blocks": {
-        "link_1": {
-          "type": "link",
-          "settings": {
-            "label": "See the Pickl.d shot",
-            "link": "/products/pickld-hydration-shot"
-          }
-        },
-        "link_2": {
-          "type": "link",
-          "settings": {
-            "label": "What is pickle juice",
-            "link": "/pages/why-pickle-juice"
-          }
-        },
-        "link_3": {
-          "type": "link",
-          "settings": {
-            "label": "Our story",
-            "link": "/pages/our-story"
-          }
-        }
-      },
-      "block_order": [
-        "link_1",
-        "link_2",
-        "link_3"
-      ],
-      "settings": {
-        "label": "Find out more",
-        "tone": "surface"
-      }
-    },
     "tips": {
       "type": "cards-grid",
       "blocks": {
@@ -553,7 +518,6 @@
     "shop",
     "groups",
     "faq",
-    "final",
-    "related"
+    "final"
   ]
 }
