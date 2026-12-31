@@ -19,25 +19,18 @@
             "image_alt": "Pickl.d 80 ml pickle juice shot with a box of 7 shots"
           }
         },
-        "gallery_image_2": {
-          "type": "gallery_image",
-          "settings": {
-            "image_asset": "shoot-shots-table.webp",
-            "image_alt": "Pickl.d pack of 28 pickle juice shots in four boxes"
-          }
-        },
         "gallery_image_3": {
           "type": "gallery_image",
           "settings": {
             "image_asset": "shoot-label-closeup.webp",
-            "image_alt": "Pickl.d nutrition table and ingredients label"
+            "image_alt": "Hands holding a Pickl.d shot"
           }
         },
         "gallery_image_4": {
           "type": "gallery_image",
           "settings": {
             "image_asset": "shoot-hands-shots.webp",
-            "image_alt": "Pickl.d back label with manufacturer details and FSSAI licence number"
+            "image_alt": "Friends raising Pickl.d shots together"
           }
         },
         "gallery_image_5": {
@@ -61,13 +54,6 @@
             "image_alt": "Pickl.d shot in a kit bag at a cricket ground"
           }
         },
-        "gallery_image_8": {
-          "type": "gallery_image",
-          "settings": {
-            "image_asset": "shoot-friends-table.webp",
-            "image_alt": "Pickl.d shot on a table the next morning"
-          }
-        },
         "gallery_video_1": {
           "type": "gallery_video",
           "settings": {}
@@ -87,17 +73,55 @@
             "image_asset": "logo-rush-sports.webp",
             "url": "/pages/teams-and-partners#partners"
           }
+        },
+        "gallery_image_new_1": {
+          "type": "gallery_image",
+          "settings": {
+            "image_asset": "product-front.webp",
+            "image_alt": "Pickl.d Hydro Shot 80 ml bottle, front label"
+          }
+        },
+        "gallery_image_new_2": {
+          "type": "gallery_image",
+          "settings": {
+            "image_asset": "product-back-label.webp",
+            "image_alt": "Back label of the Pickl.d 80 ml shot with ingredients, nutrition table, barcode and manufacturer details"
+          }
+        },
+        "gallery_image_new_3": {
+          "type": "gallery_image",
+          "settings": {
+            "image_asset": "product-hydro-shot-80ml.webp",
+            "image_alt": "Pickl.d Hydro Shot held up by a footballer mid kick: 80 ml of fermented vinegar and electrolytes"
+          }
+        },
+        "gallery_image_new_4": {
+          "type": "gallery_image",
+          "settings": {
+            "image_asset": "product-one-shot.webp",
+            "image_alt": "One shot, every kind of day: a cartoon gherkin pulls a crate of Pickl.d shots for the gym, travel, sports and everyday life"
+          }
+        },
+        "gallery_image_new_5": {
+          "type": "gallery_image",
+          "settings": {
+            "image_asset": "product-whats-inside.webp",
+            "image_alt": "What is inside Pickl.d: zero sugar, zero calories, fermented vinegar, no additives, no preservatives and essential electrolytes"
+          }
         }
       },
       "block_order": [
+        "gallery_image_new_1",
+        "gallery_image_new_2",
+        "gallery_image_new_3",
+        "gallery_image_new_4",
+        "gallery_image_new_5",
         "gallery_image_1",
-        "gallery_image_2",
         "gallery_image_3",
         "gallery_image_4",
         "gallery_image_5",
         "gallery_image_6",
         "gallery_image_7",
-        "gallery_image_8",
         "gallery_video_1",
         "partner_logo_1",
         "partner_logo_2"
