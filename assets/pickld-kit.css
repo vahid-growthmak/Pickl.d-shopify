@@ -753,10 +753,11 @@
    below the header" moves it too. It has no dots to clear. */
 .pk-mhero--bg .pk-mhero__slide:only-of-type { position: absolute; height: auto; }
 .pk-mhero--bg .pk-mhero__slide--below:only-of-type { top: var(--pk-header-h); }
-/* Short page heroes (Contact, FAQs) still read as a banner on wide screens,
+/* Every banner hero is at least this tall on wide screens, so a page with a
+   short intro (Our Story, Contact, FAQs) has the same banner as the others,
    with the text at the foot. The home hero is taller than this already. */
 @media (min-width: 1024px) {
-  .pk-mhero--bg { min-height: min(640px, 85svh); }
+  .pk-mhero--bg { min-height: min(700px, 88svh); }
 }
 /* A trust strip overlapping the hero's foot (Cramp, Hangover) clears the text. */
 .pk-mhero--bg.pk-mhero--overlap { padding-bottom: calc(var(--sp-8) + 56px); }

@@ -14,7 +14,7 @@
         "media_layout": "background",
         "focus_x": 50,
         "focus_y": 60,
-        "below_header": false
+        "below_header": true
       }
     },
     "family": {
@@ -28,7 +28,9 @@
         "image_alt": "",
         "tone": "surface",
         "anchor": "",
-        "card": true
+        "card": true,
+        "journey": true,
+        "journey_icons": "sprout,people,bottle"
       }
     },
     "why": {

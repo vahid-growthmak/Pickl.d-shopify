@@ -502,7 +502,8 @@
     var groups = [
       ['.pk-head', 30, 750, 80],
       ['.pk-packs', 26, 600, 70, '.pk-pack'],
-      ['.pk-faq', 26, 600, 70]
+      ['.pk-faq', 26, 600, 70],
+      ['.pk-journey', 28, 700, 140]
     ];
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

@@ -34,25 +34,41 @@
 </section>
 
 {% stylesheet %}
+  /* Label and value share one baseline on every row and the label column is
+     only as wide as the labels need. On wide screens the heading stays in view
+     beside a long table; on screens tall enough to show the whole table, the
+     table stays in view beside a tall photo instead of ending halfway. */
   .pk-dtable table { min-width: 0; table-layout: fixed; }
+  .pk-dtable th,
+  .pk-dtable td {
+    padding: 18px 24px;
+    vertical-align: baseline;
+    line-height: 1.5;
+  }
   .pk-dtable tbody th {
-    width: 36%;
-    vertical-align: top;
+    width: 30%;
+    padding-right: 16px;
+    background: var(--pk-paper);
     font-family: var(--pk-font-display);
     font-weight: 700;
     font-size: 15px;
     color: var(--pk-green);
   }
-  .pk-dtable td { overflow-wrap: anywhere; }
-  .pk-dtable__side { display: flex; flex-direction: column; gap: var(--sp-6); min-width: 0; position: sticky; top: calc(var(--pk-header-h) + var(--sp-5)); }
+  .pk-section--panel .pk-dtable tbody th { background: var(--pk-green-soft); }
+  .pk-dtable td { font-size: 17px; overflow-wrap: break-word; }
+  .pk-dtable__side { display: flex; flex-direction: column; gap: var(--sp-6); min-width: 0; }
   .pk-dtable__media { border-radius: var(--radius-lg); overflow: hidden; background: var(--pk-green-soft); max-width: 520px; }
   .pk-dtable__media img { display: block; width: 100%; height: auto; }
-  @media (max-width: 1023.98px) {
-    .pk-dtable__side { position: static; }
+  @media (min-width: 1024px) {
+    .pk-dtable__side { position: sticky; top: calc(var(--pk-header-h) + var(--sp-5)); }
+  }
+  @media (min-width: 1024px) and (min-height: 860px) {
+    .pk-dtable { position: sticky; top: calc(var(--pk-header-h) + var(--sp-5)); }
   }
   @media (max-width: 767.98px) {
-    .pk-dtable th, .pk-dtable td { padding: 14px 16px; font-size: 16px; }
-    .pk-dtable tbody th { width: 40%; }
+    .pk-dtable th, .pk-dtable td { padding: 14px 16px; }
+    .pk-dtable tbody th { width: 38%; padding-right: 12px; font-size: 14px; }
+    .pk-dtable td { font-size: 16px; }
   }
 {% endstylesheet %}
 

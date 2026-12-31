@@ -1,3 +1,8 @@
+{%- comment -%}
+  Heading on the left, text on the right. The text can sit in a card, or, with
+  "Show the lead as a story path", each sentence of the lead becomes one step
+  on a dotted path, with the last step as a dark green highlight card.
+{%- endcomment -%}
 {%- assign s = section.settings -%}
 <section class="pk-section pk-section--{{ s.tone }}"{% if s.anchor != blank %} id="{{ s.anchor | escape }}"{% endif %} aria-labelledby="title-{{ section.id }}">
   <div class="pk-container">
@@ -9,8 +14,29 @@
     -%}
     <div class="pk-story-row{% if has_image %} pk-story-row--media{% endif %}">
       {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, uid: section.id %}
-      <div class="pk-story-row__body{% if s.lead == blank %} pk-story-why{% endif %}{% if s.card %} pk-story-row__body--card{% endif %}">
-        {%- if s.lead != blank -%}<p class="framer-text framer-styles-preset-x5rafm pk-ink-dark pk-story-lead">{{ s.lead | escape }}</p>{%- endif -%}
+      {%- assign journey = false -%}
+      {%- if s.journey and s.lead != blank -%}{%- assign journey = true -%}{%- endif -%}
+      <div class="pk-story-row__body{% if s.lead == blank %} pk-story-why{% endif %}{% if s.card and journey == false %} pk-story-row__body--card{% endif %}">
+        {%- if journey -%}
+          {%- liquid
+            assign steps = s.lead | strip | split: '. '
+            assign icons = s.journey_icons | default: 'sprout,people,bottle' | split: ','
+          -%}
+          <ol class="pk-journey" role="list">
+            {%- for step in steps -%}
+              {%- assign sentence = step | strip -%}
+              {%- unless forloop.last -%}{%- assign sentence = sentence | append: '.' -%}{%- endunless -%}
+              {%- assign icon = icons[forloop.index0] | default: icons.last | strip -%}
+              <li class="pk-journey__step{% if forloop.last %} pk-journey__step--end{% endif %}">
+                <span class="pk-journey__mark" aria-hidden="true">{% render 'pk-icon', name: icon, size: 24 %}</span>
+                <p class="pk-journey__text">{{ sentence | escape }}</p>
+                {%- if forloop.last -%}
+                  <svg class="pk-journey__spark" width="120" height="120" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5c.6 5.6 4.9 9.9 10.5 10.5-5.6.6-9.9 4.9-10.5 10.5C11.4 16.9 7.1 12.6 1.5 12 7.1 11.4 11.4 7.1 12 1.5Z" fill="currentColor"/></svg>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ol>
+        {%- elsif s.lead != blank -%}<p class="framer-text framer-styles-preset-x5rafm pk-ink-dark pk-story-lead">{{ s.lead | escape }}</p>{%- endif -%}
         {%- if s.text != blank -%}<div class="pk-copy">{{ s.text }}</div>{%- endif -%}
         {%- if has_image -%}
           <div class="pk-story-row__media">
@@ -21,6 +47,105 @@
     </div>
   </div>
 </section>
+
+{% stylesheet %}
+  /* Story path: one step per sentence of the lead. Each mark sits at the top
+     left of its card and a dotted line runs from one mark to the next,
+     across the gap and the next card's top padding. */
+  .pk-journey {
+    --pk-journey-mark: 56px;
+    --pk-journey-pad: 24px;
+    --pk-journey-gap: 16px;
+    --pk-journey-end-extra: 8px;
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pk-journey-gap);
+  }
+  .pk-journey__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--pk-journey-mark) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+    padding: var(--pk-journey-pad);
+    border: 1px solid var(--pk-rule);
+    border-radius: var(--radius-lg);
+    background: var(--pk-paper);
+  }
+  .pk-section--panel .pk-journey__step:not(.pk-journey__step--end) { background: var(--pk-surface); }
+  .pk-journey__step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: calc(var(--pk-journey-pad) + var(--pk-journey-mark) / 2 - 1px);
+    top: calc(var(--pk-journey-pad) + var(--pk-journey-mark));
+    height: calc(100% - var(--pk-journey-mark) + var(--pk-journey-gap));
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--pk-green-mid) 0 5px, transparent 5px 11px);
+  }
+  .pk-journey__step:nth-last-child(2)::after { height: calc(100% - var(--pk-journey-mark) + var(--pk-journey-gap) + var(--pk-journey-end-extra)); }
+  .pk-journey__mark {
+    position: relative;
+    z-index: 2;
+    width: var(--pk-journey-mark);
+    height: var(--pk-journey-mark);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--pk-green-soft);
+    color: var(--pk-green);
+  }
+  .pk-journey__text {
+    margin: 0;
+    padding-top: max(0px, calc((var(--pk-journey-mark) - 1.5em) / 2));
+    font-family: var(--pk-font-display);
+    font-weight: 700;
+    font-size: clamp(17px, 1.45vw, 20px);
+    line-height: 1.5;
+    color: var(--pk-green);
+    text-wrap: pretty;
+  }
+  .pk-journey__step--end {
+    overflow: hidden;
+    padding-block: calc(var(--pk-journey-pad) + var(--pk-journey-end-extra));
+    border-color: transparent;
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--pk-lime) 24%, transparent) 0%, transparent 55%),
+      var(--pk-green);
+    box-shadow: 0 22px 44px -24px color-mix(in srgb, var(--pk-green) 70%, transparent);
+  }
+  .pk-journey__step--end .pk-journey__mark {
+    background: var(--pk-lime);
+    color: var(--pk-lime-ink);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--pk-lime) 22%, transparent);
+  }
+  .pk-journey__step--end .pk-journey__text {
+    position: relative;
+    z-index: 1;
+    padding-top: max(0px, calc((var(--pk-journey-mark) - 1.3em) / 2));
+    font-size: clamp(21px, 2.1vw, 28px);
+    line-height: 1.3;
+    color: var(--pk-cream);
+    text-wrap: balance;
+  }
+  .pk-journey__spark {
+    position: absolute;
+    right: -18px;
+    bottom: -26px;
+    color: var(--pk-lime);
+    opacity: 0.14;
+    pointer-events: none;
+  }
+  @media (max-width: 767.98px) {
+    .pk-journey { --pk-journey-mark: 44px; --pk-journey-pad: 18px; --pk-journey-gap: 12px; --pk-journey-end-extra: 6px; }
+    .pk-journey__step { gap: 14px; }
+    .pk-journey__spark { width: 90px; height: 90px; }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -53,6 +178,20 @@
       "label": "Show the text in a card",
       "info": "Puts the text on the right in a bordered card.",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "journey",
+      "label": "Show the lead as a story path",
+      "info": "Each sentence of the lead becomes one step, joined by a dotted line. The last step is a dark green highlight card. Replaces the card.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "journey_icons",
+      "label": "Story path icons",
+      "info": "Icon names for the steps, in order, separated by commas. For example: sprout,people,bottle",
+      "default": "sprout,people,bottle"
     },
     {
       "type": "image_picker",
