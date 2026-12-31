@@ -285,6 +285,8 @@
         "link_style": "source",
         "image_asset": "neural-reflex.webp",
         "image_alt": "How pickle juice may signal a cramping leg muscle to relax",
+        "photo_size": "medium",
+        "research_media": "strip",
         "tone": "panel",
         "schema_webpage": true,
         "schema_name": "Pickle juice for cramps and muscle recovery",

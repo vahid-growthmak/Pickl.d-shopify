@@ -21,6 +21,14 @@
     assign dark = true
   endif
 
+  assign photo_size = s.photo_size | default: 'large'
+  assign photo_sizes = '(max-width: 809px) 100vw, 46vw'
+  if photo_size == 'medium'
+    assign photo_sizes = '(max-width: 1023px) 100vw, 38vw'
+  elsif photo_size == 'small'
+    assign photo_sizes = '(max-width: 1023px) 100vw, 31vw'
+  endif
+
   assign points_layout = s.points_layout | default: 'list'
   assign callout = s.callout | default: 'none'
 
@@ -183,13 +191,13 @@
           </div>
         </div>
       {%- when 'photo' -%}
-        <div class="pk-split{% if s.reverse %} pk-split--reverse{% endif %} pk-rsplit">
+        <div class="pk-split{% if s.reverse %} pk-split--reverse{% endif %} pk-rsplit pk-rsplit--photo-{{ photo_size }}">
           <div class="pk-split__copy pk-rsplit__copy">
             {% render 'pk-head', eyebrow: s.eyebrow, title: s.heading, intro: s.intro, uid: section.id, dark: dark %}
             {{ body }}
           </div>
           <div class="pk-split__media">
-            {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: '(max-width: 809px) 100vw, 46vw' %}
+            {% render 'pk-img', image: s.image, asset: s.image_asset, alt: s.image_alt, width: 900, height: 1000, sizes: photo_sizes %}
           </div>
         </div>
       {%- else -%}
@@ -198,7 +206,7 @@
           <div class="pk-rsplit__copy">{{ body }}</div>
         </div>
     {%- endcase -%}
-    {% render 'pk-research-cards', blocks: section.blocks, title: s.research_title, link_label: s.research_link_label, link_url: s.research_link %}
+    {% render 'pk-research-cards', blocks: section.blocks, title: s.research_title, link_label: s.research_link_label, link_url: s.research_link, media: s.research_media %}
   </div>
 </section>
 
@@ -381,6 +389,17 @@
   .pk-section--dark .pk-rsplit__links-label { color: color-mix(in srgb, var(--pk-cream) 75%, transparent); }
 
   .pk-rsplit ~ .pk-research { margin-top: var(--sp-8); }
+
+  /* Photo size: medium and small give the copy more of the row and show the
+     photo square. On tablets and phones the photo runs full width at every size. */
+  @media (min-width: 1024px) {
+    .pk-split.pk-rsplit--photo-medium { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .pk-split.pk-rsplit--photo-small { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .pk-split--reverse.pk-rsplit--photo-medium { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .pk-split--reverse.pk-rsplit--photo-small { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+    .pk-rsplit--photo-medium .pk-split__media,
+    .pk-rsplit--photo-small .pk-split__media { aspect-ratio: 1 / 1; }
+  }
 
   /* The badge card stays visible on a white band. */
   .pk-section--surface .pk-rsplit--badge { background: var(--pk-paper); }
@@ -616,6 +635,23 @@
       "info": "For example: Where these facts come from."
     },
     {
+      "type": "select",
+      "id": "research_media",
+      "label": "Study screenshots",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full screenshot"
+        },
+        {
+          "value": "strip",
+          "label": "Top strip only"
+        }
+      ],
+      "default": "full",
+      "info": "Top strip only shows just the source's masthead, for example the National Library of Medicine band."
+    },
+    {
       "type": "text",
       "id": "research_link_label",
       "label": "Link under the study cards"
@@ -660,6 +696,27 @@
         }
       ],
       "default": "photo"
+    },
+    {
+      "type": "select",
+      "id": "photo_size",
+      "label": "Photo size",
+      "options": [
+        {
+          "value": "large",
+          "label": "Large, half the width"
+        },
+        {
+          "value": "medium",
+          "label": "Medium, square"
+        },
+        {
+          "value": "small",
+          "label": "Small, square"
+        }
+      ],
+      "default": "large",
+      "info": "Photo beside the copy, on computers. On tablets and phones the photo runs full width."
     },
     {
       "type": "checkbox",
