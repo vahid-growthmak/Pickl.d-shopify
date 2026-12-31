@@ -9,11 +9,11 @@
         "intro": "Pickl.d started with a simple question. Why was it so hard to find a drink without sugar, chemicals and big claims?",
         "button_label": "Shop now",
         "button_link": "/products/pickld-hydration-shot",
-        "image_asset": "story-pickld-court.webp",
-        "image_alt": "Pickl.d shots on a sports court",
+        "image_asset": "page-banner-story.webp",
+        "image_alt": "Pranav and Skanda, the brothers who started Pickl.d",
         "media_layout": "background",
-        "focus_x": 50,
-        "focus_y": 60,
+        "focus_x": 60,
+        "focus_y": 30,
         "below_header": true
       }
     },
