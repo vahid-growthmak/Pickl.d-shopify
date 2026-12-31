@@ -753,12 +753,14 @@
    below the header" moves it too. It has no dots to clear. */
 .pk-mhero--bg .pk-mhero__slide:only-of-type { position: absolute; height: auto; }
 .pk-mhero--bg .pk-mhero__slide--below:only-of-type { top: var(--pk-header-h); }
-/* Banner heroes on wide screens, with the text at the foot. Every page except
+/* Banner heroes on wide screens. Every page except
    home has one fixed banner height, the height of the Partner with Us banner
    (its hero has the most text), so all page banners are the same size. */
 @media (min-width: 1024px) {
   .pk-mhero--bg { min-height: min(700px, 88svh); }
   body:not(.template-index) .pk-mhero--bg { min-height: 880px; }
+  /* Page banners keep their text at the top, under the header; home keeps it at the foot. */
+  body:not(.template-index) .pk-mhero--bg .pk-mhero__inner { align-items: start; }
 }
 /* A trust strip overlapping the hero's foot (Cramp, Hangover) clears the text. */
 .pk-mhero--bg.pk-mhero--overlap { padding-bottom: calc(var(--sp-8) + 56px); }
