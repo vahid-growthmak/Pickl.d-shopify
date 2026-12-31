@@ -88,13 +88,6 @@
             "image_alt": "Back label of the Pickl.d 80 ml shot with ingredients, nutrition table, barcode and manufacturer details"
           }
         },
-        "gallery_image_new_3": {
-          "type": "gallery_image",
-          "settings": {
-            "image_asset": "product-hydro-shot-80ml.webp",
-            "image_alt": "Pickl.d Hydro Shot held up by a footballer mid kick: 80 ml of fermented vinegar and electrolytes"
-          }
-        },
         "gallery_image_new_4": {
           "type": "gallery_image",
           "settings": {
@@ -113,7 +106,6 @@
       "block_order": [
         "gallery_image_new_1",
         "gallery_image_new_2",
-        "gallery_image_new_3",
         "gallery_image_new_4",
         "gallery_image_new_5",
         "gallery_image_1",

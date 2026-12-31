@@ -208,8 +208,8 @@
             "chips": "Running | /pages/cramp-recovery?for=cramp\nGym | /pages/cramp-recovery?for=gym\nMatch day | /pages/cramp-recovery?for=match",
             "link_label": "Explore cramp recovery",
             "link": "/pages/cramp-recovery",
-            "image_asset": "shoot-runners-drinking.webp",
-            "image_alt": "Two runners drinking Pickl.d shots"
+            "image_asset": "card-cramp-recovery.webp",
+            "image_alt": "A player holding a cramping calf on the court, then drinking a Pickl.d shot with a towel round his neck"
           }
         },
         "tile_2": {
@@ -220,8 +220,8 @@
             "chips": "Before bed | /pages/hangover-recovery#plan-ahead\nNext morning | /pages/hangover-recovery#plan-ahead",
             "link_label": "Explore hangover recovery",
             "link": "/pages/hangover-recovery",
-            "image_asset": "shoot-shots-raised.webp",
-            "image_alt": "Friends raising Pickl.d shots"
+            "image_asset": "card-hangover-recovery.webp",
+            "image_alt": "A man holding his head the morning after, then drinking a Pickl.d shot with a towel round his neck"
           }
         }
       },
