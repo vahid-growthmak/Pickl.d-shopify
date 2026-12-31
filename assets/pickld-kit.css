@@ -753,11 +753,12 @@
    below the header" moves it too. It has no dots to clear. */
 .pk-mhero--bg .pk-mhero__slide:only-of-type { position: absolute; height: auto; }
 .pk-mhero--bg .pk-mhero__slide--below:only-of-type { top: var(--pk-header-h); }
-/* Every banner hero is at least this tall on wide screens, so a page with a
-   short intro (Our Story, Contact, FAQs) has the same banner as the others,
-   with the text at the foot. The home hero is taller than this already. */
+/* Banner heroes on wide screens, with the text at the foot. Every page except
+   home has one fixed banner height, the height of the Partner with Us banner
+   (its hero has the most text), so all page banners are the same size. */
 @media (min-width: 1024px) {
   .pk-mhero--bg { min-height: min(700px, 88svh); }
+  body:not(.template-index) .pk-mhero--bg { min-height: 880px; }
 }
 /* A trust strip overlapping the hero's foot (Cramp, Hangover) clears the text. */
 .pk-mhero--bg.pk-mhero--overlap { padding-bottom: calc(var(--sp-8) + 56px); }
@@ -1125,18 +1126,6 @@ a.pk-trust__item:hover strong { text-decoration: underline; text-underline-offse
 .pk-bb__delivery-title { margin: 0; font-family: var(--pk-font-body); font-size: 15px; font-weight: 700; color: var(--pk-green); }
 .pk-bb__policies { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; font-family: var(--pk-font-body); font-size: 15px; }
 .pk-bb__policies a { color: var(--pk-green); text-decoration: underline; text-underline-offset: 3px; }
-.pk-bb__blinkit {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  font-family: var(--pk-font-body);
-  font-size: 15px;
-  color: var(--pk-green);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .pk-pack__meta { grid-column: 2; }
 
 /* ================================================================== */

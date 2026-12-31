@@ -332,18 +332,6 @@
         "id": "damage_line",
         "label": "Damage line",
         "default": "Arrived damaged? Tell us within 24 hours of delivery."
-      },
-      {
-        "type": "text",
-        "id": "blinkit_line",
-        "label": "Blinkit link text",
-        "default": "Need it now in Bengaluru? Find us on Blinkit"
-      },
-      {
-        "type": "text",
-        "id": "blinkit_url",
-        "label": "Blinkit URL",
-        "default": "https://blinkit.com/s/?q=pickl.d"
       }
     ]
   },

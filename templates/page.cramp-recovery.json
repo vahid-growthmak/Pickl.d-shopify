@@ -347,6 +347,16 @@
             "image_alt": "Nisha Millet"
           }
         },
+        "athlete_2": {
+          "type": "athlete",
+          "settings": {
+            "quote": "I appreciated how transparent they are about the ingredients.",
+            "name": "Wanitha Ashok",
+            "role": "Fit India Movement Ambassador",
+            "image_asset": "athlete-wanitha-ashok.webp",
+            "image_alt": "Wanitha Ashok"
+          }
+        },
         "athlete_3": {
           "type": "athlete",
           "settings": {
@@ -365,107 +375,46 @@
             "context": ""
           }
         },
-        "team_1": {
-          "type": "team",
+        "review_2": {
+          "type": "review",
           "settings": {
-            "name": "Punjab Kings",
-            "image_asset": "logo-punjab-kings.webp"
+            "quote": "I'm never switching back now.",
+            "name": "Manjunath, 29",
+            "context": "Switched from energy drinks"
           }
         },
-        "team_2": {
-          "type": "team",
+        "review_3": {
+          "type": "review",
           "settings": {
-            "name": "Mysore Warriors",
-            "image_asset": "logo-mysore-warriors.webp"
-          }
-        },
-        "team_3": {
-          "type": "team",
-          "settings": {
-            "name": "Hubli Tigers",
-            "image_asset": "logo-hubli-tigers.webp"
-          }
-        },
-        "team_4": {
-          "type": "team",
-          "settings": {
-            "name": "Gaur Gorakhpur Lions",
-            "image_asset": "logo-gaur-gorakhpur-lions.webp"
-          }
-        },
-        "team_5": {
-          "type": "team",
-          "settings": {
-            "name": "NECO Master Blaster",
-            "image_asset": "logo-neco-master-blaster.webp"
-          }
-        },
-        "team_6": {
-          "type": "team",
-          "settings": {
-            "name": "Nagpur Heroz",
-            "image_asset": "logo-nagpur-heroz.webp"
-          }
-        },
-        "team_7": {
-          "type": "team",
-          "settings": {
-            "name": "SoBo Mumbai Falcons",
-            "image_asset": "logo-sobo-mumbai-falcons.webp"
-          }
-        },
-        "team_8": {
-          "type": "team",
-          "settings": {
-            "name": "Triumph Knights Mumbai North East",
-            "image_asset": "logo-triumph-knights.webp"
-          }
-        },
-        "team_9": {
-          "type": "team",
-          "settings": {
-            "name": "FC Goa",
-            "image_asset": "logo-fc-goa.webp"
-          }
-        },
-        "team_10": {
-          "type": "team",
-          "settings": {
-            "name": "Federazione Cricket Italiana",
-            "image_asset": "logo-federazione-cricket-italiana.webp"
+            "quote": "I started carrying Pickl.d shots on my long runs, and it's honestly made staying hydrated way easier, especially in the heat.",
+            "name": "Shivpratap, 20",
+            "context": ""
           }
         }
       },
       "block_order": [
         "athlete_1",
+        "athlete_2",
         "athlete_3",
         "review_1",
-        "team_1",
-        "team_2",
-        "team_3",
-        "team_4",
-        "team_5",
-        "team_6",
-        "team_7",
-        "team_8",
-        "team_9",
-        "team_10"
+        "review_2",
+        "review_3"
       ],
       "settings": {
-        "eyebrow": "Real athletes",
-        "heading": "Carried by people who train hard",
-        "intro": "",
-        "callout_title": "",
-        "callout_text": "",
-        "callout_link_label": "",
-        "callout_link": "",
-        "line": "",
+        "eyebrow": "Pickle juice for athletes",
+        "heading": "Carried by athletes. Certified by NFSU.",
+        "intro": "About 70% of the people who buy Pickl.d are athletes, and here is what some of them say.",
+        "callout_title": "Tested at NFSU",
+        "callout_text": "The National Forensic Sciences University tested Pickl.d for substances on the WADA prohibited list and for heavy metals. Certificate CR10VISHAAL12026 covers batch 0350.",
+        "callout_link_label": "Check our listing on the NFSU website",
+        "callout_link": "https://cnsts.nfsu.ac.in/brand_products?id=10",
+        "line": "We do not pay influencers. Every quote on this page comes from someone who tried Pickl.d and chose to talk about it.",
         "link_label": "",
         "link": "",
-        "logos_line": "Also used by teams such as Punjab Kings, FC Goa and SoBo Mumbai Falcons.",
+        "logos_line": "",
         "logos_link_label": "",
         "logos_link": "",
-        "logos_team_link": "/pages/teams-and-partners",
+        "logos_team_link": "",
         "anchor": "athletes"
       }
     },
@@ -854,20 +803,6 @@
         "schema_webpage": false,
         "schema_cite": true
       }
-    },
-    "doctor": {
-      "type": "recovery-split",
-      "settings": {
-        "eyebrow": "Health note",
-        "heading": "When to see a doctor about cramps",
-        "intro": "",
-        "text": "<p>Most cramps pass in a few minutes. Please see a doctor if any of these apply to you.</p>",
-        "list_items": "Cramps keep waking you up at night\nA cramp lasts longer than 10 minutes\nYou also have numbness or swelling in your legs\nCramps keep coming back, or stretching does not help",
-        "points_layout": "list",
-        "callout": "info",
-        "tone": "panel",
-        "schema_webpage": false
-      }
     }
   },
   "order": [
@@ -879,7 +814,6 @@
     "fit",
     "research",
     "recovery",
-    "doctor",
     "tested",
     "athletes",
     "drink",

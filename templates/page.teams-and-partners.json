@@ -495,7 +495,7 @@
           "type": "question",
           "settings": {
             "question": "Where can I find Pickl.d in Bengaluru?",
-            "answer": "<p>You can buy Pickl.d at 35 gyms and sports centres around Bengaluru, and at every one of the 20 Rush Arena centres. The full list is on this page. Blinkit also delivers it quickly in the city.</p>",
+            "answer": "<p>You can buy Pickl.d at 35 gyms and sports centres around Bengaluru, and at every one of the 20 Rush Arena centres. The full list is on this page.</p>",
             "in_schema": true
           }
         },

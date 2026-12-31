@@ -376,7 +376,7 @@
           "type": "row",
           "settings": {
             "label": "Also on",
-            "value": "Amazon across India and Blinkit in Bengaluru"
+            "value": "Amazon across India"
           }
         },
         "row_9": {
@@ -471,7 +471,7 @@
         "line_7": "₹50 a shot, and just ₹150 away from free delivery",
         "line_14": "About ₹43 a shot, so you save ₹100",
         "line_28": "About ₹39 a shot, so you save ₹301",
-        "note": "All prices include GST. Need it today in Bengaluru? You can also find us on Blinkit."
+        "note": "All prices include GST."
       }
     },
     "athletes": {
@@ -684,7 +684,7 @@
           "type": "question",
           "settings": {
             "question": "Where can I buy pickle juice in India?",
-            "answer": "<p>You can buy Pickl.d on our website or on Amazon, with delivery anywhere in India. In Bengaluru, Blinkit brings it fast, and 35 gyms and sports centres stock it, including all 20 Rush Arena centres.</p>",
+            "answer": "<p>You can buy Pickl.d on our website or on Amazon, with delivery anywhere in India. In Bengaluru, 35 gyms and sports centres stock it, including all 20 Rush Arena centres.</p>",
             "in_schema": true
           }
         },
